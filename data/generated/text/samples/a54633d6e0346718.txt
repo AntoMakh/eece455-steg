@@ -1,0 +1,40 @@
+Inexpensive EEG devices exist for the low-cost research and consumer
+markets. Recently, a few companies have miniaturized medical grade EEG
+technology to create versions accessible to the general public. Some of
+these companies have built commercial EEG devices retailing for less than
+US$100.
+
+In 2004 OpenEEG released its ModularEEG as open source hardware. Compatible
+open source software includes a game for balancing a ball.
+
+In 2007 NeuroSky released the first affordable consumer based EEG along with
+the game NeuroBoy. This was also the first large scale EEG device to use dry
+sensor technology.
+
+In 2008 OCZ Technology developed device for use in video games relying
+primarily on electromyography.
+
+In 2008 the Final Fantasy developer Square Enix announced that it was
+partnering with NeuroSky to create a game, Judecca.
+
+In 2009 Mattel partnered with NeuroSky to release the Mindflex, a game that
+used an EEG to steer a ball through an obstacle course. By far the
+best-selling consumer based EEG to date.
+
+In 2009 Uncle Milton Industries partnered with NeuroSky to release the Star
+Wars Force Trainer, a game designed to create the illusion of possessing the
+Force.
+
+In 2010, NeuroSky added a blink and electromyography function to the
+MindSet.
+
+In 2011, NeuroSky released the MindWave, an EEG device designed for
+educational purposes and games. The MindWave won the Guinness Book of World
+Records award for "Heaviest machine moved using a brain control interface".
+
+In 2012, a Japanese gadget project, neurowear, released Necomimi: a headset
+with motorized cat ears. The headset is a NeuroSky MindWave unit with two
+motors on the headband where a cat's ears might be. Slipcovers shaped like
+cat ears sit over the motors so that as the device registers emotional
+states the ears move to relate. For example, when relaxed, the ears fall to
+the sides and perk up when excited again.

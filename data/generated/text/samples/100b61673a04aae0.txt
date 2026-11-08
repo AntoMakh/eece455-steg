@@ -1,0 +1,39 @@
+It is often difficult to determine which, if either, of these concepts apply
+to later lawsuits that are seemingly related, because many causes of action
+can apply to the same factual situation and vice versa. The scope of an
+earlier judgment is probably the most difficult question that judges must
+resolve in applying res judicata. Sometimes merely part of the action will
+be affected. For example, a single claim may be struck from a complaint, or
+a single factual issue may be removed from reconsideration in the new trial.
+
+Res judicata bars matters which were actually decided in an earlier action
+and also matters which could have been decided.
+
+Res judicata is intended to strike a balance between competing interests.
+Its primary purpose is to assure an efficient judicial system. A related
+purpose is to create "repose" and finality.
+
+US Supreme Court Justice Potter Stewart explained the need for this legal
+precept as follows:Federal courts have traditionally adhered to the related
+doctrines of res judicata (claim preclusion) and collateral estoppel (issue
+preclusion). Under res judicata, a final judgment on the merits of an action
+precludes the parties ... from re-litigating issues that were or could have
+been raised in that action. Under collateral estoppel, once a court has
+decided an issue of fact or law necessary to its judgment, that decision may
+preclude re-litigation of the issue in a suit on a different cause of action
+involving a party to the first cause. As this court and other courts have
+often recognised, res judicata and collateral estoppel relieve parties of
+the costs and vexation of multiple lawsuits, conserve judicial resources,
+and by preventing inconsistent decisions, encourage reliance on
+adjudication.
+
+Res judicata does not restrict the appeals process, which is considered a
+linear extension of the same lawsuit as the suit travels up (and back down)
+the appellate court ladder. Appeals are considered the appropriate manner by
+which to challenge a judgment rather than trying to start a new trial. Once
+the appeals process is exhausted or waived, res judicata will apply even to
+a judgment that is contrary to law. In states that permit a judgment to be
+renewed, a lawsuit to renew the judgment would not be barred by res
+judicata, but in states that do not permit renewal by action (as opposed to
+renewal by scire facias or by motion), such an action would be rejected by
+the courts as vexatious.

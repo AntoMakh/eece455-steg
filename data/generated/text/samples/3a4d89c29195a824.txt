@@ -1,0 +1,39 @@
+The​​​​‌​​​​‌‌‌​​​‌‌​‌‌‌​​​​‌‌​‌‌‌‌​‌‌‌‌​​‌‌‌​​​​​​​​‌​​‌‌​​‌‌​​​‌‌‌​​​​‌‌‌​‌‌‌‌‌‌​ South African Railways Class MC1 2-6-6-0 of 1914 was a steam locomotive.
+
+In 1914 the South African Railways placed fifteen Class MC1 Mallet
+articulated compound steam locomotives with a 2-6-6-0 wheel arrangement in
+service.
+
+Orders for an improved version of the Class MC were placed with the North
+British Locomotive Company in 1913. When the fifteen locomotives were
+delivered and placed in service in May 1914, they were designated Class MC1
+and numbered in the range from 1634 to 1648.
+
+The Class MC1 were duplicates of the Class MC in most respects, to the
+extent that the majority of spare parts for the two classes were
+interchangeable. Improvements consisted mainly of larger diameter
+high-pressure and low-pressure cylinders and a redesigned boiler which
+included a superheater instead of the saturated steam boiler of the Class
+MC. The high-pressure cylinders of the hind engine unit were equipped with
+piston valves while the low-pressure cylinders of the front engine unit were
+equipped with slide valves.
+
+An externally obvious difference was the main steam pipes from the dome to
+the high-pressure cylinders, which was no longer arranged vertically down
+directly to the cylinders along the outside of the boiler, but internally
+via the superheater in the smokebox and from there along the underside of
+the running boards back to the cylinders. The result was a much better
+performing locomotive with an increased tractive effort brought about by the
+larger cylinders.
+
+The locomotives were delivered with Type MP1 tenders with a coal capacity of
+and a water capacity of . The same tender was used by altogether sixteen
+locomotive classes, but those of the Class MC1 were fitted with a radial
+type of drawgear.
+
+When the coupled wheel tyres had to be renewed, the diameter of the wheels
+was increased from to . This reduced the tractive effort from at 50% of
+boiler pressure to . Unlike all other locomotive types where the SAR
+reported tractive effort at 75% of boiler pressure, it followed an
+ultra-conservative practice of reporting that of all Mallet locomotives at
+50%.

@@ -1,0 +1,43 @@
+A botanical name is a formal scientific name which follows the International
+Code of Nomenclature for algae, fungi, and plants (ICN). If it concerns a
+plant cultigen, the additional cultivar term must follow the International
+Code of Nomenclature for Cultivated Plants.
+
+The code of nomenclature covers "all organisms traditionally treated as
+plants, whether fossil or non-fossil, e.g. blue-green algae (Cyanobacteria);
+fungi, including chytrids, oomycetes, and slime moulds; photosynthetic
+protists and taxonomically related non-photosynthetic groups".
+
+The purpose of a formal name is to have a single name which is accepted and
+used worldwide for a particular plant or plant group. For example, the
+botanical name Bellis perennis was given to a plant species which is native
+to most of the countries of Europe and the Middle East, where it has various
+names in many languages. Later it has been introduced worldwide, bringing it
+into contact with more languages.
+
+Some English names for this plant species are: daisy, English daisy,
+lawndaisy. In other languages, some examples are: , , , .
+
+The cultivar Bellis perennis 'Aucubifolia' is a golden-variegated
+horticultural selection of this species.
+
+Depending on rank, botanical names may be in one part (genus and above), two
+parts (species and above, but below the rank of genus) or three parts (below
+the rank of species):
+
+Magnoliopsida (class including the family Magnoliaceae)
+
+Asteridae (subclass including the family Asteraceae)
+
+Calystegia sepium subsp. americana (American hedge bindweed)
+
+Crataegus azarolus var. pontica (a Mediterranean hawthorn)
+
+A name in three parts, i.e., an infraspecific name (a name for a taxon below
+the rank of species), needs a "connecting term" to indicate rank. In the
+Calystegia example above, this is "subsp." (for subspecies). In botany there
+are many ranks below that of species (in zoology there is only one such
+rank, subspecies, so that this "connecting term" is unnecessary there). A
+name of a "subdivision of a genus" also needs a connecting term (in the
+Acacia example above, this is "subg.", subgenus). The connecting term is not
+part of the name itself.

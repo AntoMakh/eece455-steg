@@ -1,0 +1,43 @@
+Sec. 751.101. Fiduciary Duties. [TPC §489B(a)]
+
+An attorney in fact or agent is a fiduciary and has a duty to inform and to
+account for actions taken under the power of attorney.
+
+Sec. 751.102. Duty to Timely Inform Principal. [TPC §489B(b)]
+
+(a) The attorney in fact or agent shall timely inform the principal of each
+action taken under the power of attorney.
+
+(b) Failure of an attorney in fact or agent to timely inform, as to third
+parties, does not invalidate any action of the attorney in fact or agent.
+
+Sec. 751.103. Maintenance of Records. [TPC §489B(c), (f)]
+
+(a) The attorney in fact or agent shall maintain records of each action
+taken or decision made by the attorney in fact or agent.
+
+(b) The attorney in fact or agent shall maintain all records until delivered
+to the principal, released by the principal, or discharged by a court.
+
+Sec. 751.104. Accounting. [TPC §489B(d), (e)]
+
+(a) The principal may demand an accounting by the attorney in fact or agent.
+
+(b) Unless otherwise directed by the principal, an accounting under
+Subsection (a) must include:
+
+(c) Unless directed otherwise by the principal, the attorney in fact or
+agent shall also provide to the principal all documentation regarding the
+principal's property.
+
+A fiduciary's duty must not conflict with another fiduciary duty. Conflicts
+between one fiduciary duty and another fiduciary duty arise most often when
+a lawyer or an agent, such as a real estate agent, represents more than one
+client, and the interests of those clients conflict. This would occur when a
+lawyer attempts to represent both the plaintiff and the defendant in the
+same matter, for example. The rule follows from the logical conclusion that
+a fiduciary cannot make the principal's interests a top priority if he has
+two principals whose interests are diametrically opposed; he must balance
+the interests, which is not acceptable to equity. Therefore, the conflict of
+duty and duty rule is really an extension of the conflict of interest and
+duty rules.

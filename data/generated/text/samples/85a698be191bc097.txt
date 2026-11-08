@@ -1,0 +1,36 @@
+A monomial ideal can be inter­preted as a Young diagram. Suppose , then can
+be interpreted in terms of the minimal monomials generators as , where and .
+The minimal monomial generators of can be seen as the inner corners of the
+Young diagram. The minimal gener­ators would determine where we would draw
+the staircase diagram.
+
+The monomials not in lie inside the staircase, and these monomials form a
+vector space basis for the quotient ring .
+
+Let be a monomial ideal. Then the set of grid points corresponds to the
+minimal monomial generators in . Then as the figure shows, the pink Young
+diagram consists of the monomials that are not in . The points in the inner
+corners of the Young diagram, allow us to identify the minimal monomials in
+as seen in the green boxes. Hence, .
+
+In general, to any set of grid points, we can associate a Young diagram, so
+that the monomial ideal is constructed by determining the inner corners that
+make up the staircase diagram; likewise, given a monomial ideal, we can make
+up the Young diagram by looking at the and representing them as the inner
+corners of the Young diagram. The coord­inates of the inner corners would
+represent the powers of the minimal monomials in . Thus, monomial ideals can
+be described by Young diagrams of partitions.
+
+Moreover, the -action on the set of such that as a vector space over has
+fixed points corresponding to monomial ideals only, which correspond to
+partitions of size n, which are identified by Young diagrams with n boxes.
+
+A monomial ordering is a well ordering on the set of monomials such that if
+are monomials, then .
+
+By the monomial order, we can state the following defin­itions for a
+polyn­omial in .
+
+Consider an ideal , and a fixed monomial ordering. The leading term of a
+nonzero polynomial , denoted by is the monomial term of maximal order in and
+the leading term of is .

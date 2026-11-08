@@ -4,12 +4,18 @@ __pycache__/
 .pytest_cache/
 .venv/
 
-# Large or sensitive artifacts stay out of Git history (proposal section 5.3).
-data/raw/
-data/generated/
+# Secret ground truth (hidden payloads) never goes into Git.
 data/private/
-models/
 *.private.jsonl
+# Text corpus (data/raw/text, data/generated/text) and the text linguistic model
+# (models/text_linguistic.joblib) ARE committed so teammates need not rebuild them
+# (~45 MB total, private repo). Other large artifacts stay out (proposal 5.3).
+data/raw/*
+!data/raw/text/
+data/generated/*
+!data/generated/text/
+models/*
+!models/text_linguistic.joblib
 experiments/results/*.joblib
 
 # Large plain manifests: commit the .jsonl.gz copy instead.

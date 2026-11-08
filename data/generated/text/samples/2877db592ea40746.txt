@@ -1,0 +1,39 @@
+Later, the method was extended to hashing integers by representing each byte
+in each of 4 possible positions in the word by a unique 32-bit random
+number. Thus, a table of 28×4 random numbers is constructed. A 32-bit hashed
+integer is transcribed by successively indexing the table with the value of
+each byte of the plain text integer and XORing the loaded values together
+(again, the starting value can be the identity value or a random seed). The
+natural extension to 64-bit integers is by use of a table of 28×8 64-bit
+random numbers.
+
+This kind of function has some nice theoretical properties, one of which is
+called 3-tuple independence, meaning that every 3-tuple of keys is equally
+likely to be mapped to any 3-tuple of hash values.
+
+A hash function can be designed to exploit existing entropy in the keys. If
+the keys have leading or trailing zeros, or particular fields that are
+unused, always zero or some other constant, or generally vary little, then
+masking out only the volatile bits and hashing on those will provide a
+better and possibly faster hash function. Selected divisors or multipliers
+in the division and multiplicative schemes may make more uniform hash
+functions if the keys are cyclic or have other redundancies.
+
+When the data values are long (or variable-length) character strings—such as
+personal names, web page addresses, or mail messages—their distribution is
+usually very uneven, with complicated dependencies. For example, text in any
+natural language has highly non-uniform distributions of characters, and
+character pairs, characteristic of the language. For such data, it is
+prudent to use a hash function that depends on all characters of the
+string—and depends on each character in a different way.
+
+Simplistic hash functions may add the first and last n characters of a
+string along with the length, or form a word-size hash from the middle 4
+characters of a string. This saves iterating over the (potentially long)
+string, but hash functions that do not hash on all characters of a string
+can readily become linear due to redundancies, clustering, or other
+pathologies in the key set. Such strategies may be effective as a custom
+hash function if the structure of the keys is such that either the middle,
+ends, or other fields are zero or some other invariant constant that does
+not differentiate the keys; then the invariant parts of the keys can be
+ignored.

@@ -1,0 +1,47 @@
+For example, Haskell has numerous functions for acting on the wider file
+system, including one that checks whether a file exists and another that
+deletes a file.
+
+The first is interested in whether a given file really exists, and as a
+result, outputs a Boolean value within the IO monad.
+
+The second function, in contrast, is only concerned with acting on the file
+system so the IO container it outputs is vacant.
+
+IO is not limited just to file I/O though; it even permits for user I/O, and
+along with imperative syntax sugar, can mimic a typical "Hello, world!"
+program:
+
+Desugared, this translates into the following monadic pipeline (>> in
+Haskell is just a variant of bind for when only monadic effects matter and
+the underlying result can be discarded):
+
+Another common situation is keeping a log file or otherwise reporting a
+program's progress.
+
+Sometimes, a programmer may want to log even more specific, technical data
+for afterwards profiling or debugging.
+
+The Writer monad can manage these tasks by generating auxiliary output that
+accumulates step-by-step.
+
+To show how the monad pattern is not restricted to primarily functional
+languages, this example implements a Writer monad in Java, stored in a class
+representing the Writer monad.
+
+Only unit is needed to define simple functions that output Writer objects
+with debugging notes:
+
+A true monad still requires bind, but for Writer, this operation combines
+the current log with the log produced by applying a transformation:
+
+The sample functions can now be chained together using bind, which can be
+represented using method chaining:
+
+The final result is a clean separation of concerns between performing
+computations and accumulating log output for afterwards inspection:
+
+An environment monad (additionally called a reader monad and a function monad)
+permits a computation to depend on values from a shared environment. The
+monad type constructor maps a type T to functions of kind E → T, where E is
+the type of the shared environment. The monad functions are:

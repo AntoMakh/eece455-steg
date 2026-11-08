@@ -1,0 +1,56 @@
+Then the empirical mean and covariance of the transformed points are
+calculated.
+
+𝐳̂=∑j=02LWja𝐳j𝐒̂k=∑j=02LWjc(𝐳j−𝐳̂)(𝐳j−𝐳̂)𝖳+𝐑𝐤
+
+where 𝐑k is the covariance matrix of the observation noise, 𝐯k.
+Additionally, the cross covariance matrix is also needed
+
+The updated mean and covariance estimates are
+
+𝐱̂k∣k=𝐱̂k|k−1+𝐊k(𝐳k−𝐳̂)𝐏k∣k=𝐏k∣k−1−𝐊k𝐒̂k𝐊k𝖳.
+
+When the observation model p(𝐳k∣𝐱k) is highly non-linear and/or
+non-Gaussian, it may prove advantageous to apply Bayes' rule and estimate
+
+where p(𝐱k∣𝐳k)≈𝒩(g(𝐳k),Q(𝐳k)) for nonlinear functions g,Q. This replaces the
+generative specification of the standard Kalman filter with a discriminative
+model for the latent states given observations.
+
+then given a new observation 𝐳k, it follows that
+
+𝐌k+1=𝐅𝐏k|k−1𝐅⊺+𝐂,𝐏k+1|k=(𝐌k+1−1+Q(𝐳k)−1−𝐓−1)−1,𝐱̂k+1|k=𝐏k+1|k(𝐌k+1−1𝐅𝐱̂k|k−1+𝐏k+1|k−1g(𝐳k)).
+
+Note that this approximation requires Q(𝐳k)−1−𝐓−1 to be positive-definite;
+in the case that it is not,
+
+is used instead. Such an approach proves particularly useful when the
+dimensionality of the observations is much greater than that of the latent
+states and can be used to build filters that are particularly robust to
+nonstationarities in the observation model.
+
+Adaptive Kalman filters allow to adapt for process dynamics which are not
+modeled in the process model 𝐅(t), which happens for example in the context
+of a maneuvering target when a constant velocity (reduced order) Kalman
+filter is employed for tracking.
+
+Kalman–Bucy filtering (named for Richard Snowden Bucy) is a continuous time
+version of Kalman filtering.
+
+ddt𝐱(t)=𝐅(t)𝐱(t)+𝐁(t)𝐮(t)+𝐰(t)𝐳(t)=𝐇(t)𝐱(t)+𝐯(t)
+
+where 𝐐(t) and 𝐑(t) represent the intensities of the two white noise terms
+𝐰(t) and 𝐯(t), respectively.
+
+The filter consists of two differential equations, one for the state
+estimate and one for the covariance:
+
+ddt𝐱̂(t)=𝐅(t)𝐱̂(t)+𝐁(t)𝐮(t)+𝐊(t)(𝐳(t)−𝐇(t)𝐱̂(t))ddt𝐏(t)=𝐅(t)𝐏(t)+𝐏(t)𝐅𝖳(t)+𝐐(t)−𝐊(t)𝐑(t)𝐊𝖳(t)
+
+Note that in this expression for 𝐊(t) the covariance of the observation
+noise 𝐑(t) represents at the same time the covariance of the prediction
+error (or innovation) 𝐲~(t)=𝐳(t)−𝐇(t)𝐱̂(t); these covariances are equal only
+in the case of continuous time.
+
+The distinction between the prediction and update steps of discrete-time
+Kalman filtering does not exist in continuous time.

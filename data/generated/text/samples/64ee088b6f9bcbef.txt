@@ -1,0 +1,37 @@
+Principal component analysis is used as a means of dimensionality reduction
+in the study of large data sets, such as those encountered in
+bioinformatics. In Q methodology, the eigenvalues of the correlation matrix
+determine the Q-methodologist's judgment of practical significance (which
+differs from the statistical significance of hypothesis testing; cf.
+criteria for determining the number of factors). More generally, principal
+component analysis can be used as a method of factor analysis in structural
+equation modeling.
+
+In spectral graph theory, an eigenvalue of a graph is defined as an
+eigenvalue of the graph's adjacency matrix A, or (increasingly) of the
+graph's Laplacian matrix due to its discrete Laplace operator, which is
+either D − A (sometimes called the combinatorial Laplacian) or I −
+D−1/2AD−1/2 (sometimes called the normalized Laplacian), where D is a
+diagonal matrix with Dii equal to the degree of vertex vi, and in D−1/2, the
+ith diagonal entry is 1/deg⁡(vi). The kth principal eigenvector of a graph
+is defined as either the eigenvector corresponding to the kth largest or kth
+smallest eigenvalue of the Laplacian. The first principal eigenvector of the
+graph is also referred to merely as the principal eigenvector.
+
+The principal eigenvector is used to measure the centrality of its vertices.
+An example is Google's PageRank algorithm. The principal eigenvector of a
+modified adjacency matrix of the World Wide Web graph gives the page ranks
+as its components. This vector corresponds to the stationary distribution of
+the Markov chain represented by the row-normalized adjacency matrix;
+however, the adjacency matrix must first be modified to ensure a stationary
+distribution exists. The second smallest eigenvector can be used to
+partition the graph into clusters, via spectral clustering. Other methods
+are also available for clustering.
+
+A Markov chain is represented by a matrix whose entries are the transition
+probabilities between states of a system. In particular the entries are
+non-negative, and every row of the matrix sums to one, being the sum of
+probabilities of transitions from one state to some other state of the
+system. The Perron–Frobenius theorem gives sufficient conditions for a
+Markov chain to have a unique dominant eigenvalue, which governs the
+convergence of the system to a steady state.

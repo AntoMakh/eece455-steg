@@ -1,0 +1,44 @@
+The song was played at the inaugural ceremony of the 44th Chess Olympiad in
+Chennai, with Dhee and Kidakkuzhi Mariyammal performing. However, Arivu was
+not featured in the event, and was also not credited in the live
+performance. On 1 August 2022, Arivu wrote a detailed post on Instagram,
+saying that he took the sole responsibilities of songwriting, composition
+and performing the track, and nearly spent six months on the creation of the
+song. He further said: "... No doubt it’s a great team work. No doubt it
+calls everyone together. But it does not mean that's not the history of
+Valliammal or the landless Tea plantation slave ancestors of mine. Every
+song of mine will be having the scar mark of this generational oppression.
+Like this just on. There are 10000 songs of folk in this land. The Songs
+that carry the breath of ancestors, their pain, their life, love, their
+resistance and all about their existence. It’s all speaking to you in
+beautiful songs. Because we are a generation of blood and sweat turned into
+melodies of liberating arts." In response, Santhosh Narayanan stated on
+Twitter, adding that both Dhee and Arivu involved in the creative process of
+writing and composing the songs, while he was involved in the music
+production; later, Dhee also commented that she had always credited Arivu
+and Santosh for their roles in the creation of the song.
+
+On the occasion of World Music Day (21 June 2021), global music streaming
+platform Spotify had collaborated with French DJ & Producer DJ Snake, to
+recreate this single for the platform's Spotify Singles; an initiative to
+provide a platform for artists to record and re-record their originals,
+which was welcomed as an opportunity for musicians to explore global music
+cultures and work with their counterparts. In order to launch this
+initiative in India, DJ Snake remixed the song with the original singer
+Dhee, blending "electronic dance music" with "distinctive styles influenced
+by the sounds native to Tamil Nadu". Dhee added that she was excited about
+being the first artist from India to be a part of the Spotify Singles
+program for her debut independent single, as was Santhosh Narayanan, the
+song producer. Varun Krishnan of The Indian Express wrote "The song is
+composed of distinctive styles that work together to create a sound like no
+other. DJ Snake’s EDM beats are well contrasted with Dhee’s vocals. Dhee
+delivers her part with much emphasis on rhythm and flow and the song is the
+personification of what a mashup of contrasting styles should be." This
+remixed version of the song was displayed in the Times Square Billboard in
+New York, becoming one of the first Tamil independent single to be showcased
+here.
+
+    def area(r):   
+        return 3.14159 * r * r 
+
+    print(area(2))	

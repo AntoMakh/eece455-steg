@@ -1,0 +1,39 @@
+Neutrophils󠀰󠀱󠀹󠀷󠁥󠁣 are a type of phagocyte, abundant in blood, that phagocytize
+pathogens in acute inflammation. Neutrophils, along with eosinophils and
+basophils, make up the category of granulocytes. Macrophages, also known as
+monocytes, will phagocytize a wide range of molecules. Dendritic cells are
+tree-like cells that bind antigens and alert the lymphocytes of infection,
+essentially directing T cells to make an immune response. Complement
+proteins are proteins that play a role in the non-specific immune responses
+alongside these non-specific immune cells to make up the first line of
+immune defense.
+
+The non-specific immune response is an immediate antigen-independent
+response, however it is not antigen-specific. Non-specific immunity results
+in no immunologic memory. There are mechanical, chemical, and biological
+factors affecting the effectiveness and results of the non-specific immune
+response. These factors include the epithelial surfaces forming a physical
+barrier, fatty acids that inhibit the growth of bacteria, and the microflora
+of the gastrointestinal tract serving to prevent the colonization of
+pathogenic bacteria. The non-specific immune system involves cells to which
+antigens are not specific in regards to fighting infection. The non-specific
+immune cells mentioned above (macrophages, neutrophils, and dendritic cells)
+will be discussed regarding their immediate response to infection.
+
+Macrophages display a plasticity that allows them to respond to numerous
+types of infections, permitting them to change their physiology, while
+serving as a common “janitorial cell” to the immune system. Macrophages are
+produced through the differentiation of monocytes, and after ingestion of
+bacteria, secrete enzymes to destroy the ingested particle. These cells
+reside in every tissue of the body, and upon infected tissue, are recruited
+to the tissue. Once recruited, macrophages will differentiate into specific
+tissue macrophages. The receptors of macrophages consist of a broad
+specificity that allows them to discern between self and non-self in the
+non-specific recognition of foreign substances. There are type I and type II
+receptors present on macrophages, which are trimeric membrane glycoproteins
+each containing an NH2-terminal intracellular domain, an extracellular
+domain with a spacer region and an alpha-helical domain. Contrary to the
+structure of type II, type I receptors have a cysteine-rich COOH-terminal
+domain. These characteristics of macrophage receptors confer the broad
+specificity, which allow them to function as a general non-specific immune
+cell.

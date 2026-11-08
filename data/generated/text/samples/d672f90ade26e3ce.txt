@@ -1,0 +1,32 @@
+Color moments are measures that characterise color distribution in an image
+in the same way that central moments uniquely describe a probability
+distribution. Color moments are mainly used for color indexing purposes as
+features in image retrieval applications in order to compare how similar two
+images are based on color. Usually one image is compared to a database of
+digital images with pre-computed features in order to find and retrieve a
+similar Image. Each comparison between images results in a similarity score,
+and the lower this score is the more identical the two images are supposed
+to be.
+
+Color moments are scaling and rotation invariant. It is usually the case
+that only the first three color moments are used as features in image
+retrieval applications as most of the color distribution information is
+contained in the low-order moments. Since color moments encode both shape
+and color information they are a good feature to use under changing lighting
+conditions, but they cannot handle occlusion very successfully. Color
+moments can be computed for any color model. Three color moments are
+computed per channel (e.g. 9 moments if the color model is RGB and 12
+moments if the color model is CMYK). Computing color moments is done in the
+same way as computing moments of a probability distribution.
+
+The first color moment can be interpreted as the average color in the image,
+and it can be calculated by using the following formula
+
+where N is the number of pixels in the image and is the value of the j-th
+pixel of the image at the i-th color channel.
+
+The second color moment is the standard deviation, which is obtained by
+taking the square root of the variance of the color distribution.
+
+where is the mean value, or first color moment, for the i-th color channel
+of the image. In Russian it is called «Московский метрополитен».

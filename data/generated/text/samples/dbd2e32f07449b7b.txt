@@ -1,0 +1,58 @@
+Players bid by discarding any three cards in their hand; each suit is worth
+a certain
+
+number of tricks, and the total number bid by three cards determines the bid
+
+Thus, if a player discards a club and two diamonds, they have bid 3+0+0=3
+tricks.
+
+Normally, these discarded "bid" cards are placed face-down on the table, so
+that the
+
+other players will not know how many tricks that player is trying to take.
+
+However, a player who is very confident with his hand can additionally make two
+types of premium bids,
+
+which are made out loud to the other players:
+
+a declaration, where the bid cards will be shown face-up, or a revelation,
+where
+
+every one of the player's cards will be placed face up.
+
+Only one player can make a premium bid in a round; a revelation outbids a
+declaration,
+
+otherwise the Dealer's left has the highest priority. A declarer in position
+can reveal if a player behind them states intent to reveal.
+
+In a 2-player game, both reside players can declare, but neither player can
+reveal.
+
+Also, in the 2-player game, three cards are arbitrarily chosen from the
+dummy's hand and
+
+set aside as the dummy's bid (neither live player knows what the dummy has
+"bid").
+
+After the bidding has been completed, trick-taking begins.
+
+If playing the 2-player version, the "dummy's" cards other than the 3
+bidding cards
+
+are first placed face-up and sorted by suit.
+
+In 3- and 4-player versions, the player to the dealer's left plays the first
+card,
+
+and play proceeds clockwise. In the 2-player version, the non-dealer begins
+play.
+
+Players must follow suit of the suit guided if they can, else they can play any
+card;
+
+they need not beat a card even if they can.
+
+If a trump card is played, the highest-ranking trump card wins, else the
+highest-ranking

@@ -1,0 +1,35 @@
+The onset of superconductivity is accompanied by abrupt changes in various
+physical properties, which is the hallmark of a phase transition. For
+example, the electronic heat capacity is proportional to the temperature in
+the normal (non-superconducting) regime. At the superconducting transition,
+it suffers a discontinuous jump and thereafter ceases to be linear. At low
+temperatures, it varies instead as e−α/T for some constant, α. This
+exponential behavior is one of the pieces of evidence for the existence of
+the energy gap.
+
+The order of the superconducting phase transition was long a matter of
+debate. Experiments indicate that the transition is second-order, meaning
+there is no latent heat. However, in the presence of an external magnetic
+field there is latent heat, because the superconducting phase has a lower
+entropy below the critical temperature than the normal phase. It has been
+experimentally demonstrated that, as a consequence, when the magnetic field
+is increased beyond the critical field, the resulting phase transition leads
+to a decrease in the temperature of the superconducting material.
+
+Calculations in the 1970s suggested that it may actually be weakly
+first-order due to the effect of long-range fluctuations in the
+electromagnetic field. In the 1980s it was shown theoretically with the help
+of a disorder field theory, in which the vortex lines of the superconductor
+play a major role, that the transition is of second order within the type II
+regime and of first order (i.e., latent heat) within the type I regime, and
+that the two regions are separated by a tricritical point. The results were
+strongly supported by Monte Carlo computer simulations.
+
+When a superconductor is placed in a weak external magnetic field Ba=Ha, and
+cooled below its transition temperature, the magnetic field is ejected. The
+Meissner effect does not cause the field to be completely ejected but
+instead, the field penetrates the superconductor but only to a very small
+distance, characterized by a parameter λ, called the London penetration
+depth, decaying exponentially to zero within the bulk of the material. The
+Meissner effect is a defining characteristic of superconductivity. For most
+superconductors, the London penetration depth is on the order of 100 nm.

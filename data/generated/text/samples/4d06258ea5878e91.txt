@@ -1,0 +1,46 @@
+See the FRTB framework, which seeks to address this to some extent.
+
+The use of derivatives can result in large losses because of the use of
+leverage, or borrowing. Derivatives allow investors to earn large returns
+from little movements in the underlying asset's price. Nevertheless, investors
+could lose large amounts if the price of the underlying moves against them
+significantly. There have been numerous instances of massive losses in
+derivative markets, such as the following:
+
+American International Group (AIG) lost more than US$18 billion through a
+subsidiary over the preceding three quarters on credit default swaps (CDSs).
+The United States Federal Reserve Bank announced the creation of a secured
+credit facility of up to US$85 billion, to prevent the firm's collapse by
+enabling AIG to meet its obligations to deliver additional collateral to its
+credit default swap trading partners.
+
+The loss of US$7.2 Billion by Société Générale in January 2008 through
+mis-use of futures contracts.
+
+The loss of US$6.4 billion in the failed fund Amaranth Advisors, which was
+long natural gas in September 2006 when the price plummeted.
+
+The loss of US$4.6 billion in the failed fund Long-Term Capital Management
+in 1998.
+
+The loss of US$1.3 billion equivalent in oil derivatives in 1993 and 1994 by
+Metallgesellschaft AG.
+
+The loss of US$1.2 billion equivalent in equity derivatives in 1995 by
+Barings Bank.
+
+UBS AG, Switzerland's biggest bank, suffered a $2 billion loss through
+unauthorized trading found in September 2011.
+
+Derivatives usually have a large notional value. As such, there is the
+danger that their use could result in losses for which the investor would be
+unable to compensate. The possibility that this could lead to a chain
+reaction ensuing in an economic crisis was pointed out by famed investor
+Warren Buffett in Berkshire Hathaway's 2002 annual report. Buffett called
+them 'financial weapons of mass destruction.' A potential problem with
+derivatives is that they comprise an increasingly larger notional amount of
+assets which may lead to distortions in the underlying capital and equities
+markets themselves. Investors begin to look at the derivatives markets to
+make a decision to buy or sell securities and so what was originally meant
+to be a market to transfer risk now becomes a leading indicator.(See
+Berkshire Hathaway Annual Report for 2002)

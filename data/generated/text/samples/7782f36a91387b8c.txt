@@ -1,0 +1,7 @@
+Der Daimler-Benz DB 603 war ein flüssigkeitsgekühlter Zwölfzylinder-Flugmotor mit 44,5 Litern Hubraum und Benzindirekteinspritzung von Daimler-Benz. Von 1942 bis 1945 wurden insgesamt 8.758 Motoren hergestellt.
+
+Um eine höhere Leistung für den Einsatzzweck als Antrieb für Bomber oder ähnliche mehrmotorige Flugzeuge zu erreichen, wurde aus dem „kleinen“ Flugmotor DB 605 (Hubraum 35,7 Liter) der DB 603 entwickelt. Wie dieser war er als V-Motor mit 60°-Bankwinkel und einer mechanischen Aufladung ausgelegt.
+
+Durch Vergrößerung der Bohrung des DB-605-Motors um 8 mm auf 162 mm und des Hubes von 160 mm auf 180 mm hatte der neue Motor 8,8 Liter mehr Hubraum. Der einzelne Zylinder hatte damit einen Hubraum von etwa 3,7 Litern. Die Startleistung der ersten Serienausführung DB 603 A betrug 1.750 PS bei 2.700 min−1 (zum Vergleich: 1.475 PS bei 2.800 min−1 beim DB 605).
+
+Ein Charakteristikum des Daimler-Benz-Triebwerkes wie auch seiner Vorgänger seit dem 1932 gebauten Prototyp Daimler-Benz F4A war der Einbau mit „hängenden“ Zylindern (Kurbelwelle oben, daher auch „A-Motor“ genannt). Die hängende Anordnung erleichterte auch die Zugänglichkeit von Zylinderköpfen (Ventilsteuerung) und Zündkerzen bei der Wartung.

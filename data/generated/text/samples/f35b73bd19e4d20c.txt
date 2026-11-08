@@ -1,0 +1,38 @@
+Sequence-tagged sites is a process where PCR is used as an indicator that a
+particular segment of a genome is present in a particular clone. The Human
+Genome Project found this application vital to mapping the cosmid clones
+they were sequencing and to coordinating the outcomes from different
+laboratories.
+
+An application of PCR is the phylogenic analysis of DNA from ancient
+sources, such as that discovered in the recovered bones of Neanderthals, from
+frozen tissues of mammoths, or from the brain of Egyptian mummies. In some
+cases the highly degraded DNA from these sources might be reassembled during
+the early stages of amplification.
+
+A common application of PCR is the study of patterns of gene expression.
+Tissues (or even individual cells) can be analyzed at different stages to
+see which genes have become active or which have been switched off. This
+application can additionally use quantitative PCR to quantify the actual levels of
+expression
+
+The ability of PCR to simultaneously amplify several loci from individual
+sperm has greatly improved the more traditional task of genetic mapping by
+studying chromosomal crossovers after meiosis. Rare crossover events between
+very close loci have been directly watched by analyzing thousands of
+individual sperms. Similarly, unusual deletions, insertions, translocations,
+or inversions can be analyzed, all without having to wait (or pay) for the
+long and laborious processes of fertilization, embryogenesis, etc.
+
+Site-directed mutagenesis: PCR can be used to create mutant genes with
+mutations chosen by scientists at will. These mutations can be chosen in
+order to understand how proteins accomplish their functions and to change or
+improve protein function.
+
+PCR has a number of advantages. It is fairly simple to understand and to use
+and produces outcomes rapidly. The technique is highly sensitive with the
+potential to produce millions to billions of copies of a specific product
+for sequencing, cloning, and analysis. qRT-PCR shares the same advantages as
+PCR, with an added advantage of quantification of the synthesized product.
+Therefore, it has its uses to analyze alterations of gene expression levels
+in tumors, microbes, or other disease states.

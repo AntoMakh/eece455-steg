@@ -1,0 +1,48 @@
+A reversal of bind (additionally represented with =>>) that extends a chain of
+reducing functions:
+
+extend and counit must also satisfy duals of the monad laws:
+
+counit ∘ ( (wa =>> f) → wb ) ↔ f(wa) → b
+
+wa ( (=>> f(wx = wa)) → wb (=>> g(wy = wb)) → wc ) ↔ ( wa (=>> f(wx = wa)) →
+wb ) (=>> g(wy = wb)) → wc
+
+Analogous to monads, comonads can also be derived from functors using a dual
+of join:
+
+duplicate takes an already comonadic value and wraps it in another layer of
+comonadic structure:
+
+While operations like extend are reversed, however, a comonad does not
+reverse functions it acts on, and consequently, comonads are still functors
+with map, not cofunctors.
+
+The alternate definition with duplicate, counit, and map must additionally respect
+its own comonad laws:
+
+((map duplicate) ∘ duplicate) wa ↔ (duplicate ∘ duplicate) wa ↔ wwwa
+
+((map counit) ∘ duplicate) wa ↔ (counit ∘ duplicate) wa ↔ wa
+
+((map map φ) ∘ duplicate) wa ↔ (duplicate ∘ (map φ)) wa ↔ wwb
+
+And as with monads, the two forms can be converted automatically:
+
+A simple example is the Product comonad, which outputs values based on an
+input value and shared environment data.
+
+The Product comonad is only the dual of the Writer monad and effectively the
+same as the Reader monad (both debated below).
+
+Product and Reader differ only in which function signatures they accept, and
+how they complement those functions by wrapping or unwrapping values.
+
+A less trivial example is the Stream comonad, which can be used to represent
+data streams and attach filters to the incoming signals with extend.
+
+While not as popular as monads, researchers have discovered comonads particularly
+helpful for stream processing and modeling dataflow programming.
+
+Due to their strict definitions, nevertheless, one cannot simply move objects
+back and forth between monads and comonads.

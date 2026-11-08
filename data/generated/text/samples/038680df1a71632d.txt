@@ -1,0 +1,35 @@
+﻿The local importance roads have three classes as well, but only two indexes
+T, O. The Raion network of roads does not have a system implemented. The
+indexes for the local roads are also supplemented by an oblast index where
+they are located.
+
+Note that the list is arranged in the order of Cyrillic (for some
+unexplained reasons Chernihiv oblast goes in front of Chernivtsi oblast).
+For example, the territorial highway 22 in Rivne Oblast would be identified
+as T-18-22 where 18 is the index for the Rivne Oblast. The T-network
+(Territorial) as the rest of the roads networks of local importance differs
+per oblast, but the road numbering itself consists of two digits. The Oblast
+network (O-network), on the other hand, has the same concept of T-network,
+but the road numbering contains four digits and the code does not have the
+hyphen as in T-networks. For example, a highway in Kharkiv Oblast would have
+code O-21xxxx.
+
+There are two main technical terms for special routes: pid'yizd (Ukrainian:
+під'їзд) and ob'yizd (Ukrainian: об'їзд).
+
+Pid'yizd route is usually an access route that splits from the main route
+towards an important geographic point such as city, airport, park etc. On
+the adjacent picture it can be compared to the spur route.
+
+Ob'yizd route is a type of ring road which is not necessarily complete. On
+the adjacent picture it can be compared to the bypass route, business route,
+truck route.
+
+Izium Trail (branch of the Muravsky Trail)
+
+Vulytsia/street, a most common and generic type of a roadway within a
+populated area with the English counterpart becoming more widely used
+
+Shose, a broad road built for high-speed traffic for big distances with
+limited number of points through which drivers can access it; generally
+accessible road, especially main road that connects cities or settlements

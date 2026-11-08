@@ -1,0 +1,34 @@
+Most of the available public-key encryption software does not conceal
+metadata in the message header, which might include the identities of the
+sender and recipient, the sending date, subject field, and the software they
+use etc. Rather, only the body of the message is concealed and can only be
+decrypted with the private key of the intended recipient. This means that a
+third party could build quite a detailed model of participants in a
+communication network, along with the subjects being debated, even if the
+message body itself is hidden.
+
+However, there has been a recent demonstration of messaging with encrypted
+headers, which obscures the identities of the sender and recipient, and
+significantly decreases the available metadata to a third party. The concept
+is based around an open repository containing separately encrypted metadata
+blocks and encrypted messages. Only the intended recipient is able to
+decrypt the metadata block, and having done so they can identify and
+download their messages and decrypt them. Such a messaging system is at
+present in an experimental phase and not yet deployed. Scaling this method
+would disclose to the third party only the inbox server being used by the
+recipient and the timestamp of sending and receiving. The server could be
+shared by thousands of users, making social network modelling much more
+challenging.
+
+During the early history of cryptography, two parties would rely upon a key
+that they would exchange by means of a secure, but non-cryptographic, technique
+such as a face-to-face meeting, or a trusted courier. This key, which both
+parties must then keep absolutely secret, could then be used to exchange
+encrypted messages. A number of significant practical difficulties arise
+with this approach to distributing keys.
+
+In his 1874 book The Principles of Science, William Stanley Jevons wrote:
+
+Can the reader say what two numbers multiplied together will produce the
+number 8,616,460,799? I think it unlikely that anyone but myself will ever
+know.

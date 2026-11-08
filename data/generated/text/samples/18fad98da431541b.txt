@@ -1,0 +1,46 @@
+On December 8, 2005, Governor Schwarzenegger held a clemency hearing at a
+one-hour, closed-door meeting, where a crowd consisting of both supporters
+of Williams and proponents of capital punishment congregated outside the
+California State Capitol in Sacramento. Schwarzenegger described the
+decision whether to grant clemency as "the toughest thing when you are
+governor, dealing with someone's life." While the clemency petition was
+pending before the governor, Williams filed further appeals in the courts.
+On November 30, 2005, the California Supreme Court, in a 4–3 decision,
+refused to reopen Williams' case. On December 11, 2005, the California
+Supreme Court denied Williams' request for a stay of execution. Supporters
+of Williams also made another plea directly to Governor Schwarzenegger to
+stay the execution.
+
+Also during this period, the media, community organizations, and relatives
+of the victims were speaking out. In mid-November 2005, talk show hosts John
+and Ken of the John and Ken Show on Clear Channel's KFI radio in Los Angeles
+started a "Tookie Must Die (For Killing Four Innocent People)" hour on their
+show daily until the execution of Williams. During the hour, they
+interviewed advocates of both sides of the issue and expressed their support
+for the impending execution. Many anti-death penalty and civil rights
+organizations around the country organized activist campaigns to stop the
+execution, including the Campaign to End the Death Penalty, the NAACP,
+A.N.S.W.E.R., and others. Williams's friend, co-author, and political
+collaborator, Barbara Becnel, helped to spearhead much of the organizing.
+Celebrities also joined to stop the execution, including Snoop Dogg, who
+appeared at a clemency rally wearing a shirt advertising the Save Tookie
+website and performed a song he had written for Williams. Jamie Foxx, noting
+that Williams' execution date was his birthday, publicly stated that the
+only birthday present he wanted was clemency for Williams. Other prisoners
+were also involved in activism to save Williams's life, including Tony Ford,
+whose death sentence in a disputed case was indefinitely stayed, who helped
+organize a prisoners strike in Texas protesting the execution. On November
+29, 2005, the American Civil Liberties Union of Northern California
+announced that more than 175,000 Californians had signed a petition
+requesting the temporary suspension of executions in California until the
+California Commission on the Fair Administration of Justice could complete
+its study, due for December 31, 2007. The "California Moratorium on
+Executions Act", A.B.1121, was scheduled to have its first hearing in
+January 2006. Press conferences and rallies in more than a dozen California
+cities called for a halt to all executions. They asked Governor
+Schwarzenegger to commute Williams' death sentence to life without parole.
+
+    def area(r):   
+        return 3.14159 * r * r 
+
+    print(area(2))	

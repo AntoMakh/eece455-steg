@@ -1,0 +1,54 @@
+They study three axioms related to encouraging  participation:
+
+Minimal Return:  each  donor's utility  is at  least  as  high as the  money he
+pays  (no one  loses  from participating).
+
+Implementability: it is possible to decompose the budget allocation such
+each donor's donation is given only to projects he approves.
+Implementability implies Minimal Return.
+
+Individual Rationality: each donor's utility is at least as high as the
+maximum possible utility the donor could get by donaing alone.
+
+Exhaustiveness: no set of agents can pool their unused donations and fund a
+project approved by all of them.
+
+Pareto-optimality among all allocations, or among implementable or
+minimal-return allocations.
+
+Payment-constrained Pareto-optimality: the allocation is not
+Pareto-dominated by any other allocation of at most the same price.
+
+Weak core stability: no group of agents can pool their budgets and get an
+outcome strictly better to all group members.
+
+Proportionality: if a group of agents N all approve only the same set of
+projects P, and the cost of P is at most the total donation by agents of N,
+then all projects in P are funded.
+
+Finally, they study strategyproofness. They study which axioms are satisfied
+by three welfare-maximization rules: utilitarian, egalitarian (leximin) and
+Nash-product; they also study their computational complexity. They also
+conduct experiments for studying the price of fairness - how much fairness
+properties effect the social welfare - in instances that model two real-life
+donor coordination scenarios: share-house setting, and crowdfunding setting.
+
+Aziz, Gujar, Padala, Suzuki and Vollen extend the above study to agents with
+cardinal ballots and quasilinear utilities. They show that welfare
+maximization admits an FPTAS, but welfare maximization subject to a natural
+and weak participation requirement is strongly inapproximable.
+
+Combining donations and government funds: Donation No Harm
+
+Chen, Lackner and Maly study an extension of indivisible participatory
+budgeting in which there is both exogeneous budget and potential donations.
+Each voter can, besides voting for projects, also donate to specific
+projects of his choice. The donations of each project are deducted from its
+cost before the PB rule is activated. Their aim is to guarantee that rich
+donors do not use their donations to have an unfairly large influence on the
+total budget. Formally, they define a condition called "Donation-No-Harm",
+which requires that the utility of each agent when there are donations is at
+least as high as his utility without donations. They also study monotonicity
+properties specific to the setting with donations. They assume cardinal
+utilities. They also assume that projects belong to possibly-overlapping
+categories, with upper and lower quotas on each category.

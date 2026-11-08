@@ -1,0 +1,41 @@
+It is possible to have intuitive interpretations of the Black–Scholes
+formula, with the main subtlety being the interpretation of d± and why there
+are two different terms.
+
+The formula can be interpreted by first decomposing a call option into the
+difference of two binary options: an asset-or-nothing call minus a
+cash-or-nothing call (long an asset-or-nothing call, short a cash-or-nothing
+call). A call option exchanges cash for an asset at expiry, while an
+asset-or-nothing call just yields the asset (with no cash in exchange) and a
+cash-or-nothing call just yields cash (with no asset in exchange). The
+Black–Scholes formula is a difference of two terms, and these two terms are
+equal to the values of the binary call options. These binary options are
+less frequently traded than vanilla call options, but are easier to analyze.
+
+where DN(d+)F is the present value of an asset-or-nothing call and DN(d−)K
+is the present value of a cash-or-nothing call. The D factor is for
+discounting, because the expiration date is in future, and removing it
+changes present value to future value (value at expiry). Thus N(d+) F is the
+future value of an asset-or-nothing call and N(d−) K is the future value of
+a cash-or-nothing call. In risk-neutral terms, these are the expected value
+of the asset and the expected value of the cash in the risk-neutral measure.
+
+A naive, and slightly incorrect, interpretation of these terms is that
+N(d+)F is the probability of the option expiring in the money N(d+),
+multiplied by the value of the underlying at expiry F, while N(d−)K is the
+probability of the option expiring in the money N(d−), multiplied by the
+value of the cash at expiry K. This interpretation is incorrect because
+either both binaries expire in the money or both expire out of the money
+(either cash is exchanged for the asset or it is not), but the probabilities
+N(d+) and N(d−) are not equal. In fact, d± can be interpreted as measures of
+moneyness (in standard deviations) and N(d±) as probabilities of expiring
+ITM (percent moneyness), in the respective numéraire, as discussed below.
+Simply put, the interpretation of the cash option, N(d−)K, is correct, as
+the value of the cash is independent of movements of the underlying asset,
+and thus can be interpreted as a simple product of "probability times
+value", while the N(d+)F is more complicated, as the probability of expiring
+in the money and the value of the asset at expiry are not independent. More
+precisely, the value of the asset at expiry is variable in terms of cash,
+but is constant in terms of the asset itself (a fixed quantity of the
+asset), and thus these quantities are independent if one changes numéraire
+to the asset rather than cash.

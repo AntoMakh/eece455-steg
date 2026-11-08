@@ -1,0 +1,40 @@
+Donor coordination has been studied in several settings, which can be
+broadly categorized into divisible and indivisible:
+
+In divisible donor coordination, each target can receive and use any amount
+of funding (as in the opening example). In this setting, targets are often
+called charities.
+
+In indivisible donor coordination, each target has a pre-determind cost, and
+it can be either fully funded, or not funded at all. In this setting,
+targets are often called projects.
+
+Donor coordination with divisible targets is similar to the problem of
+fractional social choice, except that in the latter, the "budget" is fixed
+in advance (e.g. time, probability, or government funds), and not donated
+voluntarily by the agents.
+
+Brandl, Brandt, Peters and Stricker study donor coordination with additive
+binary (dichotomous) preferences, represented by approval ballots. Formally,
+for each donor i there is a set of approved charities denoted by Ai, and i's
+utility from a distribution d is the total amount of money distributed to
+charities in Ai: .
+
+They analyze several rules. They are exemplified below for a setting with 4
+targets (a,b,c,d) and 5 donors who contribute 1 each, and whose approval
+sets are ac, ad, bc, bd, a.
+
+The uncoordinated rule just divides the contribution of each agent i among
+the charities liked by i. So the funding distribution is 2,1,1,1 and the
+utilities of the five agents are 3,3,2,2,2. This mechanism is implementable
+and individually-rational, but not efficient: the outcome is dominated, for
+example, by the distribution 3,2,0,0, where the utilities are 3,3,2,2,3.
+
+The Nash product rule finds a budget-allocation maximizing the product of
+utilities. It is Pareto efficient, implementable and individually-rational.
+However, it is not Strategyproof nor resource-monotonic.
+
+The Constrained-utilitarian rule finds a budget-allocation maximizing the
+sum of utilities from the set of all implementable rules. It is
+implementable, individually-rational, strategyproof and resource-monotonic.
+However, it is not Pareto-efficient. Source: https://​example.​org/​archive/​2024.

@@ -1,0 +1,37 @@
+Many electronic systems include processors of various sorts that operate at
+hundreds of megahertz to gigahertz, well above the practical frequencies of
+crystal oscillators. Typically, the clocks supplied to these processors come
+from clock generator PLLs, which multiply a lower-frequency reference clock
+(usually 50 or 100 MHz) up to the operating frequency of the processor. The
+multiplication factor can be quite large in cases where the operating
+frequency is multiple gigahertz and the reference crystal is just tens or
+hundreds of megahertz.
+
+All electronic systems emit some unwanted radio frequency energy. Various
+regulatory agencies (such as the FCC in the United States) put limits on the
+emitted energy and any interference caused by it. The emitted noise
+generally appears at sharp spectral peaks (usually at the operating
+frequency of the device and a few harmonics). A system designer can use a
+spread-spectrum PLL to reduce interference with high-Q receivers by
+spreading the energy over a larger portion of the spectrum. For example, by
+changing the operating frequency up and down by a small amount (about 1%), a
+device running at hundreds of megahertz can spread its interference evenly
+over a few megahertz of spectrum, which drastically reduces the amount of
+noise seen on broadcast FM radio channels, which have a bandwidth of several
+tens of kilohertz.
+
+Typically, the reference clock enters the chip and drives a PLL, which then
+drives the system's clock distribution. The clock distribution is usually
+balanced so that the clock arrives at every endpoint simultaneously. One of
+those endpoints is the PLL's feedback input. The function of the PLL is to
+compare the distributed clock to the incoming reference clock and vary the
+phase and frequency of its output until the reference and feedback clocks
+are phase and frequency matched.
+
+PLLs are ubiquitous—they tune clocks in systems several feet across, as well
+as clocks in small portions of individual chips. Sometimes the reference
+clock may not actually be a pure clock at all, but rather a data stream with
+enough transitions that the PLL is able to recover a regular clock from that
+stream. Sometimes the reference clock is the same frequency as the clock
+driven through the clock distribution; other times the distributed clock may
+be some rational multiple of the reference.

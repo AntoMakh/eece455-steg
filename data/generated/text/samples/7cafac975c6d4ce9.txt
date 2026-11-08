@@ -1,0 +1,46 @@
+Knowingly: the actor knows, or should know, that the results of his conduct
+are reasonably certain to occur.
+
+Recklessness: the actor foresees that particular consequences may occur and
+proceeds with the given conduct, not caring whether those consequences
+actually occur or not.
+
+Criminal negligence: the actor did not actually foresee that the particular
+consequences would flow from his actions, but a reasonable person, in the
+same circumstances, would have foreseen those consequences.
+
+Strict liability: intent is irrelevant; the act is criminal regardless of
+whether the actor foresaw or intended the consequence.
+
+Intention: the accused willingly committed a criminal act entirely aware of
+his actions and their consequences. Essential for murder and for assault.
+
+Recklessness: the accused was aware the criminal act could be potentially
+dangerous but did not give a second thought to its consequences, for
+example, involuntary culpable homicide.
+
+The Supreme Court of Canada has found that the Canadian Charter of Rights
+and Freedoms guarantees a minimum requirement for the mental state of
+various crimes. For example, the crime of murder must include a mental
+requirement of at least subjective foresight of death. For crimes where
+imprisonment is a sanction, there is a requirement of at least a defence of
+due diligence.
+
+Mens rea is an element of the offence that the prosecution needs to assert
+beyond a reasonable doubt for the accused to be found fully liable of the
+offence, assuming the offence is one that requires an element of mens rea
+(see, He Kaw Teh v R - case from the Australian High Court regarding
+importance of establishment of the element of mens rea). Some offences exist
+whereby an act can be proven but there is lack of the necessary guilt of
+mind, such can be seen in instances where courts are unable to establish
+criminal intent due to persistent mental health or cognitive impairment
+(see, Mental Health and Cognitive Impairment (Forensic Provisions) Act (NSW)
+s 30). Mens rea can be established both through common law (see R v Morgan)
+or through statute law. Often in cases where the full guilty mind can not be
+established, statute law in Australia will provide an alternative sentencing
+option, such relationship can be seen in the Crimes Act 1900, s33 and 35,
+where s33(3) states s 35 as an alternate sentence for a finding of Grievous
+Bodily Harm in the event whereby the Jury is not satisfied that the accused
+held the essential element of specific intent required for criminal
+liability under s 33. In such instances, s 35 being a charge of recklessness
+instead of intent, is prescribed.

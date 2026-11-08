@@ -1,3 +1,7 @@
 # Text fixtures are evidence: keep exact bytes (no line-ending conversion).
 tests/fixtures/text/** -text
 *.jsonl.gz binary
+# Corpus and generated samples are evidence: exact bytes, no line-ending conversion.
+data/raw/text/** -text
+data/generated/text/** -text
+*.joblib binary

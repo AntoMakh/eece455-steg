@@ -1,0 +1,53 @@
+The Black–Scholes model assumes positive underlying prices; if the
+underlying has a negative price, the model does not work directly. When
+dealing with options whose underlying can go negative, practitioners may use
+a different model such as the Bachelier model or simply add a constant
+offset to the prices.
+
+Black, Fischer; Scholes, Myron (1973). "The Pricing of Options and Corporate
+Liabilities". Journal of Political Economy. 81 (3): 637–654.
+doi:10.1086/260062. S2CID 154552078. [1] (Black and Scholes' original
+paper.)
+
+Merton, Robert C. (1973). "Theory of Rational Option Pricing". Bell Journal
+of Economics and Management Science. 4 (1). The RAND Corporation: 141–183.
+doi:10.2307/3003143. hdl:10338.dmlcz/135817. JSTOR 3003143. [2] (Merton's
+original paper.)
+
+Hull, John C. (1997). Options, Futures, and Other Derivatives. Prentice
+Hall. ISBN 0-13-601589-1.
+
+Bernstein, Peter (1992). Capital Ideas: The Improbable Origins of Modern
+Wall Street. The Free Press. ISBN 0-02-903012-9.
+
+Emanuel, Derman (2004). My Life as a Quant. John Wiley & Sons, Inc. ISBN
+0-471-39420-3.
+
+MacKenzie, Donald (2003). "An Equation and its Worlds: Bricolage, Exemplars,
+Disunity and Performativity in Financial Economics" (PDF). Social Studies of
+Science. 33 (6): 831–868. doi:10.1177/0306312703336002.
+hdl:20.500.11820/835ab5da-2504-4152-ae5b-139da39595b8. S2CID 15524084. [3]
+
+MacKenzie, Donald; Yuval Millo (2003). "Constructing a Market, Performing
+Theory: The Historical Sociology of a Financial Derivatives Exchange".
+American Journal of Sociology. 109 (1): 107–145. doi:10.1086/374404. S2CID
+145805302. [link removed]
+
+MacKenzie, Donald (2006). An Engine, not a Camera: How Financial Models
+Shape Markets. MIT Press. ISBN 0-262-13460-8.
+
+Mandelbrot; Hudson (2006). The (Mis)Behavior of Markets. Basic Books. ISBN
+978-0-465-04355-2.
+
+Szpiro, George G (2011). Pricing the Future: Finance, Physics, and the
+300-Year Journey to the Black–Scholes Equation. Basic Books. ISBN
+978-0-465-02248-9.
+
+Taleb, Nassim (1997). Dynamic Hedging. John Wiley & Sons, Inc. ISBN
+0-471-15280-3.
+
+Thorp, Ed. (2017). A Man for all Markets. Random House. ISBN
+978-1-4000-6796-1.
+
+Ajay Shah. Black, Merton and Scholes: Their work and its consequences.
+Economic and Political Weekly, XXXII(52):3337–3342, December 1997

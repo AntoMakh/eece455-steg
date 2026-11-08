@@ -1,0 +1,35 @@
+From another perspective, the farmer and the miller both reduce a risk and
+acquire a risk when they sign the futures contract: the farmer reduces the
+risk that the price of wheat will fall below the price specified in the
+contract and acquires the risk that the price of wheat will rise above the
+price specified in the contract (thereby losing additional income that he
+could have earned). The miller, on the other hand, acquires the risk that
+the price of wheat will fall below the price specified in the contract
+(thereby paying more in the future than he otherwise would have) and reduces
+the risk that the price of wheat will rise above the price specified in the
+contract. In this sense, one party is the insurer (risk taker) for one type
+of risk, and the counter-party is the insurer (risk taker) for another type
+of risk.
+
+Hedging also occurs when an individual or institution buys an asset (such as
+a commodity, a bond that has coupon payments, a stock that pays dividends,
+and so on) and sells it using a futures contract. The individual or
+institution has access to the asset for a specified amount of time, and can
+then sell it in the future at a specified price according to the futures
+contract. Of course, this allows the individual or institution the benefit
+of holding the asset, while reducing the risk that the future selling price
+will deviate unexpectedly from the market's current assessment of the future
+value of the asset.
+
+Derivatives trading of this kind may serve the financial interests of
+certain particular businesses. For example, a corporation borrows a large
+sum of money at a specific interest rate. The interest rate on the loan
+reprices every six months. The corporation is concerned that the rate of
+interest may be much higher in six months. The corporation could buy a
+forward rate agreement (FRA), which is a contract to pay a fixed rate of
+interest six months after purchases on a notional amount of money. If the
+interest rate after six months is above the contract rate, the seller will
+pay the difference to the corporation, or FRA buyer. If the rate is lower,
+the corporation will pay the difference to the seller. The purchase of the
+FRA serves to reduce the uncertainty concerning the rate increase and
+stabilize earnings.

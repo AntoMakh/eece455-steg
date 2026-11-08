@@ -1,0 +1,44 @@
+Assuming conservation of mass, with the known properties of divergence and
+gradient we can use the mass continuity equation, which represents the mass
+per unit volume of a homogenous fluid with respect to space and time (i.e.,
+material derivative 𝐃𝐃𝐭) of any finite volume (𝐕) to represent the change of
+velocity in fluid media:
+
+𝐃m𝐃𝐭=∭V(𝐃ρ𝐃𝐭+ρ(∇⋅𝐮))dV𝐃ρ𝐃𝐭+ρ(∇⋅𝐮)=∂ρ∂t+(∇ρ)⋅𝐮+ρ(∇⋅𝐮)=∂ρ∂t+∇⋅(ρ𝐮)=0where
+
+DmDt is the material derivative of mass per unit volume (density, ρ),
+
+∭V(F(x1,x2,x3,t))dV is the mathematical operation for the integration
+throughout the volume (V),
+
+∂∂t is the partial derivative mathematical operator,
+
+∇⋅𝐮 is the divergence of the flow velocity (𝐮), which is a scalar field,
+
+∇ρ is the gradient of density (ρ), which is the vector derivative of a
+scalar field,
+
+to arrive at the conservation form of the equations of motion. This is often
+written:
+
+where ⊗ is the outer product of the flow velocity (𝐮):
+
+The left side of the equation describes acceleration, and may be composed of
+time-dependent and convective components (also the effects of non-inertial
+coordinates if present). The right side of the equation is in effect a
+summation of hydrostatic effects, the divergence of deviatoric stress and
+body forces (such as gravity).
+
+All non-relativistic balance equations, such as the Navier–Stokes equations,
+can be derived by beginning with the Cauchy equations and specifying the
+stress tensor through a constitutive relation. By expressing the deviatoric
+(shear) stress tensor in terms of viscosity and the fluid velocity gradient,
+and assuming constant viscosity, the above Cauchy equations will lead to the
+Navier–Stokes equations below.
+
+A significant feature of the Cauchy equation and consequently all other
+continuum equations (including Euler and Navier–Stokes) is the presence of
+convective acceleration: the effect of acceleration of a flow with respect
+to space. While individual fluid particles indeed experience time-dependent
+acceleration, the convective acceleration of the flow field is a spatial
+effect, one example being fluid speeding up in a nozzle.

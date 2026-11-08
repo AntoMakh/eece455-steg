@@ -1,0 +1,36 @@
+The Sharp Zaurus is the name  of a series  of personal digital assistants
+(PDAs)  made by  Sharp Corporation.  The  Zaurus  was the most  popular  PDA during
+the 1990s  in  Japan and  was  based on  a proprietary  operating  system. The
+first Sharp  PDA to  use the Linux  operating  system  was  the  SL-5000D, running
+the Qtopia-based Embedix Plus. The Linux Documentation Project considers the
+Zaurus series to be "true Linux PDAs" because their manufacturers install
+Linux-based operating systems on them by default. The name derives from the
+common suffix applied to the names of dinosaurs.
+
+In September 1993, Sharp introduced the PI-3000, the first in the Zaurus
+line of PDAs, as a follow-on to Sharp's earlier Wizard line of PDAs (the
+Wizard also influenced Apple's Newton). Featuring a black and white LCD
+screen, handwriting recognition, and optical communication capabilities
+among its features, the Zaurus soon became one of Sharp's best selling
+products.
+
+The PI-4000, released in 1994, expanded the Zaurus' features with a built-in
+modem and facsimile functions. This was succeeded in 1995 by the PI-5000,
+which had e-mail and mobile phone interfaces, as well as PC linking
+capability. The Zaurus K-PDA was the first Zaurus to have a built-in
+keyboard in addition to handwriting recognition; the PI-6000 and PI-7000
+brought in additional improvements.
+
+In 1996 Sharp introduced the Sharp Zaurus ZR-5800. It used the same compact
+design, ports and pointing device as the previous Zaurus models. The changes
+were mostly in the ROM. It came with 2 MB RAM and a backlit 320x240 LCD
+display.
+
+During this time, Sharp was making significant advances in color LCD
+technology. In May 1996, the first color Zaurus was released; the MI-10 and
+MI-10DC were equipped with a five-inch (12.7 cm) color thin-film transistor
+(TFT) LCD screen. This model had the ability to connect to the internet, and
+had a built-in camera and audio recorder. Later that year, Sharp developed a
+forty-inch (100 cm) TFT LCD screen, the world's largest at the time. In
+December, the MI-10/10DC Zaurus was chosen as the year's best product by
+Information Display Magazine in the United States.

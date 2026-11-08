@@ -57,4 +57,6 @@ python experiments/text/build_dataset.py                              # covers, 
 python experiments/text/evaluate.py                                   # metrics.json, model, thresholds
 ```
 
-Raw text, generated samples, private payloads and models are gitignored. The gzipped manifest (`data/manifests/text_v1.jsonl.gz`, read directly by `read_manifest`), the article source list (`text_v1_sources.jsonl.gz`), `configs/text_analysis.json` and the metrics are the files meant to be committed (they are tracked; check `git status` before relying on this).
+**What is in the repository:** the raw corpus (`data/raw/text/`), all generated samples (`data/generated/text/`), the trained linguistic model (`models/text_linguistic.joblib`), the gzipped manifest (`data/manifests/text_v1.jsonl.gz`, read directly by `read_manifest`), the article source list, `configs/text_analysis.json` and the metrics. Teammates can run `analyze` and `evaluate.py` straight after cloning, without rebuilding. These files are marked byte-exact in `.gitattributes`, so line endings are never converted and the manifest hashes stay valid. This is a team decision that departs from proposal §5.3 for the text data only. The corpus is Wikipedia text under CC BY-SA 4.0, so keep attribution if it is shared outside the team.
+
+**What is not:** the hidden payloads (`data/private/text_payloads.private.jsonl`). They are the secret ground truth and stay local; rebuild them with `build_dataset.py` if needed.

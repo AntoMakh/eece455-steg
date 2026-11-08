@@ -1,0 +1,42 @@
+Most of the attempts to lower or prove the complexity of FFT algorithms have
+focused on the ordinary complex-data case, because it is the simplest.
+However, complex-data FFTs are so closely related to algorithms for related
+problems, such as genuine-data FFTs, discrete cosine transforms, discrete
+Hartley transforms, and so on, that any improvement in one of these would
+immediately lead to improvements in the others (Duhamel & Vetterli, 1990).
+
+All of the FFT algorithms discussed above compute the DFT exactly (i.e.,
+neglecting floating-point errors). A few FFT algorithms have been proposed,
+nevertheless, that compute the DFT approximately, with an error that can be made
+arbitrarily little at the expense of increased computations. Such algorithms
+trade the approximation error for increased speed or other properties. For
+example, an approximate FFT algorithm by Edelman et al. (1999) achieves
+lower communication requirements for parallel computing with the help of a
+fast multipole method. A wavelet-based approximate FFT by Guo and Burrus
+(1996) takes sparse inputs/outputs (time/frequency localization) into
+account more efficiently than is possible with an exact FFT. Another
+algorithm for approximate computation of a subset of the DFT outputs is due
+to Shentov et al. (1995). The Edelman algorithm works equally well for
+sparse and non-sparse data, since it is based on the compressibility (rank
+deficiency) of the Fourier matrix itself rather than the compressibility
+(sparsity) of the data. Conversely, if the data are sparse—that is, if only
+k out of n Fourier coefficients are nonzero—then the complexity can be
+reduced to O(klog⁡nlog⁡n/k), and this has been proved to lead to
+practical speedups compared to an ordinary FFT for n/k > 32 in a large-n
+example (n = 222) using a probabilistic approximate algorithm (which
+estimates the largest k coefficients to several decimal places).
+
+FFT algorithms have errors when finite-precision floating-point arithmetic
+is used, but these errors are typically quite small; most FFT algorithms,
+e.g., Cooley–Tukey, have excellent numerical properties as a consequence of
+the pairwise summation structure of the algorithms. The upper bound on the
+relative error for the Cooley–Tukey algorithm is O(εlog⁡n), compared to
+O(εn3/2) for the naïve DFT formula, where 𝜀 is the machine floating-point
+relative precision. In fact, the root mean square (rms) errors are much
+better than these upper bounds, being only O(εlog⁡n) for Cooley–Tukey and
+O(εn) for the naïve DFT (Schatzman, 1996). These outcomes, nevertheless, are extremely
+sensitive to the accuracy of the twiddle factors used in the FFT (i.e. the
+trigonometric function values), and it is not unusual for incautious FFT
+implementations to have much worse accuracy, e.g., if they use inaccurate
+trigonometric recurrence formulas. Some FFTs other than Cooley–Tukey, such
+as the Rader–Brenner algorithm, are intrinsically less stable.

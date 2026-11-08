@@ -1,0 +1,42 @@
+By using a spoofed IP address and repeatedly sending purposely assembled SYN
+packets, followed by many ACK packets, attackers can cause the server to
+consume large amounts of resources keeping track of the bogus connections.
+This is known as a SYN flood attack. Proposed solutions to this issue
+include SYN cookies and cryptographic puzzles, though SYN cookies come with
+their own set of vulnerabilities. Sockstress is a similar attack, that might
+be mitigated with system resource management. An advanced DoS assault
+involving the exploitation of the TCP persist timer was analyzed in Phrack
+No. 66. SHOVE and ACK floods are other variants.
+
+An attacker who is able to eavesdrop on a TCP session and redirect packets
+can hijack a TCP connection. To do so, the attacker learns the sequence
+number from the ongoing communication and forges a false segment that looks
+like the next segment in the stream. A simple hijack can result in one
+packet being erroneously accepted at one finish. When the receiving host
+acknowledges the false segment, synchronization is lost. Hijacking may be
+combined with ARP spoofing or other routing attacks that permit an attacker
+to take permanent control of the TCP connection.
+
+Impersonating a different IP address was not difficult prior to RFC 1948
+when the initial sequence number was easily guessable. The earlier
+implementations allowed an attacker to blindly send a sequence of packets
+that the receiver would believe came from a different IP address, without
+the need to intercept communication through ARP or routing attacks: it is
+enough to ensure that the legitimate host of the impersonated IP address is
+down, or bring it to that condition using denial-of-service attacks. This is
+why the initial sequence number is now chosen at random.
+
+An attacker who can eavesdrop and predict the size of the next packet to be
+sent can cause the receiver to accept a malicious payload without disrupting
+the existing connection. The attacker injects a malicious packet with the
+sequence number and a payload size of the next expected packet. When the
+legitimate packet is ultimately received, it is discovered to have the same
+sequence number and length as a packet already obtained and is quietly
+dropped as a normal duplicate packet—the legitimate packet is vetoed by the
+malicious packet. Unlike in connection hijacking, the connection is never
+desynchronized and communication continues as normal after the malicious
+payload is accepted. TCP veto gives the attacker less control over the
+communication but makes the assault particularly resistant to detection. The
+only evidence to the receiver that something is amiss is a single duplicate
+packet, a normal occurrence in an IP network. The sender of the vetoed
+packet never sees any evidence of an assault.

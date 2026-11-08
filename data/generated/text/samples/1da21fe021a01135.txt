@@ -1,0 +1,35 @@
+PCLinuxOS Gnome 2008, a remastered, community edition of PCLinuxOS featuring
+the GNOME 2.21.2 desktop (and sporting a look similar to Microsoft's Windows
+Vista), was released on March 21, 2008, and is currently hosted at
+linuxgator.org .
+
+PCLinuxOS is distributed as a Live CD, which can also be installed to a
+local hard disk drive. When used as a Live CD, it can work with a USB flash
+drive, where the user's configuration and personal data are saved. The
+entire CD can be copied to and run from memory (if the system has sufficient
+RAM) increasing speed. PCLinuxOS uses the Advanced Packaging Tool (or APT),
+a package management system (originally from the Debian distribution),
+together with Synaptic Package Manager, a GUI front end to APT, in order to
+add, remove or update packages. If there is enough memory on the machine and
+a network connection, the Live CD can update packages.
+
+PCLinuxOS is also designed to be easy to remaster after installation,
+creating one's own personalized CD, using the mklivecd tool.
+
+Although it retains a similar "look and feel" to Mandriva Linux, PCLinuxOS
+has diverged significantly. The code was officially forked into an
+independent project in 2003, but after three years of contiguous
+development, the devs took advantage of further development in (the renamed)
+Mandriva, and forked the code again for PCLinuxOS 2007.
+
+PCLinuxOS maintains its own software repository, available via the Advanced
+Packaging Tool (APT) and its Synaptic front-end, completely replacing
+Mandriva's urpmi. PCLinuxOS endeavors to maintain a fully valid upgrade path
+for version 1.0. This means that an installation could be continuously
+updated to the latest versions of packages, hence foregoing the need to
+re-install the entire distribution upon each successive release. In the test
+releases before 1.0, it has sometimes been necessary to perform a
+reinstallation.
+
+Other differences include its own menu arrangement and custom graphics and
+icon sets.

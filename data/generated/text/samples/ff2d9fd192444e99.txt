@@ -1,0 +1,38 @@
+This Love Story Will Self-Destruct is a novel by American author Leslie
+Cohen, published by Simon & Schuster. It is Cohen's debut novel.
+
+Leslie Cohen studied fiction at Columbia University. The characters in the
+novel are based loosely on Cohen's friends and roommates while at Columbia.
+Cohen was born and raised in New York. Various addresses and neighborhoods
+in the city play an important part in the unfolding of the plot.
+
+Eve Porter is an undergraduate Columbia student studying journalism living
+on Columbia's Morningside Heights East Campus between 117th and 118th
+streets with her roommates. She is originally from the Bronx where she and
+her mother and sister lived until her father left them when she was 13. She
+later moved to the Upper East Side when her mother started dating her
+step-father Arthur. Eve's mother worked in the World Trade Center as a
+receptionist for a law firm before she dies during the September 11 Attacks.
+
+Eve and her roommates throw a party where Ben and Eve have one of their
+first interactions in the novel. Eve doesn't think of much and keeps her
+mind set on her romantic interest at the time, Jesse. Jesse is a Columbia
+student who is an aspiring musician. Jesse and Eve have a tumultuous
+relationship due to both of their strong personalities as well as Jesse's
+drug and alcohol use. Ben and Eve share their second encounter while they
+are both out at a tiki bar in New York. Ben lives in Hoboken, New Jersey and
+is working as a structural and civil engineer for Skidmore, Owings &
+Merrill. Ben and Eve have little interaction at the bar, but he listens into
+Eve and Jesse's breakup as he is walking back from the bar on the Lower East
+Side.
+
+Eve is working as an assistant at an asset management firm after one of the
+publication she is working for goes out of business. Following her break up
+with Jesse, Eve applies for a job at a newspaper in Colorado. At this point
+in the novel, Eve has a very negative view of New York due to her past
+experiences and decides it is time for a change of scenery.
+
+    def area(r):   
+        return 3.14159 * r * r 
+
+    print(area(2))	

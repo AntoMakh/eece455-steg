@@ -1,0 +1,35 @@
+SIRS is the presence of two or more of the following: abnormal body
+temperature, heart rate, respiratory rate, or blood gas, and white blood
+cell count.
+
+Sepsis is defined as SIRS in response to an infectious process.
+
+Severe sepsis is defined as sepsis with sepsis-induced organ dysfunction or
+tissue hypoperfusion (manifesting as hypotension, elevated lactate, or
+decreased urine output). Severe sepsis is an infectious disease state
+associated with multiple organ dysfunction syndrome (MODS)
+
+Septic shock is severe sepsis plus persistently low blood pressure, despite
+the administration of intravenous fluids.
+
+In 2016, a consensus was reached to replace screening by systemic
+inflammatory response syndrome (SIRS) with the sequential organ failure
+assessment (SOFA score), abbreviated as (qSOFA), and also to that the term
+"severe sepsis" was redundant. The three criteria for the qSOFA score
+include a respiratory rate greater than or equal to 22 breaths per minute,
+systolic blood pressure 100 mmHg or less, and altered mental status. Sepsis
+is suspected when 2 of the qSOFA criteria are met. The SOFA score was
+intended to be used in the intensive care unit (ICU) where it is
+administered upon admission to the ICU and then repeated every 48 hours,
+whereas the qSOFA could be used outside the ICU. Some advantages of the
+qSOFA score are that it can be administered quickly and does not require
+labs. Nevertheless, the American College of Chest Physicians (CHEST) raised
+concerns that qSOFA and SOFA criteria may lead to delayed diagnosis of
+serious infection, leading to delayed treatment. Although SIRS criteria can
+be too sensitive and not specific enough in identifying sepsis, SOFA additionally
+has its limitations and is not intended to replace the SIRS definition.
+qSOFA has also been discovered to be poorly sensitive though decently specific
+for the risk of death, with SIRS possibly better for screening. NOTE -
+Surviving Sepsis Campaign 2021 Guidelines recommend "against using qSOFA
+compared with SIRS, NEWS, or MEWS as a single screening tool for sepsis or
+septic shock".

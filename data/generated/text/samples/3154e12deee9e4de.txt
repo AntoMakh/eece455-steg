@@ -1,0 +1,33 @@
+Other underwriter responsibilities include working with a law firm and
+creating the special purpose legal vehicle (typically a trust incorporated
+in the Cayman Islands) that will purchase the assets and issue the CDO's
+tranches. In addition, the underwriter will work with the asset manager to
+determine the post-closing trading restrictions that will be included in the
+CDO's transaction documents and other files.
+
+The final step is to price the CDO (i.e., set the coupons for each debt
+tranche) and place the tranches with investors. The priority in placement is
+finding investors for the risky equity tranche and junior debt tranches (A,
+BBB, etc.) of the CDO. It is common for the asset manager to retain a piece
+of the equity tranche. In addition, the underwriter was generally expected
+to provide some type of secondary market liquidity for the CDO, especially
+its more senior tranches.
+
+According to Thomson Financial, the top underwriters before September 2008
+were Bear Stearns, Merrill Lynch, Wachovia, Citigroup, Deutsche Bank, and
+Bank of America Securities. CDOs are more profitable for underwriters than
+conventional bond underwriting because of the complexity involved. The
+underwriter is paid a fee when the CDO is issued.
+
+The asset manager plays a key role in each CDO transaction, even after the
+CDO is issued. An experienced manager is critical in both the construction
+and maintenance of the CDO's portfolio. The manager can maintain the credit
+quality of a CDO's portfolio through trades as well as maximize recovery
+rates when defaults on the underlying assets occur.
+
+In theory, the asset manager should add value in the manner outlined below,
+although in practice, this did not occur during the credit bubble of the
+mid-2000s (decade). In addition, it is now understood that the structural
+flaw in all asset-backed securities (originators profit from loan volume not
+loan quality) make the roles of subsequent participants peripheral to the
+quality of the investment.

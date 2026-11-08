@@ -1,0 +1,44 @@
+Alpha phase: An initial phase of rapid reduce in plasma concentration. The
+reduce is mainly attributed to drug distribution from the central
+compartment (circulation) into the peripheral compartments (body tissues).
+This phase ends when a pseudo-equilibrium of drug concentration is
+established between the central and peripheral compartments.
+
+Beta phase: A phase of gradual decrease in plasma concentration after the
+alpha phase. The reduce is mainly attributed to drug elimination, that
+is, metabolism and excretion.
+
+Additional phases (gamma, delta, etc.) are sometimes seen.
+
+A drug's characteristics make a clear distinction between tissues with high
+and low blood flow.
+
+Enzymatic saturation: When the dose of a drug whose elimination depends on
+biotransformation is increased above a certain threshold the enzymes
+responsible for its metabolism become saturated. The drug's plasma
+concentration will then increase disproportionately and its elimination will
+no longer be constant.
+
+Induction or enzymatic inhibition: Some drugs have the capacity to inhibit
+or stimulate their own metabolism, in negative or positive feedback
+reactions (e.g. this occurs with fluvoxamine, fluoxetine and phenytoin). As
+larger doses of these pharmaceuticals are administered the plasma
+concentrations of the unmetabolized drug increases and the elimination
+half-life increases. It is therefore necessary to adjust the dose or other
+treatment parameters when a high dosage is required.
+
+The kidneys can additionally establish active elimination mechanisms for some drugs,
+independent of plasma concentrations.
+
+It can therefore be seen that non-linearity can occur because of reasons
+that affect the entire pharmacokinetic sequence: absorption, distribution,
+metabolism and elimination.
+
+At a practical level, a drug's bioavailability can be defined as the
+proportion of the drug that reaches the systemic circulation. From this
+perspective the intravenous administration of a drug provides the greatest
+possible bioavailability, and this method is considered to yield a
+bioavailability of 1 (or 100%). Bioavailability of other delivery methods is
+compared with that of intravenous injection (absolute bioavailability) or to
+a standard value related to other delivery methods in a particular study
+(relative bioavailability).

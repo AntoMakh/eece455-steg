@@ -1,0 +1,34 @@
+Frequency multiplication can additionally be attained by locking the VCO output to
+the Nth harmonic of the reference signal. Instead of a simple phase
+detector, the design uses a harmonic mixer (sampling mixer). The harmonic
+mixer turns the reference signal into an impulse train that is rich in
+harmonics. The VCO output is coarse tuned to be close to one of those
+harmonics. Consequently, the desired harmonic mixer output (representing the
+difference between the N harmonic and the VCO output) falls within the loop
+filter passband.
+
+It should also be noted that the feedback is not limited to a frequency
+divider. This element can be other elements, such as a frequency multiplier
+or a mixer. The multiplier will make the VCO output a sub-multiple (rather
+than a multiple) of the reference frequency. A mixer can translate the VCO
+frequency by a repaired offset. It may additionally be a combination of these. For
+example, a divider following a mixer allows the divider to operate at a much
+lower frequency than the VCO without a loss in loop gain.
+
+The equations governing a phase-locked loop with an analog multiplier as the
+phase detector and linear filter may be derived as follows. Let the input to
+the phase detector be f1(θ1(t)) and the output of the VCO is f2(θ2(t)) with
+phases θ1(t) and θ2(t). The functions f1(θ) and f2(θ) describe waveforms of
+signals. Then the output of the phase detector φ(t) is given by
+
+The VCO frequency is usually taken as a function of the VCO input
+
+where gv is the sensitivity of the VCO and is expressed in Hz / V;
+
+ωfree is a free-running frequency of VCO.
+
+The loop filter can be depicted by a system of linear differential
+equations
+
+x∈ℂn,b∈ℝn,c∈ℂn,. x0∈ℂn represents an initial state of the filter. The star
+symbol is a conjugate transpose.

@@ -1,0 +1,7 @@
+Der Motorblock wurde aus Aluminiumguss gefertigt und enthielt stählerne Zylinderlaufbuchsen. Er hatte je Zylinderbank eine über Königswelle angetriebene obenliegende Nockenwelle (OHC-Ventilsteuerung), die pro Zylinder vier Ventile über Rollenschlepphebel betätigte. Jeder Nocken betätigte nacheinander ein Auslass- und ein Einlassventil. Die Auslassventile waren natriumgekühlt. Das Triebwerk hatte eine kontaktgesteuerte Doppelzündung (Bosch-Zwillingsmagnetzünder) mit zwei Zündkerzen (Bosch DW250ET 7-10) je Zylinder. Die Zündfolge des DB 603A war 1–11–2–9–4–7–6–8–5–10–3–12.
+
+Über eine Unterdruckeinrichtung höhenabhängig gesteuert, trieb die Kurbelwelle über eine hydraulische Kupplung den mechanischen Lader an. Dieser hatte die Aufgabe, den ansonsten mit zunehmender Höhe durch den abnehmenden Luftdruck sinkenden Füllungsgrad und den dadurch verursachten Leistungsabfall auszugleichen. Die Volldruckhöhe betrug 5.700 Meter; darüber verlor der Motor kontinuierlich an Leistung.
+
+Zur Brennstoffversorgung diente eine Benzindirekteinspritzung mit mechanischer 12-Stempel-Einspritzpumpe. Der Ölvorrat wurde über eine Trockensumpfschmierung mit drei Ölpumpen umgewälzt (eine Druck- und zwei Saugpumpen; je Zylinderkopf eine). Die Motordrehzahl wurde über ein Luftschraubengetriebe mit geradverzahnten Stirnrädern untersetzt.
+
+Eine Sonderform stellte der Doppelmotor DB 613 dar, der aus zwei gekoppelten (spiegelbildlich aufgebauten) DB 603 bestand, die eine Propellerwelle antrieben.

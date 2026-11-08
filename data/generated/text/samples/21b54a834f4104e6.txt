@@ -1,0 +1,54 @@
+Jacobson, Van; Braden, Bob; Borman, Dave (May 1992). TCP Extensions for High
+Performance. IETF. doi:10.17487/RFC1323. RFC 1323.
+
+Bellovin, Steven M. (May 1996). Defending Against Sequence Number Attacks.
+IETF. doi:10.17487/RFC1948. RFC 1948.
+
+Mathis, Matt; Mahdavi, Jamshid; Floyd, Sally; Romanow, Allyn (October 1996).
+TCP Selective Acknowledgment Options. IETF. doi:10.17487/RFC2018. RFC 2018.
+
+Allman, Mark; Paxson, Vern; Stevens, W. Richard (April 1999). TCP Congestion
+Control. IETF. doi:10.17487/RFC2581. RFC 2581.
+
+Floyd, Sally; Mahdavi, Jamshid; Mathis, Matt; Podolsky, Matthew (July 2000).
+An Extension to the Selective Acknowledgement (SACK) Option for TCP. IETF.
+doi:10.17487/RFC2883. RFC 2883.
+
+Ramakrishnan, K. K.; Floyd, Sally; Black, David (September 2001). The
+Addition of Explicit Congestion Notification (ECN) to IP. IETF.
+doi:10.17487/RFC3168. RFC 3168.
+
+Ludwig, Reiner; Meyer, Michael (April 2003). The Eifel Detection Algorithm
+for TCP. IETF. doi:10.17487/RFC3522. RFC 3522.
+
+Spring, Neil; Weatherall, David; Ely, David (June 2003). Robust Explicit
+Congestion Notification (ECN) Signaling with Nonces. IETF.
+doi:10.17487/RFC3540. RFC 3540.
+
+Allman, Mark; Paxson, Vern; Blanton, Ethan (September 2009). TCP Congestion
+Control. IETF. doi:10.17487/RFC5681. RFC 5681.
+
+Simpson, William Allen (January 2011). TCP Cookie Transactions (TCPCT).
+IETF. doi:10.17487/RFC6013. RFC 6013.
+
+Ford, Alan; Raiciu, Costin; Handley, Mark; Barre, Sebastien; Iyengar,
+Janardhan (March 2011). Architectural Guidelines for Multipath TCP
+Development. IETF. doi:10.17487/RFC6182. RFC 6182.
+
+Paxson, Vern; Allman, Mark; Chu, H.K. Jerry; Sargent, Matt (June 2011).
+Computing TCP's Retransmission Timer. IETF. doi:10.17487/RFC6298. RFC 6298.
+
+Ford, Alan; Raiciu, Costin; Handley, Mark; Bonaventure, Olivier (January
+2013). TCP Extensions for Multipath Operation with Multiple Addresses. IETF.
+doi:10.17487/RFC6824. RFC 6824.
+
+Mathis, Matt; Dukkipati, Nandita; Cheng, Yuchung (May 2013). Proportional
+Rate Reduction for TCP. IETF. doi:10.17487/RFC6937. RFC 6937.
+
+Borman, David; Braden, Bob; Jacobson, Van (September 2014). Scheffenegger,
+Richard (ed.). TCP Extensions for High Performance. IETF.
+doi:10.17487/RFC7323. RFC 7323.
+
+Duke, Martin; Braden, Robert; Eddy, Wesley M.; Blanton, Ethan; Zimmermann,
+Alexander (February 2015). A Roadmap for Transmission Control Protocol (TCP)
+Specification Documents. IETF. doi:10.17487/RFC7414. RFC 7414.
