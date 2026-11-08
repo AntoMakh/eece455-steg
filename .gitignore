@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Large or sensitive artifacts stay out of Git history (proposal section 5.3).
+data/raw/
+data/generated/
+data/private/
+models/
+*.private.jsonl
+experiments/results/*.joblib
+
+# Large plain manifests: commit the .jsonl.gz copy instead.
+data/manifests/*.jsonl

@@ -1,0 +1,3 @@
+# Text fixtures are evidence: keep exact bytes (no line-ending conversion).
+tests/fixtures/text/** -text
+*.jsonl.gz binary
