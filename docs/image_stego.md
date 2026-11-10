@@ -11,7 +11,7 @@ python -m image_stego.web
 python benchmarks/benchmark_image_stego.py
 ```
 
-Open `http://127.0.0.1:5000`. The Hide page generates a random 32-byte AES key, displays it as 64 hex characters and offers a stego PNG download. The Recover page takes that key and the PNG. The application keeps no image or key files on the server. It is a local demonstration, not an authenticated production service.
+Open `http://127.0.0.1:5000`. The Hide page generates a random 32-byte AES key, displays it as 64 hex characters and offers a stego PNG download. It also shows an interactive cover/stego comparison and a sample of ciphertext bits. With Fourier selected, it compares the blue-channel FFT spectra before and after embedding, highlights their difference, maps the 8 × 8 blocks carrying packet bits and amplifies the image-space pixel changes. With LSB selected, it compares the first RGB bit-plane slots before and after, marks flipped slots, and arranges affected pixels in reading order as a square grid. Spectrum previews use at most a top-left 512 × 512 crop; they are explanatory previews, not recovery inputs. The Recover page takes the key and PNG. The application keeps no image or key files on the server. It is a local demonstration, not an authenticated production service.
 
 ## Core interface
 

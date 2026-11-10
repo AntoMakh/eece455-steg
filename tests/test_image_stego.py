@@ -111,19 +111,24 @@ def test_sample_public_and_private_records(tmp_path):
     assert decrypt_packet(recover_fourier(saved), bytes.fromhex(private["key_hex"])) == b"team handoff"
 
 
-def test_web_hide_recover_and_bad_key():
+@pytest.mark.parametrize("method,visual_label", [("fourier", "Fourier spectrum"), ("lsb", "LSB bit plane")])
+def test_web_hide_recover_and_bad_key(method, visual_label):
     buffer = io.BytesIO()
     Image.fromarray(carrier(), "RGB").save(buffer, "PNG")
     with app.test_client() as client:
         response = client.post("/hide", data={"image": (io.BytesIO(buffer.getvalue()), "cover.png"),
-                                               "message": "web roundtrip", "method": "fourier"})
+                                               "message": "web roundtrip", "method": method})
         assert response.status_code == 200
         page = response.get_data(as_text=True)
+        assert visual_label in page
+        assert "Image comparison" in page and "Encrypted packet" in page
+        assert "Changed pixels" in page or "Embedded FFT blocks" in page
+        assert page.count("data:image/png;base64,") >= 7
         key = re.search(r"<code>([0-9a-f]{64})</code>", page).group(1)
         png = base64.b64decode(re.search(r"data:image/png;base64,([A-Za-z0-9+/=]+)", page).group(1))
         recovered = client.post("/recover", data={"image": (io.BytesIO(png), "stego.png"),
-                                                 "key": key, "method": "fourier"})
+                                                 "key": key, "method": method})
         assert recovered.status_code == 200 and "web roundtrip" in recovered.get_data(as_text=True)
         bad = client.post("/recover", data={"image": (io.BytesIO(png), "stego.png"),
-                                           "key": "00" * 32, "method": "fourier"})
+                                           "key": "00" * 32, "method": method})
         assert bad.status_code == 400 and b"wrong key" in bad.data
