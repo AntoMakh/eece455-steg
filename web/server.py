@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from common.errors import StegError as TextStegError
 from common.errors import UnsupportedInput
 from image_stego import (
     StegoError,
@@ -30,6 +31,10 @@ from image_stego.visuals import build_visuals
 
 INDEX = Path(__file__).with_name("index.html")
 MAX_TEXT_BYTES = 128 * 1024
+MAX_TEXT_REQUEST = 8 * MAX_TEXT_BYTES  # Allow for JSON escaping.
+MAX_TEXT_MESSAGE_BYTES = 255 - MIN_PACKET_SIZE  # The compact text frame holds up to 255 bytes.
+FOCUSED_ANALYSIS_MODES = {"invisible", "whitespace", "mixed-script"}
+MAX_ANALYSIS_FINDINGS = 24
 MAX_IMAGE_REQUEST = 24 * 1024 * 1024
 MAX_IMAGE_PIXELS = 4_194_304
 MAX_IMAGE_SIDE = 4096
@@ -74,13 +79,124 @@ def hide_image(data):
     }
 
 
-def recover_image(data):
+def read_key(data):
     key = data.get("key")
     if not isinstance(key, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", key):
-        raise ValueError("Paste the 64-character hexadecimal Fourier recovery key.")
+        raise ValueError("Paste the 64-character hexadecimal recovery key.")
+    return bytes.fromhex(key)
+
+
+def recover_image(data):
+    key = read_key(data)
     stego = read_png(data.get("image"))
-    message = decrypt_packet(recover_fourier(stego), bytes.fromhex(key)).decode("utf-8")
+    message = decrypt_packet(recover_fourier(stego), key).decode("utf-8")
     return {"message": message}
+
+
+def hide_text(data):
+    from text_analysis.encoders import get_encoder
+
+    cover, message = data.get("cover"), data.get("message")
+    if not isinstance(cover, str) or not cover.strip():
+        raise ValueError("Paste some cover text or use the sample first.")
+    if not isinstance(message, str) or not message:
+        raise ValueError("Enter a message to hide.")
+    plaintext = message.encode("utf-8")
+    if len(plaintext) > MAX_TEXT_MESSAGE_BYTES:
+        raise ValueError(f"Text mode holds up to {MAX_TEXT_MESSAGE_BYTES} message bytes.")
+    if len(cover.encode("utf-8")) > MAX_TEXT_BYTES:
+        raise ValueError("Use a shorter cover text. The exported file can be up to 128 KiB.")
+
+    key = generate_key()
+    packet = encrypt_packet(plaintext, key)
+    text = get_encoder("zero_width_binary").encode(cover, packet).text
+    if len(text.encode("utf-8")) > MAX_TEXT_BYTES:
+        raise ValueError("Use a shorter cover text. The exported file can be up to 128 KiB.")
+    return {"text": text, "key": key.hex()}
+
+
+def recover_text(data):
+    from text_analysis.encoders import get_encoder
+
+    key = read_key(data)
+    text = data.get("text")
+    if not isinstance(text, str) or not text or len(text.encode("utf-8")) > MAX_TEXT_BYTES:
+        raise ValueError("Choose the original nonempty UTF-8 text file, up to 128 KiB.")
+    packet = get_encoder("zero_width_binary").decode(text)
+    return {"message": decrypt_packet(packet, key).decode("utf-8")}
+
+
+def describe_special(character):
+    reason = (
+        "Common use: " + character.benign_reason.replace("_", " ")
+        if character.benign_reason
+        else "No matching rule for common use"
+    )
+    return {
+        "message": f"{character.codepoint} {character.name} · {reason}",
+        "location": {"line": character.line, "col": character.col, "context": character.context},
+    }
+
+
+def inspect_text_focus(raw_text, mode):
+    from text_analysis import TextEvidence, inspect_text
+    from text_analysis.unicode_tables import INVISIBLE_CATEGORIES
+
+    report = inspect_text(TextEvidence.from_bytes(raw_text))
+    if mode == "invisible":
+        matches = [item for item in report.specials if item.category in INVISIBLE_CATEGORIES]
+        matches.sort(key=lambda item: item.benign_reason is not None)
+        findings = [describe_special(item) for item in matches[:MAX_ANALYSIS_FINDINGS]]
+        metrics = [
+            ("Invisible characters", len(matches)),
+            ("Unexplained by common-use rules", report.patterns["unexplained_invisible"]),
+            ("Longest unexplained run", report.patterns["longest_run"]),
+        ]
+        empty = "No invisible characters were found by this check."
+    elif mode == "whitespace":
+        matches = [item for item in report.specials if item.category == "unusual_space"]
+        findings = [describe_special(item) for item in matches[:MAX_ANALYSIS_FINDINGS]]
+        spacing = report.spacing
+        endings = " · ".join(f"{name.upper()} {count}" for name, count in spacing["line_endings"].items())
+        metrics = [
+            ("Lines with trailing whitespace", spacing["lines_with_trailing_whitespace"]),
+            ("Trailing lines with tabs", spacing["trailing_with_tabs"]),
+            ("Extra space gaps inside sentences", spacing["multi_space_mid_sentence"]),
+            ("Extra space gaps after punctuation", spacing["multi_space_after_sentence"]),
+            ("Non-ASCII spaces", len(matches)),
+            ("Possible Markdown line breaks", spacing["markdown_hard_breaks"]),
+            ("Line endings", endings),
+        ]
+        empty = "No non-ASCII spaces to list. The counts above include ordinary spaces and tabs."
+    else:
+        matches = report.mixed_script_words
+        findings = [
+            {
+                "message": f"{item['word'][:72]} · {', '.join(item['scripts'])}",
+                "location": {
+                    "offset": item["offset"],
+                    "context": "Look-alike code points: " + ", ".join(dict.fromkeys(item["confusables"][:8]))
+                    if item["confusables"] else "",
+                },
+            }
+            for item in matches[:MAX_ANALYSIS_FINDINGS]
+        ]
+        metrics = [("Words mixing Latin, Cyrillic, or Greek", len(matches))]
+        empty = "No words mixing these scripts were found."
+
+    return {
+        "mode": mode,
+        "focus": {"metrics": metrics, "findings": findings, "total": len(matches), "empty": empty},
+        "warnings": [],
+    }
+
+
+TRANSFER_ROUTES = {
+    "/api/fourier/hide": (hide_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
+    "/api/fourier/recover": (recover_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
+    "/api/text/hide": (hide_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
+    "/api/text/recover": (recover_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
+}
 
 
 class RelayHandler(BaseHTTPRequestHandler):
@@ -104,10 +220,12 @@ class RelayHandler(BaseHTTPRequestHandler):
         self._respond(HTTPStatus.OK, "text/html; charset=utf-8", INDEX.read_bytes())
 
     def do_POST(self):
-        if self.path == "/api/analyze-text":
-            content_type, limit = "application/octet-stream", MAX_TEXT_BYTES
-        elif self.path in ("/api/fourier/hide", "/api/fourier/recover"):
-            content_type, limit = "application/json", MAX_IMAGE_REQUEST
+        route = TRANSFER_ROUTES.get(self.path)
+        if route:
+            operation, limit, too_large = route
+            content_type = "application/json"
+        elif self.path == "/api/analyze-text":
+            content_type, limit, too_large = "application/octet-stream", MAX_TEXT_BYTES, "Use up to 128 KiB of text."
         else:
             self._json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found."})
             return
@@ -123,20 +241,27 @@ class RelayHandler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.LENGTH_REQUIRED, {"error": "A valid Content-Length is required."})
             return
         if size > limit:
-            message = "Use up to 128 KiB of text." if self.path == "/api/analyze-text" else "Choose a smaller PNG."
-            self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": message})
+            self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": too_large})
             return
 
         body = self.rfile.read(size)
         if len(body) != size:
             self._json(HTTPStatus.BAD_REQUEST, {"error": "The upload was incomplete."})
             return
-        if self.path == "/api/analyze-text":
-            self._analyze_text(body)
-        else:
-            self._fourier(body)
+        try:
+            if route:
+                self._transfer(operation, body)
+            else:
+                self._analyze_text(body)
+        except ModuleNotFoundError as error:
+            if (error.name or "").split(".")[0] not in {"sklearn", "scipy", "joblib", "narwhals", "threadpoolctl"}:
+                raise
+            self._json(
+                HTTPStatus.SERVICE_UNAVAILABLE,
+                {"error": "Text tools need the project dependencies. Install them and restart Steg Relay."},
+            )
 
-    def _fourier(self, body):
+    def _transfer(self, operation, body):
         try:
             data = json.loads(body)
         except (UnicodeError, json.JSONDecodeError):
@@ -146,9 +271,8 @@ class RelayHandler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.BAD_REQUEST, {"error": "The request must contain a JSON object."})
             return
         try:
-            operation = hide_image if self.path == "/api/fourier/hide" else recover_image
             result = operation(data)
-        except (StegoError, ValueError) as error:
+        except (StegoError, TextStegError, ValueError) as error:
             self._json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": str(error)})
             return
         self._json(HTTPStatus.OK, result)
@@ -156,7 +280,14 @@ class RelayHandler(BaseHTTPRequestHandler):
     def _analyze_text(self, raw_text):
         from text_analysis import analyze_text
 
+        mode = self.headers.get("X-Analysis-Mode", "full")
+        if mode not in FOCUSED_ANALYSIS_MODES | {"full", "linguistic"}:
+            self._json(HTTPStatus.BAD_REQUEST, {"error": "Choose a supported text analysis method."})
+            return
         try:
+            if mode in FOCUSED_ANALYSIS_MODES:
+                self._json(HTTPStatus.OK, inspect_text_focus(raw_text, mode))
+                return
             result = analyze_text(raw_text)
         except UnsupportedInput as error:
             self._json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": str(error)})
@@ -166,7 +297,22 @@ class RelayHandler(BaseHTTPRequestHandler):
             name: {key: path[key] for key in ("decision", "score", "threshold", "evidence", "warnings")}
             for name, path in result.details.get("paths", {}).items()
         }
-        self._json(HTTPStatus.OK, {"decision": result.decision, "warnings": result.warnings, "paths": paths})
+        if mode == "linguistic":
+            linguistic = paths.get("linguistic")
+            self._json(
+                HTTPStatus.OK,
+                {
+                    "mode": mode,
+                    "decision": linguistic["decision"] if linguistic else "not_applicable",
+                    "warnings": linguistic["warnings"] if linguistic else result.warnings,
+                    "paths": {"linguistic": linguistic},
+                },
+            )
+        else:
+            self._json(
+                HTTPStatus.OK,
+                {"mode": mode, "decision": result.decision, "warnings": result.warnings, "paths": paths},
+            )
 
 
 def main():
