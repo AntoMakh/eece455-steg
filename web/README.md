@@ -7,7 +7,28 @@ python -m pip install -e .
 python web/server.py
 ```
 
-Open `http://127.0.0.1:8000/` and select **Analyze text**. Paste text, upload the
+Open `http://127.0.0.1:8000/`.
+
+## Hide and recover in a PNG
+
+In **Hide message**, choose **Fourier � frequency domain**, pick an opaque PNG
+or use the built-in sample, then enter a short UTF-8 message. A 512 x 512
+carrier holds up to 129 message bytes. Fourier mode supports still PNGs up to
+4,194,304 pixels and up to 4096 pixels per side.
+
+Download the original stego PNG and share its 64-character hexadecimal key
+separately. In **Recover message**, upload that file and paste the key. Steg
+Relay recognizes the key format and runs the corresponding extractor. The
+Fourier PNG and key also work with Charbel's standalone image steganography
+demo. The sender view shows the cover/stego slider, FFT spectra, amplified
+pixel differences and the embedding block map.
+
+The **LSB baseline** keeps its original PNG and key format and works in the
+standalone HTML. Fourier and Analyze text run on the local Python server.
+
+## Analyze text
+
+Select **Analyze text**. Paste text, upload the
 original UTF-8 file, or use **Try a sample**. Uploading the original file preserves
 its bytes, including its byte order mark, invisible characters and line endings.
 The server accepts up to 128 KiB per check and runs on the local machine.
@@ -19,5 +40,3 @@ sample. The server uses the repository's existing text-analysis configuration an
 its checked-in linguistic model. See [text analysis](../docs/text_analysis.md)
 for the detector design, limitations and evaluation.
 
-**Hide message** and **Recover message** work in the standalone HTML as well.
-**Analyze text** requires the Python server.

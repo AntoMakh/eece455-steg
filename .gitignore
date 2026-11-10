@@ -2,7 +2,10 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.pytest_tmp*/
 .venv/
+dist/
+build/
 
 # Secret ground truth (hidden payloads) never goes into Git.
 data/private/

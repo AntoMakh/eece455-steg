@@ -174,6 +174,17 @@
     .analysis-scores code { display: block; white-space: pre-wrap; }
     .analysis-decision { font-weight: 750; margin-top: 4px; }
     .analysis-notes { margin: 11px 0 0; }
+    .method-field { margin-top: 12px; }
+    .method-field select { font: inherit; color: var(--ink); background: white; border: 1px solid #cfc6df; border-radius: 8px; padding: 6px; max-width: 100%; }
+    .fourier-visuals { margin-top: 16px; }
+    .fourier-visuals h3 { font-size: 15px; }
+    .fourier-compare { display: grid; margin: 9px 0; background: var(--paper); border-radius: 9px; overflow: hidden; }
+    .fourier-compare img { grid-area: 1 / 1; width: 100%; height: 220px; object-fit: contain; }
+    .fourier-compare img:last-child { clip-path: inset(0 50% 0 0); }
+    .fourier-range { width: 100%; accent-color: var(--purple); }
+    .fourier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; margin-top: 8px; }
+    .fourier-grid figure { margin: 0; }
+    .fourier-grid img { width: 100%; height: 120px; object-fit: contain; background: var(--paper); border-radius: 8px; }
     @media (max-width: 700px) {
       .wrap { width: calc(100% - 26px); }
       .hero { grid-template-columns: 1fr; gap: 16px; padding-block: 25px 18px; }
@@ -212,7 +223,7 @@
           <button id="recover-tab" type="button" role="tab" aria-controls="recover-panel" aria-selected="false" tabindex="-1">Recover message</button>
           <button id="analyze-tab" type="button" role="tab" aria-controls="analyze-panel" aria-selected="false" tabindex="-1">Analyze text</button>
         </div>
-        <span id="image-baseline-badge" class="badge">LSB BASELINE</span>
+        <span id="image-baseline-badge" class="badge">PNG STEGANOGRAPHY</span>
       </div>
       <div class="panel" id="hide-panel" role="tabpanel" aria-labelledby="hide-tab">
         <form id="hide-form">
@@ -234,6 +245,14 @@
                 <p class="hint">Each export creates a fresh recovery key.</p>
                 <textarea id="message" required maxlength="65536" spellcheck="false" autocomplete="off" placeholder="Type the message to hide…" aria-describedby="message-size"></textarea>
                 <p id="message-size" class="hint mono">0 bytes</p>
+                <div class="method-field">
+                  <label class="label" for="hide-method">Embedding method</label>
+                  <select id="hide-method" aria-describedby="method-help">
+                    <option value="lsb">LSB baseline</option>
+                    <option value="fourier">Fourier · frequency domain</option>
+                  </select>
+                  <p class="hint" id="method-help">LSB changes pixel bits directly.</p>
+                </div>
               </div>
             </div>
             <div class="actions">
@@ -256,6 +275,20 @@
             <button class="button" type="button" id="copy-key">Copy key</button>
           </div>
           <p class="hint">Send the PNG as a file and share the key separately. Resizing or recompressing the image can break recovery.</p>
+          <section class="fourier-visuals" id="fourier-visuals" aria-labelledby="fourier-visual-title" hidden>
+            <h3 id="fourier-visual-title">Fourier embedding comparison</h3>
+            <p class="hint" id="fourier-stats"></p>
+            <div class="fourier-compare">
+              <img id="fourier-cover" alt="Original carrier preview">
+              <img id="fourier-stego" alt="Stego PNG preview">
+            </div>
+            <label class="hint" for="fourier-slider">Reveal stego image</label>
+            <input class="fourier-range" id="fourier-slider" type="range" min="0" max="100" value="50">
+            <details>
+              <summary>View spectrum, changed pixels and embedded blocks</summary>
+              <div id="fourier-grid" class="fourier-grid"></div>
+            </details>
+          </section>
         </section>
       </div>
       <div class="panel" id="recover-panel" role="tabpanel" aria-labelledby="recover-tab" hidden>
@@ -273,7 +306,7 @@
               </div>
               <div class="card">
                 <label class="label" for="provided-key"><span class="mono" aria-hidden="true">02</span> Recovery key</label>
-                <p class="hint">Paste the key shared by the sender.</p>
+                <p class="hint">Paste the key shared by the sender. The key format selects Fourier or LSB recovery.</p>
                 <input class="key" id="provided-key" type="password" required maxlength="100" spellcheck="false" autocomplete="off" placeholder="Paste recovery key">
               </div>
             </div>
@@ -332,8 +365,8 @@
       </div>
     </section>
     <details>
-      <summary>How this baseline works</summary>
-      <p>Steg Relay encrypts UTF-8 text with AES-GCM and writes the encrypted packet into the least significant bits of opaque RGB pixels. The recovery key travels separately. Fourier embedding and the diffusion key channel are planned integrations.</p>
+      <summary>How the image methods work</summary>
+      <p>Both methods encrypt the message with AES-GCM. LSB writes the packet into RGB pixel bits. Fourier writes it into blue-channel frequency coefficients. Share the recovery key separately for either method.</p>
     </details>
   </main>
   <footer><div class="wrap"><span>Steg Relay · EECE 455 project prototype</span><a href="./index.html" download="steg-relay.html">Download offline PNG tools</a></div></footer>
@@ -471,6 +504,8 @@
     const recover = {id: "received", operation: "recover", prompt: "Choose a stego PNG"};
     const message = get("message");
     const providedKey = get("provided-key");
+    const hideMethod = get("hide-method");
+    const isOffline = location.protocol === "file:";
     let exportFile;
     let exportUrl;
 
@@ -519,6 +554,10 @@
       exportFile = null;
       get("download").removeAttribute("href");
       get("created-key").value = "";
+      get("fourier-visuals").hidden = true;
+      get("fourier-grid").replaceChildren();
+      get("fourier-cover").removeAttribute("src");
+      get("fourier-stego").removeAttribute("src");
     }
 
     async function run(state, progress, action) {
@@ -613,11 +652,21 @@
       return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
     }
 
+    function showCapacity() {
+      const {canvas, lsbCapacity} = hide;
+      if (!canvas) return;
+      const size = canvas.width + " × " + canvas.height + " px";
+      get("capacity").textContent = hideMethod.value === "fourier"
+        ? size + " · Fourier capacity checked on submit"
+        : size + " · " + lsbCapacity.toLocaleString() + " message bytes";
+    }
+
     function selectImage(state, file) {
       return run(state, "Reading image…", async () => {
         clearResult(state);
         if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
         state.canvas = null;
+        state.png = null;
         state.previewUrl = null;
         const preview = get(state.id + "-preview");
         preview.hidden = true;
@@ -627,14 +676,14 @@
         try {
           const canvas = file ? await loadPng(file) : sampleImage();
           const blob = file || await pngBlob(canvas);
-          const capacity = state === hide ? RelayCodec.capacity(pixelsOf(canvas).data) : null;
+          if (state === hide) state.lsbCapacity = RelayCodec.capacity(pixelsOf(canvas).data);
           state.canvas = canvas;
+          state.png = blob;
           state.previewUrl = URL.createObjectURL(blob);
           preview.src = state.previewUrl;
           preview.hidden = false;
           get(state.id + "-name").textContent = file ? file.name : "Sample · violet dunes";
-          const size = canvas.width + " × " + canvas.height + " px";
-          if (state === hide) get("capacity").textContent = size + " · " + capacity.toLocaleString() + " message bytes";
+          if (state === hide) showCapacity();
           status(state, "Image ready.");
         } catch (error) {
           get(state.id + "-file").value = "";
@@ -664,16 +713,101 @@
       if (recover.canvas) status(recover, "Image ready.");
     });
 
+    if (isOffline) {
+      hideMethod.querySelector('option[value="fourier"]').disabled = true;
+      get("method-help").textContent = "Start the project server to use Fourier embedding.";
+    }
+    hideMethod.addEventListener("change", () => {
+      clearResult(hide);
+      showCapacity();
+      get("method-help").textContent = hideMethod.value === "fourier"
+        ? "Fourier uses blue-channel frequency coefficients. Use an opaque PNG and a short message."
+        : "LSB changes pixel bits directly.";
+      status(hide, "Embedding method selected.");
+    });
+
+    function encodePng(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",", 2)[1]);
+        reader.onerror = () => reject(new Error("The PNG could not be read."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function fourierRequest(action, png, input) {
+      if (isOffline) throw new Error("Open Steg Relay from the project server to use Fourier.");
+      if (png.size > 18 * 1024 * 1024) throw new Error("Choose a smaller PNG for Fourier mode.");
+      const image = await encodePng(png);
+      let response;
+      try {
+        response = await fetch("/api/fourier/" + action, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({image, ...input}),
+        });
+      } catch {
+        throw new Error("The Fourier service is unavailable. Check that the project server is running.");
+      }
+      if (!response.headers.get("Content-Type")?.startsWith("application/json")) {
+        throw new Error("Open Steg Relay from the project server to use Fourier.");
+      }
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Fourier processing failed.");
+      return result;
+    }
+
+    function setComparison() {
+      const split = 100 - Number(get("fourier-slider").value);
+      get("fourier-stego").style.clipPath = "inset(0 " + split + "% 0 0)";
+    }
+
+    function showFourierVisuals(visuals) {
+      get("fourier-cover").src = visuals.cover;
+      get("fourier-stego").src = visuals.stego;
+      get("fourier-slider").value = 50;
+      setComparison();
+      get("fourier-stats").textContent = visuals.changed_pixels.toLocaleString() + " of " +
+        visuals.total_pixels.toLocaleString() + " pixels changed · " + visuals.used_units.toLocaleString() +
+        " blocks used · spectrum preview " + visuals.fft_crop;
+      for (const [key, label] of [
+        ["spectrum_before", "Blue-channel spectrum before embedding"],
+        ["spectrum_after", "Blue-channel spectrum after embedding"],
+        ["spectrum_delta", "Spectral change"],
+        ["change", "Amplified pixel differences"],
+        ["footprint", "Blocks carrying packet bits"],
+      ]) {
+        const figure = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = visuals[key];
+        img.alt = "";
+        figure.append(img);
+        appendText(figure, "figcaption", label, "hint");
+        get("fourier-grid").append(figure);
+      }
+      get("fourier-visuals").hidden = false;
+    }
+    get("fourier-slider").addEventListener("input", setComparison);
+
     get("hide-form").addEventListener("submit", event => {
       event.preventDefault();
       run(hide, "Encrypting and embedding…", async () => {
         clearResult(hide);
         if (!hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
-        const pixels = pixelsOf(hide.canvas);
-        const key = await RelayCodec.hide(pixels.data, message.value);
-        const canvas = makeCanvas(hide.canvas.width, hide.canvas.height);
-        canvas.getContext("2d").putImageData(pixels, 0, 0);
-        exportFile = new File([await pngBlob(canvas)], "steg-relay.png", {type: "image/png"});
+        let key, contents;
+        if (hideMethod.value === "fourier") {
+          const result = await fourierRequest("hide", hide.png, {message: message.value});
+          key = result.key;
+          contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
+          showFourierVisuals(result.visuals);
+        } else {
+          const pixels = pixelsOf(hide.canvas);
+          key = await RelayCodec.hide(pixels.data, message.value);
+          const canvas = makeCanvas(hide.canvas.width, hide.canvas.height);
+          canvas.getContext("2d").putImageData(pixels, 0, 0);
+          contents = await pngBlob(canvas);
+        }
+        exportFile = new File([contents], "steg-relay.png", {type: "image/png"});
         exportUrl = URL.createObjectURL(exportFile);
         get("download").href = exportUrl;
         get("created-key").value = key;
@@ -689,8 +823,15 @@
       run(recover, "Reading and authenticating…", async () => {
         clearResult(recover);
         if (!recover.canvas) throw new Error("Choose the original PNG from the sender first.");
-        const pixels = pixelsOf(recover.canvas);
-        get("recovered").textContent = await RelayCodec.recover(pixels.data, providedKey.value);
+        const key = providedKey.value.trim();
+        if (/^[0-9a-fA-F]{64}$/.test(key)) {
+          const result = await fourierRequest("recover", recover.png, {key});
+          get("recovered").textContent = result.message;
+        } else if (/^[A-Za-z0-9_-]{43}$/.test(key)) {
+          get("recovered").textContent = await RelayCodec.recover(pixelsOf(recover.canvas).data, key);
+        } else {
+          throw new Error("Paste the full recovery key: 64 hexadecimal characters for Fourier or 43 characters for LSB.");
+        }
         get("recover-result").hidden = false;
         status(recover, "Message authenticated.");
         get("recover-heading").focus();
@@ -819,7 +960,7 @@
       get("analysis-heading").focus();
     }
 
-    if (location.protocol === "file:") {
+    if (isOffline) {
       analysisSubmit.disabled = true;
       for (const input of [analysisText, analysisFile, get("analysis-example")]) input.disabled = true;
       status(analysisState, "Start the project server with python web/server.py to use the text detectors.");
