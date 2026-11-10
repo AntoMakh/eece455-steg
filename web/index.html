@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hide an encrypted message in a PNG and recover it in your browser.">
+  <title>Steg Relay · EECE 455</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #241d30;
+      --muted: #61596b;
+      --paper: #fffefa;
+      --canvas: #f6f4ee;
+      --purple: #5032a0;
+      --lavender: #f0eafb;
+      --lime: #dcf69f;
+      --line: #ded9e5;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, input, textarea { font: inherit; }
+    button, summary { cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+    .wrap { width: min(1060px, calc(100% - 40px)); margin-inline: auto; }
+    header, footer { border-bottom: 1px solid var(--line); }
+    header .wrap, footer .wrap, .toolbar, .actions, .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header .wrap { min-height: 64px; }
+    .brand { font-size: 19px; font-weight: 800; letter-spacing: -.04em; }
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      background: var(--purple);
+      color: var(--lime);
+      width: 29px;
+      height: 29px;
+      margin-right: 8px;
+      border-radius: 8px;
+    }
+    .mono, .badge, .eyebrow { font: 700 11px/1.4 ui-monospace, Consolas, monospace; }
+    .eyebrow { color: var(--purple); letter-spacing: .14em; text-transform: uppercase; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 36px;
+      align-items: center;
+      padding-block: 38px 30px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 69px);
+      letter-spacing: -.075em;
+      line-height: 1;
+      margin-top: 10px;
+    }
+    .lede { color: var(--muted); margin-top: 13px; max-width: 490px; }
+    .path {
+      background: radial-gradient(ellipse at top right, #564287, transparent 72%), #261b40;
+      color: white;
+      padding: 22px;
+      border-radius: 16px;
+    }
+    .path .mono { color: #d0bff2; letter-spacing: .1em; }
+    .path ol {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .path li span {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 6px;
+      border-radius: 11px;
+      background: #5c487d;
+      font-size: 20px;
+    }
+    .path li:nth-child(2) span { background: var(--lime); color: var(--ink); }
+    .workspace { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+    .toolbar { padding: 11px 17px; border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; gap: 4px; padding: 4px; background: #f0edf3; border-radius: 11px; }
+    .tabs button { border: 0; padding: 8px 12px; border-radius: 8px; background: none; color: var(--muted); font-weight: 750; }
+    .tabs button[aria-selected="true"], .primary { background: var(--purple); color: white; }
+    .badge { color: #365123; background: #eaf5d4; border-radius: 20px; padding: 5px 9px; }
+    .panel { padding: 18px; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 15px; }
+    .label { display: block; font-size: 16px; font-weight: 800; }
+    .label span { color: var(--purple); background: var(--lavender); border-radius: 6px; padding: 3px 6px; margin-right: 5px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .file {
+      display: grid;
+      place-content: center start;
+      position: relative;
+      min-height: 73px;
+      margin: 11px 0 8px;
+      padding: 10px 14px;
+      border: 1px dashed #b6a9ce;
+      border-radius: 10px;
+      background: #faf7fe;
+      cursor: pointer;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+    .file:focus-within { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .preview { display: block; width: 100%; height: 116px; object-fit: contain; background: #f1edf4; border-radius: 9px; margin: 8px 0; }
+    textarea, .key {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cfc6df;
+      border-radius: 9px;
+      margin-top: 11px;
+      background: white;
+      color: var(--ink);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .key { font-family: ui-monospace, Consolas, monospace; min-width: 0; }
+    .actions { justify-content: flex-start; margin-top: 13px; }
+    .button {
+      border: 1px solid #cfc6df;
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: white;
+      color: var(--purple);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .button:hover { background: var(--lavender); }
+    .primary { background: var(--purple); color: white; border-color: var(--purple); padding: 10px 14px; }
+    .primary:hover { background: #422786; }
+    .status { color: var(--muted); font-size: 13px; flex: 1; min-width: 165px; }
+    .status.error { color: #8d2f2b; }
+    .result { background: #f2f7e8; border: 1px solid #c9d9a9; padding: 14px; border-radius: 13px; margin-top: 15px; }
+    .result h2 { font-size: 16px; }
+    .result-head .actions { margin: 0; }
+    .key-row { display: flex; align-items: center; gap: 7px; margin: 6px 0; }
+    .key-row .key { margin: 0; }
+    .key-row button { flex: none; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; padding: 10px; border: 1px solid #d6dfc2; border-radius: 9px; background: var(--paper); }
+    details { margin: 14px 0 19px; font-size: 13px; color: var(--muted); }
+    details p { margin-top: 7px; }
+    summary { font-weight: 750; }
+    footer { border-bottom: 0; border-top: 1px solid var(--line); padding: 12px 0 18px; color: var(--muted); font-size: 12px; }
+    footer a { color: var(--purple); }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 26px); }
+      .hero { grid-template-columns: 1fr; gap: 16px; padding-block: 25px 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .path, .panel { padding: 12px; }
+      .toolbar { padding-inline: 12px; }
+      .tabs button { padding: 7px 8px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">⠿</span>Steg Relay</div>
+    <span class="mono">AUB · EECE 455</span>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Image steganography lab</p>
+        <h1 id="title">Hide a message<br>in an image.</h1>
+        <p class="lede">Embed an encrypted message in a PNG. Send the original file and give the receiver the key to recover the text.</p>
+      </div>
+      <div class="path" aria-hidden="true">
+        <p class="mono">TRANSFER PATH / 01</p>
+        <ol>
+          <li><span>✉</span>Message</li>
+          <li><span>▧</span>Stego PNG</li>
+          <li><span>✓</span>Recovered text</li>
+        </ol>
+      </div>
+    </section>
+    <section class="workspace" aria-label="Image transfer workspace">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Operation">
+          <button id="hide-tab" type="button" role="tab" aria-controls="hide-panel" aria-selected="true">Hide message</button>
+          <button id="recover-tab" type="button" role="tab" aria-controls="recover-panel" aria-selected="false" tabindex="-1">Recover message</button>
+        </div>
+        <span class="badge">LSB BASELINE</span>
+      </div>
+      <div class="panel" id="hide-panel" role="tabpanel" aria-labelledby="hide-tab">
+        <form id="hide-form">
+          <fieldset id="hide-fields">
+            <div class="grid">
+              <div class="card">
+                <h2 class="label"><span class="mono" aria-hidden="true">01</span> Carrier image</h2>
+                <p class="hint">Upload a carrier from your team or try the sample.</p>
+                <label class="file">
+                  <span id="carrier-name">Choose a carrier PNG</span>
+                  <input id="carrier-file" type="file" accept=".png,image/png" aria-label="Choose a carrier PNG">
+                </label>
+                <img id="carrier-preview" class="preview" alt="Carrier preview" hidden>
+                <button type="button" id="sample" class="button">Use sample image</button>
+                <p id="capacity" class="hint mono" aria-live="polite"></p>
+              </div>
+              <div class="card">
+                <label class="label" for="message"><span class="mono" aria-hidden="true">02</span> Secret message</label>
+                <p class="hint">Each export creates a fresh recovery key.</p>
+                <textarea id="message" required maxlength="65536" spellcheck="false" autocomplete="off" placeholder="Type the message to hide…" aria-describedby="message-size"></textarea>
+                <p id="message-size" class="hint mono">0 bytes</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="button primary">Hide in PNG →</button>
+              <p class="status" id="hide-status" role="status">Your image and text stay in this browser.</p>
+            </div>
+          </fieldset>
+        </form>
+        <section class="result" id="hide-result" hidden>
+          <div class="result-head">
+            <h2 id="hide-heading" tabindex="-1">Your stego PNG is ready</h2>
+            <div class="actions">
+              <a class="button" id="download" download="steg-relay.png">Download PNG</a>
+              <button class="button" type="button" id="share" hidden>Share PNG</button>
+            </div>
+          </div>
+          <label class="hint" for="created-key">Recovery key</label>
+          <div class="key-row">
+            <input class="key" id="created-key" readonly spellcheck="false" autocomplete="off">
+            <button class="button" type="button" id="copy-key">Copy key</button>
+          </div>
+          <p class="hint">Send the PNG as a file and share the key separately. Resizing or recompressing the image can break recovery.</p>
+        </section>
+      </div>
+      <div class="panel" id="recover-panel" role="tabpanel" aria-labelledby="recover-tab" hidden>
+        <form id="recover-form">
+          <fieldset id="recover-fields">
+            <div class="grid">
+              <div class="card">
+                <h2 class="label"><span class="mono" aria-hidden="true">01</span> Received image</h2>
+                <p class="hint">Choose the original PNG from the sender.</p>
+                <label class="file">
+                  <span id="received-name">Choose a stego PNG</span>
+                  <input id="received-file" type="file" accept=".png,image/png" aria-label="Choose a stego PNG">
+                </label>
+                <img id="received-preview" class="preview" alt="Received image preview" hidden>
+              </div>
+              <div class="card">
+                <label class="label" for="provided-key"><span class="mono" aria-hidden="true">02</span> Recovery key</label>
+                <p class="hint">Paste the key shared by the sender.</p>
+                <input class="key" id="provided-key" type="password" required maxlength="100" spellcheck="false" autocomplete="off" placeholder="Paste recovery key">
+              </div>
+            </div>
+            <div class="actions">
+              <button class="button primary">Recover text →</button>
+              <p class="status" id="recover-status" role="status">Recovery runs in this browser.</p>
+            </div>
+          </fieldset>
+        </form>
+        <section class="result" id="recover-result" hidden>
+          <div class="result-head">
+            <h2 id="recover-heading" tabindex="-1">Message recovered</h2>
+            <button class="button" type="button" id="copy-message">Copy text</button>
+          </div>
+          <pre id="recovered" tabindex="0"></pre>
+        </section>
+      </div>
+    </section>
+    <details>
+      <summary>How this baseline works</summary>
+      <p>Steg Relay encrypts UTF-8 text with AES-GCM and writes the encrypted packet into the least significant bits of opaque RGB pixels. The recovery key travels separately. Fourier embedding and the diffusion key channel are planned integrations.</p>
+    </details>
+  </main>
+  <footer><div class="wrap"><span>Steg Relay · EECE 455 project prototype</span><a href="./index.html" download="steg-relay.html">Download offline app</a></div></footer>
+  <noscript>Enable JavaScript to hide or recover messages.</noscript>
+  <script id="relay-codec">
+    const RelayCodec = (() => {
+      const signature = Uint8Array.of(0x53, 0x54, 0x45, 0x47);
+      const version = 1;
+      const headerBytes = 21; // Signature (4), version (1), length (4), nonce (12).
+      const tagBytes = 16;
+      const maxMessageBytes = 65536;
+      const encoder = new TextEncoder();
+
+      function packetCapacity(pixels) {
+        let opaque = 0;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] === 255) opaque++;
+        }
+        return Math.floor(opaque * 3 / 8);
+      }
+
+      function capacity(pixels) {
+        return Math.min(maxMessageBytes, Math.max(0, packetCapacity(pixels) - headerBytes - tagBytes));
+      }
+
+      function* channels(pixels) {
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i + 3] !== 255) continue;
+          yield i;
+          yield i + 1;
+          yield i + 2;
+        }
+      }
+
+      function writePacket(pixels, bytes) {
+        let bit = 0;
+        for (const channel of channels(pixels)) {
+          if (bit === bytes.length * 8) break;
+          const value = (bytes[bit >> 3] >> (7 - (bit & 7))) & 1;
+          pixels[channel] = (pixels[channel] & 254) | value;
+          bit++;
+        }
+      }
+
+      function readPacket(pixels, length) {
+        const bytes = new Uint8Array(length);
+        let bit = 0;
+        for (const channel of channels(pixels)) {
+          if (bit === length * 8) break;
+          bytes[bit >> 3] |= (pixels[channel] & 1) << (7 - (bit & 7));
+          bit++;
+        }
+        if (bit !== length * 8) throw new Error("The image does not have enough intact pixels.");
+        return bytes;
+      }
+
+      function cryptoApi() {
+        if (!globalThis.crypto?.subtle) {
+          throw new Error("Open this page over HTTPS, localhost, or in a browser that supports encryption in local HTML files.");
+        }
+        return globalThis.crypto;
+      }
+
+      function formatKey(bytes) {
+        return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+      }
+
+      function parseKey(key) {
+        const value = key.trim();
+        if (!/^[A-Za-z0-9_-]{43}$/.test(value)) throw new Error("Paste the full 43-character recovery key.");
+        const raw = atob(value.replaceAll("-", "+").replaceAll("_", "/") + "=");
+        const bytes = Uint8Array.from(raw, char => char.charCodeAt(0));
+        if (formatKey(bytes) !== value) throw new Error("The recovery key format is invalid.");
+        return bytes;
+      }
+
+      async function hide(pixels, message) {
+        const plaintext = encoder.encode(message);
+        if (!plaintext.length) throw new Error("Enter a message to hide.");
+        const available = capacity(pixels);
+        if (plaintext.length > available) {
+          throw new Error("This image can fit " + available.toLocaleString() + " message bytes. Choose a larger image or shorten the message.");
+        }
+        const crypto = cryptoApi();
+        const rawKey = crypto.getRandomValues(new Uint8Array(32));
+        const key = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
+        const nonce = crypto.getRandomValues(new Uint8Array(12));
+        const packet = new Uint8Array(headerBytes + plaintext.length + tagBytes);
+        packet.set(signature);
+        packet[4] = version;
+        new DataView(packet.buffer).setUint32(5, plaintext.length + tagBytes);
+        packet.set(nonce, 9);
+        const header = packet.subarray(0, headerBytes);
+        const sealed = await crypto.subtle.encrypt(
+          {name: "AES-GCM", iv: nonce, additionalData: header}, key, plaintext,
+        );
+        packet.set(new Uint8Array(sealed), headerBytes);
+        writePacket(pixels, packet);
+        return formatKey(rawKey);
+      }
+
+      async function recover(pixels, recoveryKey) {
+        const available = packetCapacity(pixels);
+        if (available <= headerBytes + tagBytes) throw new Error("This PNG is too small to contain a Steg Relay message.");
+        const header = readPacket(pixels, headerBytes);
+        if (!signature.every((byte, i) => byte === header[i])) {
+          throw new Error("No Steg Relay packet was found. Choose the original PNG from the sender.");
+        }
+        if (header[4] !== version) throw new Error("This Steg Relay packet version is unsupported.");
+        const length = new DataView(header.buffer).getUint32(5);
+        if (length <= tagBytes || length > maxMessageBytes + tagBytes || length + headerBytes > available) {
+          throw new Error("The Steg Relay packet is incomplete or damaged.");
+        }
+        const crypto = cryptoApi();
+        const key = await crypto.subtle.importKey("raw", parseKey(recoveryKey), "AES-GCM", false, ["decrypt"]);
+        const packet = readPacket(pixels, headerBytes + length);
+        let plaintext;
+        try {
+          plaintext = await crypto.subtle.decrypt(
+            {name: "AES-GCM", iv: header.subarray(9), additionalData: header}, key, packet.subarray(headerBytes),
+          );
+        } catch {
+          throw new Error("Recovery failed. Check the key and use the original, unedited PNG.");
+        }
+        return new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(plaintext);
+      }
+
+      return {hide, recover, capacity, byteLength: text => encoder.encode(text).length};
+    })();
+  </script>
+  <script>
+    const get = id => document.getElementById(id);
+    const tabs = [get("hide-tab"), get("recover-tab")];
+    const hide = {id: "carrier", operation: "hide", prompt: "Choose a carrier PNG"};
+    const recover = {id: "received", operation: "recover", prompt: "Choose a stego PNG"};
+    const message = get("message");
+    const providedKey = get("provided-key");
+    let exportFile;
+    let exportUrl;
+
+    function activate(tab) {
+      for (const item of tabs) {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        get(item.getAttribute("aria-controls")).hidden = !selected;
+      }
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", event => {
+        const indices = new Map([["ArrowLeft", 1 - tabs.indexOf(tab)], ["ArrowRight", 1 - tabs.indexOf(tab)], ["Home", 0], ["End", 1]]);
+        if (!indices.has(event.key)) return;
+        event.preventDefault();
+        const next = tabs[indices.get(event.key)];
+        activate(next);
+        next.focus();
+      });
+    }
+
+    function status(state, message, error = false) {
+      const element = get(state.operation + "-status");
+      element.textContent = message;
+      element.classList.toggle("error", error);
+    }
+
+    function clearResult(state) {
+      get(state.operation + "-result").hidden = true;
+      if (state === recover) {
+        get("recovered").textContent = "";
+        return;
+      }
+      if (exportUrl) URL.revokeObjectURL(exportUrl);
+      exportUrl = null;
+      exportFile = null;
+      get("download").removeAttribute("href");
+      get("created-key").value = "";
+    }
+
+    async function run(state, progress, action) {
+      const fields = get(state.operation + "-fields");
+      if (fields.disabled) return;
+      fields.disabled = true;
+      status(state, progress);
+      try {
+        await action();
+      } catch (error) {
+        status(state, error.message, true);
+      } finally {
+        fields.disabled = false;
+      }
+    }
+
+    function makeCanvas(width, height) {
+      if (!width || !height || width * height > 16000000 || Math.max(width, height) > 8192) {
+        throw new Error("Use a PNG up to 16 megapixels and 8192 pixels on either side.");
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      return canvas;
+    }
+
+    async function loadPng(file) {
+      if (file.size > 70000000) throw new Error("Choose a PNG up to 70 MB.");
+      const header = new Uint8Array(await file.slice(0, 24).arrayBuffer());
+      const png = [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82];
+      if (header.length < 24 || !png.every((byte, i) => byte === header[i])) {
+        throw new Error("Choose a valid PNG file.");
+      }
+      const dimensions = new DataView(header.buffer);
+      const canvas = makeCanvas(dimensions.getUint32(16), dimensions.getUint32(20));
+      let bitmap;
+      try {
+        bitmap = await createImageBitmap(file);
+        if (bitmap.width !== canvas.width || bitmap.height !== canvas.height) throw new Error("Unexpected image dimensions.");
+        canvas.getContext("2d", {willReadFrequently: true}).drawImage(bitmap, 0, 0);
+        return canvas;
+      } catch {
+        throw new Error("The browser could not read this PNG.");
+      } finally {
+        bitmap?.close();
+      }
+    }
+
+    function pngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("The browser could not export a PNG."));
+        }, "image/png");
+      });
+    }
+
+    function sampleImage() {
+      const canvas = makeCanvas(640, 384);
+      const ctx = canvas.getContext("2d", {willReadFrequently: true});
+      const sky = ctx.createLinearGradient(0, 0, 0, 384);
+      sky.addColorStop(0, "#171332");
+      sky.addColorStop(1, "#8263a3");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 640, 384);
+      ctx.fillStyle = "#e8d2fb";
+      for (let i = 1; i <= 90; i++) {
+        ctx.globalAlpha = .25 + (i % 6) / 10;
+        ctx.fillRect((i * i * 127 + 23) % 640, (i * 43) % 240, 2, 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#e4f4af";
+      ctx.beginPath();
+      ctx.arc(452, 105, 48, 0, 2 * Math.PI);
+      ctx.fill();
+      ["#705492", "#534078", "#3e315c", "#2a2448"].forEach((color, layer) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, 384);
+        for (let x = 0; x <= 640; x += 4) {
+          const y = 224 + layer * 32 + Math.sin(x / (65 + layer * 16) + layer) * (32 - layer * 4);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(640, 384);
+        ctx.closePath();
+        ctx.fill();
+      });
+      return canvas;
+    }
+
+    function pixelsOf(canvas) {
+      return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+    }
+
+    function selectImage(state, file) {
+      return run(state, "Reading image…", async () => {
+        clearResult(state);
+        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+        state.canvas = null;
+        state.previewUrl = null;
+        const preview = get(state.id + "-preview");
+        preview.hidden = true;
+        preview.removeAttribute("src");
+        get(state.id + "-name").textContent = state.prompt;
+        if (state === hide) get("capacity").textContent = "";
+        try {
+          const canvas = file ? await loadPng(file) : sampleImage();
+          const blob = file || await pngBlob(canvas);
+          const capacity = state === hide ? RelayCodec.capacity(pixelsOf(canvas).data) : null;
+          state.canvas = canvas;
+          state.previewUrl = URL.createObjectURL(blob);
+          preview.src = state.previewUrl;
+          preview.hidden = false;
+          get(state.id + "-name").textContent = file ? file.name : "Sample · violet dunes";
+          const size = canvas.width + " × " + canvas.height + " px";
+          if (state === hide) get("capacity").textContent = size + " · " + capacity.toLocaleString() + " message bytes";
+          status(state, "Image ready.");
+        } catch (error) {
+          get(state.id + "-file").value = "";
+          throw error;
+        }
+      });
+    }
+
+    for (const state of [hide, recover]) {
+      get(state.id + "-file").addEventListener("change", event => {
+        const file = event.target.files[0];
+        if (file) selectImage(state, file);
+      });
+    }
+    get("sample").addEventListener("click", () => {
+      get("carrier-file").value = "";
+      selectImage(hide);
+    });
+    message.addEventListener("input", () => {
+      clearResult(hide);
+      const bytes = RelayCodec.byteLength(message.value);
+      get("message-size").textContent = bytes.toLocaleString() + (bytes === 1 ? " byte" : " bytes");
+      if (hide.canvas) status(hide, "Image ready.");
+    });
+    providedKey.addEventListener("input", () => {
+      clearResult(recover);
+      if (recover.canvas) status(recover, "Image ready.");
+    });
+
+    get("hide-form").addEventListener("submit", event => {
+      event.preventDefault();
+      run(hide, "Encrypting and embedding…", async () => {
+        clearResult(hide);
+        if (!hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
+        const pixels = pixelsOf(hide.canvas);
+        const key = await RelayCodec.hide(pixels.data, message.value);
+        const canvas = makeCanvas(hide.canvas.width, hide.canvas.height);
+        canvas.getContext("2d").putImageData(pixels, 0, 0);
+        exportFile = new File([await pngBlob(canvas)], "steg-relay.png", {type: "image/png"});
+        exportUrl = URL.createObjectURL(exportFile);
+        get("download").href = exportUrl;
+        get("created-key").value = key;
+        get("share").hidden = !navigator.share || !navigator.canShare?.({files: [exportFile]});
+        get("hide-result").hidden = false;
+        status(hide, "Message embedded.");
+        get("hide-heading").focus();
+      });
+    });
+
+    get("recover-form").addEventListener("submit", event => {
+      event.preventDefault();
+      run(recover, "Reading and authenticating…", async () => {
+        clearResult(recover);
+        if (!recover.canvas) throw new Error("Choose the original PNG from the sender first.");
+        const pixels = pixelsOf(recover.canvas);
+        get("recovered").textContent = await RelayCodec.recover(pixels.data, providedKey.value);
+        get("recover-result").hidden = false;
+        status(recover, "Message authenticated.");
+        get("recover-heading").focus();
+      });
+    });
+
+    async function copy(state, value, label, select) {
+      try {
+        await navigator.clipboard.writeText(value);
+        status(state, label + " copied.");
+      } catch {
+        select();
+        status(state, "Press Ctrl+C or Command+C to copy the selected text.");
+      }
+    }
+    get("copy-key").addEventListener("click", () => {
+      const input = get("created-key");
+      copy(hide, input.value, "Key", () => { input.focus(); input.select(); });
+    });
+    get("copy-message").addEventListener("click", () => {
+      const output = get("recovered");
+      copy(recover, output.textContent, "Message", () => {
+        output.focus();
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+    });
+    get("share").addEventListener("click", async () => {
+      if (!exportFile) return;
+      try {
+        await navigator.share({files: [exportFile], title: "Steg Relay PNG"});
+      } catch (error) {
+        if (error.name !== "AbortError") status(hide, "Sharing failed. Download the PNG to send it as a file.", true);
+      }
+    });
+  </script>
+</body>
+</html>
