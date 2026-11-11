@@ -1,4 +1,4 @@
-# LACK
+# Lackrypt
 
 From the repository root, with Python 3.10 or later:
 
@@ -19,7 +19,7 @@ carrier holds up to 129 message bytes. Fourier mode supports still PNGs up to
 4,194,304 pixels and up to 4096 pixels per side.
 
 Download the original stego PNG and share its 64-character hexadecimal key
-separately. On the **Receiver** page, upload that file and paste the key. LACK
+separately. On the **Receiver** page, upload that file and paste the key. Lackrypt
 recognizes the key format and runs the corresponding extractor. The
 Fourier PNG and key also work with Charbel's standalone image steganography
 demo. The sender view shows the cover/stego slider, FFT spectra, amplified

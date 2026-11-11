@@ -4,301 +4,274 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hide an encrypted message in an image or text file, then recover it with your key.">
-  <meta name="application-name" content="LACK">
-  <title>LACK · EECE 455</title>
+  <meta name="application-name" content="Lackrypt">
+  <title>Lackrypt · EECE 455</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #14263a;
-      --muted: #475b70;
-      --paper: #ffffff;
-      --canvas: #f3f6fa;
-      --surface-muted: #eaf0f6;
-      --line: #d6e0ea;
-      --control-line: #75879a;
-      --accent: #08655d;
-      --accent-hover: #064c47;
-      --accent-soft: #e0f1ee;
-      --signal: #b9f0e6;
-      --nav-bg: #0e2035;
-      --nav-text: #edf4fb;
-      --nav-muted: #adbed0;
-      --nav-hover: #203951;
-      --nav-icon: #223d56;
-      --hero-start: #294c68;
-      --hero-end: #11283f;
-      --result-bg: #edf4f8;
-      --result-line: #cadbe6;
-      --planned-bg: #f8ecd4;
-      --planned-ink: #704817;
-      --error: #9b292e;
+      color-scheme: dark;
+      --ink: #f0eee9;
+      --muted: #b4b3b0;
+      --paper: #292a2e;
+      --canvas: #212225;
+      --surface-muted: #222326;
+      --line: #424347;
+      --control-line: #6d6b68;
+      --accent: #ffa366;
+      --accent-soft: #3d302a;
+      --red: #ff6c60;
+      --nav-bg: #17181b;
+      --nav-text: #f0eee9;
+      --nav-muted: #b4b3b0;
+      --nav-hover: #262629;
+      --result-bg: #302d2b;
+      --result-line: #866044;
+      --planned-bg: #3c3025;
+      --planned-ink: #ffbc83;
+      --error: #ff9d95;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body {
-      margin: 0;
-      background: var(--canvas);
-      color: var(--ink);
-      font: 15px/1.5 system-ui, sans-serif;
-    }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
     h1, h2, h3, p { margin: 0; }
-    button, input, textarea { font: inherit; }
+    button, input, textarea, select { font: inherit; }
     button, summary { cursor: pointer; }
-    button:disabled { opacity: .55; cursor: default; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto; }
-    .app-shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; }
+    button:disabled { opacity: .55; cursor: wait; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ::selection { color: #17181b; background: var(--accent); }
+    .wrap { width: min(1130px, calc(100% - 64px)); margin-inline: auto; }
+    .app-shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100vh; }
     .app-shell:has(> .mode-sidebar[hidden]) { grid-template-columns: minmax(0, 1fr); }
-    .app-main { display: flex; flex-direction: column; min-width: 0; }
-    .app-main main { flex: 1; padding-bottom: 20px; }
-    .sidebar-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 36px;
-      margin-top: 14px;
-      padding: 5px 10px;
-      border: 1px solid var(--control-line);
-      border-radius: 8px;
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .sidebar-toggle:hover { background: var(--surface-muted); }
-    footer .wrap, .actions, .result-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand { display: flex; align-items: center; color: var(--nav-text); text-decoration: none; font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
-    .mark {
-      display: inline-grid;
-      place-items: center;
-      background: var(--accent);
-      color: var(--signal);
-      width: 29px;
-      height: 29px;
-      margin-right: 8px;
-      border-radius: 8px;
-    }
-    .mono, .badge, .eyebrow { font: 700 11px/1.4 ui-monospace, Consolas, monospace; }
-    .eyebrow { color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 36px;
-      align-items: center;
-      padding-block: 38px 30px;
-    }
-    h1 {
-      font-size: clamp(38px, 6vw, 69px);
-      letter-spacing: -.075em;
-      line-height: 1;
-      margin-top: 10px;
-    }
-    .lede { color: var(--muted); margin-top: 13px; max-width: 490px; }
-    .path {
-      background: radial-gradient(ellipse at top right, var(--hero-start), transparent 72%), var(--hero-end);
-      color: white;
-      padding: 22px;
-      border-radius: 16px;
-    }
-    .path .mono { color: var(--nav-text); letter-spacing: .1em; }
-    .path ol {
-      list-style: none;
-      padding: 0;
-      margin: 16px 0 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      text-align: center;
-      font-size: 12px;
-    }
-    .path li span {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      margin: 0 auto 6px;
-      border-radius: 11px;
-      background: var(--nav-icon);
-      font-size: 20px;
-    }
-    .path li:nth-child(2) span { background: var(--signal); color: var(--ink); }
-    .workspace { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
-    .mode-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; min-height: 100vh; max-height: 100vh; overflow-y: auto; padding: 23px 15px 16px; border-right: 1px solid var(--nav-icon); background: var(--nav-bg); }
-    .mode-kicker { margin: 31px 7px 9px; color: var(--nav-muted); letter-spacing: .08em; text-transform: uppercase; }
-    .page-nav { display: grid; gap: 5px; }
-    .page-nav a { display: flex; align-items: center; gap: 9px; padding: 10px 8px; border-radius: 9px; color: var(--nav-text); text-decoration: none; }
+    .app-main { display: flex; flex-direction: column; min-width: 0; background-image: radial-gradient(ellipse at 85% 0, #ff8d4508, transparent 45%); }
+    .app-main main { flex: 1; padding-bottom: 26px; }
+    .mono, .badge, .eyebrow, .console-toolbar, .workspace-heading, .monitor-top, .monitor-bottom, .monitor-status { font: 600 10px/1.5 ui-monospace, Consolas, monospace; }
+    .mode-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; min-height: 100vh; max-height: 100vh; overflow-y: auto; padding: 30px 16px 20px; border-right: 1px solid var(--line); background: var(--nav-bg); }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--nav-text); text-decoration: none; font-size: 26px; font-weight: 850; letter-spacing: .04em; }
+    .mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid #a45b3c; border-radius: 5px; color: var(--accent); background: #ff8d4510; }
+    .brand-note { padding-left: 43px; color: var(--nav-muted); margin-top: 3px; font-size: 8px; letter-spacing: .18em; }
+    .mode-kicker { margin: 48px 10px 12px; color: #aaa6a2; letter-spacing: .16em; text-transform: uppercase; font-size: 9px; }
+    .page-nav { display: grid; gap: 8px; }
+    .page-nav a { display: flex; align-items: center; gap: 11px; padding: 13px 10px; border: 1px solid transparent; border-radius: 5px; color: var(--nav-text); text-decoration: none; transition: background .2s, border-color .2s; }
     .page-nav a:hover { background: var(--nav-hover); }
-    .page-nav a[aria-current="page"] { background: var(--accent); color: white; }
-    .mode-icon { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border-radius: 6px; background: var(--nav-icon); color: var(--nav-text); font-weight: 750; }
-    .page-nav a[aria-current="page"] .mode-icon { background: var(--signal); color: var(--ink); }
-    .mode-name, .mode-summary { display: block; line-height: 1.3; }
-    .mode-name { font-size: 13px; font-weight: 750; }
-    .mode-summary { margin-top: 2px; color: var(--nav-muted); font-size: 11px; }
-    .page-nav a[aria-current="page"] .mode-summary { color: var(--nav-text); }
-    .sidebar-course { margin-top: auto; padding: 18px 7px 0; }
-    .aub-logo { display: block; width: 156px; max-width: 100%; height: auto; }
-    .mode-sidebar :focus-visible { outline-color: var(--signal); }
-    .primary { background: var(--accent); color: white; }
-    .badge { color: var(--ink); background: var(--surface-muted); border-radius: 20px; padding: 5px 9px; }
-    .panel { min-width: 0; padding: 18px; }
-    .page-intro { padding-block: 38px 26px; }
-    .page-intro h1 { font-size: clamp(32px, 5vw, 54px); }
-    .page-intro .lede { max-width: 650px; }
+    .page-nav a[aria-current="page"] { background: linear-gradient(90deg, #ff8c481d, #ff8c4806); border-color: #77513c; box-shadow: inset 3px 0 var(--accent); }
+    .mode-icon { display: grid; place-items: center; flex: 0 0 26px; height: 29px; color: #aaa6a2; }
+    .mode-icon svg { width: 20px; height: 20px; }
+    .page-nav a[aria-current="page"] .mode-icon, .page-nav a[aria-current="page"] .mode-name { color: var(--accent); }
+    .mode-name, .mode-summary { display: block; line-height: 1.4; }
+    .mode-name { font-size: 13px; font-weight: 700; }
+    .mode-summary { margin-top: 3px; color: var(--nav-muted); font-size: 10px; }
+    .sidebar-footnote { margin: auto 10px 0; padding-top: 50px; color: var(--nav-muted); font-size: 9px; line-height: 1.9; letter-spacing: .07em; }
+    .sidebar-footnote::before { content: ""; display: block; width: 24px; height: 2px; background: var(--red); margin-bottom: 12px; }
+    .sidebar-course { padding: 23px 9px 0; }
+    .aub-logo { display: block; width: 144px; max-width: 100%; height: auto; opacity: .88; }
+    .console-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 65px; border-bottom: 1px solid var(--line); color: var(--muted); letter-spacing: .08em; }
+    .console-controls, .console-meta { display: flex; align-items: center; gap: 18px; }
+    .console-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .status-light { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px #ff985c60; }
+    .sidebar-toggle, .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; letter-spacing: 0; }
+    .sidebar-toggle:hover, .motion-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .motion-toggle { border-color: transparent; color: var(--muted); }
+    .hero { display: grid; grid-template-columns: 1fr 1.12fr; gap: 40px; align-items: center; padding-block: 35px 30px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--accent); letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 16px; height: 2px; background: var(--red); }
+    h1 { margin-top: 15px; font-size: clamp(36px, 4.6vw, 64px); line-height: .99; font-weight: 850; letter-spacing: -.055em; text-transform: uppercase; }
+    h1 span { color: var(--accent); }
+    .lede { margin-top: 18px; color: var(--muted); font-size: 13px; max-width: 410px; line-height: 1.75; }
+    .hero-tags { display: flex; gap: 14px; align-items: center; margin-top: 19px; color: #cac6c1; letter-spacing: .06em; }
+    .hero-tags span + span { border-left: 1px solid #66615c; padding-left: 14px; }
+    .signal-monitor { position: relative; min-width: 0; overflow: hidden; border: 1px solid #5b514b; border-radius: 6px; padding: 13px 16px 11px; background: #191a1d; box-shadow: 0 12px 32px #00000025; }
+    .signal-monitor::before, .signal-monitor::after { content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none; border-color: var(--accent); border-style: solid; }
+    .signal-monitor::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .signal-monitor::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+    .monitor-top, .monitor-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #bab2aa; font-size: 8px; letter-spacing: .12em; }
+    .monitor-top { padding-bottom: 10px; border-bottom: 1px solid #3b3734; }
+    .monitor-channel { color: var(--accent); }
+    .monitor-display { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 14px; min-height: 181px; }
+    .scope { position: relative; justify-self: center; width: 164px; height: 164px; overflow: hidden; border: 1px solid #b47b4a60; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 25px, #ffac6c20 25px 26px), linear-gradient(90deg, transparent calc(50% - .5px), #ffac6c30 50%, transparent calc(50% + .5px)), linear-gradient(transparent calc(50% - .5px), #ffac6c30 50%, transparent calc(50% + .5px)), #ff934405; }
+    .scope::before { content: ""; position: absolute; inset: 7px; border: 1px dashed #ffb47830; border-radius: 50%; }
+    .scope-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg 265deg, #ff914400 265deg, #ff91444d 359deg, #ffb97caa 360deg); animation: scope-sweep 9s linear infinite; }
+    .scope-core { position: absolute; width: 8px; height: 8px; top: calc(50% - 4px); left: calc(50% - 4px); border: 1px solid var(--accent); border-radius: 50%; background: #2c221d; box-shadow: 0 0 16px #ff934440; }
+    .scope-bracket { position: absolute; inset: 54px; border: 1px solid #ffa36670; border-radius: 3px; transform: rotate(45deg); }
+    .monitor-readout { min-width: 0; }
+    .monitor-readout .mono { color: #aba198; font-size: 8px; letter-spacing: .11em; }
+    .monitor-status { color: var(--accent); margin-top: 6px; font-size: 13px; line-height: 1.3; letter-spacing: .04em; }
+    .signal-bars { display: flex; align-items: end; gap: 4px; height: 33px; margin-top: 18px; }
+    .signal-bars i { width: 5px; height: 32%; background: #c57949; transform-origin: bottom; animation: signal-breathe 3s ease-in-out infinite alternate; }
+    .signal-bars i:nth-child(2n) { height: 72%; animation-delay: -.8s; }
+    .signal-bars i:nth-child(3n) { height: 49%; animation-delay: -1.9s; }
+    .signal-bars i:nth-child(4n) { height: 95%; animation-delay: -1.2s; background: var(--red); }
+    .waveform { display: block; width: 100%; height: 24px; margin-bottom: 8px; color: var(--accent); }
+    .waveform .wave-grid { stroke: #7a675640; stroke-width: .6; }
+    .waveform .wave-trace { stroke: currentColor; fill: none; stroke-width: 1.2; stroke-dasharray: 350 90; animation: waveform-drift 12s linear infinite; }
+    .monitor-bottom { border-top: 1px solid #3b3734; padding-top: 8px; font-size: 7px; }
+    .signal-monitor[data-state="working"] { border-color: var(--accent); }
+    .signal-monitor[data-state="working"] .scope-sweep { animation-duration: 2s; }
+    .signal-monitor[data-state="working"] .signal-bars i { animation-duration: .65s; }
+    .signal-monitor[data-state="error"] .monitor-status { color: var(--red); }
+    .signal-monitor[data-state="complete"] .scope-core { background: var(--accent); }
+    .workspace { border: 1px solid #505052; border-radius: 6px; background: var(--paper); box-shadow: 0 8px 26px #00000012; }
+    .panel { min-width: 0; padding: 20px; }
+    .workspace-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -20px -20px 19px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #ffffff02; color: #d3cbc3; letter-spacing: .12em; }
+    .workspace-heading span { color: var(--accent); font-size: 9px; }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .card { min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 15px; }
-    .label { display: block; font-size: 16px; font-weight: 800; }
-    .label span { color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 3px 6px; margin-right: 5px; }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
-    .file {
-      display: grid;
-      place-content: center start;
-      position: relative;
-      min-height: 73px;
-      margin: 11px 0 8px;
-      padding: 10px 14px;
-      border: 1px dashed var(--control-line);
-      border-radius: 10px;
-      background: var(--surface-muted);
-      cursor: pointer;
-      font-weight: 750;
-      overflow-wrap: anywhere;
-    }
-    .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 5px; background: #25262a; }
+    .label { display: block; font-size: 14px; font-weight: 650; }
+    .label span { display: inline-block; margin-right: 7px; padding: 2px 5px; border: 1px solid #8e5c3e; border-radius: 2px; color: var(--accent); background: var(--accent-soft); font-size: 9px; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 6px; }
+    .file { display: grid; place-content: center; gap: 7px; text-align: center; position: relative; min-height: 105px; margin: 12px 0 10px; padding: 13px; border: 1px dashed #8a6e59; border-radius: 4px; background: linear-gradient(135deg, #ff934405, transparent), #202124; cursor: pointer; font-size: 12px; color: #e0c4ae; overflow-wrap: anywhere; transition: border-color .2s, background .2s; }
+    .file::before { content: "+"; color: var(--accent); font: 300 26px/1 ui-monospace, monospace; }
+    .file:hover { border-color: var(--accent); background: #352a24; }
+    .file:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
     .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .preview { display: block; width: 100%; height: 116px; object-fit: contain; background: var(--surface-muted); border-radius: 9px; margin: 8px 0; }
-    textarea, .key {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--control-line);
-      border-radius: 9px;
-      margin-top: 11px;
-      background: white;
-      color: var(--ink);
-    }
-    textarea { min-height: 90px; resize: vertical; }
-    .key { font-family: ui-monospace, Consolas, monospace; min-width: 0; }
-    .actions { justify-content: flex-start; margin-top: 13px; }
-    .button {
-      border: 1px solid var(--control-line);
-      border-radius: 8px;
-      padding: 8px 11px;
-      background: white;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 750;
-    }
-    .button:hover { background: var(--accent-soft); }
-    .primary { background: var(--accent); color: white; border-color: var(--accent); padding: 10px 14px; }
-    .primary:hover { background: var(--accent-hover); }
-    .status { color: var(--muted); font-size: 13px; flex: 1; min-width: 165px; }
+    .preview { display: block; width: 100%; height: 116px; object-fit: contain; background: var(--surface-muted); border-radius: 4px; margin: 8px 0; }
+    textarea, .key { width: 100%; padding: 11px 12px; border: 1px solid var(--control-line); border-radius: 4px; margin-top: 11px; background: #1e1f22; color: var(--ink); font: 13px/1.65 ui-monospace, Consolas, monospace; }
+    textarea { min-height: 101px; resize: vertical; }
+    textarea::placeholder, input::placeholder { color: #a6a39f; }
+    .key { min-width: 0; }
+    .actions, .result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .actions { justify-content: flex-start; margin-top: 17px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 7px 12px; border: 1px solid #786252; border-radius: 4px; background: transparent; color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 650; transition: border-color .2s, background .2s, box-shadow .2s; }
+    .button:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .primary { min-height: 42px; padding: 10px 20px; border: 1px solid #ffb47c; background: linear-gradient(110deg, #ffae6b, #f8804b); color: #251a14; box-shadow: 0 3px 15px #ff7d321a; font-weight: 800; }
+    .primary:hover { border-color: #ffd8b8; background: linear-gradient(110deg, #ffbf88, #ff9b67); box-shadow: 0 3px 22px #ff7d322a; }
+    .status { flex: 1; min-width: 165px; color: var(--muted); font-size: 11px; }
     .status.error { color: var(--error); }
-    .result { background: var(--result-bg); border: 1px solid var(--result-line); padding: 14px; border-radius: 13px; margin-top: 15px; }
+    .badge { padding: 5px 9px; border: 1px solid #80634e; border-radius: 3px; color: var(--accent); background: var(--accent-soft); font-size: 9px; }
+    .result { background: var(--result-bg); border: 1px solid var(--result-line); padding: 16px; border-radius: 5px; margin-top: 18px; }
     .result h2 { font-size: 16px; }
     .result-head .actions { margin: 0; }
-    .key-row { display: flex; align-items: center; gap: 7px; margin: 6px 0; }
+    .key-row { display: flex; align-items: center; gap: 7px; margin: 8px 0; }
     .key-row .key { margin: 0; }
     .key-row button { flex: none; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; padding: 10px; border: 1px solid var(--result-line); border-radius: 9px; background: var(--paper); }
-    details { margin: 14px 0 19px; font-size: 13px; color: var(--muted); }
-    details p { margin-top: 7px; }
-    summary { font-weight: 750; }
-    footer { border-bottom: 0; border-top: 1px solid var(--line); padding: 12px 0 18px; color: var(--muted); font-size: 12px; }
-    footer a { color: var(--accent); }
-
-    .analysis-scores { margin-top: 11px; }
-    .analysis-scores .card { background: var(--paper); }
-    .analysis-scores h3 { font-size: 15px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; padding: 14px; border: 1px solid var(--result-line); border-radius: 4px; background: #1e1f22; }
+    details { margin: 16px 0 20px; color: var(--muted); font-size: 12px; }
+    details p { margin-top: 9px; line-height: 1.8; }
+    summary { font-weight: 650; }
+    footer { padding: 15px 0 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--accent); text-underline-offset: 4px; }
+    .analysis-scores { margin-top: 13px; }
+    .analysis-scores h3 { font-size: 14px; }
     .analysis-scores ul, .analysis-notes ul { padding-left: 21px; margin: 8px 0 0; }
     .analysis-scores li, .analysis-notes li { margin-top: 5px; overflow-wrap: anywhere; }
     .analysis-scores code { display: block; white-space: pre-wrap; }
-    .analysis-decision { font-weight: 750; margin-top: 4px; }
-    .analysis-notes { margin: 11px 0 0; }
-    .method-field.analysis-method { margin: 0 0 14px; }
+    .analysis-decision { font-weight: 700; margin-top: 5px; }
+    .analysis-notes { margin: 12px 0 0; }
+    .method-field.analysis-method { margin: 0 0 16px; }
     .analysis-scores > .card:only-child { grid-column: 1 / -1; }
-    .analysis-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; margin: 10px 0; }
-    .analysis-metrics div { padding: 8px; border-radius: 8px; background: var(--surface-muted); }
-    .analysis-metrics dt { font-size: 12px; color: var(--muted); }
-    .analysis-metrics dd { margin: 3px 0 0; font-weight: 750; overflow-wrap: anywhere; }
-    .method-field { margin-top: 12px; }
-    .method-field select { font: inherit; color: var(--ink); background: white; border: 1px solid var(--control-line); border-radius: 8px; padding: 6px; max-width: 100%; }
-    .channel-plan { background: var(--surface-muted); border: 1px solid var(--line); border-radius: 12px; padding: 13px; margin-top: 14px; }
-    .channel-plan h2, .text-visuals h3 { font-size: 15px; }
-    .channel-plan ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; margin: 10px 0; padding: 0; }
-    .channel-plan li { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 9px; }
-    .channel-plan li:not(:last-child)::after { content: "→"; position: absolute; inset: calc(50% - 9px) -14px auto auto; width: 13px; color: var(--accent); text-align: center; }
+    .analysis-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; margin: 12px 0; }
+    .analysis-metrics div { padding: 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-muted); }
+    .analysis-metrics dt { color: var(--muted); font-size: 11px; }
+    .analysis-metrics dd { margin: 4px 0 0; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+    .method-field { margin-top: 13px; }
+    .method-field select { font: inherit; font-size: 12px; color: var(--ink); background: #1e1f22; border: 1px solid var(--control-line); border-radius: 4px; padding: 8px 11px; max-width: 100%; margin-top: 7px; }
+    .channel-plan { background: var(--surface-muted); border: 1px solid var(--line); border-radius: 4px; padding: 14px; margin-top: 15px; }
+    .channel-plan h2, .text-visuals h3 { font-size: 14px; }
+    .channel-plan ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; margin: 12px 0; padding: 0; }
+    .channel-plan li { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
     .plan-badge { color: var(--planned-ink); background: var(--planned-bg); }
-    .plan-chip { display: inline-block; border-radius: 6px; padding: 2px 6px; margin-top: 6px; font-size: 11px; color: var(--ink); background: var(--surface-muted); }
+    .plan-chip { display: inline-block; padding: 2px 6px; margin-top: 6px; border-radius: 3px; font-size: 10px; color: var(--ink); background: var(--surface-muted); }
     .plan-chip.key-channel { color: var(--accent); background: var(--accent-soft); }
-    .text-visuals { margin-top: 16px; }
-    .text-visuals .grid { margin-top: 8px; }
-    .text-visuals .card { background: var(--paper); }
-    .text-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 7px; }
-    .text-preview mark { background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 3px; }
-    .text-reveal { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
-    @media (max-width: 700px) {
-      .channel-plan ol { grid-template-columns: 1fr; }
-      .channel-plan li:not(:last-child)::after { content: "↓"; inset: auto auto -16px calc(50% - 6px); }
-    }
-    .fourier-visuals { margin-top: 16px; }
-    .fourier-visuals h3 { font-size: 15px; }
-    .fourier-compare { display: grid; margin: 9px 0; background: var(--paper); border-radius: 9px; overflow: hidden; }
+    .text-visuals, .fourier-visuals { margin-top: 17px; }
+    .text-visuals .grid { margin-top: 9px; }
+    .text-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; }
+    .text-preview mark { color: var(--accent); background: var(--accent-soft); border-radius: 2px; padding: 1px 3px; }
+    .text-reveal { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    .fourier-visuals h3 { font-size: 14px; }
+    .fourier-compare { display: grid; margin: 10px 0; border-radius: 4px; overflow: hidden; background: #1e1f22; }
     .fourier-compare img { grid-area: 1 / 1; width: 100%; height: 220px; object-fit: contain; }
     .fourier-compare img:last-child { clip-path: inset(0 50% 0 0); }
     .fourier-range { width: 100%; accent-color: var(--accent); }
-    .fourier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; margin-top: 8px; }
+    .fourier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; margin-top: 9px; }
     .fourier-grid figure { margin: 0; }
-    .fourier-grid img { width: 100%; height: 120px; object-fit: contain; background: var(--paper); border-radius: 8px; }
+    .fourier-grid img { width: 100%; height: 120px; object-fit: contain; border-radius: 4px; background: #1e1f22; }
+    main > section:not([hidden]) { animation: console-enter .35s ease-out both; }
+    @keyframes scope-sweep { to { transform: rotate(360deg); } }
+    @keyframes signal-breathe { from { transform: scaleY(.45); opacity: .6; } to { transform: scaleY(1); opacity: 1; } }
+    @keyframes waveform-drift { to { stroke-dashoffset: -440; } }
+    @keyframes console-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; transition: none !important; }
+    .motion-paused main > section:not([hidden]) { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .motion-toggle { display: none; }
+    }
+    @media (max-width: 1100px) {
+      .wrap { width: calc(100% - 40px); }
+      .hero { gap: 22px; }
+      .monitor-display { grid-template-columns: 1fr 88px; gap: 8px; }
+      .scope { width: 140px; height: 140px; }
+      .scope-bracket { inset: 46px; }
+      .console-meta .toolbar-format { display: none; }
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; }
+      h1 { font-size: 50px; }
+      .lede { max-width: 600px; }
+      .monitor-display { grid-template-columns: 1fr 1fr; min-height: 175px; }
+      .monitor-readout { justify-self: center; }
+      .grid, .channel-plan ol { grid-template-columns: 1fr; }
+      .console-meta { display: none; }
+    }
     @media (max-width: 700px) {
-      .wrap { width: calc(100% - 26px); }
+      .wrap { width: calc(100% - 28px); }
       .app-shell { display: block; }
-      .hero { grid-template-columns: 1fr; gap: 16px; padding-block: 25px 18px; }
-      .page-intro { padding-block: 25px 18px; }
-      .grid { grid-template-columns: 1fr; }
-      .path, .panel { padding: 12px; }
-      .mode-sidebar { display: grid; grid-template-columns: 1fr auto; align-items: center; position: static; min-height: 0; max-height: none; padding: 12px 13px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 9px; }
-      .page-nav a { justify-content: center; min-height: 42px; padding: 7px 4px; text-align: center; }
+      .mode-sidebar { display: grid; grid-template-columns: 1fr auto; align-items: center; position: static; min-height: 0; max-height: none; padding: 17px 14px 13px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { font-size: 23px; }
+      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 15px; gap: 6px; }
+      .page-nav a { justify-content: center; min-height: 42px; padding: 8px 4px; text-align: center; }
       .mode-name { font-size: 12px; }
-      .mode-icon, .mode-summary, .mode-kicker { display: none; }
-      .sidebar-course { grid-column: 2; grid-row: 1; margin-top: 0; padding: 0; }
-      .aub-logo { width: 120px; }
+      .mode-icon, .mode-summary, .mode-kicker, .brand-note, .sidebar-footnote { display: none; }
+      .sidebar-course { grid-column: 2; grid-row: 1; padding: 0; }
+      .aub-logo { width: 112px; }
+      .console-toolbar { min-height: 59px; }
+      .console-controls { justify-content: space-between; width: 100%; gap: 8px; }
+      .sidebar-toggle, .motion-toggle { font-size: 10px; }
+      .hero { padding-block: 28px 24px; }
+      h1 { font-size: clamp(38px, 11vw, 56px); }
+      .lede { font-size: 13px; }
+      .hero-tags { font-size: 9px; }
+      .panel { padding: 13px; }
+      .workspace-heading { margin: -13px -13px 13px; padding: 11px 13px; font-size: 9px; }
+      .workspace-heading span { font-size: 8px; }
+      .card { padding: 14px; }
+      .key-row { flex-wrap: wrap; }
+      .key-row .key { flex: 1 1 190px; }
+      .actions > .primary { width: 100%; }
     }
   </style>
 </head>
-<body class="app-shell">
+<body class="app-shell" id="lack-console">
   <aside class="mode-sidebar" id="mode-sidebar">
-    <a class="brand" href="#sender"><span class="mark" aria-hidden="true">⠿</span>LACK</a>
+    <a class="brand" href="#sender"><span class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span>Lackrypt</a>
+    <p class="mono brand-note">COVERT COMMUNICATIONS</p>
     <p class="mono mode-kicker">Workspace</p>
-    <nav class="page-nav" aria-label="LACK pages">
+    <nav class="page-nav" aria-label="Lackrypt pages">
       <a id="sender-link" href="#sender" aria-current="page">
-        <span class="mode-icon" aria-hidden="true">↗</span>
+        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
         <span><span class="mode-name">Sender</span><span class="mode-summary">Hide a message</span></span>
       </a>
       <a id="receiver-link" href="#receiver">
-        <span class="mode-icon" aria-hidden="true">↙</span>
+        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5v14h14M19 5 5 19"/></svg></span>
         <span><span class="mode-name">Receiver</span><span class="mode-summary">Recover a message</span></span>
       </a>
       <a id="analysis-link" href="#text-analysis">
-        <span class="mode-icon" aria-hidden="true">⌕</span>
+        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4M7 12h10m-5-5v10"/></svg></span>
         <span><span class="mode-name">Text analysis</span><span class="mode-summary">Check for hidden data</span></span>
       </a>
     </nav>
+    <p class="mono sidebar-footnote">HIDDEN IN PLAIN SIGHT.<br>BUILT TO BE DISCOVERED.</p>
     <div class="sidebar-course">
-      <!-- AUB's website header logo, embedded so LACK can display it offline. -->
+      <!-- AUB's website header logo, embedded so Lackrypt can display it offline. -->
       <img class="aub-logo" alt="American University of Beirut" width="300" height="100"
            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABkCAYAAAA8AQ3AAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDcuMi1jMDAwIDc5LjU2NmViYzViNCwgMjAyMi8wNS8wOS0wODoyNTo1NSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjY1ODFGQ0M2MkFBNzExRURBOUY3OUNBQzVBN0Y0MDY0IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjY1ODFGQ0M3MkFBNzExRURBOUY3OUNBQzVBN0Y0MDY0Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NjU4MUZDQzQyQUE3MTFFREE5Rjc5Q0FDNUE3RjQwNjQiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6NjU4MUZDQzUyQUE3MTFFREE5Rjc5Q0FDNUE3RjQwNjQiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6mcWE0AAA6O0lEQVR42uyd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">
     </div>
   </aside>
   <div class="app-main">
     <main class="wrap">
+      <div class="console-toolbar">
+        <div class="console-controls">
       <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="mode-sidebar" aria-expanded="true" hidden>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
           <rect x="1.5" y="2.5" width="13" height="11" rx="2"/>
@@ -306,23 +279,38 @@
         </svg>
         <span id="sidebar-toggle-label">Hide sidebar</span>
       </button>
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+        </div>
+        <div class="console-meta"><span><i class="status-light" aria-hidden="true"></i> LOCAL WORKSPACE</span><span class="toolbar-format">AES-GCM</span></div>
+      </div>
       <section id="hide-panel" aria-labelledby="sender-title">
         <header class="hero">
           <div>
-            <p class="eyebrow">Steganography lab</p>
-            <h1 id="sender-title" tabindex="-1">Hide a message<br>in an image or text.</h1>
-            <p class="lede">Embed an encrypted message in a PNG or text file. Send the original file and share the recovery key separately.</p>
+            <p class="eyebrow">01 / OUTBOUND CHANNEL</p>
+            <h1 id="sender-title" tabindex="-1">Hide in<br><span>plain sight.</span></h1>
+            <p class="lede">Encrypt your message. Conceal it inside an image or text file. Export the carrier and share it with your receiver.</p>
+            <p class="mono hero-tags"><span>AES-GCM ENCRYPTION</span><span>IMAGE + TEXT</span></p>
           </div>
-          <div class="path" aria-hidden="true">
-            <p class="mono">TRANSFER PATH / 01</p>
-            <ol>
-              <li><span>✉</span>Message</li>
-              <li><span>▧</span>Stego file</li>
-              <li><span>✓</span>Recovered text</li>
-            </ol>
-          </div>
+          <section class="signal-monitor" id="hide-monitor" data-state="idle" aria-label="TX channel display">
+            <div class="monitor-top"><span class="monitor-channel">TX / SIGNAL MONITOR</span><span>VISUALIZATION</span></div>
+            <div class="monitor-display">
+              <div class="scope" aria-hidden="true"><div class="scope-sweep"></div><div class="scope-bracket"></div><div class="scope-core"></div></div>
+              <div class="monitor-readout">
+                <p class="mono">OPERATION STATUS</p>
+                <p class="monitor-status" id="hide-monitor-status">READY TO ENCODE</p>
+                <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="mono" style="margin-top: 9px">Lackrypt / TX</p>
+              </div>
+            </div>
+            <svg class="waveform" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wave-grid" d="M0 12H400 M0 0V24 M40 0V24 M80 0V24 M120 0V24 M160 0V24 M200 0V24 M240 0V24 M280 0V24 M320 0V24 M360 0V24 M400 0V24"/>
+              <path class="wave-trace" d="M0 12H35L40 9 44 15 48 12H68L73 5 78 20 82 12H111L116 8 120 15 125 12H151L157 2 163 22 169 12H202L208 8 212 16 217 12H246L251 4 257 21 263 12H294L301 7 306 17 312 12H338L344 3 350 21 356 12H400"/>
+            </svg>
+            <div class="monitor-bottom"><span>ENCRYPT / EMBED / RECOVER</span><span>LOCAL WORKSPACE</span></div>
+          </section>
         </header>
         <div class="workspace panel">
+        <div class="workspace-heading">PREPARE TRANSMISSION<span>TX / PAYLOAD</span></div>
         <form id="hide-form">
           <fieldset id="hide-fields">
             <div class="grid">
@@ -386,7 +374,7 @@
             </section>
             <div class="actions">
               <button class="button primary" id="hide-submit">Hide in PNG →</button>
-              <p class="status" id="hide-status" role="status">LACK processes messages on your computer.</p>
+              <p class="status" id="hide-status" role="status">Lackrypt processes messages on your computer.</p>
             </div>
           </fieldset>
         </form>
@@ -444,12 +432,33 @@
         </details>
       </section>
       <section id="recover-panel" aria-labelledby="receiver-title" hidden>
-        <header class="page-intro">
-          <p class="eyebrow">Receiver</p>
-          <h1 id="receiver-title" tabindex="-1">Recover a message</h1>
-          <p class="lede">Open the original file from the sender and use its key to recover the message.</p>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">02 / INBOUND CHANNEL</p>
+            <h1 id="receiver-title" tabindex="-1">Recover<br><span>the signal.</span></h1>
+            <p class="lede">Load the original file. Enter the recovery key. Reveal the message concealed beneath the surface.</p>
+            <p class="mono hero-tags"><span>ORIGINAL FILE REQUIRED</span><span>KEY ACCESS</span></p>
+          </div>
+          <section class="signal-monitor" id="recover-monitor" data-state="idle" aria-label="RX channel display">
+            <div class="monitor-top"><span class="monitor-channel">RX / SIGNAL MONITOR</span><span>VISUALIZATION</span></div>
+            <div class="monitor-display">
+              <div class="scope" aria-hidden="true"><div class="scope-sweep"></div><div class="scope-bracket"></div><div class="scope-core"></div></div>
+              <div class="monitor-readout">
+                <p class="mono">OPERATION STATUS</p>
+                <p class="monitor-status" id="recover-monitor-status">AWAITING CARRIER</p>
+                <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="mono" style="margin-top: 9px">Lackrypt / RX</p>
+              </div>
+            </div>
+            <svg class="waveform" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wave-grid" d="M0 12H400 M0 0V24 M40 0V24 M80 0V24 M120 0V24 M160 0V24 M200 0V24 M240 0V24 M280 0V24 M320 0V24 M360 0V24 M400 0V24"/>
+              <path class="wave-trace" d="M0 12H35L40 9 44 15 48 12H68L73 5 78 20 82 12H111L116 8 120 15 125 12H151L157 2 163 22 169 12H202L208 8 212 16 217 12H246L251 4 257 21 263 12H294L301 7 306 17 312 12H338L344 3 350 21 356 12H400"/>
+            </svg>
+            <div class="monitor-bottom"><span>ENCRYPT / EMBED / RECOVER</span><span>LOCAL WORKSPACE</span></div>
+          </section>
         </header>
         <div class="workspace panel">
+        <div class="workspace-heading">OPEN TRANSMISSION<span>RX / RECOVERY</span></div>
         <form id="recover-form">
           <fieldset id="recover-fields">
             <div class="grid">
@@ -464,7 +473,7 @@
               </div>
               <div class="card">
                 <label class="label" for="provided-key"><span class="mono" aria-hidden="true">02</span> Recovery key</label>
-                <p class="hint">Paste the key shared by the sender. LACK chooses the decoder from the file and key format.</p>
+                <p class="hint">Paste the key shared by the sender. Lackrypt chooses the decoder from the file and key format.</p>
                 <input class="key" id="provided-key" type="password" required maxlength="100" spellcheck="false" autocomplete="off" placeholder="Paste recovery key">
               </div>
             </div>
@@ -484,12 +493,33 @@
         </div>
       </section>
       <section id="analyze-panel" aria-labelledby="analysis-title" hidden>
-        <header class="page-intro">
-          <p class="eyebrow">Detection</p>
-          <h1 id="analysis-title" tabindex="-1">Analyze text</h1>
-          <p class="lede">Check for unusual characters, spacing, and English word-choice patterns that may indicate hidden data.</p>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">03 / DETECTION CHANNEL</p>
+            <h1 id="analysis-title" tabindex="-1">Trace the<br><span>invisible.</span></h1>
+            <p class="lede">Inspect unusual characters, hidden spacing, and English word-choice patterns. Examine the evidence behind every finding.</p>
+            <p class="mono hero-tags"><span>5 ANALYSIS MODES</span><span>TEXT FORENSICS</span></p>
+          </div>
+          <section class="signal-monitor" id="analysis-monitor" data-state="idle" aria-label="SCAN channel display">
+            <div class="monitor-top"><span class="monitor-channel">SCAN / SIGNAL MONITOR</span><span>VISUALIZATION</span></div>
+            <div class="monitor-display">
+              <div class="scope" aria-hidden="true"><div class="scope-sweep"></div><div class="scope-bracket"></div><div class="scope-core"></div></div>
+              <div class="monitor-readout">
+                <p class="mono">OPERATION STATUS</p>
+                <p class="monitor-status" id="analysis-monitor-status">AWAITING TEXT</p>
+                <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="mono" style="margin-top: 9px">Lackrypt / SCAN</p>
+              </div>
+            </div>
+            <svg class="waveform" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wave-grid" d="M0 12H400 M0 0V24 M40 0V24 M80 0V24 M120 0V24 M160 0V24 M200 0V24 M240 0V24 M280 0V24 M320 0V24 M360 0V24 M400 0V24"/>
+              <path class="wave-trace" d="M0 12H35L40 9 44 15 48 12H68L73 5 78 20 82 12H111L116 8 120 15 125 12H151L157 2 163 22 169 12H202L208 8 212 16 217 12H246L251 4 257 21 263 12H294L301 7 306 17 312 12H338L344 3 350 21 356 12H400"/>
+            </svg>
+            <div class="monitor-bottom"><span>ENCRYPT / EMBED / RECOVER</span><span>LOCAL WORKSPACE</span></div>
+          </section>
         </header>
         <div class="workspace panel">
+        <div class="workspace-heading">INSPECT THE PAYLOAD<span>SCAN / EVIDENCE</span></div>
         <form id="analyze-form">
           <fieldset id="analysis-fields">
             <div class="method-field analysis-method">
@@ -540,7 +570,7 @@
         </div>
       </section>
     </main>
-    <footer><div class="wrap"><span>LACK · Lea, Antonio, Charbel &amp; Karen</span><a href="./index.html" download="steg-relay.html">Download offline PNG tools</a></div></footer>
+    <footer><div class="wrap"><span>Lackrypt · Lea, Antonio, Charbel &amp; Karen</span><a href="./index.html" download="lackrypt.html">Download offline PNG tools</a></div></footer>
   </div>
   <noscript>Enable JavaScript to hide or recover messages.</noscript>
   <script id="relay-codec">
@@ -642,15 +672,15 @@
 
       async function recover(pixels, recoveryKey) {
         const available = packetCapacity(pixels);
-        if (available <= headerBytes + tagBytes) throw new Error("This PNG is too small to contain a LACK message.");
+        if (available <= headerBytes + tagBytes) throw new Error("This PNG is too small to contain a Lackrypt message.");
         const header = readPacket(pixels, headerBytes);
         if (!signature.every((byte, i) => byte === header[i])) {
-          throw new Error("No LACK packet was found. Choose the original PNG from the sender.");
+          throw new Error("No Lackrypt packet was found. Choose the original PNG from the sender.");
         }
-        if (header[4] !== version) throw new Error("This LACK packet version is unsupported.");
+        if (header[4] !== version) throw new Error("This Lackrypt packet version is unsupported.");
         const length = new DataView(header.buffer).getUint32(5);
         if (length <= tagBytes || length > maxMessageBytes + tagBytes || length + headerBytes > available) {
-          throw new Error("The LACK packet is incomplete or damaged.");
+          throw new Error("The Lackrypt packet is incomplete or damaged.");
         }
         const crypto = cryptoApi();
         const key = await crypto.subtle.importKey("raw", parseKey(recoveryKey), "AES-GCM", false, ["decrypt"]);
@@ -671,6 +701,14 @@
   </script>
   <script>
     const get = id => document.getElementById(id);
+    const motionToggle = get("motion-toggle");
+    let motionPaused = false;
+    motionToggle.addEventListener("click", () => {
+      motionPaused = !motionPaused;
+      get("lack-console").classList.toggle("motion-paused", motionPaused);
+      motionToggle.setAttribute("aria-pressed", String(motionPaused));
+      motionToggle.textContent = motionPaused ? "Resume motion" : "Pause motion";
+    });
     const sidebar = get("mode-sidebar");
     const sidebarToggle = get("sidebar-toggle");
     const sidebarPreference = "lack-sidebar-hidden";
@@ -720,7 +758,7 @@
         else link.removeAttribute("aria-current");
         get(page.panel).hidden = page !== current;
       }
-      document.title = current.title + " · LACK";
+      document.title = current.title + " · Lackrypt";
       if (focusHeading) {
         window.scrollTo(0, 0);
         get(current.heading).focus({preventScroll: true});
@@ -735,7 +773,14 @@
       element.classList.toggle("error", error);
     }
 
+    function updateMonitor(state, phase, label) {
+      get(state.operation + "-monitor").setAttribute("data-state", phase);
+      get(state.operation + "-monitor").setAttribute("aria-busy", String(phase === "working"));
+      get(state.operation + "-monitor-status").textContent = label;
+    }
+
     function clearResult(state) {
+      if (!get(state.operation + "-fields").disabled) updateMonitor(state, "idle", "AWAITING INPUT");
       get(state.operation + "-result").hidden = true;
       if (state === recover) {
         get("recovered").textContent = "";
@@ -758,9 +803,14 @@
       if (fields.disabled) return;
       fields.disabled = true;
       status(state, progress);
+      updateMonitor(state, "working", "PROCESSING");
       try {
         await action();
+        const completedLabels = {hide: "EXPORT READY", recover: "MESSAGE RECOVERED", analysis: "SCAN COMPLETE"};
+        const label = get(state.operation + "-result").hidden ? "INPUT READY" : completedLabels[state.operation];
+        updateMonitor(state, "complete", label);
       } catch (error) {
+        updateMonitor(state, "error", "CHECK INPUT");
         status(state, error.message, true);
       } finally {
         fields.disabled = false;
@@ -964,7 +1014,7 @@
     }
 
     async function transferRequest(path, data) {
-      if (isOffline) throw new Error("Open LACK from the project server to use this method.");
+      if (isOffline) throw new Error("Open Lackrypt from the project server to use this method.");
       let response;
       try {
         response = await fetch("/api/" + path, {
@@ -973,10 +1023,10 @@
           body: JSON.stringify(data),
         });
       } catch {
-        throw new Error("LACK could not reach the local server. Check that it is running.");
+        throw new Error("Lackrypt could not reach the local server. Check that it is running.");
       }
       if (!response.headers.get("Content-Type")?.startsWith("application/json")) {
-        throw new Error("Open LACK from the project server to use this method.");
+        throw new Error("Open Lackrypt from the project server to use this method.");
       }
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "The message could not be processed.");
@@ -1142,7 +1192,7 @@
     get("share").addEventListener("click", async () => {
       if (!exportFile) return;
       try {
-        await navigator.share({files: [exportFile], title: "LACK file"});
+        await navigator.share({files: [exportFile], title: "Lackrypt file"});
       } catch (error) {
         if (error.name !== "AbortError") status(hide, "Sharing failed. Download the file to send it.", true);
       }
@@ -1170,6 +1220,7 @@
     ]);
 
     function clearAnalysis() {
+      updateMonitor(analysisState, "idle", "AWAITING TEXT");
       get("analysis-result").hidden = true;
       get("analysis-paths").replaceChildren();
       get("analysis-warnings").replaceChildren();
