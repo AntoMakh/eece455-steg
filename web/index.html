@@ -8,260 +8,256 @@
   <title>Lackrypt · EECE 455</title>
   <style>
     :root {
-      color-scheme: dark;
-      --ink: #f0eee9;
-      --muted: #b4b3b0;
-      --paper: #292a2e;
-      --canvas: #212225;
-      --surface-muted: #222326;
-      --line: #424347;
-      --control-line: #6d6b68;
-      --accent: #ffa366;
-      --accent-soft: #3d302a;
-      --red: #ff6c60;
-      --nav-bg: #17181b;
-      --nav-text: #f0eee9;
-      --nav-muted: #b4b3b0;
-      --nav-hover: #262629;
-      --result-bg: #302d2b;
-      --result-line: #866044;
-      --planned-bg: #3c3025;
-      --planned-ink: #ffbc83;
-      --error: #ff9d95;
+      color-scheme: light;
+      --ink: #292b29;
+      --muted: #646760;
+      --paper: #f5f4f0;
+      --canvas: #e7e7e1;
+      --surface-muted: #e4e4dd;
+      --line: #cecec5;
+      --control-line: #94978c;
+      --accent: #b63f23;
+      --accent-soft: #f0e2d8;
+      --red: #e6653e;
+      --nav-bg: #252824;
+      --nav-text: #f3f2e9;
+      --nav-muted: #b8baaf;
+      --nav-hover: #32362f;
+      --result-bg: #eeeee6;
+      --result-line: #b8bdab;
+      --planned-bg: #eee2cd;
+      --planned-ink: #775326;
+      --error: #a32923;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.6 "Segoe UI", Arial, sans-serif; }
     h1, h2, h3, p { margin: 0; }
     button, input, textarea, select { font: inherit; }
     button, summary { cursor: pointer; }
     button:disabled { opacity: .55; cursor: wait; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    ::selection { color: #17181b; background: var(--accent); }
-    .wrap { width: min(1130px, calc(100% - 64px)); margin-inline: auto; }
-    .app-shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100vh; }
+    ::selection { background: #eeb49b; color: #292b29; }
+    .wrap { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
+    .app-shell { display: grid; grid-template-columns: 212px minmax(0, 1fr); min-height: 100vh; }
     .app-shell:has(> .mode-sidebar[hidden]) { grid-template-columns: minmax(0, 1fr); }
-    .app-main { display: flex; flex-direction: column; min-width: 0; background-image: radial-gradient(ellipse at 85% 0, #ff8d4508, transparent 45%); }
-    .app-main main { flex: 1; padding-bottom: 26px; }
-    .mono, .badge, .eyebrow, .console-toolbar, .workspace-heading, .monitor-top, .monitor-bottom, .monitor-status { font: 600 10px/1.5 ui-monospace, Consolas, monospace; }
-    .mode-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; min-height: 100vh; max-height: 100vh; overflow-y: auto; padding: 30px 16px 20px; border-right: 1px solid var(--line); background: var(--nav-bg); }
-    .brand { display: flex; align-items: center; gap: 11px; color: var(--nav-text); text-decoration: none; font-size: 26px; font-weight: 850; letter-spacing: .04em; }
-    .mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid #a45b3c; border-radius: 5px; color: var(--accent); background: #ff8d4510; }
-    .brand-note { padding-left: 43px; color: var(--nav-muted); margin-top: 3px; font-size: 8px; letter-spacing: .18em; }
-    .mode-kicker { margin: 48px 10px 12px; color: #aaa6a2; letter-spacing: .16em; text-transform: uppercase; font-size: 9px; }
+    .app-main { display: flex; flex-direction: column; min-width: 0; }
+    .app-main main { flex: 1; padding-bottom: 35px; }
+    .mono { font: 500 10px/1.6 ui-monospace, Consolas, monospace; }
+    .mode-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; min-height: 100vh; max-height: 100vh; overflow-y: auto; padding: 35px 23px 25px; background: var(--nav-bg); color: var(--nav-text); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--nav-text); text-decoration: none; font-size: 25px; font-weight: 650; letter-spacing: -.065em; }
+    .mark { display: inline-flex; width: 23px; height: 30px; align-items: center; color: #f18c62; }
+    .brand-note { margin-top: 9px; color: var(--nav-muted); font-size: 9px; letter-spacing: .02em; }
+    .mode-kicker { margin: 58px 0 17px; color: var(--nav-muted); font: 500 10px/1.6 "Segoe UI", sans-serif; }
     .page-nav { display: grid; gap: 8px; }
-    .page-nav a { display: flex; align-items: center; gap: 11px; padding: 13px 10px; border: 1px solid transparent; border-radius: 5px; color: var(--nav-text); text-decoration: none; transition: background .2s, border-color .2s; }
-    .page-nav a:hover { background: var(--nav-hover); }
-    .page-nav a[aria-current="page"] { background: linear-gradient(90deg, #ff8c481d, #ff8c4806); border-color: #77513c; box-shadow: inset 3px 0 var(--accent); }
-    .mode-icon { display: grid; place-items: center; flex: 0 0 26px; height: 29px; color: #aaa6a2; }
-    .mode-icon svg { width: 20px; height: 20px; }
-    .page-nav a[aria-current="page"] .mode-icon, .page-nav a[aria-current="page"] .mode-name { color: var(--accent); }
-    .mode-name, .mode-summary { display: block; line-height: 1.4; }
-    .mode-name { font-size: 13px; font-weight: 700; }
-    .mode-summary { margin-top: 3px; color: var(--nav-muted); font-size: 10px; }
-    .sidebar-footnote { margin: auto 10px 0; padding-top: 50px; color: var(--nav-muted); font-size: 9px; line-height: 1.9; letter-spacing: .07em; }
-    .sidebar-footnote::before { content: ""; display: block; width: 24px; height: 2px; background: var(--red); margin-bottom: 12px; }
-    .sidebar-course { padding: 23px 9px 0; }
-    .aub-logo { display: block; width: 144px; max-width: 100%; height: auto; opacity: .88; }
-    .console-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 65px; border-bottom: 1px solid var(--line); color: var(--muted); letter-spacing: .08em; }
-    .console-controls, .console-meta { display: flex; align-items: center; gap: 18px; }
+    .page-nav a { display: flex; align-items: center; gap: 13px; position: relative; padding: 13px 0; border-bottom: 1px solid #44473e; color: var(--nav-muted); text-decoration: none; transition: color .2s; }
+    .page-nav a:hover { color: white; }
+    .page-nav a[aria-current="page"] { color: var(--nav-text); }
+    .page-nav a[aria-current="page"]::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #f18c62; position: absolute; right: 0; top: 23px; }
+    .mode-icon { flex: 0 0 20px; color: var(--nav-muted); font: 400 10px/1.6 ui-monospace, Consolas, monospace; }
+    .page-nav a[aria-current="page"] .mode-icon { color: #f18c62; }
+    .mode-name, .mode-summary { display: block; }
+    .mode-name { font-size: 13px; font-weight: 500; }
+    .mode-summary { margin-top: 2px; color: var(--nav-muted); font-size: 10px; }
+    .sidebar-footnote { margin-top: auto; padding-top: 65px; color: var(--nav-muted); font: 400 11px/1.8 "Segoe UI", sans-serif; letter-spacing: 0; }
+    .sidebar-course { margin-top: 23px; padding-top: 20px; border-top: 1px solid #44473e; }
+    .aub-logo { display: block; width: 143px; max-width: 100%; height: auto; }
+    .console-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 78px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+    .console-controls, .console-meta { display: flex; align-items: center; gap: 22px; }
     .console-meta span { display: inline-flex; align-items: center; gap: 7px; }
-    .status-light { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px #ff985c60; }
-    .sidebar-toggle, .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; letter-spacing: 0; }
-    .sidebar-toggle:hover, .motion-toggle:hover { border-color: var(--accent); color: var(--accent); }
-    .motion-toggle { border-color: transparent; color: var(--muted); }
-    .hero { display: grid; grid-template-columns: 1fr 1.12fr; gap: 40px; align-items: center; padding-block: 35px 30px; }
-    .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--accent); letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 16px; height: 2px; background: var(--red); }
-    h1 { margin-top: 15px; font-size: clamp(36px, 4.6vw, 64px); line-height: .99; font-weight: 850; letter-spacing: -.055em; text-transform: uppercase; }
-    h1 span { color: var(--accent); }
-    .lede { margin-top: 18px; color: var(--muted); font-size: 13px; max-width: 410px; line-height: 1.75; }
-    .hero-tags { display: flex; gap: 14px; align-items: center; margin-top: 19px; color: #cac6c1; letter-spacing: .06em; }
-    .hero-tags span + span { border-left: 1px solid #66615c; padding-left: 14px; }
-    .signal-monitor { position: relative; min-width: 0; overflow: hidden; border: 1px solid #5b514b; border-radius: 6px; padding: 13px 16px 11px; background: #191a1d; box-shadow: 0 12px 32px #00000025; }
-    .signal-monitor::before, .signal-monitor::after { content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none; border-color: var(--accent); border-style: solid; }
-    .signal-monitor::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-    .signal-monitor::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
-    .monitor-top, .monitor-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #bab2aa; font-size: 8px; letter-spacing: .12em; }
-    .monitor-top { padding-bottom: 10px; border-bottom: 1px solid #3b3734; }
-    .monitor-channel { color: var(--accent); }
-    .monitor-display { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 14px; min-height: 181px; }
-    .scope { position: relative; justify-self: center; width: 164px; height: 164px; overflow: hidden; border: 1px solid #b47b4a60; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 25px, #ffac6c20 25px 26px), linear-gradient(90deg, transparent calc(50% - .5px), #ffac6c30 50%, transparent calc(50% + .5px)), linear-gradient(transparent calc(50% - .5px), #ffac6c30 50%, transparent calc(50% + .5px)), #ff934405; }
-    .scope::before { content: ""; position: absolute; inset: 7px; border: 1px dashed #ffb47830; border-radius: 50%; }
-    .scope-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg 265deg, #ff914400 265deg, #ff91444d 359deg, #ffb97caa 360deg); animation: scope-sweep 9s linear infinite; }
-    .scope-core { position: absolute; width: 8px; height: 8px; top: calc(50% - 4px); left: calc(50% - 4px); border: 1px solid var(--accent); border-radius: 50%; background: #2c221d; box-shadow: 0 0 16px #ff934440; }
-    .scope-bracket { position: absolute; inset: 54px; border: 1px solid #ffa36670; border-radius: 3px; transform: rotate(45deg); }
-    .monitor-readout { min-width: 0; }
-    .monitor-readout .mono { color: #aba198; font-size: 8px; letter-spacing: .11em; }
-    .monitor-status { color: var(--accent); margin-top: 6px; font-size: 13px; line-height: 1.3; letter-spacing: .04em; }
-    .signal-bars { display: flex; align-items: end; gap: 4px; height: 33px; margin-top: 18px; }
-    .signal-bars i { width: 5px; height: 32%; background: #c57949; transform-origin: bottom; animation: signal-breathe 3s ease-in-out infinite alternate; }
-    .signal-bars i:nth-child(2n) { height: 72%; animation-delay: -.8s; }
-    .signal-bars i:nth-child(3n) { height: 49%; animation-delay: -1.9s; }
-    .signal-bars i:nth-child(4n) { height: 95%; animation-delay: -1.2s; background: var(--red); }
-    .waveform { display: block; width: 100%; height: 24px; margin-bottom: 8px; color: var(--accent); }
-    .waveform .wave-grid { stroke: #7a675640; stroke-width: .6; }
-    .waveform .wave-trace { stroke: currentColor; fill: none; stroke-width: 1.2; stroke-dasharray: 350 90; animation: waveform-drift 12s linear infinite; }
-    .monitor-bottom { border-top: 1px solid #3b3734; padding-top: 8px; font-size: 7px; }
-    .signal-monitor[data-state="working"] { border-color: var(--accent); }
-    .signal-monitor[data-state="working"] .scope-sweep { animation-duration: 2s; }
-    .signal-monitor[data-state="working"] .signal-bars i { animation-duration: .65s; }
-    .signal-monitor[data-state="error"] .monitor-status { color: var(--red); }
-    .signal-monitor[data-state="complete"] .scope-core { background: var(--accent); }
-    .workspace { border: 1px solid #505052; border-radius: 6px; background: var(--paper); box-shadow: 0 8px 26px #00000012; }
-    .panel { min-width: 0; padding: 20px; }
-    .workspace-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -20px -20px 19px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #ffffff02; color: #d3cbc3; letter-spacing: .12em; }
-    .workspace-heading span { color: var(--accent); font-size: 9px; }
+    .status-light { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .sidebar-toggle, .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 0; border: 0; border-radius: 2px; background: transparent; color: var(--muted); font-size: 11px; }
+    .sidebar-toggle:hover, .motion-toggle:hover { color: var(--accent); }
+    .console-meta .toolbar-format { padding-left: 20px; border-left: 1px solid var(--line); }
+    .page-intro { display: flex; align-items: end; justify-content: space-between; gap: 35px; padding-block: 35px 30px; }
+    .eyebrow { color: var(--accent); font: 500 10px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .025em; }
+    h1 { margin-top: 7px; font: 400 clamp(35px, 3.5vw, 50px)/1.13 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .lede { max-width: 340px; color: var(--muted); font-size: 12px; line-height: 1.8; padding-bottom: 3px; }
+    .workbench { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .85fr); gap: 30px; align-items: start; }
+    .workspace { min-width: 0; background: var(--paper); border: 1px solid #ffffff85; border-radius: 8px; }
+    .panel { padding: 24px 27px; }
+    .workspace-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+    .workspace-heading span { color: var(--muted); font: 400 10px/1.6 ui-monospace, Consolas, monospace; letter-spacing: 0; }
     fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .card { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 5px; background: #25262a; }
-    .label { display: block; font-size: 14px; font-weight: 650; }
-    .label span { display: inline-block; margin-right: 7px; padding: 2px 5px; border: 1px solid #8e5c3e; border-radius: 2px; color: var(--accent); background: var(--accent-soft); font-size: 9px; }
-    .hint { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 6px; }
-    .file { display: grid; place-content: center; gap: 7px; text-align: center; position: relative; min-height: 105px; margin: 12px 0 10px; padding: 13px; border: 1px dashed #8a6e59; border-radius: 4px; background: linear-gradient(135deg, #ff934405, transparent), #202124; cursor: pointer; font-size: 12px; color: #e0c4ae; overflow-wrap: anywhere; transition: border-color .2s, background .2s; }
-    .file::before { content: "+"; color: var(--accent); font: 300 26px/1 ui-monospace, monospace; }
-    .file:hover { border-color: var(--accent); background: #352a24; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .card { min-width: 0; }
+    .label { display: block; font-size: 13px; font-weight: 600; }
+    .label span { color: var(--accent); font-size: 9px; margin-right: 8px; font-weight: 400; }
+    .hint { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .file { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; position: relative; min-height: 95px; margin: 12px 0 8px; padding: 15px; border: 1px dashed #b3b5a8; border-radius: 5px; color: var(--ink); background: #eaece340; cursor: pointer; font-size: 12px; overflow-wrap: anywhere; text-align: center; transition: background .2s, border-color .2s; }
+    .file::before { content: "\2191"; display: inline-grid; place-items: center; width: 23px; height: 24px; color: var(--accent); font-size: 20px; line-height: 1; }
+    .file:hover { border-color: var(--accent); background: #eee5da; }
     .file:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
     .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .preview { display: block; width: 100%; height: 116px; object-fit: contain; background: var(--surface-muted); border-radius: 4px; margin: 8px 0; }
-    textarea, .key { width: 100%; padding: 11px 12px; border: 1px solid var(--control-line); border-radius: 4px; margin-top: 11px; background: #1e1f22; color: var(--ink); font: 13px/1.65 ui-monospace, Consolas, monospace; }
-    textarea { min-height: 101px; resize: vertical; }
-    textarea::placeholder, input::placeholder { color: #a6a39f; }
-    .key { min-width: 0; }
-    .actions, .result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .actions { justify-content: flex-start; margin-top: 17px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 35px; padding: 7px 12px; border: 1px solid #786252; border-radius: 4px; background: transparent; color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 650; transition: border-color .2s, background .2s, box-shadow .2s; }
-    .button:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .primary { min-height: 42px; padding: 10px 20px; border: 1px solid #ffb47c; background: linear-gradient(110deg, #ffae6b, #f8804b); color: #251a14; box-shadow: 0 3px 15px #ff7d321a; font-weight: 800; }
-    .primary:hover { border-color: #ffd8b8; background: linear-gradient(110deg, #ffbf88, #ff9b67); box-shadow: 0 3px 22px #ff7d322a; }
-    .status { flex: 1; min-width: 165px; color: var(--muted); font-size: 11px; }
+    textarea, .key { width: 100%; padding: 12px 13px; margin-top: 11px; border: 1px solid #c2c5b8; border-radius: 5px; color: var(--ink); background: #fcfcf8; font: 12px/1.75 "Segoe UI", sans-serif; }
+    textarea { min-height: 106px; resize: vertical; }
+    textarea::placeholder, input::placeholder { color: #74786c; }
+    .key { min-width: 0; font-family: ui-monospace, Consolas, monospace; }
+    .method-field { margin-top: 17px; }
+    .method-field select { min-height: 36px; max-width: 100%; margin-top: 8px; padding: 6px 30px 6px 10px; border: 1px solid #b7bbac; border-radius: 4px; background: #f5f6ef; color: var(--ink); font-size: 12px; }
+    .actions, .result-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .actions { margin-top: 24px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 6px 11px; border: 1px solid #b7bbac; border-radius: 4px; background: transparent; color: var(--ink); text-decoration: none; font-size: 11px; font-weight: 500; transition: color .2s, background .2s, border-color .2s; }
+    .button:hover { border-color: var(--accent); color: var(--accent); background: #f0e9df; }
+    .primary { min-height: 42px; padding: 10px 22px; border-color: var(--accent); background: var(--accent); color: #fff9f3; font-size: 12px; font-weight: 600; }
+    .primary:hover { background: #94341e; border-color: #94341e; color: #fff9f3; }
+    .status { flex: 1; min-width: 155px; color: var(--muted); font-size: 10px; line-height: 1.7; }
     .status.error { color: var(--error); }
-    .badge { padding: 5px 9px; border: 1px solid #80634e; border-radius: 3px; color: var(--accent); background: var(--accent-soft); font-size: 9px; }
-    .result { background: var(--result-bg); border: 1px solid var(--result-line); padding: 16px; border-radius: 5px; margin-top: 18px; }
-    .result h2 { font-size: 16px; }
+    .inspection-rail { min-width: 0; position: sticky; top: 28px; }
+    .signal-monitor { min-width: 0; }
+    .preview-label { display: flex; justify-content: space-between; align-items: center; padding: 0 0 13px; color: var(--muted); font-size: 11px; }
+    .preview-label span:last-child { color: var(--accent); font: 400 10px/1.6 ui-monospace, Consolas, monospace; }
+    .carrier-stage { position: relative; overflow: hidden; background: #d4d5ca; border-radius: 6px; aspect-ratio: 1 / 1.04; display: grid; place-items: center; }
+    .carrier-stage::after { content: ""; position: absolute; inset: auto 0 25px; height: 1px; background: #b1b5a1; }
+    .carrier-art { display: block; width: 100%; height: 100%; }
+    .carrier-art .carrier-layer { animation: carrier-float 9s ease-in-out infinite alternate; }
+    .carrier-stage > .preview { position: relative; z-index: 1; display: block; width: 100%; height: 100%; max-height: 430px; padding: 18px; object-fit: contain; background: #d4d5ca; }
+    .carrier-stage:has(> .preview:not([hidden])) .carrier-art { display: none; }
+    .stage-note { position: absolute; bottom: 8px; left: 17px; right: 17px; display: flex; justify-content: space-between; gap: 8px; color: #4f5548; font: 400 7px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .08em; }
+    .carrier-stage:has(> .preview:not([hidden])) .stage-note { display: none; }
+    .monitor-readout { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; padding-bottom: 15px; border-bottom: 1px solid #bfc3b3; }
+    .monitor-readout > span { color: var(--muted); font-size: 11px; }
+    .monitor-status { display: inline-flex; align-items: center; gap: 6px; color: #454e3b; font: 500 9px/1.6 ui-monospace, Consolas, monospace; text-align: right; }
+    .monitor-status::before { content: ""; flex: 0 0 4px; width: 4px; height: 4px; border-radius: 50%; background: #697a50; }
+    .signal-monitor[data-state="working"] .carrier-layer { animation-duration: 1s; }
+    .signal-monitor[data-state="working"] .monitor-status { color: var(--accent); }
+    .signal-monitor[data-state="working"] .monitor-status::before { background: var(--accent); animation: processing-pulse 1.4s ease-in-out infinite; }
+    .signal-monitor[data-state="error"] .monitor-status { color: var(--error); }
+    .signal-monitor[data-state="error"] .monitor-status::before { background: var(--error); }
+    .rail-note { padding-top: 20px; }
+    .rail-note h2 { font-size: 12px; font-weight: 600; margin-bottom: 7px; }
+    .rail-note p { color: var(--muted); font-size: 11px; line-height: 1.85; max-width: 320px; }
+    .rail-note p + p { margin-top: 9px; }
+    .rail-detail { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding-top: 14px; margin-top: 17px; border-top: 1px solid #bfc3b3; font-size: 10px; color: var(--muted); }
+    .rail-detail span:last-child { color: var(--accent); }
+    .badge { padding: 3px 7px; border: 1px solid #b8bdab; border-radius: 3px; color: #4a533f; background: #e6e9dd; font: 500 9px/1.6 ui-monospace, Consolas, monospace; }
+    .result { margin-top: 23px; padding: 16px; border: 1px solid var(--result-line); border-radius: 5px; background: var(--result-bg); }
+    .result h2 { font-size: 14px; font-weight: 600; }
+    .result-head { justify-content: space-between; }
     .result-head .actions { margin: 0; }
-    .key-row { display: flex; align-items: center; gap: 7px; margin: 8px 0; }
+    .key-row { display: flex; align-items: center; gap: 7px; margin: 9px 0; }
     .key-row .key { margin: 0; }
     .key-row button { flex: none; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; padding: 14px; border: 1px solid var(--result-line); border-radius: 4px; background: #1e1f22; }
-    details { margin: 16px 0 20px; color: var(--muted); font-size: 12px; }
-    details p { margin-top: 9px; line-height: 1.8; }
-    summary { font-weight: 650; }
-    footer { padding: 15px 0 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
-    footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    footer a { color: var(--accent); text-underline-offset: 4px; }
-    .analysis-scores { margin-top: 13px; }
-    .analysis-scores h3 { font-size: 14px; }
-    .analysis-scores ul, .analysis-notes ul { padding-left: 21px; margin: 8px 0 0; }
-    .analysis-scores li, .analysis-notes li { margin-top: 5px; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; padding: 12px; border: 1px solid var(--result-line); border-radius: 4px; background: var(--paper); font-size: 12px; }
+    details { margin: 22px 0 3px; color: var(--muted); font-size: 11px; }
+    details p { margin-top: 9px; max-width: 740px; line-height: 1.9; }
+    summary { font-weight: 500; }
+    footer { padding: 17px 0 21px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: #9a9f8d; }
+    .analysis-scores { margin-top: 15px; }
+    .analysis-scores > .card + .card { border-top: 1px solid var(--line); padding-top: 16px; }
+    .analysis-scores h3 { font-size: 13px; font-weight: 600; }
+    .analysis-scores ul, .analysis-notes ul { padding-left: 20px; margin: 9px 0 0; }
+    .analysis-scores li, .analysis-notes li { margin-top: 6px; overflow-wrap: anywhere; font-size: 11px; }
     .analysis-scores code { display: block; white-space: pre-wrap; }
-    .analysis-decision { font-weight: 700; margin-top: 5px; }
+    .analysis-decision { font-weight: 600; margin-top: 6px; font-size: 12px; }
     .analysis-notes { margin: 12px 0 0; }
-    .method-field.analysis-method { margin: 0 0 16px; }
-    .analysis-scores > .card:only-child { grid-column: 1 / -1; }
-    .analysis-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; margin: 12px 0; }
-    .analysis-metrics div { padding: 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-muted); }
-    .analysis-metrics dt { color: var(--muted); font-size: 11px; }
-    .analysis-metrics dd { margin: 4px 0 0; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
-    .method-field { margin-top: 13px; }
-    .method-field select { font: inherit; font-size: 12px; color: var(--ink); background: #1e1f22; border: 1px solid var(--control-line); border-radius: 4px; padding: 8px 11px; max-width: 100%; margin-top: 7px; }
-    .channel-plan { background: var(--surface-muted); border: 1px solid var(--line); border-radius: 4px; padding: 14px; margin-top: 15px; }
-    .channel-plan h2, .text-visuals h3 { font-size: 14px; }
-    .channel-plan ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; margin: 12px 0; padding: 0; }
-    .channel-plan li { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
+    .method-field.analysis-method { margin: 0 0 24px; }
+    .analysis-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 8px; margin: 12px 0; }
+    .analysis-metrics div { padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: #f3f4ec; }
+    .analysis-metrics dt { color: var(--muted); font-size: 10px; }
+    .analysis-metrics dd { margin: 3px 0 0; font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+    .channel-plan { margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 5px; background: #ebede3; }
+    .channel-plan h2, .text-visuals h3 { font-size: 12px; font-weight: 600; }
+    .channel-plan ol { display: grid; gap: 12px; list-style: none; margin: 13px 0; padding: 0; }
+    .channel-plan li { padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; }
     .plan-badge { color: var(--planned-ink); background: var(--planned-bg); }
-    .plan-chip { display: inline-block; padding: 2px 6px; margin-top: 6px; border-radius: 3px; font-size: 10px; color: var(--ink); background: var(--surface-muted); }
+    .plan-chip { display: inline-block; padding: 2px 5px; margin-top: 6px; border-radius: 2px; color: var(--ink); background: var(--surface-muted); font-size: 9px; }
     .plan-chip.key-channel { color: var(--accent); background: var(--accent-soft); }
-    .text-visuals, .fourier-visuals { margin-top: 17px; }
-    .text-visuals .grid { margin-top: 9px; }
-    .text-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; }
+    .text-visuals, .fourier-visuals { margin-top: 18px; }
+    .text-visuals .grid { margin-top: 10px; }
+    .text-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; font-size: 11px; }
     .text-preview mark { color: var(--accent); background: var(--accent-soft); border-radius: 2px; padding: 1px 3px; }
-    .text-reveal { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+    .text-reveal { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
     input[type="checkbox"] { accent-color: var(--accent); }
-    .fourier-visuals h3 { font-size: 14px; }
-    .fourier-compare { display: grid; margin: 10px 0; border-radius: 4px; overflow: hidden; background: #1e1f22; }
+    .fourier-visuals h3 { font-size: 12px; font-weight: 600; }
+    .fourier-compare { display: grid; margin: 10px 0; border-radius: 4px; overflow: hidden; background: var(--surface-muted); }
     .fourier-compare img { grid-area: 1 / 1; width: 100%; height: 220px; object-fit: contain; }
     .fourier-compare img:last-child { clip-path: inset(0 50% 0 0); }
     .fourier-range { width: 100%; accent-color: var(--accent); }
-    .fourier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 8px; margin-top: 9px; }
+    .fourier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 8px; margin-top: 9px; }
     .fourier-grid figure { margin: 0; }
-    .fourier-grid img { width: 100%; height: 120px; object-fit: contain; border-radius: 4px; background: #1e1f22; }
-    main > section:not([hidden]) { animation: console-enter .35s ease-out both; }
-    @keyframes scope-sweep { to { transform: rotate(360deg); } }
-    @keyframes signal-breathe { from { transform: scaleY(.45); opacity: .6; } to { transform: scaleY(1); opacity: 1; } }
-    @keyframes waveform-drift { to { stroke-dashoffset: -440; } }
-    @keyframes console-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fourier-grid img { width: 100%; height: 120px; object-fit: contain; border-radius: 4px; background: var(--surface-muted); }
+    @keyframes carrier-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    @keyframes processing-pulse { 50% { opacity: .35; } }
     .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; transition: none !important; }
-    .motion-paused main > section:not([hidden]) { animation: none; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .motion-toggle { display: none; }
     }
+    @media (min-width: 1450px) { .page-intro { padding-block: 48px 37px; } .workbench { gap: 42px; } }
     @media (max-width: 1100px) {
-      .wrap { width: calc(100% - 40px); }
-      .hero { gap: 22px; }
-      .monitor-display { grid-template-columns: 1fr 88px; gap: 8px; }
-      .scope { width: 140px; height: 140px; }
-      .scope-bracket { inset: 46px; }
+      .wrap { width: calc(100% - 46px); }
+      .app-shell { grid-template-columns: 188px minmax(0, 1fr); }
+      .mode-sidebar { padding-inline: 18px; }
+      .brand { font-size: 23px; }
+      .workbench { gap: 20px; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); }
+      .panel { padding: 20px; }
+      .page-intro { gap: 24px; }
+      .lede { max-width: 260px; font-size: 11px; }
+      .monitor-readout { align-items: start; flex-direction: column; gap: 5px; }
+    }
+    @media (max-width: 850px) {
+      .workbench { grid-template-columns: 1fr; }
+      .inspection-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; position: static; }
+      .carrier-stage { aspect-ratio: 1 / 1; }
+      .rail-note { padding-top: 30px; }
+      .page-intro { align-items: start; flex-direction: column; gap: 14px; }
+      .lede { max-width: 450px; }
       .console-meta .toolbar-format { display: none; }
     }
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; gap: 24px; }
-      h1 { font-size: 50px; }
-      .lede { max-width: 600px; }
-      .monitor-display { grid-template-columns: 1fr 1fr; min-height: 175px; }
-      .monitor-readout { justify-self: center; }
-      .grid, .channel-plan ol { grid-template-columns: 1fr; }
-      .console-meta { display: none; }
-    }
-    @media (max-width: 700px) {
-      .wrap { width: calc(100% - 28px); }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 34px); }
       .app-shell { display: block; }
-      .mode-sidebar { display: grid; grid-template-columns: 1fr auto; align-items: center; position: static; min-height: 0; max-height: none; padding: 17px 14px 13px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .brand { font-size: 23px; }
-      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 15px; gap: 6px; }
-      .page-nav a { justify-content: center; min-height: 42px; padding: 8px 4px; text-align: center; }
-      .mode-name { font-size: 12px; }
-      .mode-icon, .mode-summary, .mode-kicker, .brand-note, .sidebar-footnote { display: none; }
-      .sidebar-course { grid-column: 2; grid-row: 1; padding: 0; }
+      .mode-sidebar { display: grid; grid-template-columns: 1fr auto; align-items: center; position: static; min-height: 0; max-height: none; padding: 19px 17px 12px; }
+      .brand { font-size: 24px; }
+      .brand-note, .mode-kicker, .mode-summary, .sidebar-footnote { display: none; }
+      .sidebar-course { grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; }
       .aub-logo { width: 112px; }
+      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 19px; }
+      .page-nav a { padding: 9px 0; gap: 7px; }
+      .page-nav a[aria-current="page"]::after { display: none; }
+      .mode-icon { font-size: 8px; flex-basis: 13px; }
+      .mode-name { font-size: 11px; }
       .console-toolbar { min-height: 59px; }
-      .console-controls { justify-content: space-between; width: 100%; gap: 8px; }
-      .sidebar-toggle, .motion-toggle { font-size: 10px; }
-      .hero { padding-block: 28px 24px; }
-      h1 { font-size: clamp(38px, 11vw, 56px); }
-      .lede { font-size: 13px; }
-      .hero-tags { font-size: 9px; }
-      .panel { padding: 13px; }
-      .workspace-heading { margin: -13px -13px 13px; padding: 11px 13px; font-size: 9px; }
-      .workspace-heading span { font-size: 8px; }
-      .card { padding: 14px; }
-      .key-row { flex-wrap: wrap; }
-      .key-row .key { flex: 1 1 190px; }
+      .console-controls { gap: 17px; }
+      .console-meta { display: none; }
+      .page-intro { padding-block: 29px 25px; }
+      h1 { font-size: clamp(33px, 9.4vw, 45px); }
+      .lede { font-size: 12px; }
+      .panel { padding: 20px; }
+      .inspection-rail { grid-template-columns: 1fr; gap: 0; }
+      .carrier-stage { aspect-ratio: 1.1 / 1; }
+      .rail-note { padding-top: 20px; }
+      .monitor-readout { align-items: center; flex-direction: row; gap: 12px; }
       .actions > .primary { width: 100%; }
+      .key-row { flex-wrap: wrap; }
+      .key-row .key { flex: 1 1 170px; }
+      footer { font-size: 9px; }
     }
   </style>
 </head>
 <body class="app-shell" id="lack-console">
   <aside class="mode-sidebar" id="mode-sidebar">
-    <a class="brand" href="#sender"><span class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span>Lackrypt</a>
-    <p class="mono brand-note">COVERT COMMUNICATIONS</p>
+    <a class="brand" href="#sender"><span class="mark" aria-hidden="true"><svg width="23" height="28" viewBox="0 0 23 28" fill="none"><path d="M2 2h6v18h13v6H2z" fill="currentColor"/><path d="M12 2h9v12h-6V8h-3z" fill="#f3f2e9"/></svg></span>Lackrypt</a>
+    <p class="mono brand-note">Steganography workspace</p>
     <p class="mono mode-kicker">Workspace</p>
     <nav class="page-nav" aria-label="Lackrypt pages">
       <a id="sender-link" href="#sender" aria-current="page">
-        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+        <span class="mode-icon" aria-hidden="true">01</span>
         <span><span class="mode-name">Sender</span><span class="mode-summary">Hide a message</span></span>
       </a>
       <a id="receiver-link" href="#receiver">
-        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5v14h14M19 5 5 19"/></svg></span>
+        <span class="mode-icon" aria-hidden="true">02</span>
         <span><span class="mode-name">Receiver</span><span class="mode-summary">Recover a message</span></span>
       </a>
       <a id="analysis-link" href="#text-analysis">
-        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4M7 12h10m-5-5v10"/></svg></span>
+        <span class="mode-icon" aria-hidden="true">03</span>
         <span><span class="mode-name">Text analysis</span><span class="mode-summary">Check for hidden data</span></span>
       </a>
     </nav>
-    <p class="mono sidebar-footnote">HIDDEN IN PLAIN SIGHT.<br>BUILT TO BE DISCOVERED.</p>
+    <p class="mono sidebar-footnote">Image &amp; text<br>steganography</p>
     <div class="sidebar-course">
       <!-- AUB's website header logo, embedded so Lackrypt can display it offline. -->
       <img class="aub-logo" alt="American University of Beirut" width="300" height="100"
@@ -281,36 +277,19 @@
       </button>
           <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
         </div>
-        <div class="console-meta"><span><i class="status-light" aria-hidden="true"></i> LOCAL WORKSPACE</span><span class="toolbar-format">AES-GCM</span></div>
+        <div class="console-meta"><span><i class="status-light" aria-hidden="true"></i> Working locally</span><span class="toolbar-format">Lackrypt / Workspace</span></div>
       </div>
       <section id="hide-panel" aria-labelledby="sender-title">
-        <header class="hero">
+        <header class="page-intro">
           <div>
-            <p class="eyebrow">01 / OUTBOUND CHANNEL</p>
-            <h1 id="sender-title" tabindex="-1">Hide in<br><span>plain sight.</span></h1>
-            <p class="lede">Encrypt your message. Conceal it inside an image or text file. Export the carrier and share it with your receiver.</p>
-            <p class="mono hero-tags"><span>AES-GCM ENCRYPTION</span><span>IMAGE + TEXT</span></p>
+            <p class="eyebrow">01 / Sender</p>
+            <h1 id="sender-title" tabindex="-1">Send a message.</h1>
           </div>
-          <section class="signal-monitor" id="hide-monitor" data-state="idle" aria-label="TX channel display">
-            <div class="monitor-top"><span class="monitor-channel">TX / SIGNAL MONITOR</span><span>VISUALIZATION</span></div>
-            <div class="monitor-display">
-              <div class="scope" aria-hidden="true"><div class="scope-sweep"></div><div class="scope-bracket"></div><div class="scope-core"></div></div>
-              <div class="monitor-readout">
-                <p class="mono">OPERATION STATUS</p>
-                <p class="monitor-status" id="hide-monitor-status">READY TO ENCODE</p>
-                <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <p class="mono" style="margin-top: 9px">Lackrypt / TX</p>
-              </div>
-            </div>
-            <svg class="waveform" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
-              <path class="wave-grid" d="M0 12H400 M0 0V24 M40 0V24 M80 0V24 M120 0V24 M160 0V24 M200 0V24 M240 0V24 M280 0V24 M320 0V24 M360 0V24 M400 0V24"/>
-              <path class="wave-trace" d="M0 12H35L40 9 44 15 48 12H68L73 5 78 20 82 12H111L116 8 120 15 125 12H151L157 2 163 22 169 12H202L208 8 212 16 217 12H246L251 4 257 21 263 12H294L301 7 306 17 312 12H338L344 3 350 21 356 12H400"/>
-            </svg>
-            <div class="monitor-bottom"><span>ENCRYPT / EMBED / RECOVER</span><span>LOCAL WORKSPACE</span></div>
-          </section>
+          <p class="lede">Encrypt your words and carry them inside an ordinary image or text file.</p>
         </header>
+        <div class="workbench">
         <div class="workspace panel">
-        <div class="workspace-heading">PREPARE TRANSMISSION<span>TX / PAYLOAD</span></div>
+        <div class="workspace-heading">Message setup<span>01</span></div>
         <form id="hide-form">
           <fieldset id="hide-fields">
             <div class="grid">
@@ -321,7 +300,7 @@
                   <span id="carrier-name">Choose a carrier PNG</span>
                   <input id="carrier-file" type="file" accept=".png,image/png" aria-label="Choose a carrier PNG">
                 </label>
-                <img id="carrier-preview" class="preview" alt="Carrier preview" hidden>
+                
                 <button type="button" id="sample" class="button">Use sample image</button>
                 <p id="capacity" class="hint mono" aria-live="polite"></p>
               </div>
@@ -426,39 +405,72 @@
           </section>
         </section>
         </div>
+        <aside class="inspection-rail" aria-label="Sender preview and guidance">
+          <section class="signal-monitor" id="hide-monitor" data-state="idle" aria-label="Sender operation status">
+            <div class="preview-label"><span id="carrier-preview-label">Carrier preview</span><span>01 / FILE</span></div>
+            <div class="carrier-stage">
+              <svg class="carrier-art" viewBox="0 0 340 350" aria-hidden="true">
+              <path d="M22 26v10m-5-5h10M313 305v10m-5-5h10" stroke="#8e9680" fill="none"/>
+              <circle cx="177" cy="166" r="100" fill="#d9623c"/>
+              <path d="M38 265H303" stroke="#bdc1af"/>
+              <g class="carrier-layer">
+                <g transform="rotate(-9 170 174)">
+                  <rect x="79" y="72" width="185" height="216" rx="2" fill="#f4f2e8"/>
+                  <rect x="89" y="83" width="165" height="151" fill="#32392e"/>
+                  <g fill="#c4c9b6">
+                  <path d="M102 89h5v5h-5z M126 89h5v5h-5z M134 89h5v5h-5z M166 89h5v5h-5z M174 89h5v5h-5z M214 89h5v5h-5z M230 89h5v5h-5z M238 89h5v5h-5z"/>
+                  <path d="M118 97h5v5h-5z M126 97h5v5h-5z M142 97h5v5h-5z M150 97h5v5h-5z M166 97h5v5h-5z M182 97h5v5h-5z M190 97h5v5h-5z M206 97h5v5h-5z M214 97h5v5h-5z M222 97h5v5h-5z"/>
+                  <path d="M94 105h5v5h-5z M118 105h5v5h-5z M126 105h5v5h-5z M134 105h5v5h-5z M142 105h5v5h-5z M166 105h5v5h-5z M182 105h5v5h-5z M190 105h5v5h-5z M198 105h5v5h-5z"/>
+                  <path d="M94 113h5v5h-5z M102 113h5v5h-5z M110 113h5v5h-5z M126 113h5v5h-5z M158 113h5v5h-5z M182 113h5v5h-5z M190 113h5v5h-5z M222 113h5v5h-5z M230 113h5v5h-5z"/>
+                  <path d="M118 121h5v5h-5z M134 121h5v5h-5z M142 121h5v5h-5z M174 121h5v5h-5z M182 121h5v5h-5z M198 121h5v5h-5z M206 121h5v5h-5z M222 121h5v5h-5z M238 121h5v5h-5z"/>
+                  <path d="M94 129h5v5h-5z M110 129h5v5h-5z M118 129h5v5h-5z M126 129h5v5h-5z M150 129h5v5h-5z M174 129h5v5h-5z M182 129h5v5h-5z M190 129h5v5h-5z M198 129h5v5h-5z M222 129h5v5h-5z M238 129h5v5h-5z"/>
+                  <path d="M94 137h5v5h-5z M102 137h5v5h-5z M150 137h5v5h-5z M158 137h5v5h-5z M166 137h5v5h-5z M182 137h5v5h-5z M214 137h5v5h-5z M238 137h5v5h-5z"/>
+                  <path d="M94 145h5v5h-5z M126 145h5v5h-5z M134 145h5v5h-5z M174 145h5v5h-5z M190 145h5v5h-5z M198 145h5v5h-5z M230 145h5v5h-5z M238 145h5v5h-5z"/>
+                  <path d="M102 153h5v5h-5z M110 153h5v5h-5z M126 153h5v5h-5z M142 153h5v5h-5z M150 153h5v5h-5z M166 153h5v5h-5z M174 153h5v5h-5z M182 153h5v5h-5z M206 153h5v5h-5z M230 153h5v5h-5z M238 153h5v5h-5z"/>
+                  <path d="M94 161h5v5h-5z M102 161h5v5h-5z M126 161h5v5h-5z M142 161h5v5h-5z M150 161h5v5h-5z M158 161h5v5h-5z M206 161h5v5h-5z M214 161h5v5h-5z M222 161h5v5h-5z M238 161h5v5h-5z"/>
+                  <path d="M118 169h5v5h-5z M142 169h5v5h-5z M150 169h5v5h-5z M182 169h5v5h-5z M190 169h5v5h-5z M230 169h5v5h-5z"/>
+                  <path d="M94 177h5v5h-5z M102 177h5v5h-5z M134 177h5v5h-5z M142 177h5v5h-5z M158 177h5v5h-5z M166 177h5v5h-5z M182 177h5v5h-5z M198 177h5v5h-5z M206 177h5v5h-5z M222 177h5v5h-5z M230 177h5v5h-5z M238 177h5v5h-5z"/>
+                  <path d="M110 185h5v5h-5z M134 185h5v5h-5z M142 185h5v5h-5z M150 185h5v5h-5z M158 185h5v5h-5z M182 185h5v5h-5z M198 185h5v5h-5z M206 185h5v5h-5z M214 185h5v5h-5z"/>
+                  <path d="M110 193h5v5h-5z M118 193h5v5h-5z M126 193h5v5h-5z M142 193h5v5h-5z M174 193h5v5h-5z M198 193h5v5h-5z M206 193h5v5h-5z M238 193h5v5h-5z"/>
+                  <path d="M94 201h5v5h-5z M134 201h5v5h-5z M150 201h5v5h-5z M158 201h5v5h-5z M190 201h5v5h-5z M198 201h5v5h-5z M214 201h5v5h-5z M222 201h5v5h-5z M238 201h5v5h-5z"/>
+                  <path d="M102 209h5v5h-5z M110 209h5v5h-5z M126 209h5v5h-5z M134 209h5v5h-5z M142 209h5v5h-5z M166 209h5v5h-5z M190 209h5v5h-5z M198 209h5v5h-5z M206 209h5v5h-5z M214 209h5v5h-5z M238 209h5v5h-5z"/>
+                  <path d="M102 217h5v5h-5z M110 217h5v5h-5z M118 217h5v5h-5z M166 217h5v5h-5z M174 217h5v5h-5z M182 217h5v5h-5z M198 217h5v5h-5z M230 217h5v5h-5z"/>
+                  </g>
+                  <path d="M94 251h82M94 261h49" stroke="#7c856f" stroke-width="2"/>
+                  <circle cx="239" cy="258" r="6" fill="#cf5934"/>
+                </g>
+              </g>
+            </svg>
+              <img id="carrier-preview" class="preview" alt="Carrier preview" hidden>
+              <div class="stage-note" aria-hidden="true"><span>LACKRYPT</span><span>CARRIER STUDY</span></div>
+            </div>
+            <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="hide-monitor-status">READY TO ENCODE</p></div>
+            <p class="hint" id="carrier-preview-help">Upload an image to preview it here.</p>
+          </section>
+          <div class="rail-note">
+            <h2>A file with a second meaning</h2>
+            <p>Your carrier looks ordinary. Inside, it carries an encrypted message that opens with its recovery key.</p>
+            <p>Share the original file. Send the recovery key separately.</p>
+            <div class="rail-detail"><span>Encryption</span><span>AES-GCM</span></div>
+          </div>
+        </aside>
+        </div>
         <details>
           <summary>How the hiding methods work</summary>
           <p>All three methods encrypt the message with AES-GCM. LSB writes the packet into RGB pixel bits, Fourier uses blue-channel frequency coefficients, and text mode uses zero-width characters. Share the recovery key separately for each method.</p>
         </details>
       </section>
       <section id="recover-panel" aria-labelledby="receiver-title" hidden>
-        <header class="hero">
+        <header class="page-intro">
           <div>
-            <p class="eyebrow">02 / INBOUND CHANNEL</p>
-            <h1 id="receiver-title" tabindex="-1">Recover<br><span>the signal.</span></h1>
-            <p class="lede">Load the original file. Enter the recovery key. Reveal the message concealed beneath the surface.</p>
-            <p class="mono hero-tags"><span>ORIGINAL FILE REQUIRED</span><span>KEY ACCESS</span></p>
+            <p class="eyebrow">02 / Receiver</p>
+            <h1 id="receiver-title" tabindex="-1">Open the message.</h1>
           </div>
-          <section class="signal-monitor" id="recover-monitor" data-state="idle" aria-label="RX channel display">
-            <div class="monitor-top"><span class="monitor-channel">RX / SIGNAL MONITOR</span><span>VISUALIZATION</span></div>
-            <div class="monitor-display">
-              <div class="scope" aria-hidden="true"><div class="scope-sweep"></div><div class="scope-bracket"></div><div class="scope-core"></div></div>
-              <div class="monitor-readout">
-                <p class="mono">OPERATION STATUS</p>
-                <p class="monitor-status" id="recover-monitor-status">AWAITING CARRIER</p>
-                <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <p class="mono" style="margin-top: 9px">Lackrypt / RX</p>
-              </div>
-            </div>
-            <svg class="waveform" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
-              <path class="wave-grid" d="M0 12H400 M0 0V24 M40 0V24 M80 0V24 M120 0V24 M160 0V24 M200 0V24 M240 0V24 M280 0V24 M320 0V24 M360 0V24 M400 0V24"/>
-              <path class="wave-trace" d="M0 12H35L40 9 44 15 48 12H68L73 5 78 20 82 12H111L116 8 120 15 125 12H151L157 2 163 22 169 12H202L208 8 212 16 217 12H246L251 4 257 21 263 12H294L301 7 306 17 312 12H338L344 3 350 21 356 12H400"/>
-            </svg>
-            <div class="monitor-bottom"><span>ENCRYPT / EMBED / RECOVER</span><span>LOCAL WORKSPACE</span></div>
-          </section>
+          <p class="lede">The original file and its recovery key are all you need to reveal what is inside.</p>
         </header>
+        <div class="workbench">
         <div class="workspace panel">
-        <div class="workspace-heading">OPEN TRANSMISSION<span>RX / RECOVERY</span></div>
+        <div class="workspace-heading">Message recovery<span>02</span></div>
         <form id="recover-form">
           <fieldset id="recover-fields">
             <div class="grid">
@@ -469,7 +481,7 @@
                   <span id="received-name">Choose a stego file</span>
                   <input id="received-file" type="file" accept=".png,image/png,.txt,text/plain" aria-label="Choose a stego file">
                 </label>
-                <img id="received-preview" class="preview" alt="Received image preview" hidden>
+                
               </div>
               <div class="card">
                 <label class="label" for="provided-key"><span class="mono" aria-hidden="true">02</span> Recovery key</label>
@@ -491,35 +503,68 @@
           <pre id="recovered" tabindex="0"></pre>
         </section>
         </div>
+        <aside class="inspection-rail" aria-label="Receiver preview and guidance">
+          <section class="signal-monitor" id="recover-monitor" data-state="idle" aria-label="Receiver operation status">
+            <div class="preview-label"><span>Received carrier</span><span>02 / FILE</span></div>
+            <div class="carrier-stage">
+              <svg class="carrier-art" viewBox="0 0 340 350" aria-hidden="true">
+              <path d="M22 26v10m-5-5h10M313 305v10m-5-5h10" stroke="#8e9680" fill="none"/>
+              <circle cx="177" cy="166" r="100" fill="#d9623c"/>
+              <path d="M38 265H303" stroke="#bdc1af"/>
+              <g class="carrier-layer">
+                <g transform="rotate(-9 170 174)">
+                  <rect x="79" y="72" width="185" height="216" rx="2" fill="#f4f2e8"/>
+                  <rect x="89" y="83" width="165" height="151" fill="#32392e"/>
+                  <g fill="#c4c9b6">
+                  <path d="M102 89h5v5h-5z M126 89h5v5h-5z M134 89h5v5h-5z M166 89h5v5h-5z M174 89h5v5h-5z M214 89h5v5h-5z M230 89h5v5h-5z M238 89h5v5h-5z"/>
+                  <path d="M118 97h5v5h-5z M126 97h5v5h-5z M142 97h5v5h-5z M150 97h5v5h-5z M166 97h5v5h-5z M182 97h5v5h-5z M190 97h5v5h-5z M206 97h5v5h-5z M214 97h5v5h-5z M222 97h5v5h-5z"/>
+                  <path d="M94 105h5v5h-5z M118 105h5v5h-5z M126 105h5v5h-5z M134 105h5v5h-5z M142 105h5v5h-5z M166 105h5v5h-5z M182 105h5v5h-5z M190 105h5v5h-5z M198 105h5v5h-5z"/>
+                  <path d="M94 113h5v5h-5z M102 113h5v5h-5z M110 113h5v5h-5z M126 113h5v5h-5z M158 113h5v5h-5z M182 113h5v5h-5z M190 113h5v5h-5z M222 113h5v5h-5z M230 113h5v5h-5z"/>
+                  <path d="M118 121h5v5h-5z M134 121h5v5h-5z M142 121h5v5h-5z M174 121h5v5h-5z M182 121h5v5h-5z M198 121h5v5h-5z M206 121h5v5h-5z M222 121h5v5h-5z M238 121h5v5h-5z"/>
+                  <path d="M94 129h5v5h-5z M110 129h5v5h-5z M118 129h5v5h-5z M126 129h5v5h-5z M150 129h5v5h-5z M174 129h5v5h-5z M182 129h5v5h-5z M190 129h5v5h-5z M198 129h5v5h-5z M222 129h5v5h-5z M238 129h5v5h-5z"/>
+                  <path d="M94 137h5v5h-5z M102 137h5v5h-5z M150 137h5v5h-5z M158 137h5v5h-5z M166 137h5v5h-5z M182 137h5v5h-5z M214 137h5v5h-5z M238 137h5v5h-5z"/>
+                  <path d="M94 145h5v5h-5z M126 145h5v5h-5z M134 145h5v5h-5z M174 145h5v5h-5z M190 145h5v5h-5z M198 145h5v5h-5z M230 145h5v5h-5z M238 145h5v5h-5z"/>
+                  <path d="M102 153h5v5h-5z M110 153h5v5h-5z M126 153h5v5h-5z M142 153h5v5h-5z M150 153h5v5h-5z M166 153h5v5h-5z M174 153h5v5h-5z M182 153h5v5h-5z M206 153h5v5h-5z M230 153h5v5h-5z M238 153h5v5h-5z"/>
+                  <path d="M94 161h5v5h-5z M102 161h5v5h-5z M126 161h5v5h-5z M142 161h5v5h-5z M150 161h5v5h-5z M158 161h5v5h-5z M206 161h5v5h-5z M214 161h5v5h-5z M222 161h5v5h-5z M238 161h5v5h-5z"/>
+                  <path d="M118 169h5v5h-5z M142 169h5v5h-5z M150 169h5v5h-5z M182 169h5v5h-5z M190 169h5v5h-5z M230 169h5v5h-5z"/>
+                  <path d="M94 177h5v5h-5z M102 177h5v5h-5z M134 177h5v5h-5z M142 177h5v5h-5z M158 177h5v5h-5z M166 177h5v5h-5z M182 177h5v5h-5z M198 177h5v5h-5z M206 177h5v5h-5z M222 177h5v5h-5z M230 177h5v5h-5z M238 177h5v5h-5z"/>
+                  <path d="M110 185h5v5h-5z M134 185h5v5h-5z M142 185h5v5h-5z M150 185h5v5h-5z M158 185h5v5h-5z M182 185h5v5h-5z M198 185h5v5h-5z M206 185h5v5h-5z M214 185h5v5h-5z"/>
+                  <path d="M110 193h5v5h-5z M118 193h5v5h-5z M126 193h5v5h-5z M142 193h5v5h-5z M174 193h5v5h-5z M198 193h5v5h-5z M206 193h5v5h-5z M238 193h5v5h-5z"/>
+                  <path d="M94 201h5v5h-5z M134 201h5v5h-5z M150 201h5v5h-5z M158 201h5v5h-5z M190 201h5v5h-5z M198 201h5v5h-5z M214 201h5v5h-5z M222 201h5v5h-5z M238 201h5v5h-5z"/>
+                  <path d="M102 209h5v5h-5z M110 209h5v5h-5z M126 209h5v5h-5z M134 209h5v5h-5z M142 209h5v5h-5z M166 209h5v5h-5z M190 209h5v5h-5z M198 209h5v5h-5z M206 209h5v5h-5z M214 209h5v5h-5z M238 209h5v5h-5z"/>
+                  <path d="M102 217h5v5h-5z M110 217h5v5h-5z M118 217h5v5h-5z M166 217h5v5h-5z M174 217h5v5h-5z M182 217h5v5h-5z M198 217h5v5h-5z M230 217h5v5h-5z"/>
+                  </g>
+                  <path d="M94 251h82M94 261h49" stroke="#7c856f" stroke-width="2"/>
+                  <circle cx="239" cy="258" r="6" fill="#cf5934"/>
+                </g>
+              </g>
+            </svg>
+              <img id="received-preview" class="preview" alt="Received image preview" hidden>
+              <div class="stage-note" aria-hidden="true"><span>LACKRYPT</span><span>CARRIER STUDY</span></div>
+            </div>
+            <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="recover-monitor-status">AWAITING CARRIER</p></div>
+            
+          </section>
+          <div class="rail-note">
+            <h2>The original matters</h2>
+            <p>Upload the file exactly as the sender exported it. The recovery key unlocks the message stored within.</p>
+            <p>Resizing, recompressing, or editing a carrier can damage its hidden content.</p>
+            <div class="rail-detail"><span>Accepted carriers</span><span>PNG / TXT</span></div>
+          </div>
+        </aside>
+        </div>
       </section>
       <section id="analyze-panel" aria-labelledby="analysis-title" hidden>
-        <header class="hero">
+        <header class="page-intro">
           <div>
-            <p class="eyebrow">03 / DETECTION CHANNEL</p>
-            <h1 id="analysis-title" tabindex="-1">Trace the<br><span>invisible.</span></h1>
-            <p class="lede">Inspect unusual characters, hidden spacing, and English word-choice patterns. Examine the evidence behind every finding.</p>
-            <p class="mono hero-tags"><span>5 ANALYSIS MODES</span><span>TEXT FORENSICS</span></p>
+            <p class="eyebrow">03 / Text analysis</p>
+            <h1 id="analysis-title" tabindex="-1">Look a little closer.</h1>
           </div>
-          <section class="signal-monitor" id="analysis-monitor" data-state="idle" aria-label="SCAN channel display">
-            <div class="monitor-top"><span class="monitor-channel">SCAN / SIGNAL MONITOR</span><span>VISUALIZATION</span></div>
-            <div class="monitor-display">
-              <div class="scope" aria-hidden="true"><div class="scope-sweep"></div><div class="scope-bracket"></div><div class="scope-core"></div></div>
-              <div class="monitor-readout">
-                <p class="mono">OPERATION STATUS</p>
-                <p class="monitor-status" id="analysis-monitor-status">AWAITING TEXT</p>
-                <div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <p class="mono" style="margin-top: 9px">Lackrypt / SCAN</p>
-              </div>
-            </div>
-            <svg class="waveform" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
-              <path class="wave-grid" d="M0 12H400 M0 0V24 M40 0V24 M80 0V24 M120 0V24 M160 0V24 M200 0V24 M240 0V24 M280 0V24 M320 0V24 M360 0V24 M400 0V24"/>
-              <path class="wave-trace" d="M0 12H35L40 9 44 15 48 12H68L73 5 78 20 82 12H111L116 8 120 15 125 12H151L157 2 163 22 169 12H202L208 8 212 16 217 12H246L251 4 257 21 263 12H294L301 7 306 17 312 12H338L344 3 350 21 356 12H400"/>
-            </svg>
-            <div class="monitor-bottom"><span>ENCRYPT / EMBED / RECOVER</span><span>LOCAL WORKSPACE</span></div>
-          </section>
+          <p class="lede">Examine the characters and patterns that can give hidden text away.</p>
         </header>
+        <div class="workbench">
         <div class="workspace panel">
-        <div class="workspace-heading">INSPECT THE PAYLOAD<span>SCAN / EVIDENCE</span></div>
+        <div class="workspace-heading">Text inspection<span>03</span></div>
         <form id="analyze-form">
           <fieldset id="analysis-fields">
             <div class="method-field analysis-method">
@@ -567,6 +612,36 @@
             <ul id="analysis-warnings"></ul>
           </details>
         </section>
+        </div>
+        <aside class="inspection-rail" aria-label="Text analysis preview and guidance">
+          <section class="signal-monitor" id="analysis-monitor" data-state="idle" aria-label="Text analysis operation status">
+            <div class="preview-label"><span>A closer look</span><span>03 / TYPE</span></div>
+            <div class="carrier-stage">
+              <svg class="carrier-art" viewBox="0 0 340 350" aria-hidden="true">
+              <path d="M22 26v10m-5-5h10M313 305v10m-5-5h10" stroke="#8e9680" fill="none"/>
+              <circle cx="170" cy="166" r="100" fill="#d9623c"/>
+              <g class="carrier-layer">
+                <rect x="45" y="74" width="250" height="207" rx="2" fill="#f4f2e8"/>
+                <path d="M170 92V263" stroke="#c9cebd"/>
+                <text x="106" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#32392e">A</text>
+                <text x="231" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#bd4827">&#1040;</text>
+                <text x="106" y="244" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#646e58">U+0041</text>
+                <text x="231" y="244" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#a34529">U+0410</text>
+              </g>
+            </svg>
+              
+              <div class="stage-note" aria-hidden="true"><span>LACKRYPT</span><span>CHARACTER STUDY</span></div>
+            </div>
+            <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="analysis-monitor-status">AWAITING TEXT</p></div>
+            
+          </section>
+          <div class="rail-note">
+            <h2>Similar letters. Different characters.</h2>
+            <p>A Latin A and a Cyrillic А can look alike. Character inspection reveals the code points behind what you see.</p>
+            <p>A finding is a clue. Review it in context before drawing a conclusion.</p>
+            <div class="rail-detail"><span>Analysis methods</span><span>5 available</span></div>
+          </div>
+        </aside>
         </div>
       </section>
     </main>
@@ -986,6 +1061,11 @@
     function showHideMethod() {
       showCapacity();
       const textMode = hideMethod.value === "text";
+      get("carrier-preview").hidden = textMode || !hide.canvas;
+      get("carrier-preview-label").textContent = textMode ? "Text carrier" : "Carrier preview";
+      get("carrier-preview-help").textContent = textMode
+        ? "Your cover text carries the encrypted message."
+        : "Upload an image to preview it here.";
       get("image-carrier").hidden = textMode;
       get("text-carrier").hidden = !textMode;
       get("channel-plan").hidden = hideMethod.value !== "fourier";
