@@ -8,7 +8,7 @@ python web/server.py
 ```
 
 Open `http://127.0.0.1:8000/`.
-Use the sidebar to switch between **Sender**, **Receiver**, and **Text analysis**.
+Use the sidebar to switch between **Sender**, **Receiver**, **Text analysis**, and **Image analysis**.
 **Hide sidebar** and **Show sidebar** save your preference in this browser.
 
 ## Choose or generate a carrier
@@ -68,4 +68,13 @@ linguistic detector is advisory and may be inapplicable, for example for a short
 sample. The server uses the repository's existing text-analysis configuration and
 its checked-in linguistic model. See [text analysis](../docs/text_analysis.md)
 for the detector design, limitations and evaluation.
+
+## Image analysis
+
+Select **Image analysis** and upload an original PNG, JPEG, or WebP. The page
+reports recognized packet framing, statistical measurements, and an
+experimental learned score separately. Analysis uses the original pixels.
+The learned model is advisory and has a limited resized-image benchmark.
+See [image analysis](../docs/image_analysis.md) for methods, held-out results,
+and applicability. Use **Receiver** with the recovery key to decrypt a message.
 

@@ -8,7 +8,7 @@
 | `src/text_analysis/` | Karen | character + linguistic text steganalysis — see [docs/text_analysis.md](docs/text_analysis.md) |
 | `src/image_stego/` | Charbel | encrypted image embedding and recovery · see [docs/image_stego.md](docs/image_stego.md) |
 | `src/diffusion_channel/` | Lea | CPU diffusion carrier generation and provenance; see [generation setup](docs/diffusion_channel.md) |
-| `src/image_analysis/` | Antonio | to come |
+| `src/image_analysis/` | Antonio | packet-format inspection, statistical observations, and an experimental learned baseline; see [image analysis](docs/image_analysis.md) |
 | `web/` | Steg Relay | PNG Hide and Recover plus Analyze text · see [web/README.md](web/README.md) |
 
 ## Setup

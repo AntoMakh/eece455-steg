@@ -107,6 +107,7 @@
     .primary:hover { background: #94341e; border-color: #94341e; color: #fff9f3; }
     .status { flex: 1; min-width: 155px; color: var(--muted); font-size: 10px; line-height: 1.7; }
     .status.error { color: var(--error); }
+    .analysis-image-preview { display: block; max-width: 100%; max-height: 240px; object-fit: contain; margin-top: 14px; }
     .inspection-rail { min-width: 0; position: sticky; top: 28px; }
     .signal-monitor { min-width: 0; }
     .preview-label { display: flex; justify-content: space-between; align-items: center; padding: 0 0 13px; color: var(--muted); font-size: 11px; }
@@ -219,7 +220,7 @@
       .brand-note, .mode-kicker, .mode-summary, .sidebar-footnote { display: none; }
       .sidebar-course { grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; }
       .aub-logo { width: 112px; }
-      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 19px; }
+      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 19px; }
       .page-nav a { padding: 9px 0; gap: 7px; }
       .page-nav a[aria-current="page"]::after { display: none; }
       .mode-icon { font-size: 8px; flex-basis: 13px; }
@@ -259,6 +260,10 @@
       <a id="analysis-link" href="#text-analysis">
         <span class="mode-icon" aria-hidden="true">03</span>
         <span><span class="mode-name">Text analysis</span><span class="mode-summary">Check for hidden data</span></span>
+      </a>
+      <a id="image-analysis-link" href="#image-analysis">
+        <span class="mode-icon" aria-hidden="true">04</span>
+        <span><span class="mode-name">Image analysis</span><span class="mode-summary">Inspect a carrier</span></span>
       </a>
     </nav>
     <p class="mono sidebar-footnote">Image &amp; text<br>steganography</p>
@@ -656,6 +661,49 @@
         </aside>
         </div>
       </section>
+      <section id="image-analysis-panel" aria-labelledby="image-analysis-title" hidden>
+        <header class="page-intro">
+          <div><p class="eyebrow">04 / Image analysis</p><h1 id="image-analysis-title" tabindex="-1">Inspect an image.</h1></div>
+          <p class="lede">Check the original image for recognizable packet structures and statistical signs of embedding.</p>
+        </header>
+        <div class="workbench">
+          <div class="workspace panel">
+            <div class="workspace-heading">Image inspection<span>04</span></div>
+            <form id="image-analysis-form">
+              <fieldset id="image-analysis-fields">
+                <p class="label">Original carrier or stego image</p>
+                <p class="hint" id="image-analysis-file-help">PNG, JPEG, or WebP, up to 24 MiB and 4 megapixels. The analysis reads original pixels without resizing.</p>
+                <label class="file">
+                  <span id="image-analysis-file-name">Choose an image to inspect</span>
+                  <input id="image-analysis-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required aria-label="Choose an image to inspect" aria-describedby="image-analysis-file-help">
+                </label>
+                <img id="image-analysis-preview" class="analysis-image-preview" alt="Selected image for inspection" hidden>
+                <div class="actions">
+                  <button id="image-analysis-submit" type="submit" class="button primary">Analyze image</button>
+                  <p id="image-analysis-status" class="status" role="status">Choose the original image. A recovery key is not required for analysis.</p>
+                </div>
+              </fieldset>
+            </form>
+            <section class="result" id="image-analysis-result" aria-labelledby="image-analysis-heading" hidden>
+              <div class="result-head"><h2 id="image-analysis-heading" tabindex="-1">Image analysis result</h2><span id="image-analysis-overall" class="badge"></span></div>
+              <div id="image-analysis-paths" class="grid analysis-scores"></div>
+              <details class="analysis-notes"><summary>Scope and limitations</summary><ul id="image-analysis-warnings"></ul></details>
+            </section>
+          </div>
+          <aside class="inspection-rail" aria-label="Image analysis guidance">
+            <section id="image-analysis-monitor" class="signal-monitor" data-state="idle" aria-label="Image analysis operation status">
+              <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="image-analysis-monitor-status">AWAITING IMAGE</p></div>
+            </section>
+            <div class="rail-note">
+              <h2>Three independent checks</h2>
+              <p>Known-format checks recognize Lackrypt's browser LSB, RGB LSB, and Fourier packet framing.</p>
+              <p>Statistical measurements inspect bit balance and image structure. The experimental learned model adds a separate advisory score.</p>
+              <div class="rail-detail"><span>To recover the message</span><a href="#receiver">Open Receiver</a></div>
+              <p class="hint">Only the receiver can authenticate and decrypt the message with its recovery key.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
     </main>
     <footer><div class="wrap"><span>Lackrypt · Lea, Antonio, Charbel &amp; Karen</span><a href="./index.html" download="lackrypt.html">Download offline PNG tools</a></div></footer>
   </div>
@@ -825,6 +873,7 @@
       ["#sender", {link: "sender-link", panel: "hide-panel", heading: "sender-title", title: "Sender"}],
       ["#receiver", {link: "receiver-link", panel: "recover-panel", heading: "receiver-title", title: "Receiver"}],
       ["#text-analysis", {link: "analysis-link", panel: "analyze-panel", heading: "analysis-title", title: "Text analysis"}],
+      ["#image-analysis", {link: "image-analysis-link", panel: "image-analysis-panel", heading: "image-analysis-title", title: "Image analysis"}],
     ]);
     const hide = {id: "carrier", operation: "hide", prompt: "Choose an image"};
     const recover = {id: "received", operation: "recover", prompt: "Choose a stego file"};
@@ -893,7 +942,7 @@
       updateMonitor(state, "working", "PROCESSING");
       try {
         await action();
-        const completedLabels = {hide: "EXPORT READY", recover: "MESSAGE RECOVERED", analysis: "SCAN COMPLETE"};
+        const completedLabels = {hide: "EXPORT READY", recover: "MESSAGE RECOVERED", analysis: "SCAN COMPLETE", "image-analysis": "SCAN COMPLETE"};
         const label = get(state.operation + "-result").hidden ? "INPUT READY" : completedLabels[state.operation];
         updateMonitor(state, "complete", label);
       } catch (error) {
@@ -1524,6 +1573,96 @@
         if (!response.ok) throw new Error(result.error || "The text could not be analyzed.");
         showAnalysis(result);
         status(analysisState, "Text analysis complete.");
+      });
+    });
+
+    const imageAnalysisState = {operation: "image-analysis"};
+    const imageAnalysisFile = get("image-analysis-file");
+    let imageAnalysisPreviewUrl;
+    imageAnalysisFile.addEventListener("change", () => {
+      get("image-analysis-result").hidden = true;
+      updateMonitor(imageAnalysisState, "idle", "AWAITING IMAGE");
+      if (imageAnalysisPreviewUrl) URL.revokeObjectURL(imageAnalysisPreviewUrl);
+      imageAnalysisPreviewUrl = null;
+      const preview = get("image-analysis-preview");
+      preview.hidden = true;
+      preview.removeAttribute("src");
+      const file = imageAnalysisFile.files[0];
+      get("image-analysis-file-name").textContent = file ? file.name : "Choose an image to inspect";
+      if (file) {
+        imageAnalysisPreviewUrl = URL.createObjectURL(file);
+        preview.src = imageAnalysisPreviewUrl;
+        preview.hidden = false;
+      }
+      status(imageAnalysisState, "Ready to inspect the original image.");
+    });
+
+    function showImageAnalysis(result) {
+      const paths = get("image-analysis-paths");
+      paths.replaceChildren();
+      get("image-analysis-overall").textContent = result.details.formats.length
+        ? "Recognized packet framing" : decisionLabels.get(result.decision) || "Inconclusive";
+      const formats = appendText(paths, "article", "", "card");
+      appendText(formats, "h3", "Known-format checks");
+      for (const item of result.details.formats) {
+        appendText(formats, "p", item.format + " / " + item.payload_bytes + " declared payload bytes");
+        appendText(formats, "p", item.validation, "hint");
+      }
+      if (!result.details.formats.length) appendText(formats, "p", "No supported packet framing was recognized.", "hint");
+      appendText(formats, "p", "Packet authentication and decryption require the recovery key.", "hint");
+
+      const stats = appendText(paths, "article", "", "card");
+      appendText(stats, "h3", "Statistical observations");
+      const measurements = appendText(stats, "dl", "", "analysis-metrics");
+      for (const [name, title] of [["red", "Red"], ["green", "Green"], ["blue", "Blue"]]) {
+        const row = appendText(measurements, "div", "");
+        appendText(row, "dt", title + " LSB ones");
+        appendText(row, "dd", (result.details.statistics[name + ".lsb_fraction"] * 100).toFixed(2) + "%");
+        const pairs = appendText(measurements, "div", "");
+        appendText(pairs, "dt", title + " intensity-pair statistic");
+        appendText(pairs, "dd", result.details.statistics[name + ".pair_equalization"].toFixed(3));
+      }
+      appendText(stats, "p", "Interpret these measurements with the image's source and processing history.", "hint");
+
+      const learned = result.details.learned;
+      const model = appendText(paths, "article", "", "card");
+      appendText(model, "h3", "Experimental learned baseline");
+      if (learned.available) {
+        appendText(model, "p", "Decision score " + learned.score.toFixed(3) + " / threshold " + learned.threshold.toFixed(3));
+        appendText(model, "p", "Advisory result: " + (decisionLabels.get(learned.decision) || learned.decision), "hint");
+        appendText(model, "p", learned.score_semantics, "hint");
+        appendText(model, "p", learned.benchmark, "hint");
+        const metrics = learned.held_out_metrics.overall;
+        appendText(model, "p", "Held-out benchmark F1 " + metrics.f1.toFixed(3) +
+          "; false-positive rate " + (metrics.false_positive_rate * 100).toFixed(1) + "%.", "hint");
+        const lowPayload = learned.held_out_metrics.by_method.lsb_low;
+        appendText(model, "p", "Low-payload LSB detection is weak: held-out recall " +
+          (lowPayload.recall * 100).toFixed(1) + "% on 64-byte examples.", "hint");
+      } else {
+        appendText(model, "p", learned.warning, "hint");
+      }
+      appendText(model, "p", "This small benchmark has no held-out validation on arbitrary photographs, generated carriers, or unfamiliar hiding methods.", "hint");
+      const warnings = get("image-analysis-warnings");
+      warnings.replaceChildren();
+      for (const warning of result.warnings) appendText(warnings, "li", warning);
+      get("image-analysis-result").hidden = false;
+      get("image-analysis-heading").focus();
+    }
+
+    if (isOffline) {
+      get("image-analysis-submit").disabled = true;
+      status(imageAnalysisState, "Open the website from the local project server to analyze images.");
+    }
+    get("image-analysis-form").addEventListener("submit", event => {
+      event.preventDefault();
+      run(imageAnalysisState, "Inspecting packet framing and image statistics.", async () => {
+        get("image-analysis-result").hidden = true;
+        const file = imageAnalysisFile.files[0];
+        if (!file) throw new Error("Choose an image to inspect.");
+        if (file.size > 24 * 1024 * 1024) throw new Error("Choose an image up to 24 MiB.");
+        const result = await transferRequest("image/analyze", {image: await encodePng(file)});
+        showImageAnalysis(result);
+        status(imageAnalysisState, "Image analysis complete. Read each check and its limitations separately.");
       });
     });
   </script>

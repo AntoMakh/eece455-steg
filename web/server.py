@@ -29,6 +29,7 @@ from image_stego import (
 )
 from image_stego.crypto import MIN_PACKET_SIZE
 from image_stego.visuals import build_visuals
+from image_analysis import analyze_image, read_image as read_analysis_image
 
 INDEX = Path(__file__).with_name("index.html")
 MAX_TEXT_BYTES = 128 * 1024
@@ -199,7 +200,24 @@ def generate_image(data):
     return {"image": base64.b64encode(png).decode("ascii"), "metadata": metadata}
 
 
+def inspect_image(data):
+    if set(data) - {"image"}:
+        raise ValueError("Image analysis accepts only an image.")
+    encoded = data.get("image")
+    if not isinstance(encoded, str):
+        raise ValueError("Choose an image to analyze.")
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except binascii.Error as error:
+        raise ValueError("Choose a valid image file.") from error
+    image, source_format = read_analysis_image(raw)
+    result = analyze_image(image)
+    result.details["source_format"] = source_format
+    return result.to_dict()
+
+
 TRANSFER_ROUTES = {
+    "/api/image/analyze": (inspect_image, 32 * 1024 * 1024 + 4096, "Choose an image up to 24 MiB."),
     "/api/carrier/generate": (generate_image, 2048, "Use a smaller generation request."),
     "/api/fourier/hide": (hide_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/recover": (recover_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
