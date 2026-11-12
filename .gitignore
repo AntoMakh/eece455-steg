@@ -10,6 +10,10 @@ build/
 
 # Secret ground truth (hidden payloads) never goes into Git.
 data/private/
+data/local/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 *.private.jsonl
 # Text corpus (data/raw/text, data/generated/text) and the text linguistic model
 # (models/text_linguistic.joblib) ARE committed so teammates need not rebuild them

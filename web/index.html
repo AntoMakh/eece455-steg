@@ -242,8 +242,40 @@
       footer { font-size: 9px; }
     }
   </style>
+  <link rel="stylesheet" href="/accounts.css">
 </head>
-<body class="app-shell" id="lack-console">
+<body class="app-shell" id="lack-console" data-auth="locked">
+  <section class="account-gate" id="account-gate" aria-labelledby="account-title">
+    <div class="account-story">
+      <a class="account-brand" href="#">Lackrypt<span>Private by design. Shared by you.</span></a>
+      <div class="sealed-art" aria-hidden="true"><div class="sealed-ring"></div><span class="sealed-label">L / K</span><span class="sealed-coordinates">WORDS → IMAGE → YOU</span></div>
+      <div><p class="eyebrow">A quieter way to communicate.</p><h1>Some words<br>travel unseen.</h1><p class="account-story-copy">An encrypted message. An ordinary image.<br>A conversation between the people who matter.</p></div>
+      <p class="account-story-footer">LACKRYPT / YOUR STEGANOGRAPHY WORKSPACE</p>
+    </div>
+    <div class="account-entry">
+      <p class="eyebrow">Your workspace, together</p>
+      <h2 id="account-title">Welcome back.</h2>
+      <p id="account-description">Sign in to send, receive, and keep the conversation going.</p>
+      <div class="account-tabs" aria-label="Account action">
+        <button type="button" id="account-signin-tab" aria-pressed="true">Sign in</button>
+        <button type="button" id="account-register-tab" aria-pressed="false">Create account</button>
+      </div>
+      <form id="account-form">
+        <fieldset id="account-fields">
+          <label id="account-name-label" hidden>Display name<input id="account-name" type="text" autocomplete="name" maxlength="60" placeholder="How your teammates know you"></label>
+          <label>Username<input id="account-username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" spellcheck="false" autocapitalize="none" placeholder="your_username"></label>
+          <label>Password<input id="account-password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="At least 10 characters"></label>
+          <fieldset class="entry-role"><legend>Start in</legend>
+            <label><input type="radio" name="account-role" value="sender" checked><span><strong>Sender</strong><small>Encrypt &amp; share</small></span></label>
+            <label><input type="radio" name="account-role" value="receiver"><span><strong>Receiver</strong><small>Open &amp; recover</small></span></label>
+          </fieldset>
+          <button id="account-submit" type="submit" class="button primary">Sign in <span aria-hidden="true">→</span></button>
+        </fieldset>
+        <p class="status" id="account-status" role="status">Checking the local account service…</p>
+      </form>
+      <p class="account-fineprint">One account, both views. You can switch at any time.<br>Accounts and conversations live on this project server.</p>
+    </div>
+  </section>
   <aside class="mode-sidebar" id="mode-sidebar">
     <a class="brand" href="#sender"><span class="mark" aria-hidden="true"><svg width="23" height="28" viewBox="0 0 23 28" fill="none"><path d="M2 2h6v18h13v6H2z" fill="currentColor"/><path d="M12 2h9v12h-6V8h-3z" fill="#f3f2e9"/></svg></span>Lackrypt</a>
     <p class="mono brand-note">Steganography workspace</p>
@@ -264,6 +296,10 @@
       <a id="image-analysis-link" href="#image-analysis">
         <span class="mode-icon" aria-hidden="true">04</span>
         <span><span class="mode-name">Image analysis</span><span class="mode-summary">Inspect a carrier</span></span>
+      </a>
+      <a id="messages-link" href="#messages">
+        <span class="mode-icon" aria-hidden="true">05</span>
+        <span><span class="mode-name">Messages</span><span class="mode-summary">Your conversations</span></span>
       </a>
     </nav>
     <p class="mono sidebar-footnote">Image &amp; text<br>steganography</p>
@@ -286,8 +322,9 @@
       </button>
           <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
         </div>
-        <div class="console-meta"><span><i class="status-light" aria-hidden="true"></i> Working locally</span><span class="toolbar-format">Lackrypt / Workspace</span></div>
+        <div class="account-toolbar"><span id="account-identity"></span><label class="sr-only" for="workspace-role">Workspace view</label><select id="workspace-role"><option value="sender">Sender view</option><option value="receiver">Receiver view</option></select><button type="button" class="button" id="account-logout">Sign out</button></div>
       </div>
+      <p id="workspace-status" class="status" role="status" hidden></p>
       <section id="hide-panel" aria-labelledby="sender-title">
         <header class="page-intro">
           <div>
@@ -379,6 +416,7 @@
             <h2 id="hide-heading" tabindex="-1">Your stego PNG is ready</h2>
             <div class="actions">
               <a class="button" id="download" download="steg-relay.png">Download PNG</a>
+              <button class="button primary" type="button" id="send-chat">Send in chat</button>
               <button class="button" type="button" id="share" hidden>Share PNG</button>
             </div>
           </div>
@@ -661,6 +699,34 @@
         </aside>
         </div>
       </section>
+      <section id="messages-panel" aria-labelledby="messages-title" hidden>
+        <header class="page-intro">
+          <div><p class="eyebrow">05 / Your conversations</p><h1 id="messages-title" tabindex="-1">Between us.</h1></div>
+          <p class="lede">Send a note, share an encrypted carrier, and pick up where you left off.</p>
+        </header>
+        <div class="messenger">
+          <aside class="chat-directory" aria-label="People and conversations">
+            <form id="chat-search-form"><label class="label" for="chat-search">Find a teammate</label><div class="chat-search-row"><input id="chat-search" placeholder="Search by username" minlength="2" maxlength="24" required autocomplete="off" spellcheck="false" autocapitalize="none"><button class="button" type="submit">Find</button></div></form>
+            <div id="chat-search-results" class="chat-people"></div>
+            <p class="chat-list-label">Conversations</p><div id="chat-conversations" class="chat-people"><p class="hint">Your conversations will appear here.</p></div>
+            <p class="chat-directory-note">Share your username to connect.<br>Only participants can open a conversation.</p>
+          </aside>
+          <section class="chat-room" aria-label="Private conversation">
+            <header class="chat-room-heading"><div class="chat-avatar" id="chat-avatar" aria-hidden="true">↗</div><div><h2 id="chat-peer">Choose a conversation</h2><p id="chat-peer-detail">Find someone by username to get started.</p></div></header>
+            <button class="button chat-older" type="button" id="chat-older" hidden>Load earlier messages</button>
+            <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation messages" aria-relevant="additions" tabindex="0"><div class="chat-empty"><span aria-hidden="true">↗</span><h3>A place for your exchange.</h3><p>Find a teammate, say hello, or send the carrier you just created.</p></div></div>
+            <form id="chat-form" class="chat-composer">
+              <fieldset id="chat-compose-fields" disabled>
+                <label class="sr-only" for="chat-text">Your message</label><textarea id="chat-text" rows="2" maxlength="4000" placeholder="Write a message…"></textarea>
+                <div class="chat-staged" id="chat-staged" hidden><span id="chat-staged-name"></span><button type="button" id="chat-remove-file" aria-label="Remove attachment">Remove</button></div>
+                <div class="chat-compose-actions"><label class="button chat-attach">Attach file<input id="chat-file" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,image/png,image/jpeg,image/webp,text/plain" aria-label="Attach an image or text file"></label><button class="button primary" type="submit" id="chat-send">Send message <span aria-hidden="true">↗</span></button></div>
+              </fieldset>
+            </form>
+            <p id="chat-status" class="status chat-status" role="status"></p>
+            <p class="chat-privacy">Chat text is stored on this server; it is not end-to-end encrypted. Use Sender to encrypt a secret, then share its recovery key separately.</p>
+          </section>
+        </div>
+      </section>
       <section id="image-analysis-panel" aria-labelledby="image-analysis-title" hidden>
         <header class="page-intro">
           <div><p class="eyebrow">04 / Image analysis</p><h1 id="image-analysis-title" tabindex="-1">Inspect an image.</h1></div>
@@ -874,6 +940,7 @@
       ["#receiver", {link: "receiver-link", panel: "recover-panel", heading: "receiver-title", title: "Receiver"}],
       ["#text-analysis", {link: "analysis-link", panel: "analyze-panel", heading: "analysis-title", title: "Text analysis"}],
       ["#image-analysis", {link: "image-analysis-link", panel: "image-analysis-panel", heading: "image-analysis-title", title: "Image analysis"}],
+      ["#messages", {link: "messages-link", panel: "messages-panel", heading: "messages-title", title: "Messages"}],
     ]);
     const hide = {id: "carrier", operation: "hide", prompt: "Choose an image"};
     const recover = {id: "received", operation: "recover", prompt: "Choose a stego file"};
@@ -1210,9 +1277,9 @@
       if (isOffline) throw new Error("Open Lackrypt from the project server to use this method.");
       let response;
       try {
-        response = await fetch("/api/" + path, {
+        response = await (window.LackryptAccounts?.fetch || fetch)("/api/" + path, {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
+          headers: {"Content-Type": "application/json", "X-CSRF-Token": window.LackryptAccounts?.csrf || ""},
           body: JSON.stringify(data),
         });
       } catch {
@@ -1558,9 +1625,9 @@
         if (bytes.length > textFileLimit) throw new Error("Use up to 128 KiB of text.");
         let response;
         try {
-          response = await fetch("/api/analyze-text", {
+          response = await (window.LackryptAccounts?.fetch || fetch)("/api/analyze-text", {
             method: "POST",
-            headers: {"Content-Type": "application/octet-stream", "X-Analysis-Mode": analysisMethod.value},
+            headers: {"Content-Type": "application/octet-stream", "X-Analysis-Mode": analysisMethod.value, "X-CSRF-Token": window.LackryptAccounts?.csrf || ""},
             body: bytes,
           });
         } catch {
@@ -1665,6 +1732,19 @@
         status(imageAnalysisState, "Image analysis complete. Read each check and its limitations separately.");
       });
     });
+    get("send-chat").addEventListener("click", () => {
+      if (exportFile && window.LackryptAccounts) window.LackryptAccounts.composeFile(exportFile);
+    });
+    window.LackryptRelay = {
+      async receive(file) {
+        get("provided-key").value = "";
+        get("received-file").value = "";
+        location.hash = "#receiver";
+        await selectCarrier(recover, file);
+        get("provided-key").focus();
+      },
+    };
   </script>
+  <script src="/accounts.js"></script>
 </body>
 </html>

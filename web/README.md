@@ -8,8 +8,38 @@ python web/server.py
 ```
 
 Open `http://127.0.0.1:8000/`.
-Use the sidebar to switch between **Sender**, **Receiver**, **Text analysis**, and **Image analysis**.
+Create an account or sign in, choosing **Sender** or **Receiver** as the starting
+view. One account can use both views; change the view in the top toolbar.
+Use the sidebar to switch between **Sender**, **Receiver**, **Text analysis**,
+**Image analysis**, and **Messages**.
 **Hide sidebar** and **Show sidebar** save your preference in this browser.
+
+## Accounts and conversations
+
+Choose **Create account**, enter a display name, username, and a password of
+at least 10 characters. Usernames are case insensitive and use 3–24 letters,
+numbers, or underscores. These are project accounts, separate from GitHub.
+
+In **Messages**, search for a teammate by username, select their name, and
+send a message or attach a file. Messages refresh about every three seconds
+while the page is visible. Conversations and files are accessible only to the
+two participants. Scroll back with **Load earlier messages** for long threads.
+
+After hiding a message on **Sender**, select **Send in chat**. Choose your
+recipient and send the attached stego file. The recovery key is not attached
+automatically: share it separately. The recipient can choose **Open in Receiver**
+on a PNG or TXT attachment, paste the key, and recover the secret. Chat preserves
+the original file bytes. Other image types can be downloaded normally.
+
+To test two accounts on one computer, use a normal browser window for the
+sender and a private/incognito window or another browser profile for the
+receiver, both opening the same server URL. Two ordinary tabs share one login.
+
+Accounts, messages, and attachments persist across restarts in the local
+SQLite database. Chat text itself is not end-to-end encrypted. This server
+binds to localhost; people on different computers need a separately hosted
+shared service before they can chat with one another. See
+[account design and local setup](../docs/accounts_chat.md).
 
 ## Choose or generate a carrier
 

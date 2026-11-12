@@ -7,10 +7,14 @@ import base64
 import binascii
 import io
 import json
+import hmac
+import os
 import re
+from http.cookies import SimpleCookie, CookieError
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs, quote
 
 import numpy as np
 from PIL import Image
@@ -30,6 +34,7 @@ from image_stego import (
 from image_stego.crypto import MIN_PACKET_SIZE
 from image_stego.visuals import build_visuals
 from image_analysis import analyze_image, read_image as read_analysis_image
+from relay_accounts import AccountStore, AccountError, MAX_ATTACHMENT_BYTES, SESSION_SECONDS
 
 INDEX = Path(__file__).with_name("index.html")
 MAX_TEXT_BYTES = 128 * 1024
@@ -227,26 +232,200 @@ TRANSFER_ROUTES = {
 
 
 class RelayHandler(BaseHTTPRequestHandler):
-    def _respond(self, status, content_type, body):
+    accounts: AccountStore
+
+    def _respond(self, status, content_type, body, headers=()):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        for key, value in headers:
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
 
-    def _json(self, status, data):
+    def _json(self, status, data, headers=()):
         body = json.dumps(data, ensure_ascii=True, allow_nan=False).encode("utf-8")
-        self._respond(status, "application/json; charset=utf-8", body)
+        self._respond(status, "application/json; charset=utf-8", body, headers)
+
+    def _session(self, required=True, csrf=False):
+        cookie = SimpleCookie()
+        try:
+            cookie.load(self.headers.get("Cookie", ""))
+        except CookieError:
+            pass
+        token = cookie["lackrypt_session"].value if "lackrypt_session" in cookie else ""
+        session = self.accounts.session(token)
+        if required and not session:
+            raise AccountError("Please sign in to continue.", 401)
+        if csrf and session and not hmac.compare_digest(self.headers.get("X-CSRF-Token", "").encode("utf-8"), session["csrf"].encode("ascii")):
+            raise AccountError("Your session could not be verified. Refresh the page.", 403)
+        return token, session
+
+    def _check_origin(self):
+        host = self.headers.get("Host", "")
+        port = self.server.server_port
+        allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+        if host not in allowed_hosts:
+            raise AccountError("Open Lackrypt through its localhost address.", 403)
+        origin = self.headers.get("Origin")
+        if origin and origin != "http://" + host:
+            raise AccountError("Cross-site requests are not supported.", 403)
+        if self.headers.get("Sec-Fetch-Site") == "cross-site":
+            raise AccountError("Cross-site requests are not supported.", 403)
+
+    @staticmethod
+    def _cookie(token, clear=False):
+        return [("Set-Cookie", f"lackrypt_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={0 if clear else SESSION_SECONDS}")]
+
+    def _account_get(self, path, query):
+        self._check_origin()
+        if path == "/api/account/me":
+            _, session = self._session(required=False)
+            self._json(HTTPStatus.OK, {"authenticated": bool(session), **(session or {})})
+            return
+        _, session = self._session()
+        user_id = session["user"]["id"]
+        if path == "/api/chat/people":
+            result = {"users": self.accounts.people(user_id, query.get("q", [""])[0])}
+        elif path == "/api/chat/conversations":
+            result = {"conversations": self.accounts.conversations(user_id)}
+        elif path == "/api/chat/messages":
+            try:
+                after = int(query["after"][0]) if "after" in query else None
+                before = int(query["before"][0]) if "before" in query else None
+                if any(value is not None and value > 2**63 - 1 for value in (after, before)):
+                    raise ValueError
+            except ValueError as error:
+                raise AccountError("Invalid message cursor.") from error
+            result = self.accounts.thread(user_id, query.get("with", [""])[0], after, before)
+        elif re.fullmatch(r"/api/chat/files/[0-9]{1,18}", path):
+            name, mime, raw = self.accounts.attachment(user_id, int(path.rsplit("/", 1)[1]))
+            disposition = "inline" if query.get("preview") == ["1"] and mime.startswith("image/") else "attachment"
+            self._respond(HTTPStatus.OK, mime, raw, [("Content-Disposition", disposition + "; filename*=UTF-8''" + quote(name, safe=""))])
+            return
+        else:
+            raise AccountError("Endpoint not found.", 404)
+        self._json(HTTPStatus.OK, result)
+
+    @staticmethod
+    def _chat_attachment(value):
+        if value is None:
+            return None
+        if not isinstance(value, dict) or set(value) != {"name", "data"} or not isinstance(value["data"], str):
+            raise AccountError("Choose a valid attachment.")
+        try:
+            raw = base64.b64decode(value["data"], validate=True)
+        except (ValueError, binascii.Error) as error:
+            raise AccountError("Choose a valid attachment.") from error
+        if not 0 < len(raw) <= MAX_ATTACHMENT_BYTES:
+            raise AccountError("Choose a file up to 12 MiB.")
+        name = value["name"]
+        if not isinstance(name, str):
+            raise AccountError("Choose a named file.")
+        if name.lower().endswith(".txt"):
+            if len(raw) > MAX_TEXT_BYTES:
+                raise AccountError("Choose a TXT file up to 128 KiB.")
+            try:
+                raw.decode("utf-8", errors="strict")
+            except UnicodeDecodeError as error:
+                raise AccountError("Choose a UTF-8 TXT file.") from error
+            mime = "text/plain"
+        else:
+            try:
+                with Image.open(io.BytesIO(raw), formats=["PNG", "JPEG", "WEBP"]) as image:
+                    if image.width * image.height > MAX_IMAGE_PIXELS or max(image.size) > MAX_IMAGE_SIDE or getattr(image, "is_animated", False):
+                        raise AccountError("Choose a still image up to 4 megapixels and 4096 pixels per side.")
+                    expected = {"PNG": ("image/png", {".png"}), "JPEG": ("image/jpeg", {".jpg", ".jpeg"}), "WEBP": ("image/webp", {".webp"})}[image.format]
+                    if Path(name).suffix.lower() not in expected[1]:
+                        raise AccountError("The file extension must match its image format.")
+                    mime = expected[0]
+                    image.verify()
+            except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
+                raise AccountError("Choose a valid PNG, JPEG, WebP, or TXT file.") from error
+        return name, mime, raw
+
+    def _account_post(self, path):
+        self._check_origin()
+        public = path in {"/api/account/register", "/api/account/login"}
+        token, session = self._session(required=not public, csrf=not public)
+        if public and self.headers.get("X-Lackrypt-Client") != "web":
+            raise AccountError("Please use the Lackrypt sign-in form.", 403)
+        if self.headers.get_content_type() != "application/json":
+            raise AccountError("Send JSON.", 415)
+        try:
+            size = int(self.headers.get("Content-Length", "-1"))
+        except ValueError as error:
+            raise AccountError("A valid Content-Length is required.", 411) from error
+        limit = 16 * 1024 * 1024 + 4096 if path == "/api/chat/send" else 8192
+        if size < 0 or size > limit:
+            raise AccountError("Choose a file up to 12 MiB and a message up to 4,000 characters.", 413)
+        raw = self.rfile.read(size)
+        try:
+            data = json.loads(raw)
+        except (ValueError, UnicodeError) as error:
+            raise AccountError("Send valid JSON.") from error
+        if len(raw) != size or not isinstance(data, dict):
+            raise AccountError("Send a complete JSON object.")
+        try:
+            json.dumps(data, ensure_ascii=False).encode("utf-8")
+        except UnicodeError as error:
+            raise AccountError("Use valid Unicode text.") from error
+        client = self.client_address[0]
+        if path == "/api/account/register":
+            token, session = self.accounts.register(data.get("username"), data.get("password"), data.get("display_name"), data.get("role", "sender"), client)
+            self._json(HTTPStatus.CREATED, {"authenticated": True, **session}, self._cookie(token))
+        elif path == "/api/account/login":
+            token, session = self.accounts.login(data.get("username"), data.get("password"), data.get("role"), client)
+            self._json(HTTPStatus.OK, {"authenticated": True, **session}, self._cookie(token))
+        elif path == "/api/account/logout":
+            self.accounts.logout(token)
+            self._json(HTTPStatus.OK, {"authenticated": False}, self._cookie("", clear=True))
+        elif path == "/api/account/role":
+            user = self.accounts.change_role(session["user"]["id"], data.get("role"))
+            self._json(HTTPStatus.OK, {"user": user})
+        elif path == "/api/chat/send":
+            attachment = self._chat_attachment(data.get("attachment"))
+            result = self.accounts.send(session["user"]["id"], data.get("recipient_id"), data.get("text", ""), attachment)
+            self._json(HTTPStatus.CREATED, {"message": result})
+        else:
+            raise AccountError("Endpoint not found.", 404)
 
     def do_GET(self):
+        parsed = urlsplit(self.path)
+        if parsed.path.startswith(("/api/account/", "/api/chat/")):
+            try:
+                self._account_get(parsed.path, parse_qs(parsed.query))
+            except AccountError as error:
+                self._json(error.status, {"error": str(error)})
+            return
+        assets = {"/accounts.js": ("accounts.js", "application/javascript; charset=utf-8"),
+                  "/accounts.css": ("accounts.css", "text/css; charset=utf-8")}
+        if parsed.path in assets:
+            name, mime = assets[parsed.path]
+            self._respond(HTTPStatus.OK, mime, INDEX.with_name(name).read_bytes())
+            return
         if self.path not in ("/", "/index.html"):
             self._json(HTTPStatus.NOT_FOUND, {"error": "Page not found."})
             return
         self._respond(HTTPStatus.OK, "text/html; charset=utf-8", INDEX.read_bytes())
 
     def do_POST(self):
+        if self.path.startswith(("/api/account/", "/api/chat/")):
+            try:
+                self._account_post(self.path)
+            except AccountError as error:
+                self._json(error.status, {"error": str(error)})
+            return
+        try:
+            self._check_origin()
+            self._session(csrf=True)
+        except AccountError as error:
+            self._json(error.status, {"error": str(error)})
+            return
         route = TRANSFER_ROUTES.get(self.path)
         if route:
             operation, limit, too_large = route
@@ -352,6 +531,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
+    data_dir = Path(os.environ.get("LACKRYPT_DATA_DIR", str(INDEX.parent.parent / "data" / "local")))
+    RelayHandler.accounts = AccountStore(data_dir / "lackrypt.sqlite3")
     with ThreadingHTTPServer(("127.0.0.1", args.port), RelayHandler) as server:
         print(f"Steg Relay is available at http://127.0.0.1:{server.server_port}/", flush=True)
         try:
