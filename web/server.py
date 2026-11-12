@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from diffusion_channel import GenerationBusy, GenerationConfig, GenerationUnavailable, generate_png
 from common.errors import StegError as TextStegError
 from common.errors import UnsupportedInput
 from image_stego import (
@@ -191,7 +192,15 @@ def inspect_text_focus(raw_text, mode):
     }
 
 
+def generate_image(data):
+    if set(data) - {"seed", "steps"}:
+        raise ValueError("Generation accepts only a seed and step count.")
+    png, metadata = generate_png(data.get("seed", 42), GenerationConfig(steps=data.get("steps", 50)))
+    return {"image": base64.b64encode(png).decode("ascii"), "metadata": metadata}
+
+
 TRANSFER_ROUTES = {
+    "/api/carrier/generate": (generate_image, 2048, "Use a smaller generation request."),
     "/api/fourier/hide": (hide_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/recover": (recover_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/text/hide": (hide_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
@@ -272,6 +281,12 @@ class RelayHandler(BaseHTTPRequestHandler):
             return
         try:
             result = operation(data)
+        except GenerationBusy as error:
+            self._json(HTTPStatus.TOO_MANY_REQUESTS, {"error": str(error)})
+            return
+        except GenerationUnavailable as error:
+            self._json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(error)})
+            return
         except (StegoError, TextStegError, ValueError) as error:
             self._json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": str(error)})
             return

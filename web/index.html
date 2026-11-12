@@ -89,6 +89,10 @@
     .file:hover { border-color: var(--accent); background: #eee5da; }
     .file:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
     .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .generator-controls { margin-top: 17px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .generator-row { display: flex; align-items: end; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+    .generator-row label { color: var(--muted); font-size: 10px; }
+    .generator-row input { display: block; width: 116px; min-height: 33px; margin-top: 4px; padding: 5px 8px; border: 1px solid var(--control-line); border-radius: 4px; background: var(--paper); color: var(--ink); }
     textarea, .key { width: 100%; padding: 12px 13px; margin-top: 11px; border: 1px solid #c2c5b8; border-radius: 5px; color: var(--ink); background: #fcfcf8; font: 12px/1.75 "Segoe UI", sans-serif; }
     textarea { min-height: 106px; resize: vertical; }
     textarea::placeholder, input::placeholder { color: #74786c; }
@@ -295,13 +299,22 @@
             <div class="grid">
               <div class="card" id="image-carrier">
                 <h2 class="label"><span class="mono" aria-hidden="true">01</span> Carrier image</h2>
-                <p class="hint">Upload a carrier from your team or try the sample.</p>
+                <p class="hint" id="carrier-upload-help">Choose a PNG, JPEG, or WebP. The sender prepares an opaque PNG, filling transparent areas with white.</p>
                 <label class="file">
-                  <span id="carrier-name">Choose a carrier PNG</span>
-                  <input id="carrier-file" type="file" accept=".png,image/png" aria-label="Choose a carrier PNG">
+                  <span id="carrier-name">Choose an image</span>
+                  <input id="carrier-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" aria-label="Choose a carrier image" aria-describedby="carrier-upload-help">
                 </label>
                 
                 <button type="button" id="sample" class="button">Use sample image</button>
+                <div class="generator-controls">
+                  <p class="label">Or generate a carrier</p>
+                  <p class="hint">Lea's CPU diffusion baseline generates a 32-pixel image and exports it at 512 pixels before hiding. Initial generation may take a few minutes.</p>
+                  <div class="generator-row">
+                    <label for="generation-seed">Seed<input id="generation-seed" type="number" min="0" max="4294967295" step="1" value="42"></label>
+                    <button type="button" id="generate-carrier" class="button">Generate image</button>
+                  </div>
+                  <p class="hint" id="generation-details"></p>
+                </div>
                 <p id="capacity" class="hint mono" aria-live="polite"></p>
               </div>
               <div class="card" id="text-carrier" hidden>
@@ -329,7 +342,7 @@
             <section class="channel-plan" id="channel-plan" aria-labelledby="channel-plan-title" hidden>
               <div class="result-head">
                 <h2 id="channel-plan-title">Generated carriers, encrypted messages</h2>
-                <span class="badge plan-badge">Planned integration</span>
+                <span class="badge">CPU baseline</span>
               </div>
               <ol aria-label="Planned order of operations">
                 <li>
@@ -348,7 +361,7 @@
                   <span class="plan-chip key-channel">External recovery key</span>
                 </li>
               </ol>
-              <p class="hint"><strong>Available today:</strong> Fourier embedding and recovery with a separately shared key.</p>
+              <p class="hint"><strong>Available today:</strong> Upload or generate a carrier, embed the encrypted message, and recover it with a separately shared key.</p>
             </section>
             <div class="actions">
               <button class="button primary" id="hide-submit">Hide in PNG →</button>
@@ -813,7 +826,7 @@
       ["#receiver", {link: "receiver-link", panel: "recover-panel", heading: "receiver-title", title: "Receiver"}],
       ["#text-analysis", {link: "analysis-link", panel: "analyze-panel", heading: "analysis-title", title: "Text analysis"}],
     ]);
-    const hide = {id: "carrier", operation: "hide", prompt: "Choose a carrier PNG"};
+    const hide = {id: "carrier", operation: "hide", prompt: "Choose an image"};
     const recover = {id: "received", operation: "recover", prompt: "Choose a stego file"};
     const message = get("message");
     const providedKey = get("provided-key");
@@ -923,6 +936,31 @@
       }
     }
 
+    async function loadSenderImage(file) {
+      if (file.size > 24000000) throw new Error("Choose an image up to 24 MB.");
+      const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const isPng = [137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => header[index] === byte);
+      const isJpeg = header[0] === 255 && header[1] === 216 && header[2] === 255;
+      const isWebp = new TextDecoder().decode(header.slice(0, 4)) === "RIFF" &&
+        new TextDecoder().decode(header.slice(8, 12)) === "WEBP";
+      if (!isPng && !isJpeg && !isWebp) throw new Error("Choose a valid PNG, JPEG, or WebP image.");
+      let bitmap;
+      try {
+        bitmap = await createImageBitmap(file, {imageOrientation: "from-image"});
+        if (bitmap.width * bitmap.height > 4194304 || Math.max(bitmap.width, bitmap.height) > 4096) {
+          throw new Error("Choose an image up to 4 megapixels and 4096 pixels per side.");
+        }
+        const canvas = makeCanvas(bitmap.width, bitmap.height);
+        const context = canvas.getContext("2d", {willReadFrequently: true});
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0);
+        return canvas;
+      } finally {
+        bitmap?.close();
+      }
+    }
+
     function pngBlob(canvas) {
       return new Promise((resolve, reject) => {
         canvas.toBlob(blob => {
@@ -978,48 +1016,55 @@
         : size + " · " + lsbCapacity.toLocaleString() + " message bytes";
     }
 
-    function selectCarrier(state, file) {
-      return run(state, "Reading carrier…", async () => {
-        clearResult(state);
-        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
-        state.canvas = null;
-        state.png = null;
-        state.text = null;
-        state.previewUrl = null;
-        const preview = get(state.id + "-preview");
-        preview.hidden = true;
-        preview.removeAttribute("src");
-        get(state.id + "-name").textContent = state.prompt;
-        if (state === hide) get("capacity").textContent = "";
-        try {
-          if (state === recover && file && (/\.txt$/i.test(file.name) || file.type === "text/plain")) {
-            if (file.size > textFileLimit) throw new Error("Choose a text file up to 128 KiB.");
-            const bytes = await file.arrayBuffer();
-            try {
-              state.text = new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(bytes);
-            } catch {
-              throw new Error("Choose a valid UTF-8 text file.");
-            }
-            get(state.id + "-name").textContent = file.name;
-            status(state, "Text file ready.");
-            return;
+    async function readCarrier(state, file) {
+      clearResult(state);
+      if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+      state.canvas = null;
+      state.png = null;
+      state.text = null;
+      state.previewUrl = null;
+      const preview = get(state.id + "-preview");
+      preview.hidden = true;
+      preview.removeAttribute("src");
+      get(state.id + "-name").textContent = state.prompt;
+      if (state === hide) {
+        get("capacity").textContent = "";
+        get("generation-details").textContent = "";
+      }
+      try {
+        if (state === recover && file && (/\.txt$/i.test(file.name) || file.type === "text/plain")) {
+          if (file.size > textFileLimit) throw new Error("Choose a text file up to 128 KiB.");
+          const bytes = await file.arrayBuffer();
+          try {
+            state.text = new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(bytes);
+          } catch {
+            throw new Error("Choose a valid UTF-8 text file.");
           }
-          const canvas = file ? await loadPng(file) : sampleImage();
-          const blob = file || await pngBlob(canvas);
-          if (state === hide) state.lsbCapacity = RelayCodec.capacity(pixelsOf(canvas).data);
-          state.canvas = canvas;
-          state.png = blob;
-          state.previewUrl = URL.createObjectURL(blob);
-          preview.src = state.previewUrl;
-          preview.hidden = false;
-          get(state.id + "-name").textContent = file ? file.name : "Sample · violet dunes";
-          if (state === hide) showCapacity();
-          status(state, "Image ready.");
-        } catch (error) {
-          get(state.id + "-file").value = "";
-          throw error;
+          get(state.id + "-name").textContent = file.name;
+          status(state, "Text file ready.");
+          return;
         }
-      });
+        const canvas = file
+          ? await (state === hide ? loadSenderImage(file) : loadPng(file))
+          : sampleImage();
+        const blob = state === recover && file ? file : await pngBlob(canvas);
+        if (state === hide) state.lsbCapacity = RelayCodec.capacity(pixelsOf(canvas).data);
+        state.canvas = canvas;
+        state.png = blob;
+        state.previewUrl = URL.createObjectURL(blob);
+        preview.src = state.previewUrl;
+        preview.hidden = false;
+        get(state.id + "-name").textContent = file ? file.name : "Sample · violet dunes";
+        if (state === hide) showCapacity();
+        status(state, state === hide ? "Carrier ready. Export the final stego file as PNG." : "Image ready.");
+      } catch (error) {
+        get(state.id + "-file").value = "";
+        throw error;
+      }
+    }
+
+    function selectCarrier(state, file) {
+      return run(state, "Reading carrier.", () => readCarrier(state, file));
     }
 
     for (const state of [hide, recover]) {
@@ -1028,6 +1073,25 @@
         if (file) selectCarrier(state, file);
       });
     }
+    get("generate-carrier").addEventListener("click", () => {
+      run(hide, "Generating a carrier on the CPU. The first run downloads the model.", async () => {
+        const seed = Number(get("generation-seed").value);
+        if (get("generation-seed").value.trim() === "" || !Number.isInteger(seed) || seed < 0 || seed > 4294967295) {
+          throw new Error("Choose a whole-number seed from 0 to 4294967295.");
+        }
+        clearResult(hide);
+        get("generation-details").textContent = "";
+        const result = await transferRequest("carrier/generate", {seed, steps: 50});
+        const bytes = Uint8Array.from(atob(result.image), character => character.charCodeAt(0));
+        const file = new File([bytes], "generated-carrier-" + seed + ".png", {type: "image/png"});
+        get("carrier-file").value = "";
+        await readCarrier(hide, file);
+        const info = result.metadata;
+        get("generation-details").textContent = "Diffusion carrier / seed " + info.seed +
+          " / " + info.steps + " steps / native 32 px, exported 512 px / " + info.duration_seconds + " s";
+        status(hide, "Generated carrier ready. Enter a message and choose the hiding method.");
+      });
+    });
     get("sample").addEventListener("click", () => {
       get("carrier-file").value = "";
       selectCarrier(hide);
@@ -1052,6 +1116,7 @@
     });
 
     if (isOffline) {
+      get("generate-carrier").disabled = true;
       hideMethod.querySelector('option[value="fourier"]').disabled = true;
       hideMethod.querySelector('option[value="text"]').disabled = true;
       hideMethod.value = "lsb";

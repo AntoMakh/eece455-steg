@@ -11,6 +11,18 @@ Open `http://127.0.0.1:8000/`.
 Use the sidebar to switch between **Sender**, **Receiver**, and **Text analysis**.
 **Hide sidebar** and **Show sidebar** save your preference in this browser.
 
+## Choose or generate a carrier
+
+The sender accepts PNG, JPEG, and WebP images up to 24 MB and 4 megapixels,
+with at most 4096 pixels per side. It converts the image to an opaque PNG,
+filling transparent areas with white. Always send the exported stego PNG.
+
+For Lea's diffusion baseline, install the optional dependencies with
+`python -m pip install -e ".[diffusion]"`, restart the server, and select
+**Generate image**. The CPU model generates at 32 pixels and exports at
+512 pixels before embedding. See [diffusion setup](../docs/diffusion_channel.md)
+for the pinned model, first-run download, runtime, and limitations.
+
 ## Hide and recover in a PNG
 
 On the **Sender** page, choose **Fourier · frequency domain**, pick an opaque PNG
