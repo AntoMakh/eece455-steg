@@ -7,6 +7,12 @@ python -m pip install -e .
 python web/server.py
 ```
 
+On Windows, you can also run `powershell -NoProfile -ExecutionPolicy Bypass
+-File .\Start-Lackrypt.ps1` from the repository root. It uses the project's
+`.venv` when present, or accepts `-Python C:\path\to\python.exe`. Keep the
+server terminal open while using the site. The launcher checks whether
+Lackrypt is already running before attempting another start.
+
 Open `http://127.0.0.1:8000/`.
 Create an account or sign in, choosing **Sender** or **Receiver** as the starting
 view. One account can use both views; change the view in the top toolbar.

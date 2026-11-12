@@ -63,10 +63,11 @@
     el("account-name-label").hidden = !registering;
     el("account-name").required = registering;
     el("account-password").autocomplete = registering ? "new-password" : "current-password";
-    el("account-title").textContent = registering ? "Make room for your words." : "Welcome back.";
+    el("account-title").textContent = registering ? "Create your account" : "Sign in to Lackrypt";
+    document.title = (registering ? "Create account" : "Sign in") + " · Lackrypt";
     el("account-description").textContent = registering
-      ? "Create your account, then find your teammates by username."
-      : "Sign in to send, receive, and keep the conversation going.";
+      ? "Set up your profile, then connect with your teammates."
+      : "Your files, conversations, and analysis tools in one place.";
     el("account-submit").textContent = registering ? "Create account →" : "Sign in →";
     notice("account-status", registering ? "Your username uses 3–24 letters, numbers, or underscores." : "Choose a workspace view to get started.");
   }
@@ -81,11 +82,20 @@
     document.body.dataset.auth = "ready";
     if (navigate || !location.hash) location.hash = "#" + state.user.role;
     syncView();
+    const titles = {"#sender": "Sender", "#receiver": "Receiver", "#messages": "Messages", "#image-analysis": "Image analysis", "#text-analysis": "Text analysis"};
+    document.title = (titles[location.hash] || "Workspace") + " · Lackrypt";
     await refreshConversations();
   }
 
   el("account-signin-tab").addEventListener("click", () => accountMode(false));
   el("account-register-tab").addEventListener("click", () => accountMode(true));
+  el("account-show-password").addEventListener("click", () => {
+    const showing = el("account-password").type === "password";
+    el("account-password").type = showing ? "text" : "password";
+    el("account-show-password").textContent = showing ? "Hide" : "Show";
+    el("account-show-password").setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    el("account-show-password").setAttribute("aria-pressed", String(showing));
+  });
   el("account-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (el("account-fields").disabled) return;
@@ -176,6 +186,8 @@
     if (state.sending || !state.user || state.peer?.id === user.id) return;
     const epoch = ++state.epoch;
     state.peer = user;
+    state.found = [];
+    el("chat-search").value = "";
     state.messages.clear();
     state.lastSynced = 0;
     state.hasEarlier = false;
@@ -375,6 +387,7 @@
   setInterval(poll, 3000);
 
   (async () => {
+    document.title = "Sign in · Lackrypt";
     try {
       if (location.protocol === "file:") throw new Error("Start the project server and open http://127.0.0.1:8000 to use accounts.");
       const session = await request("/api/account/me");

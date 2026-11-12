@@ -396,6 +396,9 @@ class RelayHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlsplit(self.path)
+        if parsed.path == "/api/health":
+            self._json(HTTPStatus.OK, {"service": "lackrypt", "status": "ready", "version": "accounts-chat-v1"})
+            return
         if parsed.path.startswith(("/api/account/", "/api/chat/")):
             try:
                 self._account_get(parsed.path, parse_qs(parsed.query))
