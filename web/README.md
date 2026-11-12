@@ -14,10 +14,12 @@ server terminal open while using the site. The launcher checks whether
 Lackrypt is already running before attempting another start.
 
 Open `http://127.0.0.1:8000/`.
-Create an account or sign in, choosing **Sender** or **Receiver** as the starting
-view. One account can use both views; change the view in the top toolbar.
-Use the sidebar to switch between **Sender**, **Receiver**, **Text analysis**,
-**Image analysis**, and **Messages**.
+The website opens a separate **login page** at `/login`. Create an account or
+sign in as **Sender** or **Receiver**, then enter the protected website at `/app`.
+A Sender gets the carrier and hiding tools, analysis, and **Receiver chat**.
+A Receiver gets recovery, analysis, and **Inbox & chat**. To change roles,
+choose **Change role** and sign in again. The server checks the active
+session's role for hiding/generation and recovery requests.
 **Hide sidebar** and **Show sidebar** save your preference in this browser.
 
 ## Accounts and conversations
@@ -26,7 +28,8 @@ Choose **Create account**, enter a display name, username, and a password of
 at least 10 characters. Usernames are case insensitive and use 3–24 letters,
 numbers, or underscores. These are project accounts, separate from GitHub.
 
-In **Messages**, search for a teammate by username, select their name, and
+In chat, search for a receiver's username as a Sender, or a sender's username
+as a Receiver. Select their name and
 send a message or attach a file. Messages refresh about every three seconds
 while the page is visible. Conversations and files are accessible only to the
 two participants. Scroll back with **Load earlier messages** for long threads.

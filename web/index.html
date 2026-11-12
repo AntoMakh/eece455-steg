@@ -245,39 +245,6 @@
   <link rel="stylesheet" href="/accounts.css">
 </head>
 <body class="app-shell" id="lack-console" data-auth="locked">
-  <section class="account-gate" id="account-gate" aria-labelledby="account-title">
-    <header class="auth-header">
-      <a class="auth-brand" href="#" aria-label="Lackrypt home"><svg width="24" height="28" viewBox="0 0 23 28" fill="none" aria-hidden="true"><path d="M2 2h6v18h13v6H2z" fill="currentColor"/><path d="M12 2h9v12h-6V8h-3z" fill="#343a40"/></svg>Lackrypt</a>
-      <span class="auth-product">Encrypted files. Private conversations.</span>
-    </header>
-    <div class="auth-center">
-      <div class="account-entry">
-        <div class="auth-card-heading"><span class="auth-icon" aria-hidden="true"><svg width="21" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="13" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="17" r="1"/><path d="M12 18v2"/></svg></span><span class="auth-section-label">YOUR WORKSPACE</span></div>
-        <h1 id="account-title">Sign in to Lackrypt</h1>
-        <p id="account-description">Your files, conversations, and analysis tools in one place.</p>
-        <div class="account-tabs" aria-label="Account action">
-          <button type="button" id="account-signin-tab" aria-pressed="true">Sign in</button>
-          <button type="button" id="account-register-tab" aria-pressed="false">Create account</button>
-        </div>
-        <form id="account-form">
-          <fieldset id="account-fields">
-            <label id="account-name-label" hidden>Display name<input id="account-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></label>
-            <label>Username<input id="account-username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" spellcheck="false" autocapitalize="none" placeholder="Enter your username"></label>
-            <label for="account-password" class="password-label">Password</label>
-            <div class="password-control"><input id="account-password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="Enter your password"><button type="button" id="account-show-password" aria-label="Show password" aria-pressed="false">Show</button></div>
-            <fieldset class="entry-role"><legend>Open your workspace as</legend>
-              <label><input type="radio" name="account-role" value="sender" checked><span><strong>Sender</strong><small>Encrypt &amp; send files</small></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></label>
-              <label><input type="radio" name="account-role" value="receiver"><span><strong>Receiver</strong><small>Receive &amp; recover</small></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 10H4m5-5-5 5 5 5"/></svg></label>
-            </fieldset>
-            <button id="account-submit" type="submit" class="button primary">Sign in <span aria-hidden="true">→</span></button>
-          </fieldset>
-          <p class="status" id="account-status" role="status">Checking the account service…</p>
-        </form>
-        <p class="account-fineprint">You can switch between Sender and Receiver after signing in.</p>
-      </div>
-      <p class="auth-bottom-note">Lackrypt · Image and text steganography</p>
-    </div>
-  </section>
   <aside class="mode-sidebar" id="mode-sidebar">
     <a class="brand" href="#sender"><span class="mark" aria-hidden="true"><svg width="23" height="28" viewBox="0 0 23 28" fill="none"><path d="M2 2h6v18h13v6H2z" fill="currentColor"/><path d="M12 2h9v12h-6V8h-3z" fill="#f3f2e9"/></svg></span>Lackrypt</a>
     <p class="mono brand-note">Steganography workspace</p>
@@ -324,7 +291,7 @@
       </button>
           <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
         </div>
-        <div class="account-toolbar"><span id="account-identity"></span><label class="sr-only" for="workspace-role">Workspace view</label><select id="workspace-role"><option value="sender">Sender view</option><option value="receiver">Receiver view</option></select><button type="button" class="button" id="account-logout">Sign out</button></div>
+        <div class="account-toolbar"><span id="account-identity"></span><span class="role-badge" id="workspace-role-label"></span><button type="button" class="button" id="account-switch-role">Change role</button><button type="button" class="button" id="account-logout">Sign out</button></div>
       </div>
       <p id="workspace-status" class="status" role="status" hidden></p>
       <section id="hide-panel" aria-labelledby="sender-title">
@@ -335,6 +302,7 @@
           </div>
           <p class="lede">Encrypt your words and carry them inside an ordinary image or text file.</p>
         </header>
+        <ol class="workflow-steps" aria-label="Sender workflow"><li><span>1</span> Choose or generate a carrier</li><li><span>2</span> Encrypt &amp; hide your message</li><li><span>3</span> Send it to a receiver in chat</li></ol>
         <div class="workbench">
         <div class="workspace panel">
         <div class="workspace-heading">Message setup<span>01</span></div>
@@ -525,6 +493,7 @@
           </div>
           <p class="lede">The original file and its recovery key are all you need to reveal what is inside.</p>
         </header>
+        <div class="receiver-entry"><div><strong>Your receiver workspace</strong><p>Open a sender's conversation, select the original file, then recover it here with its key.</p></div><a class="button primary" href="#messages">Open inbox</a></div>
         <div class="workbench">
         <div class="workspace panel">
         <div class="workspace-heading">Message recovery<span>02</span></div>
@@ -956,9 +925,15 @@
     let exportUrl;
 
     function showPage(focusHeading = false) {
-      const current = pages.get(location.hash) ?? pages.get("#sender");
+      const role = window.LackryptAccounts?.role;
+      if (role && location.hash === (role === "sender" ? "#receiver" : "#sender")) {
+        location.hash = "#" + role;
+        return;
+      }
+      const current = pages.get(location.hash) ?? pages.get("#" + (role || "sender"));
       for (const page of pages.values()) {
         const link = get(page.link);
+        link.hidden = !!role && page.title.toLowerCase() === (role === "sender" ? "receiver" : "sender");
         if (page === current) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
         get(page.panel).hidden = page !== current;
@@ -1738,6 +1713,7 @@
       if (exportFile && window.LackryptAccounts) window.LackryptAccounts.composeFile(exportFile);
     });
     window.LackryptRelay = {
+      route: showPage,
       async receive(file) {
         get("provided-key").value = "";
         get("received-file").value = "";

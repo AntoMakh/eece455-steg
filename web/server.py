@@ -290,7 +290,7 @@ class RelayHandler(BaseHTTPRequestHandler):
         _, session = self._session()
         user_id = session["user"]["id"]
         if path == "/api/chat/people":
-            result = {"users": self.accounts.people(user_id, query.get("q", [""])[0])}
+            result = {"users": self.accounts.people(user_id, query.get("q", [""])[0], query.get("role", [None])[0])}
         elif path == "/api/chat/conversations":
             result = {"conversations": self.accounts.conversations(user_id)}
         elif path == "/api/chat/messages":
@@ -384,9 +384,6 @@ class RelayHandler(BaseHTTPRequestHandler):
         elif path == "/api/account/logout":
             self.accounts.logout(token)
             self._json(HTTPStatus.OK, {"authenticated": False}, self._cookie("", clear=True))
-        elif path == "/api/account/role":
-            user = self.accounts.change_role(session["user"]["id"], data.get("role"))
-            self._json(HTTPStatus.OK, {"user": user})
         elif path == "/api/chat/send":
             attachment = self._chat_attachment(data.get("attachment"))
             result = self.accounts.send(session["user"]["id"], data.get("recipient_id"), data.get("text", ""), attachment)
@@ -397,7 +394,7 @@ class RelayHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlsplit(self.path)
         if parsed.path == "/api/health":
-            self._json(HTTPStatus.OK, {"service": "lackrypt", "status": "ready", "version": "accounts-chat-v1"})
+            self._json(HTTPStatus.OK, {"service": "lackrypt", "status": "ready", "version": "role-workspaces-v2"})
             return
         if parsed.path.startswith(("/api/account/", "/api/chat/")):
             try:
@@ -406,12 +403,29 @@ class RelayHandler(BaseHTTPRequestHandler):
                 self._json(error.status, {"error": str(error)})
             return
         assets = {"/accounts.js": ("accounts.js", "application/javascript; charset=utf-8"),
+                  "/login.js": ("login.js", "application/javascript; charset=utf-8"),
                   "/accounts.css": ("accounts.css", "text/css; charset=utf-8")}
         if parsed.path in assets:
             name, mime = assets[parsed.path]
             self._respond(HTTPStatus.OK, mime, INDEX.with_name(name).read_bytes())
             return
-        if self.path not in ("/", "/index.html"):
+        if parsed.path in {"/", "/index.html", "/app", "/login"}:
+            try:
+                self._check_origin()
+                _, session = self._session(required=False)
+            except AccountError as error:
+                self._json(error.status, {"error": str(error)})
+                return
+            if parsed.path in {"/", "/index.html"}:
+                self._respond(HTTPStatus.SEE_OTHER, "text/plain", b"Continue", [("Location", "/app" if session else "/login")])
+                return
+            if parsed.path == "/app" and not session:
+                self._respond(HTTPStatus.SEE_OTHER, "text/plain", b"Sign in", [("Location", "/login")])
+                return
+            page = INDEX.with_name("login.html") if parsed.path == "/login" else INDEX
+            self._respond(HTTPStatus.OK, "text/html; charset=utf-8", page.read_bytes())
+            return
+        if parsed.path not in ("/", "/index.html"):
             self._json(HTTPStatus.NOT_FOUND, {"error": "Page not found."})
             return
         self._respond(HTTPStatus.OK, "text/html; charset=utf-8", INDEX.read_bytes())
@@ -425,7 +439,10 @@ class RelayHandler(BaseHTTPRequestHandler):
             return
         try:
             self._check_origin()
-            self._session(csrf=True)
+            _, session = self._session(csrf=True)
+            required_role = "sender" if self.path in {"/api/fourier/hide", "/api/text/hide", "/api/carrier/generate"} else "receiver" if self.path in {"/api/fourier/recover", "/api/text/recover"} else None
+            if required_role and session["user"]["role"] != required_role:
+                raise AccountError(f"Sign in as a {required_role.title()} to use this operation.", 403)
         except AccountError as error:
             self._json(error.status, {"error": str(error)})
             return

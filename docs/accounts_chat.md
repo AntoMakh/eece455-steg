@@ -8,8 +8,15 @@ It adds no external service, API key, or runtime dependency.
 
 Install the project and start `python web/server.py`, then open
 `http://127.0.0.1:8000/`. Create one account per participant. Choose Sender or
-Receiver when signing in. The choice selects a starting view, not a privileged
-role: every account can switch views and use analysis tools.
+Receiver when signing in. `/login` contains the account form; `/app` requires
+a signed-in session and contains the actual website. A Sender can generate,
+encrypt, and hide messages, then chat with a receiver. A Receiver can open the
+inbox and recover the received message. Both roles can use analysis and chat.
+The server rejects hiding/generation requests from Receiver sessions and
+recovery requests from Sender sessions. **Change role** signs out and returns
+to login. Users may choose either role on their next sign-in; these are
+workflow roles, not administrator-assigned permissions. Each session keeps
+its own selected role even if the same account signs in elsewhere.
 
 Use separate browser profiles or a normal and a private window to test two
 accounts. Ordinary tabs in one profile share the session cookie. Both clients
@@ -79,7 +86,8 @@ the database against its owner.
 | `POST /api/account/register` | Public with client header | Create account and session |
 | `POST /api/account/login` | Public with client header | Sign in and choose starting view |
 | `POST /api/account/logout` | Session + CSRF | Revoke current session |
-| `POST /api/account/role` | Session + CSRF | Change starting view |
+| `GET /login` | Public | Separate login and signup page |
+| `GET /app` | Session | Protected role-specific website |
 | `GET /api/chat/people?q=...` | Session | Search username prefix, up to 20 results |
 | `GET /api/chat/conversations` | Session | Most recent 50 conversations |
 | `GET /api/chat/messages?with=ID` | Session | Latest 100 messages with that participant |

@@ -6,6 +6,7 @@ from http.server import ThreadingHTTPServer
 import importlib.util
 import io
 import json
+import sqlite3
 from pathlib import Path
 import tempfile
 import threading
@@ -65,6 +66,25 @@ class AccountStoreTests(unittest.TestCase):
         with self.assertRaises(AccountError) as caught:
             self.store.login("nobody", "bad-password")
         self.assertEqual(caught.exception.status, 429)
+
+    def test_old_account_database_is_upgraded_without_losing_sessions(self):
+        legacy_path = Path(self.directory.name) / "legacy.sqlite3"
+        with self.store.connection() as db:
+            users = [tuple(row) for row in db.execute("SELECT * FROM users")]
+            sessions = [tuple(row) for row in db.execute("SELECT token_hash,user_id,csrf,expires FROM sessions")]
+        with sqlite3.connect(legacy_path) as db:
+            db.executescript("""
+                CREATE TABLE users(id TEXT PRIMARY KEY,username TEXT UNIQUE,display_name TEXT,role TEXT,salt TEXT,password_hash TEXT,created REAL);
+                CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,user_id TEXT,csrf TEXT,expires REAL);
+            """)
+            db.executemany("INSERT INTO users VALUES (?,?,?,?,?,?,?)", users)
+            db.executemany("INSERT INTO sessions VALUES (?,?,?,?)", sessions)
+        db.close()
+        upgraded = AccountStore(legacy_path)
+        session = upgraded.session(self.token)
+        self.assertEqual(session["user"]["id"], self.alice["user"]["id"])
+        self.assertEqual(session["user"]["role"], "sender")
+        self.assertEqual(session["csrf"], self.alice["csrf"])
 
     def test_thread_and_attachment_access_is_participant_only(self):
         alice, bob = self.alice["user"]["id"], self.bob["user"]["id"]
@@ -223,6 +243,44 @@ class AccountHttpTests(unittest.TestCase):
         self.assertEqual(self.call(client, "/api/account/logout", {}, session["csrf"])[0], 200)
         self.assertFalse(self.call(client, "/api/account/me")[1]["authenticated"])
         self.assertEqual(self.call(client, "/api/chat/conversations")[0], 401)
+
+    def test_login_page_and_protected_workspace_are_separate(self):
+        anonymous = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
+        with anonymous.open(self.base + "/app", timeout=15) as response:
+            self.assertEqual(response.geturl(), self.base + "/login")
+            html = response.read().decode("utf-8")
+        self.assertIn('id="account-form"', html)
+        self.assertNotIn('id="hide-panel"', html)
+        client, _ = self.clients["sender"]
+        with client.open(self.base + "/app", timeout=15) as response:
+            html = response.read().decode("utf-8")
+        self.assertIn('id="hide-panel"', html)
+        self.assertNotIn('id="account-form"', html)
+
+    def test_tool_access_follows_the_session_role(self):
+        sender, sender_session = self.clients["sender"]
+        receiver, receiver_session = self.clients["receiver"]
+        self.assertEqual(self.call(receiver, "/api/fourier/hide", {}, receiver_session["csrf"])[0], 403)
+        self.assertEqual(self.call(receiver, "/api/text/hide", {}, receiver_session["csrf"])[0], 403)
+        self.assertEqual(self.call(receiver, "/api/carrier/generate", {}, receiver_session["csrf"])[0], 403)
+        self.assertEqual(self.call(sender, "/api/fourier/recover", {}, sender_session["csrf"])[0], 403)
+        self.assertEqual(self.call(sender, "/api/text/recover", {}, sender_session["csrf"])[0], 403)
+        self.assertEqual(self.call(sender, "/api/account/role", {"role": "receiver"}, sender_session["csrf"])[0], 404)
+
+    def test_role_is_kept_per_session_when_same_account_logs_in_twice(self):
+        client, original = self.clients["sender"]
+        other = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
+        _, second, _ = self.call(other, "/api/account/login", {"username": "sender", "password": "example-password-123", "role": "receiver"})
+        self.assertEqual(second["user"]["role"], "receiver")
+        self.assertEqual(self.call(client, "/api/account/me")[1]["user"]["role"], "sender")
+        self.assertEqual(self.call(client, "/api/fourier/recover", {}, original["csrf"])[0], 403)
+
+    def test_people_search_can_target_the_opposite_role(self):
+        sender, _ = self.clients["sender"]
+        _, found, _ = self.call(sender, "/api/chat/people?q=rece&role=receiver")
+        self.assertEqual(found["users"][0]["username"], "receiver")
+        _, none, _ = self.call(sender, "/api/chat/people?q=rece&role=sender")
+        self.assertEqual(none["users"], [])
 
 
 if __name__ == "__main__":

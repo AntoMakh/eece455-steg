@@ -3,14 +3,15 @@
   "use strict";
   const el = id => document.getElementById(id);
   const state = {
-    user: null, csrf: "", registering: false, peer: null, messages: new Map(),
+    user: null, csrf: "", peer: null, messages: new Map(),
     conversations: [], found: [], attachment: null, queuedFile: false,
     epoch: 0, sending: false, polling: false, hasEarlier: false, loading: false, lastSynced: 0,
   };
   const api = window.LackryptAccounts = {
     get csrf() { return state.csrf; },
+    get role() { return state.user?.role; },
     composeFile,
-    expire() { if (state.user) location.reload(); },
+    expire() { location.replace("/login"); },
     async fetch(path, options = {}) {
       const headers = new Headers(options.headers || {});
       if (options.method && options.method !== "GET") headers.set("X-CSRF-Token", state.csrf);
@@ -56,81 +57,35 @@
     return user.display_name.trim().split(/\s+/).slice(0, 2).map(part => Array.from(part)[0]).join("").toUpperCase();
   }
 
-  function accountMode(registering) {
-    state.registering = registering;
-    el("account-signin-tab").setAttribute("aria-pressed", String(!registering));
-    el("account-register-tab").setAttribute("aria-pressed", String(registering));
-    el("account-name-label").hidden = !registering;
-    el("account-name").required = registering;
-    el("account-password").autocomplete = registering ? "new-password" : "current-password";
-    el("account-title").textContent = registering ? "Create your account" : "Sign in to Lackrypt";
-    document.title = (registering ? "Create account" : "Sign in") + " · Lackrypt";
-    el("account-description").textContent = registering
-      ? "Set up your profile, then connect with your teammates."
-      : "Your files, conversations, and analysis tools in one place.";
-    el("account-submit").textContent = registering ? "Create account →" : "Sign in →";
-    notice("account-status", registering ? "Your username uses 3–24 letters, numbers, or underscores." : "Choose a workspace view to get started.");
-  }
-
-  async function signedIn(session, navigate) {
+  async function signedIn(session) {
     state.user = session.user;
     state.csrf = session.csrf;
-    el("account-password").value = "";
+    const role = state.user.role;
+    document.body.dataset.role = role;
     el("account-identity").textContent = "@" + state.user.username;
-    el("workspace-role").value = state.user.role;
-    el("account-gate").hidden = true;
+    el("workspace-role-label").textContent = role === "sender" ? "Sender account" : "Receiver account";
+    el("messages-link").querySelector(".mode-name").textContent = role === "sender" ? "Receiver chat" : "Inbox & chat";
+    el("chat-search").placeholder = role === "sender" ? "Receiver username" : "Sender username";
+    el("chat-search-form").querySelector("label").textContent = role === "sender" ? "Find a receiver" : "Find a sender";
+    const allowed = new Set(["#" + role, "#messages", "#image-analysis", "#text-analysis"]);
+    if (!allowed.has(location.hash)) location.hash = "#" + role;
+    window.LackryptRelay.route();
     document.body.dataset.auth = "ready";
-    if (navigate || !location.hash) location.hash = "#" + state.user.role;
-    syncView();
-    const titles = {"#sender": "Sender", "#receiver": "Receiver", "#messages": "Messages", "#image-analysis": "Image analysis", "#text-analysis": "Text analysis"};
-    document.title = (titles[location.hash] || "Workspace") + " · Lackrypt";
     await refreshConversations();
   }
 
-  el("account-signin-tab").addEventListener("click", () => accountMode(false));
-  el("account-register-tab").addEventListener("click", () => accountMode(true));
-  el("account-show-password").addEventListener("click", () => {
-    const showing = el("account-password").type === "password";
-    el("account-password").type = showing ? "text" : "password";
-    el("account-show-password").textContent = showing ? "Hide" : "Show";
-    el("account-show-password").setAttribute("aria-label", showing ? "Hide password" : "Show password");
-    el("account-show-password").setAttribute("aria-pressed", String(showing));
-  });
-  el("account-form").addEventListener("submit", async event => {
-    event.preventDefault();
-    if (el("account-fields").disabled) return;
-    const role = document.querySelector('input[name="account-role"]:checked').value;
-    const data = {username: el("account-username").value.trim(), password: el("account-password").value, role};
-    if (state.registering) data.display_name = el("account-name").value.trim();
-    el("account-fields").disabled = true;
-    notice("account-status", state.registering ? "Creating your workspace…" : "Signing in…");
-    try {
-      const result = await request(state.registering ? "/api/account/register" : "/api/account/login", data);
-      await signedIn(result, true);
-    } catch (error) {
-      notice("account-status", error.message, true);
-    } finally { el("account-fields").disabled = false; }
-  });
-
-  el("account-logout").addEventListener("click", async () => {
+  async function signOut() {
     el("account-logout").disabled = true;
-    try { await request("/api/account/logout", {}); location.reload(); }
-    catch (error) { el("account-logout").disabled = false; workspaceError(error); }
-  });
-
-  async function setRole(role, navigate = true) {
-    const result = await request("/api/account/role", {role});
-    state.user = result.user;
-    el("workspace-role").value = role;
-    if (navigate) location.hash = "#" + role;
+    el("account-switch-role").disabled = true;
+    try { await request("/api/account/logout", {}); location.replace("/login"); }
+    catch (error) {
+      el("account-logout").disabled = false;
+      el("account-switch-role").disabled = false;
+      workspaceError(error);
+    }
   }
-  el("workspace-role").addEventListener("change", async () => {
-    const select = el("workspace-role");
-    select.disabled = true;
-    try { await setRole(select.value); }
-    catch (error) { select.value = state.user.role; workspaceError(error); }
-    finally { select.disabled = false; }
-  });
+  el("account-logout").addEventListener("click", signOut);
+  el("account-switch-role").addEventListener("click", signOut);
 
   function personButton(user, preview) {
     const button = create("button", undefined, "chat-person");
@@ -167,7 +122,7 @@
     const button = event.currentTarget.querySelector("button");
     button.disabled = true;
     try {
-      const result = await request("/api/chat/people?q=" + encodeURIComponent(el("chat-search").value.trim()));
+      const result = await request("/api/chat/people?q=" + encodeURIComponent(el("chat-search").value.trim()) + "&role=" + (state.user.role === "sender" ? "receiver" : "sender"));
       state.found = result.users;
       renderDirectory();
       notice("chat-status", state.found.length ? "Choose a person to start a private conversation." : "No username matches. Ask your teammate for their username.");
@@ -242,7 +197,7 @@
       download.href = file.url;
       download.download = file.name;
       actions.append(download);
-      if (file.mime === "image/png" || file.mime === "text/plain") {
+      if (state.user.role === "receiver" && !mine && (file.mime === "image/png" || file.mime === "text/plain")) {
         const open = create("button", "Open in Receiver", "button");
         open.type = "button";
         open.addEventListener("click", async () => {
@@ -251,7 +206,6 @@
             const response = await api.fetch(file.url);
             if (!response.ok) throw new Error("Could not load the original file.");
             const original = new File([await response.blob()], file.name, {type: file.mime});
-            await setRole("receiver", false);
             await window.LackryptRelay.receive(original);
           } catch (error) { notice("chat-status", error.message, true); }
           finally { open.disabled = false; }
@@ -380,19 +334,16 @@
     } catch (error) { notice("chat-status", error.message, true); }
     finally { state.polling = false; }
   }
-  function syncView() {
-    if (location.hash === "#sender" || location.hash === "#receiver") el("workspace-role").value = location.hash.slice(1);
-  }
-  window.addEventListener("hashchange", () => { syncView(); poll(); });
+  window.addEventListener("hashchange", poll);
   setInterval(poll, 3000);
 
   (async () => {
-    document.title = "Sign in · Lackrypt";
     try {
-      if (location.protocol === "file:") throw new Error("Start the project server and open http://127.0.0.1:8000 to use accounts.");
       const session = await request("/api/account/me");
-      if (session.authenticated) await signedIn(session, false);
-      else notice("account-status", "Sign in or create an account to continue.");
-    } catch (error) { notice("account-status", error.message, true); }
+      if (!session.authenticated) { location.replace("/login"); return; }
+      await signedIn(session);
+    } catch (error) {
+      location.replace("/login?error=session");
+    }
   })();
 })();

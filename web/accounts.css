@@ -38,6 +38,14 @@ body[data-auth="locked"] > .mode-sidebar, body[data-auth="locked"] > .app-main {
 .account-toolbar { display:flex; align-items:center; gap:12px; font-size:12px; }
 .account-toolbar select { max-width:145px; padding:7px 9px; border:1px solid var(--line); border-radius:5px; background:var(--paper); color:var(--ink); font-size:11px; }
 .account-toolbar .button { font-size:11px; min-height:32px; padding:6px 10px; }
+.role-badge { padding:5px 9px; border-radius:4px; color:#82432a; background:#f1e5d8; font-size:11px; font-weight:600; }
+body[data-role="sender"] #receiver-link, body[data-role="sender"] #recover-panel,
+body[data-role="receiver"] #sender-link, body[data-role="receiver"] #hide-panel { display:none !important; }
+.workflow-steps { list-style:none; display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; padding:15px 18px; margin:0 0 23px; border:1px solid var(--line); border-radius:7px; background:#f3f3eb; font-size:11px; color:var(--muted); }
+.workflow-steps li { display:flex; align-items:center; gap:9px; }
+.workflow-steps li > span { width:23px; height:23px; flex-shrink:0; display:grid; place-items:center; border:1px solid #d9c0aa; border-radius:50%; color:var(--accent); font-size:10px; }
+.receiver-entry { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:17px 20px; margin-bottom:23px; background:#f3f3eb; border:1px solid var(--line); border-radius:7px; }
+.receiver-entry strong { font-size:12px; }.receiver-entry p { color:var(--muted); font-size:11px; margin-top:4px; }.receiver-entry .button { flex-shrink:0; font-size:11px; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .messenger { display:grid; grid-template-columns:255px minmax(0,1fr); min-height:620px; border:1px solid var(--line); border-radius:8px; background:var(--paper); overflow:hidden; }
 .chat-directory { padding:24px 18px; background:#ecece5; border-right:1px solid var(--line); display:flex; flex-direction:column; }
@@ -98,6 +106,9 @@ body[data-auth="locked"] > .mode-sidebar, body[data-auth="locked"] > .app-main {
 @media(min-width:651px) and (max-width:1050px) { .messenger { grid-template-columns:210px minmax(0,1fr); } .account-toolbar { gap:6px; } #account-identity { max-width:95px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } }
 @media(max-width:750px) { .console-toolbar { flex-wrap:wrap; gap:5px; padding:12px 0; } .account-toolbar { width:100%; justify-content:space-between; } }
 @media(max-width:650px) {
+  .workflow-steps { grid-template-columns:1fr; gap:11px; }
+  .receiver-entry { align-items:flex-start; flex-direction:column; gap:12px; }
+  .account-toolbar { flex-wrap:wrap; }
   .auth-header { width:calc(100% - 40px); min-height:72px; }
   .auth-product { display:none; }
   .auth-brand { font-size:23px; }

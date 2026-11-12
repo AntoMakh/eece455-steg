@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Lackrypt</title>
+  <style>
+    :root { --accent:#b63f23; --ink:#292b29; --muted:#646760; --paper:#f5f4f0; --line:#cecec5; --error:#a32923; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; color:var(--ink); font:14px/1.6 "Segoe UI",Arial,sans-serif; }
+    h1,h2,p { margin:0; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    button:disabled { opacity:.55; cursor:wait; }
+    fieldset { min-width:0; margin:0; padding:0; border:0; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line); color:var(--ink); background:var(--paper); text-decoration:none; }
+    .button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+    .status { color:var(--muted); font-size:11px; }
+    .status.error { color:var(--error); }
+  </style>
+  <link rel="stylesheet" href="/accounts.css">
+</head>
+<body data-auth="locked">
+  <section class="account-gate" id="account-gate" aria-labelledby="account-title">
+    <header class="auth-header">
+      <a class="auth-brand" href="#" aria-label="Lackrypt home"><svg width="24" height="28" viewBox="0 0 23 28" fill="none" aria-hidden="true"><path d="M2 2h6v18h13v6H2z" fill="currentColor"/><path d="M12 2h9v12h-6V8h-3z" fill="#343a40"/></svg>Lackrypt</a>
+      <span class="auth-product">Encrypted files. Private conversations.</span>
+    </header>
+    <div class="auth-center">
+      <div class="account-entry">
+        <div class="auth-card-heading"><span class="auth-icon" aria-hidden="true"><svg width="21" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="13" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="17" r="1"/><path d="M12 18v2"/></svg></span><span class="auth-section-label">YOUR WORKSPACE</span></div>
+        <h1 id="account-title">Sign in to Lackrypt</h1>
+        <p id="account-description">Your files, conversations, and analysis tools in one place.</p>
+        <div class="account-tabs" aria-label="Account action">
+          <button type="button" id="account-signin-tab" aria-pressed="true">Sign in</button>
+          <button type="button" id="account-register-tab" aria-pressed="false">Create account</button>
+        </div>
+        <form id="account-form">
+          <fieldset id="account-fields">
+            <label id="account-name-label" hidden>Display name<input id="account-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></label>
+            <label>Username<input id="account-username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" spellcheck="false" autocapitalize="none" placeholder="Enter your username"></label>
+            <label for="account-password" class="password-label">Password</label>
+            <div class="password-control"><input id="account-password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="Enter your password"><button type="button" id="account-show-password" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <fieldset class="entry-role"><legend>Open your workspace as</legend>
+              <label><input type="radio" name="account-role" value="sender" checked><span><strong>Sender</strong><small>Encrypt &amp; send files</small></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></label>
+              <label><input type="radio" name="account-role" value="receiver"><span><strong>Receiver</strong><small>Receive &amp; recover</small></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 10H4m5-5-5 5 5 5"/></svg></label>
+            </fieldset>
+            <button id="account-submit" type="submit" class="button primary">Sign in <span aria-hidden="true">→</span></button>
+          </fieldset>
+          <p class="status" id="account-status" role="status">Checking the account service…</p>
+        </form>
+        <p class="account-fineprint">Your choice opens the matching workspace. To change roles, sign in again.</p>
+      </div>
+      <p class="auth-bottom-note">Lackrypt · Image and text steganography</p>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to sign in to Lackrypt.</noscript>
+  <script src="/login.js"></script>
+</body>
+</html>
