@@ -328,25 +328,24 @@
             </div>
             <section class="channel-plan" id="channel-plan" aria-labelledby="channel-plan-title" hidden>
               <div class="result-head">
-                <h2 id="channel-plan-title">Two channels, one PNG</h2>
+                <h2 id="channel-plan-title">Generated carriers, encrypted messages</h2>
                 <span class="badge plan-badge">Planned integration</span>
               </div>
               <ol aria-label="Planned order of operations">
                 <li>
                   <strong>1. Lea generates the carrier</strong>
-                  <p class="hint">The diffusion model puts the protected AES key in the image.</p>
-                  <span class="plan-chip key-channel">Protected key</span>
+                  <p class="hint">The diffusion model generates an ordinary PNG to use as the carrier image.</p>
+                  <span class="plan-chip">Generated carrier</span>
                 </li>
                 <li>
                   <strong>2. Charbel adds the message</strong>
-                  <p class="hint">Fourier embedding writes the AES ciphertext into that image.</p>
+                  <p class="hint">AES-GCM encrypts the message. Fourier embedding writes the ciphertext into the generated carrier.</p>
                   <span class="plan-chip">Encrypted message</span>
                 </li>
                 <li>
-                  <strong>3. Receiver opens one PNG</strong>
-                  <p class="hint">Recover both payloads, unlock the AES key, and decrypt the message.</p>
-                  <span class="plan-chip key-channel">Key</span>
-                  <span class="plan-chip">Ciphertext</span>
+                  <strong>3. Receiver recovers the message</strong>
+                  <p class="hint">Extract the ciphertext from the PNG and decrypt it with the separately shared recovery key.</p>
+                  <span class="plan-chip key-channel">External recovery key</span>
                 </li>
               </ol>
               <p class="hint"><strong>Available today:</strong> Fourier embedding and recovery with a separately shared key.</p>
