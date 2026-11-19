@@ -216,7 +216,7 @@ def inspect_image(data):
     except binascii.Error as error:
         raise ValueError("Choose a valid image file.") from error
     image, source_format = read_analysis_image(raw)
-    result = analyze_image(image)
+    result = analyze_image(image, source_format=source_format)
     result.details["source_format"] = source_format
     return result.to_dict()
 

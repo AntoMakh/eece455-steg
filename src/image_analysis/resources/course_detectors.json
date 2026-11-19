@@ -1,0 +1,164 @@
+{
+  "lsb_chi2": {
+    "threshold": -0.6184386960288288,
+    "status": "experimental",
+    "test": {
+      "collection": "Open Images test",
+      "clean_flagged": 8,
+      "clean_scored": 200,
+      "plaintext_bytes": 64,
+      "stego_flagged": 24,
+      "stego_scored": 200
+    }
+  },
+  "lsb_rs": {
+    "threshold": 0.208984375,
+    "status": "experimental",
+    "test": {
+      "collection": "Open Images test",
+      "clean_flagged": 13,
+      "clean_scored": 200,
+      "plaintext_bytes": 64,
+      "stego_flagged": 168,
+      "stego_scored": 200
+    }
+  },
+  "lsb_regional_frozen": {
+    "threshold": 1.01680593557079,
+    "status": "experimental",
+    "test": {
+      "collection": "Open Images test",
+      "clean_flagged": 18,
+      "clean_scored": 200,
+      "plaintext_bytes": 64,
+      "stego_flagged": 88,
+      "stego_scored": 200
+    },
+    "model": "course_lsb_regional_frozen.json",
+    "features": [
+      "128.red.head",
+      "128.red.delta",
+      "128.green.head",
+      "128.green.delta",
+      "128.blue.head",
+      "128.blue.delta",
+      "128.support",
+      "128.contrast",
+      "512.red.head",
+      "512.red.delta",
+      "512.green.head",
+      "512.green.delta",
+      "512.blue.head",
+      "512.blue.delta",
+      "512.support",
+      "512.contrast",
+      "2048.red.head",
+      "2048.red.delta",
+      "2048.green.head",
+      "2048.green.delta",
+      "2048.blue.head",
+      "2048.blue.delta",
+      "2048.support",
+      "2048.contrast",
+      "8192.red.head",
+      "8192.red.delta",
+      "8192.green.head",
+      "8192.green.delta",
+      "8192.blue.head",
+      "8192.blue.delta",
+      "8192.support",
+      "8192.contrast"
+    ]
+  },
+  "lsb_sender_rs": {
+    "threshold": 0.8363969257916611,
+    "status": "experimental",
+    "test": {
+      "collection": "Open Images test",
+      "clean_flagged": 12,
+      "clean_scored": 200,
+      "plaintext_bytes": 64,
+      "stego_flagged": 172,
+      "stego_scored": 200
+    },
+    "model": "course_lsb_sender_rs.json",
+    "features": [
+      "128.red.head",
+      "128.red.delta",
+      "128.green.head",
+      "128.green.delta",
+      "128.blue.head",
+      "128.blue.delta",
+      "128.support",
+      "128.contrast",
+      "512.red.head",
+      "512.red.delta",
+      "512.green.head",
+      "512.green.delta",
+      "512.blue.head",
+      "512.blue.delta",
+      "512.support",
+      "512.contrast",
+      "2048.red.head",
+      "2048.red.delta",
+      "2048.green.head",
+      "2048.green.delta",
+      "2048.blue.head",
+      "2048.blue.delta",
+      "2048.support",
+      "2048.contrast",
+      "8192.red.head",
+      "8192.red.delta",
+      "8192.green.head",
+      "8192.green.delta",
+      "8192.blue.head",
+      "8192.blue.delta",
+      "8192.support",
+      "8192.contrast",
+      "lsb_rs"
+    ]
+  },
+  "fourier_grid": {
+    "threshold": 0.010304730264503976,
+    "status": "course_reference",
+    "test": {
+      "collection": "Open Images test",
+      "clean_flagged": 6,
+      "clean_scored": 200,
+      "plaintext_bytes": 32,
+      "stego_flagged": 200,
+      "stego_scored": 200
+    }
+  },
+  "fourier_logistic": {
+    "threshold": -5.659526242655324,
+    "status": "experimental",
+    "test": {
+      "collection": "Open Images test",
+      "clean_flagged": 9,
+      "clean_scored": 200,
+      "plaintext_bytes": 32,
+      "stego_flagged": 200,
+      "stego_scored": 200
+    },
+    "model": "course_fourier_logistic.json",
+    "features": [
+      "fft.256.blue_alignment",
+      "fft.256.channel_contrast",
+      "fft.256.later_contrast",
+      "fft.768.blue_alignment",
+      "fft.768.channel_contrast",
+      "fft.768.later_contrast",
+      "fft.1536.blue_alignment",
+      "fft.1536.channel_contrast",
+      "fft.1536.later_contrast",
+      "fft.3072.blue_alignment",
+      "fft.3072.channel_contrast",
+      "fft.3072.later_contrast",
+      "blue.horizontal.absolute_mean",
+      "blue.vertical.absolute_mean",
+      "blue.fft_2_1.mean",
+      "blue.fft_2_1.std"
+    ]
+  }
+}

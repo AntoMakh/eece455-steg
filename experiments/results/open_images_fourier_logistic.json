@@ -1,0 +1,151 @@
+{
+  "schema": "image-analysis.linear.v1",
+  "features": [
+    "fft.256.blue_alignment",
+    "fft.256.channel_contrast",
+    "fft.256.later_contrast",
+    "fft.768.blue_alignment",
+    "fft.768.channel_contrast",
+    "fft.768.later_contrast",
+    "fft.1536.blue_alignment",
+    "fft.1536.channel_contrast",
+    "fft.1536.later_contrast",
+    "fft.3072.blue_alignment",
+    "fft.3072.channel_contrast",
+    "fft.3072.later_contrast",
+    "blue.horizontal.absolute_mean",
+    "blue.vertical.absolute_mean",
+    "blue.fft_2_1.mean",
+    "blue.fft_2_1.std"
+  ],
+  "mean": [
+    0.3986841674208884,
+    0.698263786368619,
+    0.5182884864341254,
+    0.42365357564213013,
+    0.6555945230337031,
+    0.4944353212456619,
+    0.3741722287567141,
+    0.5557275984095836,
+    0.4799588514107671,
+    0.2280977957186542,
+    0.39068466995318274,
+    0.0,
+    9.061159738579033,
+    9.946258747103743,
+    4.137042784174807,
+    0.9675321001943331
+  ],
+  "scale": [
+    0.5159617527290988,
+    0.5368950386626498,
+    0.5410189636923693,
+    0.47942417202663284,
+    0.49497590969276445,
+    0.46853909945689987,
+    0.4124404824213092,
+    0.420177126576019,
+    0.42042538247000105,
+    0.2995696431927476,
+    0.2958693389625147,
+    1.0,
+    4.497436799623865,
+    5.000747943069941,
+    0.53569932297901,
+    0.23454916061722583
+  ],
+  "weights": [
+    0.7287862209511337,
+    0.7268199807109185,
+    0.6450651503681379,
+    0.782495339054594,
+    0.7670931508908779,
+    0.7465450744668344,
+    0.7275046523333375,
+    0.7171037463482134,
+    0.6643106558953508,
+    0.7178635703737586,
+    0.7108505992191706,
+    0.0,
+    -0.024488212161441057,
+    -0.016753426645761377,
+    0.09528574241080617,
+    -0.211822353402751
+  ],
+  "intercept": 2.394000199223225,
+  "benchmark": "Lackrypt Fourier Sender frequency and image residual features",
+  "threshold": -5.659526242655324,
+  "held_out_metrics": {
+    "clean": {
+      "total": 200,
+      "scored": 200,
+      "flags": 9,
+      "flag_rate": 0.045,
+      "roc_auc_vs_clean": null
+    },
+    "clean_by_source": {
+      "open-images-test": {
+        "total": 200,
+        "scored": 200,
+        "flags": 9,
+        "flag_rate": 0.045,
+        "roc_auc_vs_clean": null
+      }
+    },
+    "by_method": {
+      "lsb": {
+        "64": {
+          "total": 200,
+          "scored": 200,
+          "flags": 9,
+          "flag_rate": 0.045,
+          "roc_auc_vs_clean": 0.5007250000000001
+        },
+        "512": {
+          "total": 200,
+          "scored": 200,
+          "flags": 9,
+          "flag_rate": 0.045,
+          "roc_auc_vs_clean": 0.501575
+        },
+        "8192": {
+          "total": 200,
+          "scored": 200,
+          "flags": 10,
+          "flag_rate": 0.05,
+          "roc_auc_vs_clean": 0.5089750000000001
+        }
+      },
+      "fourier": {
+        "16": {
+          "total": 200,
+          "scored": 200,
+          "flags": 200,
+          "flag_rate": 1.0,
+          "roc_auc_vs_clean": 1.0
+        },
+        "32": {
+          "total": 200,
+          "scored": 200,
+          "flags": 200,
+          "flag_rate": 1.0,
+          "roc_auc_vs_clean": 1.0
+        },
+        "64": {
+          "total": 200,
+          "scored": 200,
+          "flags": 200,
+          "flag_rate": 1.0,
+          "roc_auc_vs_clean": 1.0
+        },
+        "128": {
+          "total": 200,
+          "scored": 200,
+          "flags": 200,
+          "flag_rate": 1.0,
+          "roc_auc_vs_clean": 1.0
+        }
+      }
+    }
+  }
+}

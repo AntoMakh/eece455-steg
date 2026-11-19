@@ -15,6 +15,7 @@ from image_stego import recover_fourier
 from image_stego.errors import StegoError
 from image_stego.lsb import recover_lsb
 from .features import extract_features
+from .registry import inspect_detectors
 
 DEFAULT_MODEL = Path(__file__).with_name("resources") / "detector.json"
 MAX_IMAGE_BYTES = 24 * 1024 * 1024
@@ -124,7 +125,7 @@ def score_model(features, config, shape):
         return {"available": False, "decision": "not_applicable", "warning": f"The optional image model could not be used ({type(error).__name__})."}
 
 
-def analyze_image(image, config=None):
+def analyze_image(image, config=None, *, source_format=None):
     """Inspect image pixels without an original carrier, recovery key, or label."""
     config = config or ImageAnalysisConfig()
     if not isinstance(image, np.ndarray) or image.dtype != np.uint8 or image.ndim != 3 or image.shape[2] not in (3, 4):
@@ -137,6 +138,7 @@ def analyze_image(image, config=None):
     formats = inspect_formats(rgb, opaque)
     features = extract_features(rgb)
     learned = score_model(features, config, image.shape)
+    detectors = inspect_detectors(rgb, opaque, source_format, score_model, ImageAnalysisConfig, features)
     evidence = [Evidence(
         kind="recognized_packet_header",
         message=f"Recognized {item['format']} framing with {item['payload_bytes']} declared payload bytes.",
@@ -153,7 +155,9 @@ def analyze_image(image, config=None):
         warnings.append("Transparency is outside the learned benchmark. The browser-format probe examines fully opaque pixels.")
     if not learned["available"]:
         warnings.append(learned["warning"])
-    advisory_positive = learned["available"] and learned["decision"] == "suspicious"
+    advisory_positive = (learned["available"] and learned["decision"] == "suspicious") or any(
+        detector["decision"] == "suspicious" for detector in detectors.values()
+    )
     decision = "suspicious" if formats else "inconclusive" if advisory_positive or not learned["available"] else "no_evidence"
     return DetectionResult(
         modality="image", detector_id="image.combined", detector_version="0.1.0",
@@ -164,6 +168,7 @@ def analyze_image(image, config=None):
             "width": width, "height": height, "formats": formats,
             "statistics": {key: value for key, value in features.items() if key.endswith(("lsb_fraction", "pair_equalization", "std"))},
             "learned": learned,
+            "detectors": detectors,
         },
     )
 
@@ -173,6 +178,6 @@ def analyze_file(path, config=None):
     if path.stat().st_size > MAX_IMAGE_BYTES:
         raise UnsupportedInput("Choose an image up to 24 MiB.")
     image, source_format = read_image(path.read_bytes())
-    result = analyze_image(image, config)
+    result = analyze_image(image, config, source_format=source_format)
     result.details["source_format"] = source_format
     return result

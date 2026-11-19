@@ -32,18 +32,28 @@ REGIONAL_DETECTORS = {
 }
 
 
-def _cohorts(development_csv, test_csv):
+def _cohorts(development_csv, test_csv, exclusion_csvs=(), calibration_csvs=()):
     development = list(_cover_rows(development_csv))
     external = list(_cover_rows(test_csv))
+    exclusions = [row for path in exclusion_csvs for row in _cover_rows(path)]
+    extra_calibration = [row for path in calibration_csvs for row in _cover_rows(path)]
+    development_groups = {group for _, group in development}
     test_groups = {group for _, group in external}
-    if test_groups.intersection(group for _, group in development):
+    calibration_groups = {group for _, group in extra_calibration}
+    if test_groups & development_groups:
         raise ValueError("The development and external test CSVs share a source group.")
-    covers, _ = _audit_covers(development + external)
+    if calibration_groups & (test_groups | development_groups):
+        raise ValueError("The additional calibration CSVs share a source group with development or test.")
+    if (test_groups | development_groups | calibration_groups).intersection(group for _, group in exclusions):
+        raise ValueError("The experiment and exclusion CSVs share a source group.")
+    covers, _ = _audit_covers(development + external + exclusions + extra_calibration)
     cohorts = {"train": [], "val": [], "test": []}
     for cover in covers:
         if cover.source_group_id in test_groups:
             cohorts["test"].append(cover)
-        elif cover.split != "test":
+        elif cover.source_group_id in calibration_groups:
+            cohorts["val"].append(cover)
+        elif cover.source_group_id in development_groups and cover.split != "test":
             cohorts[cover.split].append(cover)
     if not all(cohorts.values()):
         raise ValueError("Supply covers for training, validation, and independent testing.")
