@@ -1,6 +1,6 @@
 # Image steganography package
 
-This branch provides the message channel owned by Charbel. Its public functions accept an `H x W x 3` RGB `numpy.uint8` array and a `bytes` payload. They return a new RGB `uint8` array or recovered `bytes`; inputs are not modified. Export the result to **PNG** and reload it before recovery. JPEG, image resizing, filtering and color conversion after export are outside this format.
+This package provides the message channel owned by Charbel. Its public functions accept an `H x W x 3` RGB `numpy.uint8` array and a `bytes` payload. They return a new RGB `uint8` array or recovered `bytes`; inputs are not modified. Export the result to **PNG** and reload it before recovery. JPEG, image resizing, filtering and color conversion after export are outside this format.
 
 ## Install and run
 
@@ -44,7 +44,7 @@ The Fourier scheme is designed for reliable **lossless PNG round trips**, not re
 
 ## Team handoff
 
-**Lea (key channel):** Receive the 32-byte `key` from `generate_key()` as bytes. Protect it with the receiver's public-key method and embed that protected key using the diffusion channel. At recovery, Lea's channel must return the exact original 32 key bytes to `decrypt_packet(packet, key)`. The key packet should be outside the Fourier/LSB frame. There is no assumed key-channel encoding or ordering yet. The combined image must be saved and reloaded, then **both** channels recovered and tested together; this branch does not claim coexistence has been verified.
+**Lea (carrier generation):** The [diffusion component](diffusion_channel.md) supplies a clean RGB carrier before LSB or Fourier embedding. The sender shares the recovery key separately from the exported PNG.
 
 **Antonio (image analysis):** `generate_sample(cover_rgb, message_bytes, method)` returns `(stego_rgb, key, packet)`. `write_sample(...)` writes a PNG, a public `image_stego.jsonl` record and a separate gitignored `image_stego.private.jsonl` containing ground truth and key. The public record uses Karen's proposed `manifest_version=1.0` field names, `embedding_family` of `fourier` or `lsb`, and records `payload_bits_net` and `payload_bits_total`. It never includes plaintext, packet or key. The caller supplies a stable source group and split; all variants of one cover should use the same values. Keep private ground truth out of a public dataset.
 
@@ -53,4 +53,4 @@ python -m image_stego.samples cover.png data/generated/image_stego \
   --message "example" --source-group-id cover-001 --split train --method fourier
 ```
 
-The generated images are for detector experiments, not proof of invisibility. Pair each stego with its original cover in the same split, preserve PNG bytes, and run the team manifest validator when Karen's shared package is integrated.
+Pair each stego with its original cover in the same split, preserve PNG bytes, and run the [shared manifest validator](data_specification.md) before using the pairs in detector experiments.

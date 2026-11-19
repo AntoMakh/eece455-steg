@@ -1,6 +1,6 @@
 # Text steganalysis (`src/text_analysis/`)
 
-Owner: Karen · Branch: `feature/text-analysis` · Reviewer: Antonio
+Owner: Karen · Reviewer: Antonio
 
 Analyzes a raw text file through two independent paths and reports them separately. Results: [text_analysis_results.md](text_analysis_results.md). Data format and split rules: [data_specification.md](data_specification.md).
 
