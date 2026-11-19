@@ -77,9 +77,15 @@ class _ModelSession:
 # ---------------------------------------------------------------- image sizing
 
 def export_image(native: np.ndarray, size: int = EXPORT_SIZE) -> np.ndarray:
-    if size == coding.SIZE:
-        return native.copy()
-    return np.asarray(Image.fromarray(native).resize((size, size), Image.Resampling.LANCZOS), dtype=np.uint8)
+    """Zoom the 32-pixel model output with nearest-neighbor blocks (pixel art).
+
+    Each model pixel becomes a flat square, so no detail is invented and the
+    receiver can recover the exact 32 x 32 pixels.
+    """
+    if size % coding.SIZE:
+        raise ValueError("The export size must be a multiple of 32.")
+    factor = size // coding.SIZE
+    return np.repeat(np.repeat(native, factor, axis=0), factor, axis=1)
 
 
 def native_image(image: np.ndarray) -> np.ndarray:
@@ -88,9 +94,12 @@ def native_image(image: np.ndarray) -> np.ndarray:
         raise UnsupportedInput("Choose an RGB image.")
     if image.shape[:2] == (coding.SIZE, coding.SIZE):
         return image
-    if image.shape[0] != image.shape[1]:
-        raise UnsupportedInput("Diffusion images are square. Use the PNG exactly as it was exported.")
-    return np.asarray(Image.fromarray(image).resize((coding.SIZE, coding.SIZE), Image.Resampling.BOX), dtype=np.uint8)
+    height, width = image.shape[:2]
+    if height != width or height % coding.SIZE:
+        raise UnsupportedInput("Diffusion images are square multiples of 32 pixels. Use the PNG exactly as it was exported.")
+    factor = height // coding.SIZE
+    blocks = image.reshape(coding.SIZE, factor, coding.SIZE, factor, 3).astype(np.float64)
+    return np.round(blocks.mean(axis=(1, 3))).astype(np.uint8)
 
 
 def encode_png(pixels: np.ndarray) -> bytes:

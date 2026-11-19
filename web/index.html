@@ -331,7 +331,7 @@
               </div>
               <div class="card" id="diffusion-carrier" hidden>
                 <h2 class="label"><span class="mono" aria-hidden="true">01</span> No carrier needed</h2>
-                <p class="hint">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 512 × 512 image. The receiver runs the model backwards to read the noise again.</p>
+                <p class="hint">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 32 × 32 picture, zoomed to 512 × 512 as pixel art. The receiver runs the model backwards to read the noise again.</p>
                 <p class="hint">Holds up to <span id="diffusion-capacity">23</span> UTF-8 bytes. Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
               </div>
               <div class="card" id="text-carrier" hidden>
@@ -1140,6 +1140,7 @@
       state.previewUrl = null;
       const preview = get(state.id + "-preview");
       preview.hidden = true;
+      preview.style.imageRendering = "";
       preview.removeAttribute("src");
       get(state.id + "-name").textContent = state.prompt;
       if (state === hide) {
@@ -1367,6 +1368,7 @@
       const preview = get("carrier-preview");
       preview.src = hide.previewUrl;
       preview.alt = "Generated stego image";
+      preview.style.imageRendering = "pixelated";
       preview.hidden = false;
       get("carrier-preview-help").textContent = "Diffusion stego image · " + info.message_bytes + " of " +
         info.capacity_bytes + " bytes · verified after " + info.attempts +
