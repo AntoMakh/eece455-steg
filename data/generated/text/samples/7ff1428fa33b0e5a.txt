@@ -1,0 +1,43 @@
+The first numerical algorithm for computing eigenvalues and eigenvectors
+appeared in 1929, when Richard von Mises published the power method. One of
+the most popular methods today, the QR algorithm, was proposed independently
+by John G. F. Francis and Vera Kublanovskaya in 1961.
+
+Eigenvalues and eigenvectors are often introduced to students in the context
+of linear algebra courses focused on matrices.
+
+Furthermore, linear transformations over a finite-dimensional vector space
+can be represented using matrices, which is especially common in numerical
+and computational applications.
+
+Consider two ⁠n⁠-dimensional vectors that are formed as a list of ⁠n⁠
+scalars, such as the three-dimensional vectors
+
+These vectors are said to be scalar multiples of each other, or parallel, or
+collinear, if there is a scalar ⁠λ⁠ such that
+
+Now consider the linear transformation of ⁠n⁠-dimensional vectors defined by
+an ⁠n×n⁠ matrix ⁠A⁠:
+
+[A11A12⋯A1nA21A22⋯A2n⋮⋮⋱⋮An1An2⋯Ann][v1v2⋮vn]=[w1w2⋮wn]
+
+If it occurs that ⁠𝐯⁠ and ⁠𝐰⁠ are scalar multiples, that is, if
+
+then ⁠𝐯⁠ is an eigenvector of the linear transformation ⁠A⁠ and the scale
+factor ⁠λ⁠ is the eigenvalue corresponding to that eigenvector. Equation (1)
+is the eigenvalue equation for the matrix ⁠A⁠.
+
+Equation (1) can be stated equivalently as
+
+where ⁠I⁠ is the ⁠n×n⁠ identity matrix and ⁠𝟎⁠ is the zero vector.
+
+Equation (2) has a nonzero solution v if and only if the determinant of the
+matrix (A − λI) is zero. Therefore, the eigenvalues of A are values of λ
+that satisfy the equation
+
+Using the Leibniz formula for determinants, the left-hand side of equation
+(3) is a polynomial function of the variable λ and the degree of this
+polynomial is n, the order of the matrix A. Its coefficients depend on the
+entries of A, except that its term of degree n is always (−1)nλn. This
+polynomial is called the characteristic polynomial of A. Equation (3) is
+called the characteristic equation or secular equation of A.

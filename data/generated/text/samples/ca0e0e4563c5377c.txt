@@ -1,0 +1,40 @@
+Scintigraphy of the biliary system is called cholescintigraphy and is done
+to diagnose obstruction of the bile ducts by a gallstone (cholelithiasis), a
+tumor, or another cause. It can also diagnose gallbladder diseases, e.g.
+bile leaks of biliary fistulas. In cholescintigraphy, the injected
+radioactive chemical is taken up by the liver and secreted into the bile.
+The radiopharmaceutical then goes into the bile ducts, the gallbladder, and
+the intestines. The gamma camera is placed on the abdomen to picture these
+perfused organs. Other scintigraphic tests are done similarly.
+
+The most common indication for lung scintigraphy is to diagnose pulmonary
+embolism, e.g. with a ventilation/perfusion scan and may be proper for
+excluding PE in pregnancy. Less common indications include evaluation of
+lung transplantation, preoperative evaluation, evaluation of right-to-left
+shunts.
+
+In the ventilation phase of a ventilation/perfusion scan, a gaseous
+radionuclide xenon or technetium DTPA in an aerosol form (or ideally using
+Technegas, a radioaerosol invented in Australia by Dr Bill Burch and Dr
+Richard Fawdry) is inhaled by the patient through a mouthpiece or mask that
+covers the nose and mouth. The perfusion phase of the test involves the
+intravenous injection of radioactive technetium macro aggregated albumin
+(Tc99m-MAA). A gamma camera acquires the images for both phases of the
+study.
+
+For example, the ligand methylene-diphosphonate (MDP) can be preferentially
+taken up by bone. By chemically attaching technetium-99m to MDP,
+radioactivity can be transported and attached to bone via the hydroxyapatite
+for imaging. Any increased physiological function, such as a fracture in the
+bone, will usually mean increased concentration of the tracer.
+
+A thallium stress test is a form of scintigraphy, where the quantity of
+thallium-201 detected in cardiac tissues correlates with tissue blood
+supply. Viable cardiac cells have ordinary Na+/K+ ion exchange pumps. Thallium
+binds the K+ pumps and is carried into the cells. Exercise or
+dipyridamole induces widening (vasodilation) of ordinary coronary arteries.
+This creates coronary steal from areas of ischemia where arteries are
+already maximally dilated. Regions of infarct or ischemic tissue will remain
+"chilly". Pre- and post-stress thallium may indicate areas that will advantage
+from myocardial revascularization. Redistribution indicates the existence of
+coronary steal and the presence of ischemic coronary artery disease.

@@ -1,0 +1,35 @@
+Historic public ECDLP challenge records include a 112-bit key for the prime
+field case and a 109-bit key for the binary field case. For the prime field
+case, this was broken in July 2009 using a cluster of over 200 PlayStation 3
+game consoles and could have been finished in 3.5 months using this cluster
+when running continuously. The binary field case was broken in April 2004
+using 2600 computers over 17 months. The binary-field ECC2K-130 challenge
+has also been targeted by distributed computation using CPUs, GPUs, and
+FPGAs.
+
+A close examination of the addition rules shows that in order to add two
+points, one needs not only several additions and multiplications in 𝔽q but
+also an inversion operation. The inversion (for given x∈𝔽q find y∈𝔽q such
+that xy=1) is one to two orders of magnitude slower than multiplication.
+However, points on a curve can be represented in different coordinate
+systems which do not require an inversion operation to add two points.
+Several such systems were proposed: in the projective system each point is
+represented by three coordinates (X,Y,Z) using the following relation: x=XZ,
+y=YZ; in the Jacobian system a point is also represented with three
+coordinates (X,Y,Z), but a different relation is used: x=XZ2, y=YZ3; in the
+López–Dahab system the relation is x=XZ, y=YZ2; in the modified Jacobian
+system the same relations are used but four coordinates are stored and used
+for calculations (X,Y,Z,aZ4); and in the Chudnovsky Jacobian system five
+coordinates are used (X,Y,Z,Z2,Z3). Note that there may be different naming
+conventions, for example, IEEE P1363-2000 standard uses "projective
+coordinates" to refer to what is commonly called Jacobian coordinates. An
+additional speed-up is possible if mixed coordinates are used.
+
+Reduction modulo p (which is needed for addition and multiplication) can be
+executed much faster if the prime p is a pseudo-Mersenne prime (Solinas
+prime), that is p≈2d; for example, p=2521−1 (P-521) or
+p=2256−232−29−28−27−26−24−1. Compared to Barrett reduction, there can be an
+order of magnitude speed-up. The speed-up here is a practical rather than
+theoretical one, and derives from the fact that the moduli of numbers
+against numbers near powers of two can be performed efficiently by computers
+operating on binary numbers with bitwise operations.

@@ -1,0 +1,38 @@
+There are four IgG subclasses (IgG1, 2, 3, and 4) in humans, named in order
+of their abundance in serum (IgG1 being the most abundant).
+
+Note: The affinity of IgG for Fcγ receptors on phagocytic cells varies among
+IgG subclasses and receptor types. Although the four human IgG subclasses
+share more than 90% amino-acid sequence identity, they differ particularly
+in their hinge and upper CH2 regions. These structural differences
+contribute to variation in flexibility, Fcγ receptor binding and complement
+activation.
+
+Given the opposing properties of the IgG subclasses (fixing and failing to
+fix complement; binding and failing to bind FcR), and the fact that the
+immune response to most antigens includes a mix of all four subclasses, it
+has been difficult to understand how IgG subclasses can work together to
+provide protective immunity. In 2013, the Temporal Model of human IgE and
+IgG function was proposed. This model proposes that IgG3 (and IgE) appear
+early in a response. Although of relatively low affinity, IgG3 allows
+IgG-mediated defences to join IgM-mediated defences in clearing foreign
+antigens. Subsequently, higher affinity IgG1 and IgG2 are produced. The
+relative balance of these subclasses, in any immune complexes that form,
+helps determine the strength of the inflammatory processes that follow.
+Eventually, if antigen persists, high-affinity IgG4 is produced, which dampens
+inflammation by helping to curtail FcR-mediated processes.
+
+The relative ability of different IgG subclasses to repair complement may
+clarify why some anti-donor antibody responses do harm a graft after organ
+transplantation.
+
+In a mouse model of autoantibody-mediated anaemia using IgG isotype switch
+variants of an anti-erythrocytes autoantibody, it was found that mouse IgG2a
+was superior to IgG1 in activating complement. Moreover, it was discovered that
+the IgG2a isotype was able to interact extremely efficiently with FcgammaR. As a
+result, 20 times higher doses of IgG1, in relationship to IgG2a
+autoantibodies, were required to induce autoantibody mediated pathology.
+Mouse and human IgG subclasses with the same designation are not necessarily
+functionally equivalent; consequently, extrapolation from mouse studies to
+human antibody function requires caution. IgG subclasses differ in their
+abilities to activate complement and bind Fcγ receptors.

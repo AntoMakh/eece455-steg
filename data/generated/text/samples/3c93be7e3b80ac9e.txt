@@ -1,0 +1,35 @@
+The Wilksch WAM series is a family of aero-engines for light and general
+aviation aircraft.  WAM series engines are produced by Wilksch Airmotive in
+Gloucestershire, England.  The engine outputs range between and , and are
+suitable for both tractor and pusher configurations.  Initially intended for
+homebuilt aircraft, the WAM engines may become certified for use on
+factory-built aircraft.
+
+Wilksch engines are compression ignition engines which burn diesel fuel or
+jet fuel.  Aero-diesels are more efficient than the avgas engines more
+commonly found in general aviation aircraft.  Kerosene jet fuel is ideal for
+jet turbines, but it lacks the lubricity of diesel fuel.  Accordingly, diesel
+aero-engines that use jet fuel must have sufficient lubrication to
+compensate.
+
+The WAM unit is a direct-drive two-stroke inverted inline triple with
+wet-sump, liquid cooling, supercharger, turbocharger and intercooler.
+Compression boost at startup comes via a supercharger, but once the engine
+is running, a turbocharger provides additional boost.  Being inverted, the
+engine has its crankshaft at the top directly driving the propeller, and a
+camshaft at the bottom, immersed in sump oil.  Charged air for combustion is
+introduced under pressure through a gallery of small ports, and exhaust
+gases are later expelled through poppet valves in the cylinder head.
+
+The intake ports are narrow enough to ensure that piston rings do not need
+to be pegged.  Instead of using a gudgeon pin, each piston was connected to
+its connecting rod via a ball and socket joint, to enable the piston to
+rotate.  However, this feature was abandoned for the Gen-2 version in favour
+of conventional gudgeon pins.
+
+Fuel is filtered, and then supplied by a high pressure feed, surplus fuel
+being returned to the tank.  The combustion system is IDI (indirect
+injection), whereby fuel is injected into a prechamber.  A system that could
+be considered old-fashioned, IDI was adopted for its simplicity and
+robustness.  A heavily revised IDI system has been retained for the Gen-2
+version.

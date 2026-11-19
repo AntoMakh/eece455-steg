@@ -1,0 +1,44 @@
+In 1962, T. G. Berlincourt and R. R. Hake discovered that more ductile
+alloys of niobium and titanium are suitable for applications up to 10 tesla.
+Commercial production of niobium–titanium supermagnet wire immediately
+commenced at Westinghouse Electric Corporation and at Wah Chang Corporation.
+Although niobium–titanium boasts less-impressive superconducting properties
+than those of niobium–tin, niobium–titanium became the most widely used
+"workhorse" supermagnet material, in large measure a consequence of its very
+high ductility and ease of fabrication. However, both niobium–tin and
+niobium–titanium found wide application in MRI medical imagers, bending and
+focusing magnets for enormous high-energy-particle accelerators, and other
+applications. Conectus, a European superconductivity consortium, estimated
+that in 2014, global economic activity for which superconductivity was
+indispensable amounted to about five billion euros, with MRI systems
+accounting for about 80% of that total.
+
+In 1962, Josephson made the important theoretical prediction that a
+supercurrent can flow between two pieces of superconductor separated by a
+thin layer of insulator. This phenomenon, now called the Josephson effect,
+is exploited by superconducting devices such as SQUIDs. It is used in the
+most accurate available measurements of the magnetic flux quantum Φ0 =
+h/(2e), where h is the Planck constant. Coupled with the quantum Hall
+resistivity, this leads to a precise measurement of the Planck constant.
+Josephson was awarded the Nobel Prize for this work in 1973.
+
+In 2008, it was proposed that the same mechanism that produces
+superconductivity could produce a superinsulator state in some materials,
+with almost infinite electrical resistance. The first development and study
+of superconducting Bose–Einstein condensate (BEC) in 2020 suggested a
+"smooth transition between" BEC and Bardeen-Cooper-Shrieffer regimes.
+
+Multiple types of superconductivity are reported in devices made of
+single-layer materials. Some of these materials can switch between
+conducting, insulating, and other behaviors.
+
+Twisting materials imbues them with a "moiré" pattern involving tiled
+hexagonal cells that act like atoms and host electrons. In this environment,
+the electrons move slowly enough for their collective interactions to guide
+their behavior. When each cell has a single electron, the electrons take on
+an antiferromagnetic arrangement; each electron can have a preferred
+location and magnetic orientation. Their intrinsic magnetic fields tend to
+alternate between pointing up and down. Adding electrons allows
+superconductivity by causing Cooper pairs to form. Fu and Schrade argued
+that electron-on-electron action was allowing both antiferromagnetic and
+superconducting states.

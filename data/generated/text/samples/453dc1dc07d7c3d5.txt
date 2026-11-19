@@ -1,0 +1,43 @@
+Bayesian inference has been applied in different bioinformatics
+applications, including differential gene expression analysis. Bayesian
+inference is also used in a general cancer risk model, called CIRI
+(Continuous Individualized Risk Index), where serial measurements are
+incorporated to update a Bayesian model which is mainly built from prior
+knowledge.
+
+The Bayesian approach has been central to recent progress in cosmology and
+astrophysical applications, and extends to a wide range of astrophysical
+problems, including the characterisation of exoplanet (such as the fitting
+of atmosphere for k2-18b), parameter constraints with cosmological data, and
+calibration in astrophysical experiments.
+
+In cosmology, it is often employed with computational techniques such as
+Markov chain Monte Carlo(MCMC) and Nested sampling algorithm to analyse
+complex datasets and navigate high-dimensional parameter space. A notable
+application is to the Planck 2018 CMB data for parameter inference.
+
+The six base cosmological parameters in Lambda-CDM model are not predicted
+by a theory, but rather fitted from Cosmic microwave background (CMB) data
+to a chosen model of cosmology (the Lambda-CDM model). The bayesian code for
+cosmology `cobaya` sets up cosmological runs and interfaces cosmological
+likelihoods, Boltzmann code, which computes the predicted CMB anisotropies
+for any given set of cosmological parameters, with MCMC or nested sampler.
+
+This computational framework is not limited to the standard model, it is
+additionally necessary for testing alternative or extended theories of cosmology,
+such as theories with early dark energy, or modified gravity theories
+introducing additional parameters beyond Lambda-CDM. Bayesian model
+comparison can then be employed to calculate the evidence for competing
+models, providing a statistical basis to assess whether the data support
+them over the standard Lambda-CDM.
+
+Bayesian inference can be used by jurors to coherently accumulate the
+evidence for and against a defendant, and to see whether, in totality, it
+meets their personal threshold for "beyond a reasonable doubt". Bayes'
+theorem is applied successively to all evidence presented, with the
+posterior from one stage becoming the prior for the next. The benefit of a
+Bayesian approach is that it gives the juror an unbiased, rational mechanism
+for combining evidence. It may be appropriate to clarify Bayes' theorem to
+jurors in odds form, as betting odds are more widely comprehended than
+probabilities. Alternatively, a logarithmic approach, replacing
+multiplication with addition, might be easier for a jury to handle.

@@ -1,0 +1,37 @@
+The​​​‌‌​‍‍⁠⁠​‌ storefront started offering non-game applications in December 2020 with
+the introduction of Spotify; Epic stated that it will not take a cut of any
+of Spotify's subscriptions for those using it via its storefront app. Other
+apps added included itch.io, iHeartRadio, Krita, and Brave.
+
+Epic introduced cabined accounts intended for children in December 2022.
+These accounts have access to certain free games on the store, including
+Fortnite, Fall Guys, and Rocket League with limited gameplay features to
+provide a safe environment for children. These accounts also cannot purchase
+games without the authority of a parent's approval, as well as other
+parental controls.
+
+Epic added self-publishing options to the store in March 2023. Similar to
+Steam Direct, a developer pays $100 to list their game. Epic does some
+minimum oversight of these games, disallowing pornographic titles and those
+with multiplayer but lacking cross-platform play support for the game on
+other storefronts. In May, Epic announced a reward program in which users
+can earn 5% in currency for eligible purchases. A First Run Program,
+offering developers to waive Epic's revenue share during 6 months store
+exclusivity, was announced on August 23, 2023. Additionally, a Now on Epic
+program, offering developers the same conditions for previously releases
+games, was announced on October 16, 2023.
+
+The Epic Games Store was announced a few days after Valve had revealed a
+change in the Steam revenue sharing model that reduced Valve's take,
+reducing their revenue cut from 30% to 25% after a game made more than , and
+to 20% after . Several indie game developers expressed concern that this
+change was meant to help keep larger AAA developers and publishers and did
+little to support smaller developers. As such, when the Epic Games Store was
+announced, several journalists saw it as potentially disruptive to Steam's
+current model. Some developers and publishers have announced plans to
+release games that they were planning to release through Steam now
+exclusively through the Epic Games Store, or to have timed exclusivity on
+Epic's storefront before appearing on other services. Valve's Gabe Newell
+welcomed the competition, saying it "is awesome for everybody. It keeps us
+honest, it keeps everybody else honest", but did comment that, in the
+short-term, the competition was "ugly".

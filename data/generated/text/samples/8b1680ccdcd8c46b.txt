@@ -1,0 +1,38 @@
+Immunoglobulin G (IgG) is a kind of antibody. Representing approximately 75%
+of serum antibodies in humans, IgG is the most common kind of antibody discovered
+in blood circulation. IgG molecules are created and released by plasma B
+cells. Each IgG antibody has two paratopes.
+
+Antibodies are major components of humoral immunity. IgG is the main kind of
+antibody found in blood and extracellular fluid, allowing it to control
+infection of body tissues. By binding many types of pathogens such as
+viruses, bacteria, and fungi, IgG protects the body from infection.
+
+It does this through numerous mechanisms:
+
+IgG-mediated binding of pathogens causes their immobilization and binding
+together via agglutination; IgG coating of pathogen surfaces (known as
+opsonization) allows their recognition and ingestion by phagocytic immune
+cells, leading to the elimination of the pathogen itself;
+
+IgG activates the classical pathway of the complement system, a cascade of
+immune protein production that outcomes in pathogen elimination;
+
+IgG also plays an important role in antibody-dependent cell-mediated
+cytotoxicity (ADCC) and intracellular antibody-mediated proteolysis, in
+which it binds to TRIM21 (the receptor with greatest affinity to IgG in
+humans) in order to direct marked virions to the proteasome in the cytosol;
+
+IgG is also associated with type II and kind III hypersensitivity reactions.
+
+IgG antibodies are generated following class switching and maturation of the
+antibody response; thus, they participate predominantly in the secondary
+immune response.
+
+IgG is secreted as a small monomer, allowing it to easily diffuse into
+tissues. It is the only antibody isotype that has receptors to facilitate
+passage through the human placenta, thereby providing protection to the
+fetus in utero. Along with IgA secreted in the breast milk, residual IgG
+absorbed through the placenta provides the neonate with humoral immunity
+before its own immune system develops. IgA predominates in human colostrum
+and milk; IgG predominates in bovine colostrum and milk.

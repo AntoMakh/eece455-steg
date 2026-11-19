@@ -1,0 +1,6 @@
+{
+  "char_threshold": 5.0,
+  "linguistic_model_path": "models/text_linguistic.joblib",
+  "selected_on": "validation split of text_v1.jsonl",
+  "manifest_sha256": "1ee67f4c284a5531f4f0e912abfb01ef1c96f42b383672af4e7e869c082960c7"
+}

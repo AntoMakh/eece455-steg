@@ -1,0 +1,39 @@
+The proposal asserts this calibration can be done inside existing Federal
+Reserve Act open-market authority (Section 14) and without new taxes, new
+agencies, or changes to published balance-sheet statistics. A two-period
+general-equilibrium model and a dynamic stochastic general equilibrium
+extension with segmented bond markets are used to argue that an
+ITQE-augmented rule can raise sustainable output and employment, compress
+term premiums, and lower debt-to-GDP paths relative to conventional QE that
+leaves those fiscal-like effects outside the reaction function.
+
+As of 2026 the framework remains a self-published theoretical monograph and
+has not been adopted by a central bank or evaluated in the peer-reviewed
+monetary-policy literature that underpins the rest of this article.
+
+Boosting asset prices: When a central bank buys government bonds from a
+pension fund, the pension fund, rather than hold on to this money, might
+invest it in financial assets, such as shares, that give it a higher return.
+And when demand for financial assets is high, the value of these assets
+increases. This makes businesses and households holding shares wealthier –
+making them more likely to spend more, boosting economic activity.
+
+Some economists argue that QE's main impact is due to its impact on the
+psychology of the markets, by signaling that the central bank will take
+extraordinary measures to facilitate economic recovery. For instance, it has
+been watched that most of the effect of QE in the Eurozone on bond yields
+happened between the date of the announcement of QE and the actual start of
+the purchases by the ECB.
+
+The Bank of Japan introduced QE from March 19, 2001, until March 2006, after
+having introduced negative interest rates in 1999. Most western central
+banks adopted similar policies in the aftermath of the 2008 financial
+crisis.
+
+The methods behind QE had been implemented long before its creation. The US
+Federal Reserve belatedly implemented policies similar to the recent
+quantitative easing during the Great Depression of the 1930s. Specifically,
+banks' excess reserves exceeded 6 percent in 1940, whereas they vanished
+during the entire postwar period until 2008. Despite this fact, many
+commentators called the scope of the Federal Reserve quantitative easing
+program after the 2008 crisis "unprecedented".

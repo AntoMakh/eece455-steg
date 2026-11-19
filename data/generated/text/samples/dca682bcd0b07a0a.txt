@@ -1,0 +1,39 @@
+The systemic inflammatory response may inflame the lungs and manifest as
+acute respiratory distress syndrome (ARDS). Supplemental oxygen is
+frequently required in the treatment of severe AP. A patient may require
+respiratory support ranging from supplemental oxygen via nasal cannula to
+full mechanical ventilation. In many cases, even the most intensive
+respiratory therapies are not enough, and many patients with severe
+pancreatitis perish as a result of respiratory failure.
+
+As with mild pancreatitis, it will be necessary to treat the underlying
+cause—gallstones, discontinuing medications, cessation of alcohol, etc. If
+the cause is gallstones, an ERCP procedure or removal of the gallbladder
+will likely be recommended. There is additionally evidence that, even for patients
+without gallstones, surgical removal of the gallbladder may reduce the risk
+of recurrence. As of 2024, guidelines recommend the procedure for any
+patient with severe pancreatitis with no clear cause.
+
+If the cause of pancreatitis is alcohol, cessation of alcohol consumption
+and treatment for alcohol dependency may improve pancreatitis. Even if the
+underlying cause is not related to alcohol consumption, many doctors
+recommend avoiding it for at least six months as this can cause further
+damage to the pancreas during the recovery process. Patients whose
+pancreatitis can be linked to alcoholism are known to have a much higher
+risk of recurrence.
+
+Severe acute pancreatitis has mortality rates around 2–9%, higher where
+necrosis of the pancreas has occurred.
+
+Several scoring systems are used to predict the severity of pancreatitis.
+They each combine demographic and laboratory data to estimate severity or
+probability of death. Examples include APACHE II, Ranson, BISAP, and
+Glasgow. The Modified Glasgow criteria suggests that a case be considered
+severe if at least three of the following are true:
+
+This can be recalled using the mnemonic PANCREAS:
+
+Neutrophilia white blood cells > 15,000/μL
+
+Enzymes lactate dehydrogenase (LDH) > 600iu/L aspartate transaminase (AST) >
+200iu/L

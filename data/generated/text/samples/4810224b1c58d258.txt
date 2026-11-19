@@ -1,0 +1,48 @@
+The following subsections use the formalism and theoretical framework
+developed in the articles bra–ket notation and mathematical formulation of
+quantum mechanics.
+
+Consider two arbitrary quantum systems A and B, with respective Hilbert
+spaces HA and HB. The Hilbert space of the composite system is the tensor
+product
+
+If the first system is in state |ψ⟩A and the second in state |ϕ⟩B, the state
+of the composite system is
+
+States of the composite system that can be represented in this form are
+called separable states, or product states. However, not all states of the
+composite system are separable. Fix a basis {|i⟩A} for HA and a basis {|j⟩B}
+for HB. The most general state in HA ⊗ HB is of the form
+
+This state is separable if there exist vectors [ciA],[cjB] so that
+cij=ciAcjB, yielding |ψ⟩A=∑iciA|i⟩A and |ϕ⟩B=∑jcjB|j⟩B. It is inseparable if
+for any vectors [ciA],[cjB] at least for one pair of coordinates ciA,cjB we
+have cij≠ciAcjB. If a state is inseparable, it is called an 'entangled
+state'.
+
+For example, given two basis vectors {|0⟩A,|1⟩A} of HA and two basis vectors
+{|0⟩B,|1⟩B} of HB, the following is an entangled state:
+
+If the composite system is in this state, it is impossible to attribute to
+either system A or system B a definite pure state. Another way to say this
+is that while the von Neumann entropy of the whole state is zero (as it is
+for any pure state), the entropy of the subsystems is greater than zero. In
+this sense, the systems are "entangled". The above example is one of four
+Bell states, which are (maximally) entangled pure states (pure states of the
+HA ⊗ HB space, but which cannot be separated into pure states of each HA and
+HB).
+
+Now suppose Alice is an observer for system A, and Bob is an observer for
+system B. If in the entangled state given above Alice makes a measurement in
+the {|0⟩,|1⟩} eigenbasis of A, there are two possible outcomes, occurring
+with equal probability: Alice can obtain the outcome 0, or she can obtain
+the outcome 1. If she obtains the outcome 0, then she can predict with
+certainty that Bob's result will be 1. Likewise, if she obtains the outcome
+1, then she can predict with certainty that Bob's result will be 0. In other
+words, the results of measurements on the two qubits will be perfectly
+anti-correlated. This remains true even if the systems A and B are spatially
+separated. This is the foundation of the EPR paradox. The outcome of Alice's
+measurement is random. Alice cannot decide which state to collapse the
+composite system into, and therefore cannot transmit information to Bob by
+acting on her system. Causality is thus preserved, in this particular
+scheme. For the general argument, see no-communication theorem.

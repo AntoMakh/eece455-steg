@@ -1,0 +1,32 @@
+The English case Hadley v. Baxendale (1854), which was adopted in the United
+States, split contract and tort damages by foreseeability of the damages
+when the contract was made. In the United States, the pure economic loss
+rule was adopted to further prevent negligence lawsuits in breach of
+contract cases. This "economic loss rule" was adopted by the Supreme Court
+of the United States East River Steamship Corp V Transamerica Delaval Inc.
+(1986) and expanded across the country in a non-uniform manner, leading to
+confusion. Among other examples, the tort of insurance bad faith arises out
+of a contractual relationship, and "collateral torts" such as wrongful
+dismissal involving possible overlap with labour law contracts.
+
+There is some overlap between criminal law and tort. For example, in English
+law an assault is both a crime and a tort (a form of trespass to the
+person). A tort allows a person to obtain a remedy that serves their own
+purposes (for example, the payment of damages or the obtaining of injunctive
+relief). Criminal actions on the other hand are pursued not to obtain
+remedies to assist a person – although often criminal courts do have the
+power to grant such remedies – but to remove their liberty on the state's
+behalf. This explains why incarceration is usually available as a penalty
+for serious crimes, but not usually for torts. In early common law, the
+distinction between crime and tort was not distinct.
+
+The more severe penalties available in criminal law also mean that it
+requires a higher burden of proof to be discharged than the related tort. As
+with other areas of private law, the burden of proof required in tort, known
+either as the 'balance of probabilities' in English common law or
+'preponderance of evidence' in American law, is lower than the higher
+standard of 'beyond a reasonable doubt'. Sometimes a claimant may prevail in
+a tort case even if the defendant who allegedly caused harm were acquitted
+in an earlier criminal trial. For example, O. J. Simpson was acquitted in
+the criminal court of murder but later found liable for the tort of wrongful
+death.

@@ -1,0 +1,1745 @@
+{
+  "manifest": "data/manifests/text_v1.jsonl",
+  "manifest_sha256": "1ee67f4c284a5531f4f0e912abfb01ef1c96f42b383672af4e7e869c082960c7",
+  "n_samples": 12433,
+  "counts": {
+    "test/cover": 1692,
+    "test/stego": 921,
+    "train/cover": 4433,
+    "train/stego": 3283,
+    "val/cover": 1209,
+    "val/stego": 895
+  },
+  "character_path": {
+    "detector": "text.char_rules",
+    "threshold": 5.0,
+    "threshold_rule": "max val TPR subject to val FPR <= 0.02 (val negatives = plain + benign-template covers)",
+    "val": {
+      "n_neg": 1209,
+      "n_pos": 738,
+      "roc_auc": 0.9928,
+      "tpr_recall": 0.9051,
+      "tpr_ci95": [
+        0.8819,
+        0.9242
+      ],
+      "fpr": 0.0116,
+      "fpr_ci95": [
+        0.0069,
+        0.0193
+      ],
+      "precision": 0.9795,
+      "f1": 0.9408,
+      "confusion": {
+        "tn": 1195,
+        "fp": 14,
+        "fn": 70,
+        "tp": 668
+      }
+    },
+    "test_by_family": {
+      "homoglyph": {
+        "n_neg": 1092,
+        "n_pos": 82,
+        "roc_auc": 0.995,
+        "tpr_recall": 0.9268,
+        "tpr_ci95": [
+          0.8494,
+          0.966
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8444,
+        "f1": 0.8837,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 6,
+          "tp": 76
+        }
+      },
+      "interword_spacing": {
+        "n_neg": 1092,
+        "n_pos": 84,
+        "roc_auc": 0.9565,
+        "tpr_recall": 0.4167,
+        "tpr_ci95": [
+          0.3171,
+          0.5235
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.7143,
+        "f1": 0.5263,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 49,
+          "tp": 35
+        }
+      },
+      "trailing_whitespace": {
+        "n_neg": 1092,
+        "n_pos": 84,
+        "roc_auc": 0.9946,
+        "tpr_recall": 0.9762,
+        "tpr_ci95": [
+          0.9173,
+          0.9934
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8542,
+        "f1": 0.9111,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 2,
+          "tp": 82
+        }
+      },
+      "unicode_space": {
+        "n_neg": 1092,
+        "n_pos": 79,
+        "roc_auc": 0.9971,
+        "tpr_recall": 0.9114,
+        "tpr_ci95": [
+          0.8282,
+          0.9564
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8372,
+        "f1": 0.8727,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 7,
+          "tp": 72
+        }
+      },
+      "unicode_tags": {
+        "n_neg": 1092,
+        "n_pos": 84,
+        "roc_auc": 0.9998,
+        "tpr_recall": 1.0,
+        "tpr_ci95": [
+          0.9563,
+          1.0
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8571,
+        "f1": 0.9231,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 0,
+          "tp": 84
+        }
+      },
+      "zero_width_binary": {
+        "n_neg": 1092,
+        "n_pos": 84,
+        "roc_auc": 1.0,
+        "tpr_recall": 1.0,
+        "tpr_ci95": [
+          0.9563,
+          1.0
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8571,
+        "f1": 0.9231,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 0,
+          "tp": 84
+        }
+      },
+      "zero_width_binary_spread": {
+        "n_neg": 1092,
+        "n_pos": 84,
+        "roc_auc": 1.0,
+        "tpr_recall": 1.0,
+        "tpr_ci95": [
+          0.9563,
+          1.0
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8571,
+        "f1": 0.9231,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 0,
+          "tp": 84
+        }
+      },
+      "zero_width_quaternary": {
+        "n_neg": 1092,
+        "n_pos": 84,
+        "roc_auc": 1.0,
+        "tpr_recall": 1.0,
+        "tpr_ci95": [
+          0.9563,
+          1.0
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.8571,
+        "f1": 0.9231,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 0,
+          "tp": 84
+        }
+      },
+      "synonym_dictA": {
+        "n_neg": 1092,
+        "n_pos": 70,
+        "roc_auc": 0.4241,
+        "tpr_recall": 0.0,
+        "tpr_ci95": [
+          0.0,
+          0.052
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.0,
+        "f1": 0.0,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 70,
+          "tp": 0
+        }
+      },
+      "synonym_dictB": {
+        "n_neg": 1092,
+        "n_pos": 67,
+        "roc_auc": 0.4244,
+        "tpr_recall": 0.0,
+        "tpr_ci95": [
+          0.0,
+          0.0542
+        ],
+        "fpr": 0.0128,
+        "fpr_ci95": [
+          0.0077,
+          0.0214
+        ],
+        "precision": 0.0,
+        "f1": 0.0,
+        "confusion": {
+          "tn": 1078,
+          "fp": 14,
+          "fn": 67,
+          "tp": 0
+        }
+      }
+    },
+    "test_fpr_by_slice": {
+      "ar": {
+        "n": 83,
+        "fp": 1,
+        "fpr": 0.012,
+        "fpr_ci95": [
+          0.0021,
+          0.0651
+        ]
+      },
+      "benign_bidi_mixed": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_bom_crlf": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_code_trailing": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_cyrillic_quote": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_emoji": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_french_typography": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_html_nbsp": {
+        "n": 84,
+        "fp": 14,
+        "fpr": 0.1667,
+        "fpr_ci95": [
+          0.102,
+          0.2605
+        ]
+      },
+      "benign_markdown": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_nbsp_units": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_sentence_double_space": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_soft_hyphen": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "benign_zwsp_url": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "de": {
+        "n": 61,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0592
+        ]
+      },
+      "en_general": {
+        "n": 84,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0437
+        ]
+      },
+      "en_simple": {
+        "n": 65,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0558
+        ]
+      },
+      "en_specialized": {
+        "n": 78,
+        "fp": 4,
+        "fpr": 0.0513,
+        "fpr_ci95": [
+          0.0201,
+          0.1246
+        ]
+      },
+      "fa": {
+        "n": 81,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0453
+        ]
+      },
+      "fr": {
+        "n": 80,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.0458
+        ]
+      },
+      "hi": {
+        "n": 54,
+        "fp": 1,
+        "fpr": 0.0185,
+        "fpr_ci95": [
+          0.0033,
+          0.0977
+        ]
+      },
+      "ja": {
+        "n": 15,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2039
+        ]
+      },
+      "ru": {
+        "n": 68,
+        "fp": 1,
+        "fpr": 0.0147,
+        "fpr_ci95": [
+          0.0026,
+          0.0787
+        ]
+      },
+      "th": {
+        "n": 15,
+        "fp": 0,
+        "fpr": 0.0,
+        "fpr_ci95": [
+          0.0,
+          0.2039
+        ]
+      }
+    },
+    "false_positive_causes": {
+      "ar": {
+        "unexplained_invisible": 1
+      },
+      "benign_html_nbsp": {
+        "unusual_space": 14
+      },
+      "en_specialized": {
+        "mixed_script_word": 4,
+        "unexplained_invisible": 3
+      },
+      "hi": {
+        "unusual_space": 1
+      },
+      "ru": {
+        "unexplained_invisible": 1,
+        "unusual_space": 1
+      }
+    }
+  },
+  "linguistic_path": {
+    "detector": "text.linguistic_lr",
+    "trained_on": "train covers vs synonym_dictA stego",
+    "model_selection": {
+      "logreg_C0.3": 0.5911,
+      "logreg_C1.0": 0.6596,
+      "logreg_C3.0": 0.7245,
+      "logreg_C10.0": 0.7718,
+      "svm_C0.3": 0.7255,
+      "svm_C1.0": 0.7832,
+      "svm_C3.0": 0.8001,
+      "svm_C10.0": 0.807
+    },
+    "test_by_condition": {
+      "familiar_dictA": {
+        "n_neg": 84,
+        "n_pos": 70,
+        "roc_auc": 0.8473,
+        "tpr_recall": 0.6429,
+        "tpr_ci95": [
+          0.5259,
+          0.745
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.8491,
+        "f1": 0.7317,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 25,
+          "tp": 45
+        }
+      },
+      "heldout_dictB": {
+        "n_neg": 84,
+        "n_pos": 67,
+        "roc_auc": 0.5915,
+        "tpr_recall": 0.1343,
+        "tpr_ci95": [
+          0.0723,
+          0.236
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5294,
+        "f1": 0.2143,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 58,
+          "tp": 9
+        }
+      },
+      "specialized_dictA": {
+        "n_neg": 78,
+        "n_pos": 70,
+        "roc_auc": 0.7401,
+        "tpr_recall": 0.6857,
+        "tpr_ci95": [
+          0.5697,
+          0.7824
+        ],
+        "fpr": 0.3077,
+        "fpr_ci95": [
+          0.2163,
+          0.4171
+        ],
+        "precision": 0.6667,
+        "f1": 0.6761,
+        "confusion": {
+          "tn": 54,
+          "fp": 24,
+          "fn": 22,
+          "tp": 48
+        }
+      },
+      "simple_english_dictA": {
+        "n_neg": 65,
+        "n_pos": 49,
+        "roc_auc": 0.7159,
+        "tpr_recall": 0.449,
+        "tpr_ci95": [
+          0.3185,
+          0.5869
+        ],
+        "fpr": 0.1846,
+        "fpr_ci95": [
+          0.1089,
+          0.2955
+        ],
+        "precision": 0.6471,
+        "f1": 0.5301,
+        "confusion": {
+          "tn": 53,
+          "fp": 12,
+          "fn": 27,
+          "tp": 22
+        }
+      }
+    },
+    "test_fpr_by_slice": {
+      "ar": {
+        "n": 83,
+        "note": "not English: linguistic model not applicable"
+      },
+      "benign_bidi_mixed": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_bom_crlf": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_code_trailing": {
+        "n": 84,
+        "fp": 5,
+        "fpr": 0.0595,
+        "fpr_ci95": [
+          0.0257,
+          0.1319
+        ]
+      },
+      "benign_cyrillic_quote": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_emoji": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_french_typography": {
+        "n": 84,
+        "fp": 10,
+        "fpr": 0.119,
+        "fpr_ci95": [
+          0.066,
+          0.2055
+        ]
+      },
+      "benign_html_nbsp": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_markdown": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_nbsp_units": {
+        "n": 84,
+        "fp": 6,
+        "fpr": 0.0714,
+        "fpr_ci95": [
+          0.0331,
+          0.1472
+        ]
+      },
+      "benign_sentence_double_space": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_soft_hyphen": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_zwsp_url": {
+        "n": 84,
+        "fp": 9,
+        "fpr": 0.1071,
+        "fpr_ci95": [
+          0.0574,
+          0.1912
+        ]
+      },
+      "de": {
+        "n": 61,
+        "note": "not English: linguistic model not applicable"
+      },
+      "en_general": {
+        "n": 84,
+        "fp": 8,
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "en_simple": {
+        "n": 65,
+        "fp": 12,
+        "fpr": 0.1846,
+        "fpr_ci95": [
+          0.1089,
+          0.2955
+        ]
+      },
+      "en_specialized": {
+        "n": 78,
+        "fp": 24,
+        "fpr": 0.3077,
+        "fpr_ci95": [
+          0.2163,
+          0.4171
+        ]
+      },
+      "fa": {
+        "n": 81,
+        "note": "not English: linguistic model not applicable"
+      },
+      "fr": {
+        "n": 80,
+        "note": "not English: linguistic model not applicable"
+      },
+      "hi": {
+        "n": 54,
+        "note": "not English: linguistic model not applicable"
+      },
+      "ja": {
+        "n": 15,
+        "note": "not English: linguistic model not applicable"
+      },
+      "ru": {
+        "n": 68,
+        "note": "not English: linguistic model not applicable"
+      },
+      "th": {
+        "n": 15,
+        "note": "not English: linguistic model not applicable"
+      }
+    },
+    "char_families_on_linguistic": {
+      "homoglyph": {
+        "n_neg": 84,
+        "n_pos": 82,
+        "roc_auc": 0.5028,
+        "tpr_recall": 0.0976,
+        "tpr_ci95": [
+          0.0503,
+          0.1809
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.1633,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 74,
+          "tp": 8
+        }
+      },
+      "interword_spacing": {
+        "n_neg": 84,
+        "n_pos": 84,
+        "roc_auc": 0.5,
+        "tpr_recall": 0.0952,
+        "tpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.16,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 76,
+          "tp": 8
+        }
+      },
+      "trailing_whitespace": {
+        "n_neg": 84,
+        "n_pos": 84,
+        "roc_auc": 0.5,
+        "tpr_recall": 0.0952,
+        "tpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.16,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 76,
+          "tp": 8
+        }
+      },
+      "unicode_space": {
+        "n_neg": 84,
+        "n_pos": 79,
+        "roc_auc": 0.4957,
+        "tpr_recall": 0.0886,
+        "tpr_ci95": [
+          0.0436,
+          0.1718
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.4667,
+        "f1": 0.1489,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 72,
+          "tp": 7
+        }
+      },
+      "unicode_tags": {
+        "n_neg": 84,
+        "n_pos": 84,
+        "roc_auc": 0.5,
+        "tpr_recall": 0.0952,
+        "tpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.16,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 76,
+          "tp": 8
+        }
+      },
+      "zero_width_binary": {
+        "n_neg": 84,
+        "n_pos": 84,
+        "roc_auc": 0.5,
+        "tpr_recall": 0.0952,
+        "tpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.16,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 76,
+          "tp": 8
+        }
+      },
+      "zero_width_binary_spread": {
+        "n_neg": 84,
+        "n_pos": 84,
+        "roc_auc": 0.5,
+        "tpr_recall": 0.0952,
+        "tpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.16,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 76,
+          "tp": 8
+        }
+      },
+      "zero_width_quaternary": {
+        "n_neg": 84,
+        "n_pos": 84,
+        "roc_auc": 0.5,
+        "tpr_recall": 0.0952,
+        "tpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "fpr": 0.0952,
+        "fpr_ci95": [
+          0.0491,
+          0.1768
+        ],
+        "precision": 0.5,
+        "f1": 0.16,
+        "confusion": {
+          "tn": 76,
+          "fp": 8,
+          "fn": 76,
+          "tp": 8
+        }
+      }
+    },
+    "false_positives": [
+      {
+        "sample_id": "2a378621c6c16509",
+        "slice": "en_simple",
+        "score": -2.069,
+        "source": "wikimedia/wikipedia:20231101.simple row 207982 (https://simple.wikipedia.org/wiki/Kamen%20Rider%20Zi-O)",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            4.7499
+          ],
+          [
+            "style__type_token_ratio",
+            1.5693
+          ],
+          [
+            "style__mean_word_len",
+            1.151
+          ],
+          [
+            "word__da",
+            0.0326
+          ],
+          [
+            "word__38",
+            0.023
+          ]
+        ],
+        "excerpt": "Amane Kurihara (29, 30): Hikari Kajiwara\\n\\nShouichi Tsugami / Kamen Rider Agito (31, 32): Toshiki Kashu\\n\\nTakahito Omuro (31, 32): Akiyoshi Shibata\\n\\nKyosuke Kiriy"
+      },
+      {
+        "sample_id": "4147495d6406aa09",
+        "slice": "en_specialized",
+        "score": -2.539,
+        "source": "https://en.wikipedia.org/wiki/Superconductivity?oldid=1383763148",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            1.8953
+          ],
+          [
+            "style__mean_word_len",
+            1.5921
+          ],
+          [
+            "style__type_token_ratio",
+            0.6639
+          ],
+          [
+            "style__log_len",
+            0.2806
+          ],
+          [
+            "word__discovered",
+            0.0937
+          ]
+        ],
+        "excerpt": "In 1962, T. G. Berlincourt and R. R. Hake discovered that more ductile\\nalloys of niobium and titanium are suitable for applications up to 10 tesla.\\nCommercial p"
+      },
+      {
+        "sample_id": "83fbd37ca77b661f",
+        "slice": "en_simple",
+        "score": -3.007,
+        "source": "wikimedia/wikipedia:20231101.simple row 221430 (https://simple.wikipedia.org/wiki/List%20of%20people%20from%20Alabama)",
+        "top_terms": [
+          [
+            "style__mean_word_len",
+            2.0289
+          ],
+          [
+            "style__mean_logfreq",
+            1.9537
+          ],
+          [
+            "style__type_token_ratio",
+            1.7527
+          ],
+          [
+            "char__irm",
+            0.0626
+          ],
+          [
+            "char__ddi",
+            0.0516
+          ]
+        ],
+        "excerpt": "Walter Jones, NFL Hall of Famer, Seattle Seahawks (Aliceville)\\n\\nLee Roy Jordan, football player, Alabama and NFL's Dallas Cowboys (Excel)\\n\\nRalph \"Shug\" Jordan, "
+      },
+      {
+        "sample_id": "d921af3d2cdb8ab3",
+        "slice": "en_general",
+        "score": -3.04,
+        "source": "wikimedia/wikipedia:20231101.en row 2883205 (https://en.wikipedia.org/wiki/Kim%20Yuk)",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            1.8015
+          ],
+          [
+            "style__type_token_ratio",
+            0.6135
+          ],
+          [
+            "style__mean_word_len",
+            0.5204
+          ],
+          [
+            "word__firm",
+            0.1336
+          ],
+          [
+            "style__function_word_ratio",
+            0.0773
+          ]
+        ],
+        "excerpt": "Accordingly, Kim Yuk thought it imperative to stabilize the living of common\\npeople by curtailing taxation, and to prevent the alienation of public\\nsentiment. H"
+      },
+      {
+        "sample_id": "d252807bda46aff6",
+        "slice": "en_specialized",
+        "score": -3.103,
+        "source": "https://en.wikipedia.org/wiki/Pharmacokinetics?oldid=1381494350",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            1.8369
+          ],
+          [
+            "style__mean_word_len",
+            1.7597
+          ],
+          [
+            "word__decrease",
+            0.0946
+          ],
+          [
+            "char__rtio",
+            0.0721
+          ],
+          [
+            "char__orti",
+            0.0549
+          ]
+        ],
+        "excerpt": "Alpha phase: An initial phase of rapid decrease in plasma concentration. The\\ndecrease is primarily attributed to drug distribution from the central\\ncompartment "
+      },
+      {
+        "sample_id": "8918822e4b1ecd68",
+        "slice": "en_specialized",
+        "score": -3.211,
+        "source": "https://en.wikipedia.org/wiki/Hypertrophic_cardiomyopathy?oldid=1384131600",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            2.4584
+          ],
+          [
+            "style__mean_word_len",
+            1.6341
+          ],
+          [
+            "style__log_len",
+            0.2806
+          ],
+          [
+            "char__rtio",
+            0.0659
+          ],
+          [
+            "char__ruct",
+            0.049
+          ]
+        ],
+        "excerpt": "In about 60 to 70% of the cases, cardiac MRI shows thickening of more than\\n15 mm of the lower part of the ventricular septum. T1-weighted imaging may\\nidentify s"
+      },
+      {
+        "sample_id": "3154e12deee9e4de",
+        "slice": "en_specialized",
+        "score": -3.216,
+        "source": "https://en.wikipedia.org/wiki/Collateralized_debt_obligation?oldid=1379945832",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            1.4347
+          ],
+          [
+            "style__type_token_ratio",
+            0.3218
+          ],
+          [
+            "style__mean_word_len",
+            0.2962
+          ],
+          [
+            "char__erw",
+            0.141
+          ],
+          [
+            "word__firm",
+            0.1278
+          ]
+        ],
+        "excerpt": "Other underwriter responsibilities include working with a law firm and\\ncreating the special purpose legal vehicle (typically a trust incorporated\\nin the Cayman "
+      },
+      {
+        "sample_id": "db15927c21bc7e79",
+        "slice": "en_specialized",
+        "score": -3.221,
+        "source": "https://en.wikipedia.org/wiki/Glomerulonephritis?oldid=1319007236",
+        "top_terms": [
+          [
+            "style__mean_logfreq",
+            2.467
+          ],
+          [
+            "style__mean_word_len",
+            0.8554
+          ],
+          [
+            "style__function_word_ratio",
+            0.5227
+          ],
+          [
+            "style__log_len",
+            0.2598
+          ],
+          [
+            "char__ kid",
+            0.0738
+          ]
+        ],
+        "excerpt": "Glomerulonephritis (GN) is a term used to refer to several kidney diseases\\n(usually affecting both kidneys). Many of the diseases are characterised by\\ninflammat"
+      }
+    ],
+    "classifier": "logreg",
+    "C": 10.0,
+    "threshold": -4.6544,
+    "threshold_rule": "Youden J on val",
+    "val": {
+      "n_neg": 93,
+      "n_pos": 81,
+      "roc_auc": 0.7718,
+      "tpr_recall": 0.6296,
+      "tpr_ci95": [
+        0.5208,
+        0.7267
+      ],
+      "fpr": 0.172,
+      "fpr_ci95": [
+        0.1088,
+        0.2613
+      ],
+      "precision": 0.7612,
+      "f1": 0.6892,
+      "confusion": {
+        "tn": 77,
+        "fp": 16,
+        "fn": 30,
+        "tp": 51
+      }
+    },
+    "tpr_by_changed_words": {
+      "synonym_dictA": {
+        "1-3": {
+          "n": 21,
+          "tpr": 0.2857,
+          "tpr_ci95": [
+            0.1381,
+            0.4996
+          ]
+        },
+        "4-6": {
+          "n": 30,
+          "tpr": 0.7,
+          "tpr_ci95": [
+            0.5212,
+            0.8334
+          ]
+        },
+        "7-10": {
+          "n": 16,
+          "tpr": 0.9375,
+          "tpr_ci95": [
+            0.7167,
+            0.9889
+          ]
+        },
+        "11-15": {
+          "n": 3,
+          "tpr": 1.0,
+          "tpr_ci95": [
+            0.4385,
+            1.0
+          ]
+        }
+      },
+      "synonym_dictB": {
+        "1-3": {
+          "n": 29,
+          "tpr": 0.2414,
+          "tpr_ci95": [
+            0.1222,
+            0.4211
+          ]
+        },
+        "4-6": {
+          "n": 27,
+          "tpr": 0.0741,
+          "tpr_ci95": [
+            0.0206,
+            0.2337
+          ]
+        },
+        "7-10": {
+          "n": 10,
+          "tpr": 0.0,
+          "tpr_ci95": [
+            0.0,
+            0.2775
+          ]
+        },
+        "11-15": {
+          "n": 1,
+          "tpr": 0.0,
+          "tpr_ci95": [
+            0.0,
+            0.7935
+          ]
+        }
+      }
+    }
+  },
+  "combined_decision": {
+    "rule": "character primary; linguistic advisory (raises to inconclusive only)",
+    "stego_by_family": {
+      "homoglyph": {
+        "n": 82,
+        "suspicious": 0.9268,
+        "suspicious_ci95": [
+          0.8494,
+          0.966
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9552,
+          1.0
+        ]
+      },
+      "interword_spacing": {
+        "n": 84,
+        "suspicious": 0.4167,
+        "suspicious_ci95": [
+          0.3171,
+          0.5235
+        ],
+        "suspicious_or_inconclusive": 0.9881,
+        "flagged_ci95": [
+          0.9356,
+          0.9979
+        ]
+      },
+      "trailing_whitespace": {
+        "n": 84,
+        "suspicious": 0.9762,
+        "suspicious_ci95": [
+          0.9173,
+          0.9934
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9563,
+          1.0
+        ]
+      },
+      "unicode_space": {
+        "n": 79,
+        "suspicious": 0.9114,
+        "suspicious_ci95": [
+          0.8282,
+          0.9564
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9536,
+          1.0
+        ]
+      },
+      "unicode_tags": {
+        "n": 84,
+        "suspicious": 1.0,
+        "suspicious_ci95": [
+          0.9563,
+          1.0
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9563,
+          1.0
+        ]
+      },
+      "zero_width_binary": {
+        "n": 84,
+        "suspicious": 1.0,
+        "suspicious_ci95": [
+          0.9563,
+          1.0
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9563,
+          1.0
+        ]
+      },
+      "zero_width_binary_spread": {
+        "n": 84,
+        "suspicious": 1.0,
+        "suspicious_ci95": [
+          0.9563,
+          1.0
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9563,
+          1.0
+        ]
+      },
+      "zero_width_quaternary": {
+        "n": 84,
+        "suspicious": 1.0,
+        "suspicious_ci95": [
+          0.9563,
+          1.0
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9563,
+          1.0
+        ]
+      },
+      "synonym_dictA": {
+        "n": 70,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.052
+        ],
+        "suspicious_or_inconclusive": 0.6429,
+        "flagged_ci95": [
+          0.5259,
+          0.745
+        ]
+      },
+      "synonym_dictB": {
+        "n": 67,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0542
+        ],
+        "suspicious_or_inconclusive": 0.1343,
+        "flagged_ci95": [
+          0.0723,
+          0.236
+        ]
+      }
+    },
+    "benign_by_slice": {
+      "ar": {
+        "n": 83,
+        "suspicious": 0.012,
+        "suspicious_ci95": [
+          0.0021,
+          0.0651
+        ],
+        "suspicious_or_inconclusive": 0.0241,
+        "flagged_ci95": [
+          0.0066,
+          0.0837
+        ]
+      },
+      "benign_bidi_mixed": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_bom_crlf": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_code_trailing": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0714,
+        "flagged_ci95": [
+          0.0331,
+          0.1472
+        ]
+      },
+      "benign_cyrillic_quote": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_emoji": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_french_typography": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.119,
+        "flagged_ci95": [
+          0.066,
+          0.2055
+        ]
+      },
+      "benign_html_nbsp": {
+        "n": 84,
+        "suspicious": 0.1667,
+        "suspicious_ci95": [
+          0.102,
+          0.2605
+        ],
+        "suspicious_or_inconclusive": 1.0,
+        "flagged_ci95": [
+          0.9563,
+          1.0
+        ]
+      },
+      "benign_markdown": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_nbsp_units": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0714,
+        "flagged_ci95": [
+          0.0331,
+          0.1472
+        ]
+      },
+      "benign_sentence_double_space": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_soft_hyphen": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "benign_zwsp_url": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.1071,
+        "flagged_ci95": [
+          0.0574,
+          0.1912
+        ]
+      },
+      "de": {
+        "n": 61,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0592
+        ],
+        "suspicious_or_inconclusive": 0.0164,
+        "flagged_ci95": [
+          0.0029,
+          0.0872
+        ]
+      },
+      "en_general": {
+        "n": 84,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0437
+        ],
+        "suspicious_or_inconclusive": 0.0952,
+        "flagged_ci95": [
+          0.0491,
+          0.1768
+        ]
+      },
+      "en_simple": {
+        "n": 65,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0558
+        ],
+        "suspicious_or_inconclusive": 0.2,
+        "flagged_ci95": [
+          0.1208,
+          0.3127
+        ]
+      },
+      "en_specialized": {
+        "n": 78,
+        "suspicious": 0.0513,
+        "suspicious_ci95": [
+          0.0201,
+          0.1246
+        ],
+        "suspicious_or_inconclusive": 0.359,
+        "flagged_ci95": [
+          0.2615,
+          0.4697
+        ]
+      },
+      "fa": {
+        "n": 81,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0453
+        ],
+        "suspicious_or_inconclusive": 0.037,
+        "flagged_ci95": [
+          0.0127,
+          0.1033
+        ]
+      },
+      "fr": {
+        "n": 80,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.0458
+        ],
+        "suspicious_or_inconclusive": 0.0,
+        "flagged_ci95": [
+          0.0,
+          0.0458
+        ]
+      },
+      "hi": {
+        "n": 54,
+        "suspicious": 0.0185,
+        "suspicious_ci95": [
+          0.0033,
+          0.0977
+        ],
+        "suspicious_or_inconclusive": 0.0185,
+        "flagged_ci95": [
+          0.0033,
+          0.0977
+        ]
+      },
+      "ja": {
+        "n": 15,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.2039
+        ],
+        "suspicious_or_inconclusive": 0.0,
+        "flagged_ci95": [
+          0.0,
+          0.2039
+        ]
+      },
+      "ru": {
+        "n": 68,
+        "suspicious": 0.0147,
+        "suspicious_ci95": [
+          0.0026,
+          0.0787
+        ],
+        "suspicious_or_inconclusive": 0.0735,
+        "flagged_ci95": [
+          0.0318,
+          0.1609
+        ]
+      },
+      "th": {
+        "n": 15,
+        "suspicious": 0.0,
+        "suspicious_ci95": [
+          0.0,
+          0.2039
+        ],
+        "suspicious_or_inconclusive": 0.0,
+        "flagged_ci95": [
+          0.0,
+          0.2039
+        ]
+      }
+    },
+    "benign_all_english_test": {
+      "n": 1092,
+      "suspicious": 0.0128,
+      "suspicious_ci95": [
+        0.0077,
+        0.0214
+      ],
+      "suspicious_or_inconclusive": 0.1639,
+      "flagged_ci95": [
+        0.1431,
+        0.187
+      ]
+    }
+  },
+  "runtime_s": 130.9
+}

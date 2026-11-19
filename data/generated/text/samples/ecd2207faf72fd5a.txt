@@ -1,0 +1,33 @@
+The study of these distinct phases involves the use and manipulation of
+basic concepts in order to understand the process dynamics. For this reason,
+in order to fully comprehend the kinetics of a drug, it is necessary to have
+detailed knowledge of a number of factors such as: the properties of the
+substances that act as excipients, the characteristics of the appropriate
+biological membranes and how diverse substances can cross them, or how
+numerous enzyme reactions may induce or inhibit the drug.
+
+The following are the most commonly measured pharmacokinetic metrics: The
+units of the dose in the table are expressed in moles (mol) and molar (M).
+To express the metrics of the table in units of mass, instead of amount of
+substance, simply replace 'mol' with 'g' and 'M' with 'g/L'. Similarly,
+other units in the table may be expressed in units of an equivalent
+dimension by scaling.
+
+In pharmacokinetics, steady state refers to the situation where the overall
+intake of a drug is fairly in dynamic equilibrium with its elimination. In
+practice, it is generally considered that once regular dosing of a drug is
+started, steady state is reached after 3 to 5 times its half-life. In steady
+state and in linear pharmacokinetics, AUCτ=AUC∞.
+
+Models have been developed to simplify conceptualization of the many
+processes that take place in the interaction between an organism and a
+chemical substance. Pharmacokinetic modelling may be performed either by
+noncompartmental or compartmental methods. Multi-compartment models provide
+the best approximations to reality; nevertheless, the complexity involved in
+adding parameters with that modelling approach means that monocompartmental
+models and above all two compartmental models are the most-frequently used.
+The model outputs for a drug can be used in industry (for example, in
+calculating bioequivalence when designing generic drugs) or in the clinical
+application of pharmacokinetic concepts. Clinical pharmacokinetics provides
+many performance guidelines for effective and efficient use of drugs for
+human-health professionals and in veterinary medicine.

@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hide an encrypted message in an image or text file, then recover it with your key.">
+  <meta name="application-name" content="Lackrypt">
+  <title>Lackrypt · EECE 455</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292b29;
+      --muted: #646760;
+      --paper: #f5f4f0;
+      --canvas: #e7e7e1;
+      --surface-muted: #e4e4dd;
+      --line: #cecec5;
+      --control-line: #94978c;
+      --accent: #b63f23;
+      --accent-soft: #f0e2d8;
+      --red: #e6653e;
+      --nav-bg: #252824;
+      --nav-text: #f3f2e9;
+      --nav-muted: #b8baaf;
+      --nav-hover: #32362f;
+      --result-bg: #eeeee6;
+      --result-line: #b8bdab;
+      --planned-bg: #eee2cd;
+      --planned-ink: #775326;
+      --error: #a32923;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.6 "Segoe UI", Arial, sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    button, input, textarea, select { font: inherit; }
+    button, summary { cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ::selection { background: #eeb49b; color: #292b29; }
+    .wrap { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
+    .app-shell { display: grid; grid-template-columns: 212px minmax(0, 1fr); min-height: 100vh; }
+    .app-shell:has(> .mode-sidebar[hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .app-main { display: flex; flex-direction: column; min-width: 0; }
+    .app-main main { flex: 1; padding-bottom: 35px; }
+    .mono { font: 500 10px/1.6 ui-monospace, Consolas, monospace; }
+    .mode-sidebar { display: flex; flex-direction: column; position: sticky; top: 0; align-self: start; min-height: 100vh; max-height: 100vh; overflow-y: auto; padding: 35px 23px 25px; background: var(--nav-bg); color: var(--nav-text); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--nav-text); text-decoration: none; font-size: 25px; font-weight: 650; letter-spacing: -.065em; }
+    .mark { display: inline-flex; width: 23px; height: 30px; align-items: center; color: #f18c62; }
+    .brand-note { margin-top: 9px; color: var(--nav-muted); font-size: 9px; letter-spacing: .02em; }
+    .mode-kicker { margin: 58px 0 17px; color: var(--nav-muted); font: 500 10px/1.6 "Segoe UI", sans-serif; }
+    .page-nav { display: grid; gap: 8px; }
+    .page-nav a { display: flex; align-items: center; gap: 13px; position: relative; padding: 13px 0; border-bottom: 1px solid #44473e; color: var(--nav-muted); text-decoration: none; transition: color .2s; }
+    .page-nav a:hover { color: white; }
+    .page-nav a[aria-current="page"] { color: var(--nav-text); }
+    .page-nav a[aria-current="page"]::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #f18c62; position: absolute; right: 0; top: 23px; }
+    .mode-icon { flex: 0 0 20px; color: var(--nav-muted); font: 400 10px/1.6 ui-monospace, Consolas, monospace; }
+    .page-nav a[aria-current="page"] .mode-icon { color: #f18c62; }
+    .mode-name, .mode-summary { display: block; }
+    .mode-name { font-size: 13px; font-weight: 500; }
+    .mode-summary { margin-top: 2px; color: var(--nav-muted); font-size: 10px; }
+    .sidebar-footnote { margin-top: auto; padding-top: 65px; color: var(--nav-muted); font: 400 11px/1.8 "Segoe UI", sans-serif; letter-spacing: 0; }
+    .sidebar-course { margin-top: 23px; padding-top: 20px; border-top: 1px solid #44473e; }
+    .aub-logo { display: block; width: 143px; max-width: 100%; height: auto; }
+    .console-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 78px; border-bottom: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+    .console-controls, .console-meta { display: flex; align-items: center; gap: 22px; }
+    .console-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .status-light { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .sidebar-toggle, .motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 0; border: 0; border-radius: 2px; background: transparent; color: var(--muted); font-size: 11px; }
+    .sidebar-toggle:hover, .motion-toggle:hover { color: var(--accent); }
+    .console-meta .toolbar-format { padding-left: 20px; border-left: 1px solid var(--line); }
+    .page-intro { display: flex; align-items: end; justify-content: space-between; gap: 35px; padding-block: 35px 30px; }
+    .eyebrow { color: var(--accent); font: 500 10px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .025em; }
+    h1 { margin-top: 7px; font: 400 clamp(35px, 3.5vw, 50px)/1.13 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .lede { max-width: 340px; color: var(--muted); font-size: 12px; line-height: 1.8; padding-bottom: 3px; }
+    .workbench { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .85fr); gap: 30px; align-items: start; }
+    .workspace { min-width: 0; background: var(--paper); border: 1px solid #ffffff85; border-radius: 8px; }
+    .panel { padding: 24px 27px; }
+    .workspace-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+    .workspace-heading span { color: var(--muted); font: 400 10px/1.6 ui-monospace, Consolas, monospace; letter-spacing: 0; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .card { min-width: 0; }
+    .label { display: block; font-size: 13px; font-weight: 600; }
+    .label span { color: var(--accent); font-size: 9px; margin-right: 8px; font-weight: 400; }
+    .hint { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .file { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; position: relative; min-height: 95px; margin: 12px 0 8px; padding: 15px; border: 1px dashed #b3b5a8; border-radius: 5px; color: var(--ink); background: #eaece340; cursor: pointer; font-size: 12px; overflow-wrap: anywhere; text-align: center; transition: background .2s, border-color .2s; }
+    .file::before { content: "\2191"; display: inline-grid; place-items: center; width: 23px; height: 24px; color: var(--accent); font-size: 20px; line-height: 1; }
+    .file:hover { border-color: var(--accent); background: #eee5da; }
+    .file:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .generator-controls { margin-top: 17px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .generator-row { display: flex; align-items: end; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+    .generator-row label { color: var(--muted); font-size: 10px; }
+    .generator-row input { display: block; width: 116px; min-height: 33px; margin-top: 4px; padding: 5px 8px; border: 1px solid var(--control-line); border-radius: 4px; background: var(--paper); color: var(--ink); }
+    textarea, .key { width: 100%; padding: 12px 13px; margin-top: 11px; border: 1px solid #c2c5b8; border-radius: 5px; color: var(--ink); background: #fcfcf8; font: 12px/1.75 "Segoe UI", sans-serif; }
+    textarea { min-height: 106px; resize: vertical; }
+    textarea::placeholder, input::placeholder { color: #74786c; }
+    .key { min-width: 0; font-family: ui-monospace, Consolas, monospace; }
+    .method-field { margin-top: 17px; }
+    .method-field select { min-height: 36px; max-width: 100%; margin-top: 8px; padding: 6px 30px 6px 10px; border: 1px solid #b7bbac; border-radius: 4px; background: #f5f6ef; color: var(--ink); font-size: 12px; }
+    .actions, .result-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .actions { margin-top: 24px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 6px 11px; border: 1px solid #b7bbac; border-radius: 4px; background: transparent; color: var(--ink); text-decoration: none; font-size: 11px; font-weight: 500; transition: color .2s, background .2s, border-color .2s; }
+    .button:hover { border-color: var(--accent); color: var(--accent); background: #f0e9df; }
+    .primary { min-height: 42px; padding: 10px 22px; border-color: var(--accent); background: var(--accent); color: #fff9f3; font-size: 12px; font-weight: 600; }
+    .primary:hover { background: #94341e; border-color: #94341e; color: #fff9f3; }
+    .status { flex: 1; min-width: 155px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .status.error { color: var(--error); }
+    .analysis-image-preview { display: block; max-width: 100%; max-height: 240px; object-fit: contain; margin-top: 14px; }
+    .inspection-rail { min-width: 0; position: sticky; top: 28px; }
+    .signal-monitor { min-width: 0; }
+    .preview-label { display: flex; justify-content: space-between; align-items: center; padding: 0 0 13px; color: var(--muted); font-size: 11px; }
+    .preview-label span:last-child { color: var(--accent); font: 400 10px/1.6 ui-monospace, Consolas, monospace; }
+    .carrier-stage { position: relative; overflow: hidden; background: #d4d5ca; border-radius: 6px; aspect-ratio: 1 / 1.04; display: grid; place-items: center; }
+    .carrier-stage::after { content: ""; position: absolute; inset: auto 0 25px; height: 1px; background: #b1b5a1; }
+    .carrier-art { display: block; width: 100%; height: 100%; }
+    .carrier-art .carrier-layer { animation: carrier-float 9s ease-in-out infinite alternate; }
+    .carrier-stage > .preview { position: relative; z-index: 1; display: block; width: 100%; height: 100%; max-height: 430px; padding: 18px; object-fit: contain; background: #d4d5ca; }
+    .carrier-stage:has(> .preview:not([hidden])) .carrier-art { display: none; }
+    .stage-note { position: absolute; bottom: 8px; left: 17px; right: 17px; display: flex; justify-content: space-between; gap: 8px; color: #4f5548; font: 400 7px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .08em; }
+    .carrier-stage:has(> .preview:not([hidden])) .stage-note { display: none; }
+    .monitor-readout { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; padding-bottom: 15px; border-bottom: 1px solid #bfc3b3; }
+    .monitor-readout > span { color: var(--muted); font-size: 11px; }
+    .monitor-status { display: inline-flex; align-items: center; gap: 6px; color: #454e3b; font: 500 9px/1.6 ui-monospace, Consolas, monospace; text-align: right; }
+    .monitor-status::before { content: ""; flex: 0 0 4px; width: 4px; height: 4px; border-radius: 50%; background: #697a50; }
+    .signal-monitor[data-state="working"] .carrier-layer { animation-duration: 1s; }
+    .signal-monitor[data-state="working"] .monitor-status { color: var(--accent); }
+    .signal-monitor[data-state="working"] .monitor-status::before { background: var(--accent); animation: processing-pulse 1.4s ease-in-out infinite; }
+    .signal-monitor[data-state="error"] .monitor-status { color: var(--error); }
+    .signal-monitor[data-state="error"] .monitor-status::before { background: var(--error); }
+    .rail-note { padding-top: 20px; }
+    .rail-note h2 { font-size: 12px; font-weight: 600; margin-bottom: 7px; }
+    .rail-note p { color: var(--muted); font-size: 11px; line-height: 1.85; max-width: 320px; }
+    .rail-note p + p { margin-top: 9px; }
+    .rail-detail { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding-top: 14px; margin-top: 17px; border-top: 1px solid #bfc3b3; font-size: 10px; color: var(--muted); }
+    .rail-detail span:last-child { color: var(--accent); }
+    .badge { padding: 3px 7px; border: 1px solid #b8bdab; border-radius: 3px; color: #4a533f; background: #e6e9dd; font: 500 9px/1.6 ui-monospace, Consolas, monospace; }
+    .result { margin-top: 23px; padding: 16px; border: 1px solid var(--result-line); border-radius: 5px; background: var(--result-bg); }
+    .result h2 { font-size: 14px; font-weight: 600; }
+    .result-head { justify-content: space-between; }
+    .result-head .actions { margin: 0; }
+    .key-row { display: flex; align-items: center; gap: 7px; margin: 9px 0; }
+    .key-row .key { margin: 0; }
+    .key-row button { flex: none; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; padding: 12px; border: 1px solid var(--result-line); border-radius: 4px; background: var(--paper); font-size: 12px; }
+    details { margin: 22px 0 3px; color: var(--muted); font-size: 11px; }
+    details p { margin-top: 9px; max-width: 740px; line-height: 1.9; }
+    summary { font-weight: 500; }
+    footer { padding: 17px 0 21px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: #9a9f8d; }
+    .analysis-scores { margin-top: 15px; }
+    .analysis-scores > .card + .card { border-top: 1px solid var(--line); padding-top: 16px; }
+    .analysis-scores h3 { font-size: 13px; font-weight: 600; }
+    .analysis-scores ul, .analysis-notes ul { padding-left: 20px; margin: 9px 0 0; }
+    .analysis-scores li, .analysis-notes li { margin-top: 6px; overflow-wrap: anywhere; font-size: 11px; }
+    .analysis-scores code { display: block; white-space: pre-wrap; }
+    .analysis-decision { font-weight: 600; margin-top: 6px; font-size: 12px; }
+    .analysis-notes { margin: 12px 0 0; }
+    .method-field.analysis-method { margin: 0 0 24px; }
+    .analysis-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 8px; margin: 12px 0; }
+    .analysis-metrics div { padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: #f3f4ec; }
+    .analysis-metrics dt { color: var(--muted); font-size: 10px; }
+    .analysis-metrics dd { margin: 3px 0 0; font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+    .channel-plan { margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 5px; background: #ebede3; }
+    .channel-plan h2, .text-visuals h3 { font-size: 12px; font-weight: 600; }
+    .channel-plan ol { display: grid; gap: 12px; list-style: none; margin: 13px 0; padding: 0; }
+    .channel-plan li { padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; }
+    .plan-badge { color: var(--planned-ink); background: var(--planned-bg); }
+    .plan-chip { display: inline-block; padding: 2px 5px; margin-top: 6px; border-radius: 2px; color: var(--ink); background: var(--surface-muted); font-size: 9px; }
+    .plan-chip.key-channel { color: var(--accent); background: var(--accent-soft); }
+    .text-visuals, .fourier-visuals { margin-top: 18px; }
+    .text-visuals .grid { margin-top: 10px; }
+    .text-preview { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; font-size: 11px; }
+    .text-preview mark { color: var(--accent); background: var(--accent-soft); border-radius: 2px; padding: 1px 3px; }
+    .text-reveal { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    .fourier-visuals h3 { font-size: 12px; font-weight: 600; }
+    .fourier-compare { display: grid; margin: 10px 0; border-radius: 4px; overflow: hidden; background: var(--surface-muted); }
+    .fourier-compare img { grid-area: 1 / 1; width: 100%; height: 220px; object-fit: contain; }
+    .fourier-compare img:last-child { clip-path: inset(0 50% 0 0); }
+    .fourier-range { width: 100%; accent-color: var(--accent); }
+    .fourier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); gap: 8px; margin-top: 9px; }
+    .fourier-grid figure { margin: 0; }
+    .fourier-grid img { width: 100%; height: 120px; object-fit: contain; border-radius: 4px; background: var(--surface-muted); }
+    @keyframes carrier-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+    @keyframes processing-pulse { 50% { opacity: .35; } }
+    .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; transition: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .motion-toggle { display: none; }
+    }
+    @media (min-width: 1450px) { .page-intro { padding-block: 48px 37px; } .workbench { gap: 42px; } }
+    @media (max-width: 1100px) {
+      .wrap { width: calc(100% - 46px); }
+      .app-shell { grid-template-columns: 188px minmax(0, 1fr); }
+      .mode-sidebar { padding-inline: 18px; }
+      .brand { font-size: 23px; }
+      .workbench { gap: 20px; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); }
+      .panel { padding: 20px; }
+      .page-intro { gap: 24px; }
+      .lede { max-width: 260px; font-size: 11px; }
+      .monitor-readout { align-items: start; flex-direction: column; gap: 5px; }
+    }
+    @media (max-width: 850px) {
+      .workbench { grid-template-columns: 1fr; }
+      .inspection-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; position: static; }
+      .carrier-stage { aspect-ratio: 1 / 1; }
+      .rail-note { padding-top: 30px; }
+      .page-intro { align-items: start; flex-direction: column; gap: 14px; }
+      .lede { max-width: 450px; }
+      .console-meta .toolbar-format { display: none; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 34px); }
+      .app-shell { display: block; }
+      .mode-sidebar { display: grid; grid-template-columns: 1fr auto; align-items: center; position: static; min-height: 0; max-height: none; padding: 19px 17px 12px; }
+      .brand { font-size: 24px; }
+      .brand-note, .mode-kicker, .mode-summary, .sidebar-footnote { display: none; }
+      .sidebar-course { grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; }
+      .aub-logo { width: 112px; }
+      .page-nav { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 19px; }
+      .page-nav a { padding: 9px 0; gap: 7px; }
+      .page-nav a[aria-current="page"]::after { display: none; }
+      .mode-icon { font-size: 8px; flex-basis: 13px; }
+      .mode-name { font-size: 11px; }
+      .console-toolbar { min-height: 59px; }
+      .console-controls { gap: 17px; }
+      .console-meta { display: none; }
+      .page-intro { padding-block: 29px 25px; }
+      h1 { font-size: clamp(33px, 9.4vw, 45px); }
+      .lede { font-size: 12px; }
+      .panel { padding: 20px; }
+      .inspection-rail { grid-template-columns: 1fr; gap: 0; }
+      .carrier-stage { aspect-ratio: 1.1 / 1; }
+      .rail-note { padding-top: 20px; }
+      .monitor-readout { align-items: center; flex-direction: row; gap: 12px; }
+      .actions > .primary { width: 100%; }
+      .key-row { flex-wrap: wrap; }
+      .key-row .key { flex: 1 1 170px; }
+      footer { font-size: 9px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/accounts.css">
+</head>
+<body class="app-shell" id="lack-console" data-auth="locked">
+  <aside class="mode-sidebar" id="mode-sidebar">
+    <a class="brand" href="#sender"><span class="mark" aria-hidden="true"><svg width="23" height="28" viewBox="0 0 23 28" fill="none"><path d="M2 2h6v18h13v6H2z" fill="currentColor"/><path d="M12 2h9v12h-6V8h-3z" fill="#f3f2e9"/></svg></span>Lackrypt</a>
+    <p class="mono brand-note">Steganography workspace</p>
+    <p class="mono mode-kicker">Workspace</p>
+    <nav class="page-nav" aria-label="Lackrypt pages">
+      <a id="sender-link" href="#sender" aria-current="page">
+        <span class="mode-icon" aria-hidden="true">01</span>
+        <span><span class="mode-name">Sender</span><span class="mode-summary">Hide a message</span></span>
+      </a>
+      <a id="receiver-link" href="#receiver">
+        <span class="mode-icon" aria-hidden="true">02</span>
+        <span><span class="mode-name">Receiver</span><span class="mode-summary">Recover a message</span></span>
+      </a>
+      <a id="analysis-link" href="#text-analysis">
+        <span class="mode-icon" aria-hidden="true">03</span>
+        <span><span class="mode-name">Text analysis</span><span class="mode-summary">Check for hidden data</span></span>
+      </a>
+      <a id="image-analysis-link" href="#image-analysis">
+        <span class="mode-icon" aria-hidden="true">04</span>
+        <span><span class="mode-name">Image analysis</span><span class="mode-summary">Inspect a carrier</span></span>
+      </a>
+      <a id="messages-link" href="#messages">
+        <span class="mode-icon" aria-hidden="true">05</span>
+        <span><span class="mode-name">Messages</span><span class="mode-summary">Your conversations</span></span>
+      </a>
+    </nav>
+    <p class="mono sidebar-footnote">Image &amp; text<br>steganography</p>
+    <div class="sidebar-course">
+      <!-- AUB's website header logo, embedded so Lackrypt can display it offline. -->
+      <img class="aub-logo" alt="American University of Beirut" width="300" height="100"
+           src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABkCAYAAAA8AQ3AAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDcuMi1jMDAwIDc5LjU2NmViYzViNCwgMjAyMi8wNS8wOS0wODoyNTo1NSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjQgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjY1ODFGQ0M2MkFBNzExRURBOUY3OUNBQzVBN0Y0MDY0IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjY1ODFGQ0M3MkFBNzExRURBOUY3OUNBQzVBN0Y0MDY0Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6NjU4MUZDQzQyQUE3MTFFREE5Rjc5Q0FDNUE3RjQwNjQiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6NjU4MUZDQzUyQUE3MTFFREE5Rjc5Q0FDNUE3RjQwNjQiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6mcWE0AAA6O0lEQVR42uyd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">
+    </div>
+  </aside>
+  <div class="app-main">
+    <main class="wrap">
+      <div class="console-toolbar">
+        <div class="console-controls">
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="mode-sidebar" aria-expanded="true" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="1.5" y="2.5" width="13" height="11" rx="2"/>
+          <path d="M6 3v10"/>
+        </svg>
+        <span id="sidebar-toggle-label">Hide sidebar</span>
+      </button>
+          <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+        </div>
+        <div class="account-toolbar"><span id="account-identity"></span><span class="role-badge" id="workspace-role-label"></span><button type="button" class="button" id="account-switch-role">Change role</button><button type="button" class="button" id="account-logout">Sign out</button></div>
+      </div>
+      <p id="workspace-status" class="status" role="status" hidden></p>
+      <section id="hide-panel" aria-labelledby="sender-title">
+        <header class="page-intro">
+          <div>
+            <p class="eyebrow">01 / Sender</p>
+            <h1 id="sender-title" tabindex="-1">Send a message.</h1>
+          </div>
+          <p class="lede">Encrypt your words and carry them inside an ordinary image or text file.</p>
+        </header>
+        <ol class="workflow-steps" aria-label="Sender workflow"><li><span>1</span> Choose or generate a carrier</li><li><span>2</span> Encrypt &amp; hide your message</li><li><span>3</span> Send it to a receiver in chat</li></ol>
+        <div class="workbench">
+        <div class="workspace panel">
+        <div class="workspace-heading">Message setup<span>01</span></div>
+        <form id="hide-form">
+          <fieldset id="hide-fields">
+            <div class="grid">
+              <div class="card" id="image-carrier">
+                <h2 class="label"><span class="mono" aria-hidden="true">01</span> Carrier image</h2>
+                <p class="hint" id="carrier-upload-help">Choose a PNG, JPEG, or WebP. The sender prepares an opaque PNG, filling transparent areas with white.</p>
+                <label class="file">
+                  <span id="carrier-name">Choose an image</span>
+                  <input id="carrier-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" aria-label="Choose a carrier image" aria-describedby="carrier-upload-help">
+                </label>
+                
+                <button type="button" id="sample" class="button">Use sample image</button>
+                <div class="generator-controls">
+                  <p class="label">Or generate a carrier</p>
+                  <p class="hint">Lea's CPU diffusion baseline generates a 32-pixel image and exports it at 512 pixels before hiding. Initial generation may take a few minutes.</p>
+                  <div class="generator-row">
+                    <label for="generation-seed">Seed<input id="generation-seed" type="number" min="0" max="4294967295" step="1" value="42"></label>
+                    <button type="button" id="generate-carrier" class="button">Generate image</button>
+                  </div>
+                  <p class="hint" id="generation-details"></p>
+                </div>
+                <p id="capacity" class="hint mono" aria-live="polite"></p>
+              </div>
+              <div class="card" id="text-carrier" hidden>
+                <label class="label" for="cover-text"><span class="mono" aria-hidden="true">01</span> Cover text</label>
+                <p class="hint">Use ordinary-looking text to carry the encrypted message.</p>
+                <textarea id="cover-text" spellcheck="false" placeholder="Paste the visible text to send."></textarea>
+                <button type="button" id="sample-cover-text" class="button">Use sample text</button>
+              </div>
+              <div class="card">
+                <label class="label" for="message"><span class="mono" aria-hidden="true">02</span> Secret message</label>
+                <p class="hint">Each export creates a fresh recovery key.</p>
+                <textarea id="message" required maxlength="65536" spellcheck="false" autocomplete="off" placeholder="Type the message to hide…" aria-describedby="message-size"></textarea>
+                <p id="message-size" class="hint mono">0 bytes</p>
+                <div class="method-field">
+                  <label class="label" for="hide-method">Embedding method</label>
+                  <select id="hide-method" aria-describedby="method-help">
+                    <option value="lsb">LSB baseline</option>
+                    <option value="fourier">Fourier · frequency domain</option>
+                    <option value="text">Text file · zero-width encoding</option>
+                  </select>
+                  <p class="hint" id="method-help">LSB changes pixel bits directly.</p>
+                </div>
+              </div>
+            </div>
+            <section class="channel-plan" id="channel-plan" aria-labelledby="channel-plan-title" hidden>
+              <div class="result-head">
+                <h2 id="channel-plan-title">Generated carriers, encrypted messages</h2>
+                <span class="badge">CPU baseline</span>
+              </div>
+              <ol aria-label="Planned order of operations">
+                <li>
+                  <strong>1. Lea generates the carrier</strong>
+                  <p class="hint">The diffusion model generates an ordinary PNG to use as the carrier image.</p>
+                  <span class="plan-chip">Generated carrier</span>
+                </li>
+                <li>
+                  <strong>2. Charbel adds the message</strong>
+                  <p class="hint">AES-GCM encrypts the message. Fourier embedding writes the ciphertext into the generated carrier.</p>
+                  <span class="plan-chip">Encrypted message</span>
+                </li>
+                <li>
+                  <strong>3. Receiver recovers the message</strong>
+                  <p class="hint">Extract the ciphertext from the PNG and decrypt it with the separately shared recovery key.</p>
+                  <span class="plan-chip key-channel">External recovery key</span>
+                </li>
+              </ol>
+              <p class="hint"><strong>Available today:</strong> Upload or generate a carrier, embed the encrypted message, and recover it with a separately shared key.</p>
+            </section>
+            <div class="actions">
+              <button class="button primary" id="hide-submit">Hide in PNG →</button>
+              <p class="status" id="hide-status" role="status">Lackrypt processes messages on your computer.</p>
+            </div>
+          </fieldset>
+        </form>
+        <section class="result" id="hide-result" hidden>
+          <div class="result-head">
+            <h2 id="hide-heading" tabindex="-1">Your stego PNG is ready</h2>
+            <div class="actions">
+              <a class="button" id="download" download="steg-relay.png">Download PNG</a>
+              <button class="button primary" type="button" id="send-chat">Send in chat</button>
+              <button class="button" type="button" id="share" hidden>Share PNG</button>
+            </div>
+          </div>
+          <label class="hint" for="created-key">Recovery key</label>
+          <div class="key-row">
+            <input class="key" id="created-key" readonly spellcheck="false" autocomplete="off">
+            <button class="button" type="button" id="copy-key">Copy key</button>
+          </div>
+          <p class="hint" id="hide-share-help">Send the PNG as a file and share the key separately. Resizing or recompressing the image can break recovery.</p>
+          <section class="text-visuals" id="text-visuals" aria-labelledby="text-visual-title" hidden>
+            <div class="result-head">
+              <h3 id="text-visual-title">Text embedding comparison</h3>
+              <label class="text-reveal"><input id="reveal-text-bits" type="checkbox" checked> Show hidden bits</label>
+            </div>
+            <p class="hint" id="text-visual-stats"></p>
+            <div class="grid">
+              <div class="card">
+                <strong>Original cover</strong>
+                <p class="text-preview" id="cover-excerpt"></p>
+              </div>
+              <div class="card">
+                <strong>Exported text</strong>
+                <p class="text-preview"><span id="stego-prefix"></span><mark id="stego-bits"></mark><span id="stego-suffix"></span></p>
+              </div>
+            </div>
+            <p class="hint">In the file, 0 is U+200B and 1 is U+200C. These characters have no visible width.</p>
+          </section>
+          <section class="fourier-visuals" id="fourier-visuals" aria-labelledby="fourier-visual-title" hidden>
+            <h3 id="fourier-visual-title">Fourier embedding comparison</h3>
+            <p class="hint" id="fourier-stats"></p>
+            <div class="fourier-compare">
+              <img id="fourier-cover" alt="Original carrier preview">
+              <img id="fourier-stego" alt="Stego PNG preview">
+            </div>
+            <label class="hint" for="fourier-slider">Reveal stego image</label>
+            <input class="fourier-range" id="fourier-slider" type="range" min="0" max="100" value="50">
+            <details>
+              <summary>View spectrum, changed pixels and embedded blocks</summary>
+              <div id="fourier-grid" class="fourier-grid"></div>
+            </details>
+          </section>
+        </section>
+        </div>
+        <aside class="inspection-rail" aria-label="Sender preview and guidance">
+          <section class="signal-monitor" id="hide-monitor" data-state="idle" aria-label="Sender operation status">
+            <div class="preview-label"><span id="carrier-preview-label">Carrier preview</span><span>01 / FILE</span></div>
+            <div class="carrier-stage">
+              <svg class="carrier-art" viewBox="0 0 340 350" aria-hidden="true">
+              <path d="M22 26v10m-5-5h10M313 305v10m-5-5h10" stroke="#8e9680" fill="none"/>
+              <circle cx="177" cy="166" r="100" fill="#d9623c"/>
+              <path d="M38 265H303" stroke="#bdc1af"/>
+              <g class="carrier-layer">
+                <g transform="rotate(-9 170 174)">
+                  <rect x="79" y="72" width="185" height="216" rx="2" fill="#f4f2e8"/>
+                  <rect x="89" y="83" width="165" height="151" fill="#32392e"/>
+                  <g fill="#c4c9b6">
+                  <path d="M102 89h5v5h-5z M126 89h5v5h-5z M134 89h5v5h-5z M166 89h5v5h-5z M174 89h5v5h-5z M214 89h5v5h-5z M230 89h5v5h-5z M238 89h5v5h-5z"/>
+                  <path d="M118 97h5v5h-5z M126 97h5v5h-5z M142 97h5v5h-5z M150 97h5v5h-5z M166 97h5v5h-5z M182 97h5v5h-5z M190 97h5v5h-5z M206 97h5v5h-5z M214 97h5v5h-5z M222 97h5v5h-5z"/>
+                  <path d="M94 105h5v5h-5z M118 105h5v5h-5z M126 105h5v5h-5z M134 105h5v5h-5z M142 105h5v5h-5z M166 105h5v5h-5z M182 105h5v5h-5z M190 105h5v5h-5z M198 105h5v5h-5z"/>
+                  <path d="M94 113h5v5h-5z M102 113h5v5h-5z M110 113h5v5h-5z M126 113h5v5h-5z M158 113h5v5h-5z M182 113h5v5h-5z M190 113h5v5h-5z M222 113h5v5h-5z M230 113h5v5h-5z"/>
+                  <path d="M118 121h5v5h-5z M134 121h5v5h-5z M142 121h5v5h-5z M174 121h5v5h-5z M182 121h5v5h-5z M198 121h5v5h-5z M206 121h5v5h-5z M222 121h5v5h-5z M238 121h5v5h-5z"/>
+                  <path d="M94 129h5v5h-5z M110 129h5v5h-5z M118 129h5v5h-5z M126 129h5v5h-5z M150 129h5v5h-5z M174 129h5v5h-5z M182 129h5v5h-5z M190 129h5v5h-5z M198 129h5v5h-5z M222 129h5v5h-5z M238 129h5v5h-5z"/>
+                  <path d="M94 137h5v5h-5z M102 137h5v5h-5z M150 137h5v5h-5z M158 137h5v5h-5z M166 137h5v5h-5z M182 137h5v5h-5z M214 137h5v5h-5z M238 137h5v5h-5z"/>
+                  <path d="M94 145h5v5h-5z M126 145h5v5h-5z M134 145h5v5h-5z M174 145h5v5h-5z M190 145h5v5h-5z M198 145h5v5h-5z M230 145h5v5h-5z M238 145h5v5h-5z"/>
+                  <path d="M102 153h5v5h-5z M110 153h5v5h-5z M126 153h5v5h-5z M142 153h5v5h-5z M150 153h5v5h-5z M166 153h5v5h-5z M174 153h5v5h-5z M182 153h5v5h-5z M206 153h5v5h-5z M230 153h5v5h-5z M238 153h5v5h-5z"/>
+                  <path d="M94 161h5v5h-5z M102 161h5v5h-5z M126 161h5v5h-5z M142 161h5v5h-5z M150 161h5v5h-5z M158 161h5v5h-5z M206 161h5v5h-5z M214 161h5v5h-5z M222 161h5v5h-5z M238 161h5v5h-5z"/>
+                  <path d="M118 169h5v5h-5z M142 169h5v5h-5z M150 169h5v5h-5z M182 169h5v5h-5z M190 169h5v5h-5z M230 169h5v5h-5z"/>
+                  <path d="M94 177h5v5h-5z M102 177h5v5h-5z M134 177h5v5h-5z M142 177h5v5h-5z M158 177h5v5h-5z M166 177h5v5h-5z M182 177h5v5h-5z M198 177h5v5h-5z M206 177h5v5h-5z M222 177h5v5h-5z M230 177h5v5h-5z M238 177h5v5h-5z"/>
+                  <path d="M110 185h5v5h-5z M134 185h5v5h-5z M142 185h5v5h-5z M150 185h5v5h-5z M158 185h5v5h-5z M182 185h5v5h-5z M198 185h5v5h-5z M206 185h5v5h-5z M214 185h5v5h-5z"/>
+                  <path d="M110 193h5v5h-5z M118 193h5v5h-5z M126 193h5v5h-5z M142 193h5v5h-5z M174 193h5v5h-5z M198 193h5v5h-5z M206 193h5v5h-5z M238 193h5v5h-5z"/>
+                  <path d="M94 201h5v5h-5z M134 201h5v5h-5z M150 201h5v5h-5z M158 201h5v5h-5z M190 201h5v5h-5z M198 201h5v5h-5z M214 201h5v5h-5z M222 201h5v5h-5z M238 201h5v5h-5z"/>
+                  <path d="M102 209h5v5h-5z M110 209h5v5h-5z M126 209h5v5h-5z M134 209h5v5h-5z M142 209h5v5h-5z M166 209h5v5h-5z M190 209h5v5h-5z M198 209h5v5h-5z M206 209h5v5h-5z M214 209h5v5h-5z M238 209h5v5h-5z"/>
+                  <path d="M102 217h5v5h-5z M110 217h5v5h-5z M118 217h5v5h-5z M166 217h5v5h-5z M174 217h5v5h-5z M182 217h5v5h-5z M198 217h5v5h-5z M230 217h5v5h-5z"/>
+                  </g>
+                  <path d="M94 251h82M94 261h49" stroke="#7c856f" stroke-width="2"/>
+                  <circle cx="239" cy="258" r="6" fill="#cf5934"/>
+                </g>
+              </g>
+            </svg>
+              <img id="carrier-preview" class="preview" alt="Carrier preview" hidden>
+              <div class="stage-note" aria-hidden="true"><span>LACKRYPT</span><span>CARRIER STUDY</span></div>
+            </div>
+            <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="hide-monitor-status">READY TO ENCODE</p></div>
+            <p class="hint" id="carrier-preview-help">Upload an image to preview it here.</p>
+          </section>
+          <div class="rail-note">
+            <h2>A file with a second meaning</h2>
+            <p>Your carrier looks ordinary. Inside, it carries an encrypted message that opens with its recovery key.</p>
+            <p>Share the original file. Send the recovery key separately.</p>
+            <div class="rail-detail"><span>Encryption</span><span>AES-GCM</span></div>
+          </div>
+        </aside>
+        </div>
+        <details>
+          <summary>How the hiding methods work</summary>
+          <p>All three methods encrypt the message with AES-GCM. LSB writes the packet into RGB pixel bits, Fourier uses blue-channel frequency coefficients, and text mode uses zero-width characters. Share the recovery key separately for each method.</p>
+        </details>
+      </section>
+      <section id="recover-panel" aria-labelledby="receiver-title" hidden>
+        <header class="page-intro">
+          <div>
+            <p class="eyebrow">02 / Receiver</p>
+            <h1 id="receiver-title" tabindex="-1">Open the message.</h1>
+          </div>
+          <p class="lede">The original file and its recovery key are all you need to reveal what is inside.</p>
+        </header>
+        <div class="receiver-entry"><div><strong>Your receiver workspace</strong><p>Open a sender's conversation, select the original file, then recover it here with its key.</p></div><a class="button primary" href="#messages">Open inbox</a></div>
+        <div class="workbench">
+        <div class="workspace panel">
+        <div class="workspace-heading">Message recovery<span>02</span></div>
+        <form id="recover-form">
+          <fieldset id="recover-fields">
+            <div class="grid">
+              <div class="card">
+                <h2 class="label"><span class="mono" aria-hidden="true">01</span> Received file</h2>
+                <p class="hint">Choose the original PNG or text file from the sender.</p>
+                <label class="file">
+                  <span id="received-name">Choose a stego file</span>
+                  <input id="received-file" type="file" accept=".png,image/png,.txt,text/plain" aria-label="Choose a stego file">
+                </label>
+                
+              </div>
+              <div class="card">
+                <label class="label" for="provided-key"><span class="mono" aria-hidden="true">02</span> Recovery key</label>
+                <p class="hint">Paste the key shared by the sender. Lackrypt chooses the decoder from the file and key format.</p>
+                <input class="key" id="provided-key" type="password" required maxlength="100" spellcheck="false" autocomplete="off" placeholder="Paste recovery key">
+              </div>
+            </div>
+            <div class="actions">
+              <button class="button primary">Recover text →</button>
+              <p class="status" id="recover-status" role="status">Upload the original file and enter its recovery key.</p>
+            </div>
+          </fieldset>
+        </form>
+        <section class="result" id="recover-result" hidden>
+          <div class="result-head">
+            <h2 id="recover-heading" tabindex="-1">Message recovered</h2>
+            <button class="button" type="button" id="copy-message">Copy text</button>
+          </div>
+          <pre id="recovered" tabindex="0"></pre>
+        </section>
+        </div>
+        <aside class="inspection-rail" aria-label="Receiver preview and guidance">
+          <section class="signal-monitor" id="recover-monitor" data-state="idle" aria-label="Receiver operation status">
+            <div class="preview-label"><span>Received carrier</span><span>02 / FILE</span></div>
+            <div class="carrier-stage">
+              <svg class="carrier-art" viewBox="0 0 340 350" aria-hidden="true">
+              <path d="M22 26v10m-5-5h10M313 305v10m-5-5h10" stroke="#8e9680" fill="none"/>
+              <circle cx="177" cy="166" r="100" fill="#d9623c"/>
+              <path d="M38 265H303" stroke="#bdc1af"/>
+              <g class="carrier-layer">
+                <g transform="rotate(-9 170 174)">
+                  <rect x="79" y="72" width="185" height="216" rx="2" fill="#f4f2e8"/>
+                  <rect x="89" y="83" width="165" height="151" fill="#32392e"/>
+                  <g fill="#c4c9b6">
+                  <path d="M102 89h5v5h-5z M126 89h5v5h-5z M134 89h5v5h-5z M166 89h5v5h-5z M174 89h5v5h-5z M214 89h5v5h-5z M230 89h5v5h-5z M238 89h5v5h-5z"/>
+                  <path d="M118 97h5v5h-5z M126 97h5v5h-5z M142 97h5v5h-5z M150 97h5v5h-5z M166 97h5v5h-5z M182 97h5v5h-5z M190 97h5v5h-5z M206 97h5v5h-5z M214 97h5v5h-5z M222 97h5v5h-5z"/>
+                  <path d="M94 105h5v5h-5z M118 105h5v5h-5z M126 105h5v5h-5z M134 105h5v5h-5z M142 105h5v5h-5z M166 105h5v5h-5z M182 105h5v5h-5z M190 105h5v5h-5z M198 105h5v5h-5z"/>
+                  <path d="M94 113h5v5h-5z M102 113h5v5h-5z M110 113h5v5h-5z M126 113h5v5h-5z M158 113h5v5h-5z M182 113h5v5h-5z M190 113h5v5h-5z M222 113h5v5h-5z M230 113h5v5h-5z"/>
+                  <path d="M118 121h5v5h-5z M134 121h5v5h-5z M142 121h5v5h-5z M174 121h5v5h-5z M182 121h5v5h-5z M198 121h5v5h-5z M206 121h5v5h-5z M222 121h5v5h-5z M238 121h5v5h-5z"/>
+                  <path d="M94 129h5v5h-5z M110 129h5v5h-5z M118 129h5v5h-5z M126 129h5v5h-5z M150 129h5v5h-5z M174 129h5v5h-5z M182 129h5v5h-5z M190 129h5v5h-5z M198 129h5v5h-5z M222 129h5v5h-5z M238 129h5v5h-5z"/>
+                  <path d="M94 137h5v5h-5z M102 137h5v5h-5z M150 137h5v5h-5z M158 137h5v5h-5z M166 137h5v5h-5z M182 137h5v5h-5z M214 137h5v5h-5z M238 137h5v5h-5z"/>
+                  <path d="M94 145h5v5h-5z M126 145h5v5h-5z M134 145h5v5h-5z M174 145h5v5h-5z M190 145h5v5h-5z M198 145h5v5h-5z M230 145h5v5h-5z M238 145h5v5h-5z"/>
+                  <path d="M102 153h5v5h-5z M110 153h5v5h-5z M126 153h5v5h-5z M142 153h5v5h-5z M150 153h5v5h-5z M166 153h5v5h-5z M174 153h5v5h-5z M182 153h5v5h-5z M206 153h5v5h-5z M230 153h5v5h-5z M238 153h5v5h-5z"/>
+                  <path d="M94 161h5v5h-5z M102 161h5v5h-5z M126 161h5v5h-5z M142 161h5v5h-5z M150 161h5v5h-5z M158 161h5v5h-5z M206 161h5v5h-5z M214 161h5v5h-5z M222 161h5v5h-5z M238 161h5v5h-5z"/>
+                  <path d="M118 169h5v5h-5z M142 169h5v5h-5z M150 169h5v5h-5z M182 169h5v5h-5z M190 169h5v5h-5z M230 169h5v5h-5z"/>
+                  <path d="M94 177h5v5h-5z M102 177h5v5h-5z M134 177h5v5h-5z M142 177h5v5h-5z M158 177h5v5h-5z M166 177h5v5h-5z M182 177h5v5h-5z M198 177h5v5h-5z M206 177h5v5h-5z M222 177h5v5h-5z M230 177h5v5h-5z M238 177h5v5h-5z"/>
+                  <path d="M110 185h5v5h-5z M134 185h5v5h-5z M142 185h5v5h-5z M150 185h5v5h-5z M158 185h5v5h-5z M182 185h5v5h-5z M198 185h5v5h-5z M206 185h5v5h-5z M214 185h5v5h-5z"/>
+                  <path d="M110 193h5v5h-5z M118 193h5v5h-5z M126 193h5v5h-5z M142 193h5v5h-5z M174 193h5v5h-5z M198 193h5v5h-5z M206 193h5v5h-5z M238 193h5v5h-5z"/>
+                  <path d="M94 201h5v5h-5z M134 201h5v5h-5z M150 201h5v5h-5z M158 201h5v5h-5z M190 201h5v5h-5z M198 201h5v5h-5z M214 201h5v5h-5z M222 201h5v5h-5z M238 201h5v5h-5z"/>
+                  <path d="M102 209h5v5h-5z M110 209h5v5h-5z M126 209h5v5h-5z M134 209h5v5h-5z M142 209h5v5h-5z M166 209h5v5h-5z M190 209h5v5h-5z M198 209h5v5h-5z M206 209h5v5h-5z M214 209h5v5h-5z M238 209h5v5h-5z"/>
+                  <path d="M102 217h5v5h-5z M110 217h5v5h-5z M118 217h5v5h-5z M166 217h5v5h-5z M174 217h5v5h-5z M182 217h5v5h-5z M198 217h5v5h-5z M230 217h5v5h-5z"/>
+                  </g>
+                  <path d="M94 251h82M94 261h49" stroke="#7c856f" stroke-width="2"/>
+                  <circle cx="239" cy="258" r="6" fill="#cf5934"/>
+                </g>
+              </g>
+            </svg>
+              <img id="received-preview" class="preview" alt="Received image preview" hidden>
+              <div class="stage-note" aria-hidden="true"><span>LACKRYPT</span><span>CARRIER STUDY</span></div>
+            </div>
+            <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="recover-monitor-status">AWAITING CARRIER</p></div>
+            
+          </section>
+          <div class="rail-note">
+            <h2>The original matters</h2>
+            <p>Upload the file exactly as the sender exported it. The recovery key unlocks the message stored within.</p>
+            <p>Resizing, recompressing, or editing a carrier can damage its hidden content.</p>
+            <div class="rail-detail"><span>Accepted carriers</span><span>PNG / TXT</span></div>
+          </div>
+        </aside>
+        </div>
+      </section>
+      <section id="analyze-panel" aria-labelledby="analysis-title" hidden>
+        <header class="page-intro">
+          <div>
+            <p class="eyebrow">03 / Text analysis</p>
+            <h1 id="analysis-title" tabindex="-1">Look a little closer.</h1>
+          </div>
+          <p class="lede">Examine the characters and patterns that can give hidden text away.</p>
+        </header>
+        <div class="workbench">
+        <div class="workspace panel">
+        <div class="workspace-heading">Text inspection<span>03</span></div>
+        <form id="analyze-form">
+          <fieldset id="analysis-fields">
+            <div class="method-field analysis-method">
+              <label class="label" for="analysis-method">Analysis method</label>
+              <select id="analysis-method" aria-describedby="analysis-method-help">
+                <option value="full">Full scan</option>
+                <option value="invisible">Invisible characters</option>
+                <option value="whitespace">Whitespace and line endings</option>
+                <option value="mixed-script">Look-alike letters</option>
+                <option value="linguistic">English word choice</option>
+              </select>
+              <p class="hint" id="analysis-method-help">Run both the character detector and the linguistic model.</p>
+            </div>
+            <div class="grid">
+              <div class="card">
+                <label class="label" for="analysis-text"><span class="mono" aria-hidden="true">01</span> Paste text</label>
+                <textarea id="analysis-text" spellcheck="false" autocomplete="off" placeholder="Paste the text you want to check…"></textarea>
+                <button type="button" class="button" id="analysis-example">Try a sample</button>
+              </div>
+              <div class="card">
+                <h2 class="label"><span class="mono" aria-hidden="true">02</span> Or upload a file</h2>
+                <p class="hint" id="analysis-file-help">Upload the original file to preserve invisible characters, spaces and line endings. UTF-8 text, up to 128 KiB.</p>
+                <label class="file">
+                  <span id="analysis-file-name">Choose a text file</span>
+                  <input id="analysis-file" type="file" accept=".txt,text/plain" aria-label="Choose a text file" aria-describedby="analysis-file-help">
+                </label>
+                <button type="button" class="button" id="analysis-clear" hidden>Use pasted text instead</button>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="submit" class="button primary" id="analysis-submit">Check text →</button>
+              <p class="status" id="analysis-status" role="status">Analysis runs on the machine serving this page.</p>
+            </div>
+          </fieldset>
+        </form>
+        <section class="result" id="analysis-result" aria-labelledby="analysis-heading" hidden>
+          <div class="result-head">
+            <h2 id="analysis-heading" tabindex="-1">Text analysis result</h2>
+            <span class="badge" id="analysis-overall"></span>
+          </div>
+          <p class="hint">Read the observations in context. Detector scores use their own scales.</p>
+          <div class="grid analysis-scores" id="analysis-paths"></div>
+          <details class="analysis-notes" id="analysis-notes" hidden>
+            <summary>Detector notes and limitations</summary>
+            <ul id="analysis-warnings"></ul>
+          </details>
+        </section>
+        </div>
+        <aside class="inspection-rail" aria-label="Text analysis preview and guidance">
+          <section class="signal-monitor" id="analysis-monitor" data-state="idle" aria-label="Text analysis operation status">
+            <div class="preview-label"><span>A closer look</span><span>03 / TYPE</span></div>
+            <div class="carrier-stage">
+              <svg class="carrier-art" viewBox="0 0 340 350" aria-hidden="true">
+              <path d="M22 26v10m-5-5h10M313 305v10m-5-5h10" stroke="#8e9680" fill="none"/>
+              <circle cx="170" cy="166" r="100" fill="#d9623c"/>
+              <g class="carrier-layer">
+                <rect x="45" y="74" width="250" height="207" rx="2" fill="#f4f2e8"/>
+                <path d="M170 92V263" stroke="#c9cebd"/>
+                <text x="106" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#32392e">A</text>
+                <text x="231" y="213" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#bd4827">&#1040;</text>
+                <text x="106" y="244" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#646e58">U+0041</text>
+                <text x="231" y="244" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#a34529">U+0410</text>
+              </g>
+            </svg>
+              
+              <div class="stage-note" aria-hidden="true"><span>LACKRYPT</span><span>CHARACTER STUDY</span></div>
+            </div>
+            <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="analysis-monitor-status">AWAITING TEXT</p></div>
+            
+          </section>
+          <div class="rail-note">
+            <h2>Similar letters. Different characters.</h2>
+            <p>A Latin A and a Cyrillic А can look alike. Character inspection reveals the code points behind what you see.</p>
+            <p>A finding is a clue. Review it in context before drawing a conclusion.</p>
+            <div class="rail-detail"><span>Analysis methods</span><span>5 available</span></div>
+          </div>
+        </aside>
+        </div>
+      </section>
+      <section id="messages-panel" aria-labelledby="messages-title" hidden>
+        <header class="page-intro">
+          <div><p class="eyebrow">05 / Your conversations</p><h1 id="messages-title" tabindex="-1">Messages</h1></div>
+          <p class="lede">Talk to your team and send the original stego file when it is ready.</p>
+        </header>
+        <div class="messenger">
+          <aside class="chat-directory" aria-label="People and conversations">
+            <form id="chat-search-form"><label class="label" for="chat-search">Find a teammate</label><div class="chat-search-row"><input id="chat-search" placeholder="Search by username" minlength="2" maxlength="24" required autocomplete="off" spellcheck="false" autocapitalize="none"><button class="button" type="submit">Find</button></div></form>
+            <div id="chat-search-results" class="chat-people"></div>
+            <p class="chat-list-label">Conversations</p><div id="chat-conversations" class="chat-people"><p class="hint">Your conversations will appear here.</p></div>
+            <p class="chat-directory-note">Share your username to connect.<br>Only participants can open a conversation.</p>
+          </aside>
+          <section class="chat-room" aria-label="Private conversation">
+            <header class="chat-room-heading"><div class="chat-avatar" id="chat-avatar" aria-hidden="true">↗</div><div><h2 id="chat-peer">Choose a conversation</h2><p id="chat-peer-detail">Find someone by username to get started.</p></div></header>
+            <button class="button chat-older" type="button" id="chat-older" hidden>Load earlier messages</button>
+            <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation messages" aria-relevant="additions" tabindex="0"><div class="chat-empty"><span aria-hidden="true">↗</span><h3>A place for your exchange.</h3><p>Find a teammate, say hello, or send the carrier you just created.</p></div></div>
+            <form id="chat-form" class="chat-composer">
+              <fieldset id="chat-compose-fields" disabled>
+                <label class="sr-only" for="chat-text">Your message</label><textarea id="chat-text" rows="2" maxlength="4000" placeholder="Write a message…"></textarea>
+                <div class="chat-staged" id="chat-staged" hidden><span id="chat-staged-name"></span><button type="button" id="chat-remove-file" aria-label="Remove attachment">Remove</button></div>
+                <div class="chat-compose-actions"><label class="button chat-attach">Attach file<input id="chat-file" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,image/png,image/jpeg,image/webp,text/plain" aria-label="Attach an image or text file"></label><button class="button primary" type="submit" id="chat-send">Send message <span aria-hidden="true">↗</span></button></div>
+              </fieldset>
+            </form>
+            <p id="chat-status" class="status chat-status" role="status"></p>
+            <p class="chat-privacy">Chat text is stored on this server; it is not end-to-end encrypted. Use Sender to encrypt a secret, then share its recovery key separately.</p>
+          </section>
+        </div>
+      </section>
+      <section id="image-analysis-panel" aria-labelledby="image-analysis-title" hidden>
+        <header class="page-intro">
+          <div><p class="eyebrow">04 / Image analysis</p><h1 id="image-analysis-title" tabindex="-1">Inspect an image.</h1></div>
+          <p class="lede">Check the original image for recognizable packet structures and statistical signs of embedding.</p>
+        </header>
+        <div class="workbench">
+          <div class="workspace panel">
+            <div class="workspace-heading">Image inspection<span>04</span></div>
+            <form id="image-analysis-form">
+              <fieldset id="image-analysis-fields">
+                <p class="label">Original carrier or stego image</p>
+                <p class="hint" id="image-analysis-file-help">PNG, JPEG, or WebP, up to 24 MiB and 4 megapixels. The analysis reads original pixels without resizing.</p>
+                <label class="file">
+                  <span id="image-analysis-file-name">Choose an image to inspect</span>
+                  <input id="image-analysis-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required aria-label="Choose an image to inspect" aria-describedby="image-analysis-file-help">
+                </label>
+                <img id="image-analysis-preview" class="analysis-image-preview" alt="Selected image for inspection" hidden>
+                <div class="actions">
+                  <button id="image-analysis-submit" type="submit" class="button primary">Analyze image</button>
+                  <p id="image-analysis-status" class="status" role="status">Choose the original image. A recovery key is not required for analysis.</p>
+                </div>
+              </fieldset>
+            </form>
+            <section class="result" id="image-analysis-result" aria-labelledby="image-analysis-heading" hidden>
+              <div class="result-head"><h2 id="image-analysis-heading" tabindex="-1">Image analysis result</h2><span id="image-analysis-overall" class="badge"></span></div>
+              <div id="image-analysis-paths" class="grid analysis-scores"></div>
+              <details class="analysis-notes"><summary>Scope and limitations</summary><ul id="image-analysis-warnings"></ul></details>
+            </section>
+          </div>
+          <aside class="inspection-rail" aria-label="Image analysis guidance">
+            <section id="image-analysis-monitor" class="signal-monitor" data-state="idle" aria-label="Image analysis operation status">
+              <div class="monitor-readout"><span>Operation status</span><p class="monitor-status" id="image-analysis-monitor-status">AWAITING IMAGE</p></div>
+            </section>
+            <div class="rail-note">
+              <h2>Three independent checks</h2>
+              <p>Known-format checks recognize Lackrypt's browser LSB, RGB LSB, and Fourier packet framing.</p>
+              <p>Statistical measurements inspect bit balance and image structure. The experimental learned model adds a separate advisory score.</p>
+              <div class="rail-detail"><span>To recover the message</span><a href="#receiver">Open Receiver</a></div>
+              <p class="hint">Only the receiver can authenticate and decrypt the message with its recovery key.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap"><span>Lackrypt · Lea, Antonio, Charbel &amp; Karen</span><a href="./index.html" download="lackrypt.html">Download offline PNG tools</a></div></footer>
+  </div>
+  <noscript>Enable JavaScript to hide or recover messages.</noscript>
+  <script id="relay-codec">
+    const RelayCodec = (() => {
+      const signature = Uint8Array.of(0x53, 0x54, 0x45, 0x47);
+      const version = 1;
+      const headerBytes = 21; // Signature (4), version (1), length (4), nonce (12).
+      const tagBytes = 16;
+      const maxMessageBytes = 65536;
+      const encoder = new TextEncoder();
+
+      function packetCapacity(pixels) {
+        let opaque = 0;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] === 255) opaque++;
+        }
+        return Math.floor(opaque * 3 / 8);
+      }
+
+      function capacity(pixels) {
+        return Math.min(maxMessageBytes, Math.max(0, packetCapacity(pixels) - headerBytes - tagBytes));
+      }
+
+      function* channels(pixels) {
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i + 3] !== 255) continue;
+          yield i;
+          yield i + 1;
+          yield i + 2;
+        }
+      }
+
+      function writePacket(pixels, bytes) {
+        let bit = 0;
+        for (const channel of channels(pixels)) {
+          if (bit === bytes.length * 8) break;
+          const value = (bytes[bit >> 3] >> (7 - (bit & 7))) & 1;
+          pixels[channel] = (pixels[channel] & 254) | value;
+          bit++;
+        }
+      }
+
+      function readPacket(pixels, length) {
+        const bytes = new Uint8Array(length);
+        let bit = 0;
+        for (const channel of channels(pixels)) {
+          if (bit === length * 8) break;
+          bytes[bit >> 3] |= (pixels[channel] & 1) << (7 - (bit & 7));
+          bit++;
+        }
+        if (bit !== length * 8) throw new Error("The image does not have enough intact pixels.");
+        return bytes;
+      }
+
+      function cryptoApi() {
+        if (!globalThis.crypto?.subtle) {
+          throw new Error("Open this page over HTTPS, localhost, or in a browser that supports encryption in local HTML files.");
+        }
+        return globalThis.crypto;
+      }
+
+      function formatKey(bytes) {
+        return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+      }
+
+      function parseKey(key) {
+        const value = key.trim();
+        if (!/^[A-Za-z0-9_-]{43}$/.test(value)) throw new Error("Paste the full 43-character recovery key.");
+        const raw = atob(value.replaceAll("-", "+").replaceAll("_", "/") + "=");
+        const bytes = Uint8Array.from(raw, char => char.charCodeAt(0));
+        if (formatKey(bytes) !== value) throw new Error("The recovery key format is invalid.");
+        return bytes;
+      }
+
+      async function hide(pixels, message) {
+        const plaintext = encoder.encode(message);
+        if (!plaintext.length) throw new Error("Enter a message to hide.");
+        const available = capacity(pixels);
+        if (plaintext.length > available) {
+          throw new Error("This image can fit " + available.toLocaleString() + " message bytes. Choose a larger image or shorten the message.");
+        }
+        const crypto = cryptoApi();
+        const rawKey = crypto.getRandomValues(new Uint8Array(32));
+        const key = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
+        const nonce = crypto.getRandomValues(new Uint8Array(12));
+        const packet = new Uint8Array(headerBytes + plaintext.length + tagBytes);
+        packet.set(signature);
+        packet[4] = version;
+        new DataView(packet.buffer).setUint32(5, plaintext.length + tagBytes);
+        packet.set(nonce, 9);
+        const header = packet.subarray(0, headerBytes);
+        const sealed = await crypto.subtle.encrypt(
+          {name: "AES-GCM", iv: nonce, additionalData: header}, key, plaintext,
+        );
+        packet.set(new Uint8Array(sealed), headerBytes);
+        writePacket(pixels, packet);
+        return formatKey(rawKey);
+      }
+
+      async function recover(pixels, recoveryKey) {
+        const available = packetCapacity(pixels);
+        if (available <= headerBytes + tagBytes) throw new Error("This PNG is too small to contain a Lackrypt message.");
+        const header = readPacket(pixels, headerBytes);
+        if (!signature.every((byte, i) => byte === header[i])) {
+          throw new Error("No Lackrypt packet was found. Choose the original PNG from the sender.");
+        }
+        if (header[4] !== version) throw new Error("This Lackrypt packet version is unsupported.");
+        const length = new DataView(header.buffer).getUint32(5);
+        if (length <= tagBytes || length > maxMessageBytes + tagBytes || length + headerBytes > available) {
+          throw new Error("The Lackrypt packet is incomplete or damaged.");
+        }
+        const crypto = cryptoApi();
+        const key = await crypto.subtle.importKey("raw", parseKey(recoveryKey), "AES-GCM", false, ["decrypt"]);
+        const packet = readPacket(pixels, headerBytes + length);
+        let plaintext;
+        try {
+          plaintext = await crypto.subtle.decrypt(
+            {name: "AES-GCM", iv: header.subarray(9), additionalData: header}, key, packet.subarray(headerBytes),
+          );
+        } catch {
+          throw new Error("Recovery failed. Check the key and use the original, unedited PNG.");
+        }
+        return new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(plaintext);
+      }
+
+      return {hide, recover, capacity, byteLength: text => encoder.encode(text).length};
+    })();
+  </script>
+  <script>
+    const get = id => document.getElementById(id);
+    const motionToggle = get("motion-toggle");
+    let motionPaused = false;
+    motionToggle.addEventListener("click", () => {
+      motionPaused = !motionPaused;
+      get("lack-console").classList.toggle("motion-paused", motionPaused);
+      motionToggle.setAttribute("aria-pressed", String(motionPaused));
+      motionToggle.textContent = motionPaused ? "Resume motion" : "Pause motion";
+    });
+    const sidebar = get("mode-sidebar");
+    const sidebarToggle = get("sidebar-toggle");
+    const sidebarPreference = "lack-sidebar-hidden";
+
+    function setSidebarHidden(hidden) {
+      sidebar.hidden = hidden;
+      sidebarToggle.setAttribute("aria-expanded", String(!hidden));
+      get("sidebar-toggle-label").textContent = hidden ? "Show sidebar" : "Hide sidebar";
+    }
+
+    try {
+      setSidebarHidden(window.localStorage.getItem(sidebarPreference) === "true");
+    } catch {
+      // The sidebar still works when storage is unavailable.
+    }
+    sidebarToggle.hidden = false;
+    sidebarToggle.addEventListener("click", () => {
+      setSidebarHidden(!sidebar.hidden);
+      try {
+        window.localStorage.setItem(sidebarPreference, String(sidebar.hidden));
+      } catch {
+        // Keep the selection for the current page.
+      }
+    });
+
+    const pages = new Map([
+      ["#sender", {link: "sender-link", panel: "hide-panel", heading: "sender-title", title: "Sender"}],
+      ["#receiver", {link: "receiver-link", panel: "recover-panel", heading: "receiver-title", title: "Receiver"}],
+      ["#text-analysis", {link: "analysis-link", panel: "analyze-panel", heading: "analysis-title", title: "Text analysis"}],
+      ["#image-analysis", {link: "image-analysis-link", panel: "image-analysis-panel", heading: "image-analysis-title", title: "Image analysis"}],
+      ["#messages", {link: "messages-link", panel: "messages-panel", heading: "messages-title", title: "Messages"}],
+    ]);
+    const hide = {id: "carrier", operation: "hide", prompt: "Choose an image"};
+    const recover = {id: "received", operation: "recover", prompt: "Choose a stego file"};
+    const message = get("message");
+    const providedKey = get("provided-key");
+    const hideMethod = get("hide-method");
+    const coverText = get("cover-text");
+    const textFileLimit = 128 * 1024;
+    const isOffline = location.protocol === "file:";
+    let exportFile;
+    let exportUrl;
+
+    function showPage(focusHeading = false) {
+      const role = window.LackryptAccounts?.role;
+      if (role && location.hash === (role === "sender" ? "#receiver" : "#sender")) {
+        location.hash = "#" + role;
+        return;
+      }
+      const current = pages.get(location.hash) ?? pages.get("#" + (role || "sender"));
+      for (const page of pages.values()) {
+        const link = get(page.link);
+        link.hidden = !!role && page.title.toLowerCase() === (role === "sender" ? "receiver" : "sender");
+        if (page === current) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+        get(page.panel).hidden = page !== current;
+      }
+      document.title = current.title + " · Lackrypt";
+      if (focusHeading) {
+        window.scrollTo(0, 0);
+        get(current.heading).focus({preventScroll: true});
+      }
+    }
+    window.addEventListener("hashchange", () => showPage(true));
+    showPage();
+
+    function status(state, message, error = false) {
+      const element = get(state.operation + "-status");
+      element.textContent = message;
+      element.classList.toggle("error", error);
+    }
+
+    function updateMonitor(state, phase, label) {
+      get(state.operation + "-monitor").setAttribute("data-state", phase);
+      get(state.operation + "-monitor").setAttribute("aria-busy", String(phase === "working"));
+      get(state.operation + "-monitor-status").textContent = label;
+    }
+
+    function clearResult(state) {
+      if (!get(state.operation + "-fields").disabled) updateMonitor(state, "idle", "AWAITING INPUT");
+      get(state.operation + "-result").hidden = true;
+      if (state === recover) {
+        get("recovered").textContent = "";
+        return;
+      }
+      if (exportUrl) URL.revokeObjectURL(exportUrl);
+      exportUrl = null;
+      exportFile = null;
+      get("download").removeAttribute("href");
+      get("created-key").value = "";
+      get("fourier-visuals").hidden = true;
+      get("text-visuals").hidden = true;
+      get("fourier-grid").replaceChildren();
+      get("fourier-cover").removeAttribute("src");
+      get("fourier-stego").removeAttribute("src");
+    }
+
+    async function run(state, progress, action) {
+      const fields = get(state.operation + "-fields");
+      if (fields.disabled) return;
+      fields.disabled = true;
+      status(state, progress);
+      updateMonitor(state, "working", "PROCESSING");
+      try {
+        await action();
+        const completedLabels = {hide: "EXPORT READY", recover: "MESSAGE RECOVERED", analysis: "SCAN COMPLETE", "image-analysis": "SCAN COMPLETE"};
+        const label = get(state.operation + "-result").hidden ? "INPUT READY" : completedLabels[state.operation];
+        updateMonitor(state, "complete", label);
+      } catch (error) {
+        updateMonitor(state, "error", "CHECK INPUT");
+        status(state, error.message, true);
+      } finally {
+        fields.disabled = false;
+      }
+    }
+
+    function makeCanvas(width, height) {
+      if (!width || !height || width * height > 16000000 || Math.max(width, height) > 8192) {
+        throw new Error("Use a PNG up to 16 megapixels and 8192 pixels on either side.");
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      return canvas;
+    }
+
+    async function loadPng(file) {
+      if (file.size > 70000000) throw new Error("Choose a PNG up to 70 MB.");
+      const header = new Uint8Array(await file.slice(0, 24).arrayBuffer());
+      const png = [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82];
+      if (header.length < 24 || !png.every((byte, i) => byte === header[i])) {
+        throw new Error("Choose a valid PNG file.");
+      }
+      const dimensions = new DataView(header.buffer);
+      const canvas = makeCanvas(dimensions.getUint32(16), dimensions.getUint32(20));
+      let bitmap;
+      try {
+        bitmap = await createImageBitmap(file);
+        if (bitmap.width !== canvas.width || bitmap.height !== canvas.height) throw new Error("Unexpected image dimensions.");
+        canvas.getContext("2d", {willReadFrequently: true}).drawImage(bitmap, 0, 0);
+        return canvas;
+      } catch {
+        throw new Error("The browser could not read this PNG.");
+      } finally {
+        bitmap?.close();
+      }
+    }
+
+    async function loadSenderImage(file) {
+      if (file.size > 24000000) throw new Error("Choose an image up to 24 MB.");
+      const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const isPng = [137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => header[index] === byte);
+      const isJpeg = header[0] === 255 && header[1] === 216 && header[2] === 255;
+      const isWebp = new TextDecoder().decode(header.slice(0, 4)) === "RIFF" &&
+        new TextDecoder().decode(header.slice(8, 12)) === "WEBP";
+      if (!isPng && !isJpeg && !isWebp) throw new Error("Choose a valid PNG, JPEG, or WebP image.");
+      let bitmap;
+      try {
+        bitmap = await createImageBitmap(file, {imageOrientation: "from-image"});
+        if (bitmap.width * bitmap.height > 4194304 || Math.max(bitmap.width, bitmap.height) > 4096) {
+          throw new Error("Choose an image up to 4 megapixels and 4096 pixels per side.");
+        }
+        const canvas = makeCanvas(bitmap.width, bitmap.height);
+        const context = canvas.getContext("2d", {willReadFrequently: true});
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0);
+        return canvas;
+      } finally {
+        bitmap?.close();
+      }
+    }
+
+    function pngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("The browser could not export a PNG."));
+        }, "image/png");
+      });
+    }
+
+    function sampleImage() {
+      const canvas = makeCanvas(640, 384);
+      const ctx = canvas.getContext("2d", {willReadFrequently: true});
+      const sky = ctx.createLinearGradient(0, 0, 0, 384);
+      sky.addColorStop(0, "#171332");
+      sky.addColorStop(1, "#8263a3");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 640, 384);
+      ctx.fillStyle = "#e8d2fb";
+      for (let i = 1; i <= 90; i++) {
+        ctx.globalAlpha = .25 + (i % 6) / 10;
+        ctx.fillRect((i * i * 127 + 23) % 640, (i * 43) % 240, 2, 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#e4f4af";
+      ctx.beginPath();
+      ctx.arc(452, 105, 48, 0, 2 * Math.PI);
+      ctx.fill();
+      ["#705492", "#534078", "#3e315c", "#2a2448"].forEach((color, layer) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, 384);
+        for (let x = 0; x <= 640; x += 4) {
+          const y = 224 + layer * 32 + Math.sin(x / (65 + layer * 16) + layer) * (32 - layer * 4);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(640, 384);
+        ctx.closePath();
+        ctx.fill();
+      });
+      return canvas;
+    }
+
+    function pixelsOf(canvas) {
+      return canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+    }
+
+    function showCapacity() {
+      const {canvas, lsbCapacity} = hide;
+      if (!canvas) return;
+      const size = canvas.width + " × " + canvas.height + " px";
+      get("capacity").textContent = hideMethod.value === "fourier"
+        ? size + " · Fourier capacity checked on submit"
+        : size + " · " + lsbCapacity.toLocaleString() + " message bytes";
+    }
+
+    async function readCarrier(state, file) {
+      clearResult(state);
+      if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+      state.canvas = null;
+      state.png = null;
+      state.text = null;
+      state.previewUrl = null;
+      const preview = get(state.id + "-preview");
+      preview.hidden = true;
+      preview.removeAttribute("src");
+      get(state.id + "-name").textContent = state.prompt;
+      if (state === hide) {
+        get("capacity").textContent = "";
+        get("generation-details").textContent = "";
+      }
+      try {
+        if (state === recover && file && (/\.txt$/i.test(file.name) || file.type === "text/plain")) {
+          if (file.size > textFileLimit) throw new Error("Choose a text file up to 128 KiB.");
+          const bytes = await file.arrayBuffer();
+          try {
+            state.text = new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(bytes);
+          } catch {
+            throw new Error("Choose a valid UTF-8 text file.");
+          }
+          get(state.id + "-name").textContent = file.name;
+          status(state, "Text file ready.");
+          return;
+        }
+        const canvas = file
+          ? await (state === hide ? loadSenderImage(file) : loadPng(file))
+          : sampleImage();
+        const blob = state === recover && file ? file : await pngBlob(canvas);
+        if (state === hide) state.lsbCapacity = RelayCodec.capacity(pixelsOf(canvas).data);
+        state.canvas = canvas;
+        state.png = blob;
+        state.previewUrl = URL.createObjectURL(blob);
+        preview.src = state.previewUrl;
+        preview.hidden = false;
+        get(state.id + "-name").textContent = file ? file.name : "Sample · violet dunes";
+        if (state === hide) showCapacity();
+        status(state, state === hide ? "Carrier ready. Export the final stego file as PNG." : "Image ready.");
+      } catch (error) {
+        get(state.id + "-file").value = "";
+        throw error;
+      }
+    }
+
+    function selectCarrier(state, file) {
+      return run(state, "Reading carrier.", () => readCarrier(state, file));
+    }
+
+    for (const state of [hide, recover]) {
+      get(state.id + "-file").addEventListener("change", event => {
+        const file = event.target.files[0];
+        if (file) selectCarrier(state, file);
+      });
+    }
+    get("generate-carrier").addEventListener("click", () => {
+      run(hide, "Generating a carrier on the CPU. The first run downloads the model.", async () => {
+        const seed = Number(get("generation-seed").value);
+        if (get("generation-seed").value.trim() === "" || !Number.isInteger(seed) || seed < 0 || seed > 4294967295) {
+          throw new Error("Choose a whole-number seed from 0 to 4294967295.");
+        }
+        clearResult(hide);
+        get("generation-details").textContent = "";
+        const result = await transferRequest("carrier/generate", {seed, steps: 50});
+        const bytes = Uint8Array.from(atob(result.image), character => character.charCodeAt(0));
+        const file = new File([bytes], "generated-carrier-" + seed + ".png", {type: "image/png"});
+        get("carrier-file").value = "";
+        await readCarrier(hide, file);
+        const info = result.metadata;
+        get("generation-details").textContent = "Diffusion carrier / seed " + info.seed +
+          " / " + info.steps + " steps / native 32 px, exported 512 px / " + info.duration_seconds + " s";
+        status(hide, "Generated carrier ready. Enter a message and choose the hiding method.");
+      });
+    });
+    get("sample").addEventListener("click", () => {
+      get("carrier-file").value = "";
+      selectCarrier(hide);
+    });
+    coverText.addEventListener("input", () => clearResult(hide));
+    get("sample-cover-text").addEventListener("click", () => {
+      coverText.value = "The team will meet in the library to review the sample files before the demonstration.";
+      clearResult(hide);
+      coverText.focus();
+      status(hide, "Sample text ready.");
+    });
+    message.addEventListener("input", () => {
+      clearResult(hide);
+      const bytes = RelayCodec.byteLength(message.value);
+      get("message-size").textContent = bytes.toLocaleString() + (bytes === 1 ? " byte" : " bytes");
+      if (hideMethod.value === "text" && coverText.value) status(hide, "Cover text ready.");
+      if (hideMethod.value !== "text" && hide.canvas) status(hide, "Image ready.");
+    });
+    providedKey.addEventListener("input", () => {
+      clearResult(recover);
+      if (recover.canvas || recover.text != null) status(recover, "Carrier ready.");
+    });
+
+    if (isOffline) {
+      get("generate-carrier").disabled = true;
+      hideMethod.querySelector('option[value="fourier"]').disabled = true;
+      hideMethod.querySelector('option[value="text"]').disabled = true;
+      hideMethod.value = "lsb";
+      get("received-file").accept = ".png,image/png";
+    }
+    function showHideMethod() {
+      showCapacity();
+      const textMode = hideMethod.value === "text";
+      get("carrier-preview").hidden = textMode || !hide.canvas;
+      get("carrier-preview-label").textContent = textMode ? "Text carrier" : "Carrier preview";
+      get("carrier-preview-help").textContent = textMode
+        ? "Your cover text carries the encrypted message."
+        : "Upload an image to preview it here.";
+      get("image-carrier").hidden = textMode;
+      get("text-carrier").hidden = !textMode;
+      get("channel-plan").hidden = hideMethod.value !== "fourier";
+      get("hide-submit").textContent = textMode ? "Hide in text →" : "Hide in PNG →";
+      get("method-help").textContent = {
+        fourier: "Fourier uses blue-channel frequency coefficients. Use an opaque PNG and a short message.",
+        lsb: "LSB changes pixel bits directly.",
+        text: "Your encrypted message is carried by zero-width characters. Use up to 222 message bytes.",
+      }[hideMethod.value];
+      if (isOffline) get("method-help").textContent = "Start the project server to use Fourier or text file embedding.";
+    }
+    showHideMethod();
+    hideMethod.addEventListener("change", () => {
+      clearResult(hide);
+      showHideMethod();
+      status(hide, "Embedding method selected.");
+    });
+
+    function encodePng(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",", 2)[1]);
+        reader.onerror = () => reject(new Error("The PNG could not be read."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function transferRequest(path, data) {
+      if (isOffline) throw new Error("Open Lackrypt from the project server to use this method.");
+      let response;
+      try {
+        response = await (window.LackryptAccounts?.fetch || fetch)("/api/" + path, {
+          method: "POST",
+          headers: {"Content-Type": "application/json", "X-CSRF-Token": window.LackryptAccounts?.csrf || ""},
+          body: JSON.stringify(data),
+        });
+      } catch {
+        throw new Error("Lackrypt could not reach the local server. Check that it is running.");
+      }
+      if (!response.headers.get("Content-Type")?.startsWith("application/json")) {
+        throw new Error("Open Lackrypt from the project server to use this method.");
+      }
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "The message could not be processed.");
+      return result;
+    }
+
+    async function fourierRequest(action, png, input) {
+      if (png.size > 18 * 1024 * 1024) throw new Error("Choose a smaller PNG for Fourier mode.");
+      const image = await encodePng(png);
+      return transferRequest("fourier/" + action, {image, ...input});
+    }
+
+    function setComparison() {
+      const split = 100 - Number(get("fourier-slider").value);
+      get("fourier-stego").style.clipPath = "inset(0 " + split + "% 0 0)";
+    }
+
+    function showFourierVisuals(visuals) {
+      get("fourier-cover").src = visuals.cover;
+      get("fourier-stego").src = visuals.stego;
+      get("fourier-slider").value = 50;
+      setComparison();
+      get("fourier-stats").textContent = visuals.changed_pixels.toLocaleString() + " of " +
+        visuals.total_pixels.toLocaleString() + " pixels changed · " + visuals.used_units.toLocaleString() +
+        " blocks used · spectrum preview " + visuals.fft_crop;
+      for (const [key, label] of [
+        ["spectrum_before", "Blue-channel spectrum before embedding"],
+        ["spectrum_after", "Blue-channel spectrum after embedding"],
+        ["spectrum_delta", "Spectral change"],
+        ["change", "Amplified pixel differences"],
+        ["footprint", "Blocks carrying packet bits"],
+      ]) {
+        const figure = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = visuals[key];
+        img.alt = "";
+        figure.append(img);
+        appendText(figure, "figcaption", label, "hint");
+        get("fourier-grid").append(figure);
+      }
+      get("fourier-visuals").hidden = false;
+    }
+    get("fourier-slider").addEventListener("input", setComparison);
+
+    function showTextVisuals(text) {
+      // The selected encoder inserts one contiguous run after the first word.
+      const run = /[\u200B\u200C]+/u.exec(text);
+      if (!run) return;
+      const symbols = run[0];
+      const before = Array.from(text.slice(0, run.index));
+      const after = Array.from(text.slice(run.index + symbols.length));
+      const prefix = (before.length > 56 ? "…" : "") + before.slice(-56).join("");
+      const suffix = after.slice(0, 56).join("") + (after.length > 56 ? "…" : "");
+      const bits = symbols.slice(0, 48).replaceAll("\u200B", "0").replaceAll("\u200C", "1");
+      get("cover-excerpt").textContent = prefix + suffix;
+      get("stego-prefix").textContent = prefix;
+      get("stego-bits").textContent = bits + (symbols.length > bits.length ? "…" : "");
+      get("stego-suffix").textContent = suffix;
+      get("text-visual-stats").textContent = symbols.length.toLocaleString() +
+        " invisible characters inserted. The preview shows up to 48 bits.";
+      get("reveal-text-bits").checked = true;
+      get("stego-bits").hidden = false;
+      get("text-visuals").hidden = false;
+    }
+    get("reveal-text-bits").addEventListener("change", event => {
+      get("stego-bits").hidden = !event.target.checked;
+    });
+
+
+    get("hide-form").addEventListener("submit", event => {
+      event.preventDefault();
+      run(hide, "Encrypting and embedding…", async () => {
+        clearResult(hide);
+        const textMode = hideMethod.value === "text";
+        if (!textMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
+        let key, contents;
+        if (textMode) {
+          if (!coverText.value.trim()) throw new Error("Paste some cover text or use the sample first.");
+          if (RelayCodec.byteLength(coverText.value) > textFileLimit) throw new Error("Use up to 128 KiB of cover text.");
+          const result = await transferRequest("text/hide", {cover: coverText.value, message: message.value});
+          key = result.key;
+          contents = result.text;
+          showTextVisuals(contents);
+        } else if (hideMethod.value === "fourier") {
+          const result = await fourierRequest("hide", hide.png, {message: message.value});
+          key = result.key;
+          contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
+          showFourierVisuals(result.visuals);
+        } else {
+          const pixels = pixelsOf(hide.canvas);
+          key = await RelayCodec.hide(pixels.data, message.value);
+          const canvas = makeCanvas(hide.canvas.width, hide.canvas.height);
+          canvas.getContext("2d").putImageData(pixels, 0, 0);
+          contents = await pngBlob(canvas);
+        }
+        const fileName = textMode ? "steg-relay.txt" : "steg-relay.png";
+        exportFile = new File([contents], fileName, {type: textMode ? "text/plain;charset=utf-8" : "image/png"});
+        exportUrl = URL.createObjectURL(exportFile);
+        const download = get("download");
+        download.href = exportUrl;
+        download.download = fileName;
+        download.textContent = textMode ? "Download TXT" : "Download PNG";
+        get("hide-heading").textContent = textMode ? "Your stego text file is ready" : "Your stego PNG is ready";
+        get("hide-share-help").textContent = textMode
+          ? "Send the original .txt file and share the key separately. Editing or copying its contents can remove the hidden characters."
+          : "Send the PNG as a file and share the key separately. Resizing or recompressing the image can break recovery.";
+        get("share").textContent = textMode ? "Share TXT" : "Share PNG";
+        get("created-key").value = key;
+        get("share").hidden = !navigator.share || !navigator.canShare?.({files: [exportFile]});
+        get("hide-result").hidden = false;
+        status(hide, "Message embedded.");
+        get("hide-heading").focus();
+      });
+    });
+
+    get("recover-form").addEventListener("submit", event => {
+      event.preventDefault();
+      run(recover, "Reading and authenticating…", async () => {
+        clearResult(recover);
+        if (!recover.canvas && recover.text == null) throw new Error("Choose the original file from the sender first.");
+        const key = providedKey.value.trim();
+        if (recover.text != null) {
+          const result = await transferRequest("text/recover", {text: recover.text, key});
+          get("recovered").textContent = result.message;
+        } else if (/^[0-9a-fA-F]{64}$/.test(key)) {
+          const result = await fourierRequest("recover", recover.png, {key});
+          get("recovered").textContent = result.message;
+        } else if (/^[A-Za-z0-9_-]{43}$/.test(key)) {
+          get("recovered").textContent = await RelayCodec.recover(pixelsOf(recover.canvas).data, key);
+        } else {
+          throw new Error("Paste the full recovery key: 64 hexadecimal characters for Fourier or 43 characters for LSB.");
+        }
+        get("recover-result").hidden = false;
+        status(recover, "Message authenticated.");
+        get("recover-heading").focus();
+      });
+    });
+
+    async function copy(state, value, label, select) {
+      try {
+        await navigator.clipboard.writeText(value);
+        status(state, label + " copied.");
+      } catch {
+        select();
+        status(state, "Press Ctrl+C or Command+C to copy the selected text.");
+      }
+    }
+    get("copy-key").addEventListener("click", () => {
+      const input = get("created-key");
+      copy(hide, input.value, "Key", () => { input.focus(); input.select(); });
+    });
+    get("copy-message").addEventListener("click", () => {
+      const output = get("recovered");
+      copy(recover, output.textContent, "Message", () => {
+        output.focus();
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+    });
+    get("share").addEventListener("click", async () => {
+      if (!exportFile) return;
+      try {
+        await navigator.share({files: [exportFile], title: "Lackrypt file"});
+      } catch (error) {
+        if (error.name !== "AbortError") status(hide, "Sharing failed. Download the file to send it.", true);
+      }
+    });
+
+    const analysisForm = get("analyze-form");
+    const analysisText = get("analysis-text");
+    const analysisFile = get("analysis-file");
+    const analysisMethod = get("analysis-method");
+    const analysisClear = get("analysis-clear");
+    const analysisSubmit = get("analysis-submit");
+    const analysisState = {operation: "analysis"};
+    const analysisMethods = {
+      full: ["Full scan", "Run both the character detector and the linguistic model."],
+      invisible: ["Invisible characters", "Find zero-width and other invisible Unicode characters, including their locations."],
+      whitespace: ["Whitespace and line endings", "Count extra spaces, tabs, trailing whitespace, and line-ending types."],
+      "mixed-script": ["Look-alike letters", "Find words that mix Latin, Cyrillic, or Greek letters."],
+      linguistic: ["English word choice", "Score patterns in English wording. The model needs at least 80 words."],
+    };
+    const decisionLabels = new Map([
+      ["suspicious", "Suspicious patterns"],
+      ["no_evidence", "No strong evidence"],
+      ["inconclusive", "Inconclusive"],
+      ["not_applicable", "Not applicable"],
+    ]);
+
+    function clearAnalysis() {
+      updateMonitor(analysisState, "idle", "AWAITING TEXT");
+      get("analysis-result").hidden = true;
+      get("analysis-paths").replaceChildren();
+      get("analysis-warnings").replaceChildren();
+      get("analysis-notes").open = false;
+      status(analysisState, "Ready to check text.");
+    }
+
+    function selectAnalysisInput() {
+      const file = analysisFile.files[0];
+      analysisText.disabled = Boolean(file);
+      analysisClear.hidden = !file;
+      get("analysis-file-name").textContent = file ? file.name : "Choose a text file";
+      clearAnalysis();
+    }
+
+    analysisFile.addEventListener("change", selectAnalysisInput);
+    analysisText.addEventListener("input", clearAnalysis);
+    analysisMethod.addEventListener("change", () => {
+      get("analysis-method-help").textContent = analysisMethods[analysisMethod.value][1];
+      clearAnalysis();
+    });
+    analysisClear.addEventListener("click", () => {
+      analysisFile.value = "";
+      selectAnalysisInput();
+      analysisText.focus();
+    });
+    get("analysis-example").addEventListener("click", () => {
+      analysisFile.value = "";
+      const invisible = "Sample " + "\u200B\u200C".repeat(12) + "text with hidden zero-width characters.";
+      const english = "The university library opened its reading room early on Saturday so students could work before the afternoon workshops. " +
+        "A volunteer at the entrance handed out a map showing the quiet study areas, the group tables, and the shelves reserved for course material. " +
+        "At midday, the staff moved a small exhibition into the hall near the windows. Visitors could read notes about each photograph and write down their own memories of the neighborhood. " +
+        "Before closing, the volunteers collected the notes, returned the borrowed chairs, and made a short list of changes for the next event.";
+      const samples = {
+        full: invisible + " " + english,
+        invisible,
+        whitespace: "These words  have extra gaps.\nThis line ends with a tab.\t\nThis line has a\u00A0nonbreaking space.",
+        "mixed-script": "The word p\u0430ypal contains a Cyrillic letter that resembles Latin a.",
+        linguistic: english,
+      };
+      analysisText.value = samples[analysisMethod.value];
+      selectAnalysisInput();
+      analysisText.focus();
+    });
+
+    function appendText(parent, tag, content, className) {
+      const element = document.createElement(tag);
+      element.textContent = content;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    }
+
+    function showEvidence(card, findings) {
+      const list = document.createElement("ul");
+      for (const evidence of findings) {
+        const item = appendText(list, "li", evidence.message);
+        const location = evidence.location;
+        if (location?.line != null && location?.col != null) {
+          appendText(item, "p", "Line " + location.line + ", column " + location.col, "hint");
+        } else if (location?.offset != null) {
+          appendText(item, "p", "Character " + (location.offset + 1), "hint");
+        }
+        if (location?.context) appendText(item, "code", location.context);
+      }
+      card.append(list);
+    }
+
+    function showDetector(container, title, path, advisory = false) {
+      const card = document.createElement("article");
+      card.className = "card";
+      appendText(card, "h3", title);
+      const decision = advisory && path?.decision === "suspicious" ? "Advisory flag" : decisionLabels.get(path?.decision);
+      appendText(card, "p", decision ?? "Not applicable", "analysis-decision");
+      if (path && path.decision !== "not_applicable") {
+        appendText(card, "p", "Score " + path.score + " · Threshold " + path.threshold, "hint mono");
+      }
+      if (path?.evidence?.length) {
+        showEvidence(card, path.evidence);
+      } else if (path?.decision === "not_applicable" && path.warnings?.length) {
+        for (const warning of path.warnings) appendText(card, "p", warning, "hint");
+      }
+      container.append(card);
+    }
+
+    function showFocusedAnalysis(container, mode, focus) {
+      const card = document.createElement("article");
+      card.className = "card";
+      appendText(card, "h3", analysisMethods[mode][0]);
+      const metrics = appendText(card, "dl", "", "analysis-metrics");
+      for (const [label, value] of focus.metrics) {
+        const row = document.createElement("div");
+        appendText(row, "dt", label);
+        appendText(row, "dd", typeof value === "number" ? value.toLocaleString() : value);
+        metrics.append(row);
+      }
+      if (focus.findings.length) {
+        appendText(card, "p", "Showing " + focus.findings.length + " of " + focus.total + " matching observations.", "hint");
+        showEvidence(card, focus.findings);
+      } else {
+        appendText(card, "p", focus.empty, "hint");
+      }
+      container.append(card);
+    }
+
+    function showAnalysis(result) {
+      const badge = get("analysis-overall");
+      const paths = get("analysis-paths");
+      if (result.focus) {
+        badge.textContent = "Observations";
+        showFocusedAnalysis(paths, result.mode, result.focus);
+      } else {
+        const linguisticOnly = result.mode === "linguistic";
+        badge.textContent = linguisticOnly ? "Advisory model" : decisionLabels.get(result.decision) ?? "Not applicable";
+        if (!linguisticOnly) showDetector(paths, "Character detector", result.paths.character);
+        showDetector(paths, "Linguistic detector · advisory", result.paths.linguistic, true);
+      }
+      const warnings = get("analysis-warnings");
+      for (const warning of result.warnings) appendText(warnings, "li", warning);
+      get("analysis-notes").hidden = !warnings.childElementCount;
+      get("analysis-result").hidden = false;
+      get("analysis-heading").focus();
+    }
+
+    if (isOffline) {
+      analysisSubmit.disabled = true;
+      for (const input of [analysisMethod, analysisText, analysisFile, get("analysis-example")]) input.disabled = true;
+      status(analysisState, "Start the project server with python web/server.py to use the text detectors.");
+    }
+
+    analysisForm.addEventListener("submit", event => {
+      event.preventDefault();
+      run(analysisState, "Analyzing text…", async () => {
+        get("analysis-result").hidden = true;
+        get("analysis-paths").replaceChildren();
+        get("analysis-warnings").replaceChildren();
+        get("analysis-notes").open = false;
+        const file = analysisFile.files[0];
+        if (file && file.size > textFileLimit) throw new Error("Choose a text file up to 128 KiB.");
+        const bytes = file ? new Uint8Array(await file.arrayBuffer()) : new TextEncoder().encode(analysisText.value);
+        if (!bytes.length) throw new Error("Paste some text or choose a nonempty text file.");
+        if (bytes.length > textFileLimit) throw new Error("Use up to 128 KiB of text.");
+        let response;
+        try {
+          response = await (window.LackryptAccounts?.fetch || fetch)("/api/analyze-text", {
+            method: "POST",
+            headers: {"Content-Type": "application/octet-stream", "X-Analysis-Mode": analysisMethod.value, "X-CSRF-Token": window.LackryptAccounts?.csrf || ""},
+            body: bytes,
+          });
+        } catch {
+          throw new Error("The text analyzer is unavailable. Check that the project server is running.");
+        }
+        if (!response.headers.get("Content-Type")?.startsWith("application/json")) {
+          throw new Error("Open this page from the project server to use the text detectors.");
+        }
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "The text could not be analyzed.");
+        showAnalysis(result);
+        status(analysisState, "Text analysis complete.");
+      });
+    });
+
+    const imageAnalysisState = {operation: "image-analysis"};
+    const imageAnalysisFile = get("image-analysis-file");
+    let imageAnalysisPreviewUrl;
+    imageAnalysisFile.addEventListener("change", () => {
+      get("image-analysis-result").hidden = true;
+      updateMonitor(imageAnalysisState, "idle", "AWAITING IMAGE");
+      if (imageAnalysisPreviewUrl) URL.revokeObjectURL(imageAnalysisPreviewUrl);
+      imageAnalysisPreviewUrl = null;
+      const preview = get("image-analysis-preview");
+      preview.hidden = true;
+      preview.removeAttribute("src");
+      const file = imageAnalysisFile.files[0];
+      get("image-analysis-file-name").textContent = file ? file.name : "Choose an image to inspect";
+      if (file) {
+        imageAnalysisPreviewUrl = URL.createObjectURL(file);
+        preview.src = imageAnalysisPreviewUrl;
+        preview.hidden = false;
+      }
+      status(imageAnalysisState, "Ready to inspect the original image.");
+    });
+
+    function showImageAnalysis(result) {
+      const paths = get("image-analysis-paths");
+      paths.replaceChildren();
+      get("image-analysis-overall").textContent = result.details.formats.length
+        ? "Recognized packet framing" : decisionLabels.get(result.decision) || "Inconclusive";
+      const formats = appendText(paths, "article", "", "card");
+      appendText(formats, "h3", "Known-format checks");
+      for (const item of result.details.formats) {
+        appendText(formats, "p", item.format + " / " + item.payload_bytes + " declared payload bytes");
+        appendText(formats, "p", item.validation, "hint");
+      }
+      if (!result.details.formats.length) appendText(formats, "p", "No supported packet framing was recognized.", "hint");
+      appendText(formats, "p", "Packet authentication and decryption require the recovery key.", "hint");
+
+      const stats = appendText(paths, "article", "", "card");
+      appendText(stats, "h3", "Statistical observations");
+      const measurements = appendText(stats, "dl", "", "analysis-metrics");
+      for (const [name, title] of [["red", "Red"], ["green", "Green"], ["blue", "Blue"]]) {
+        const row = appendText(measurements, "div", "");
+        appendText(row, "dt", title + " LSB ones");
+        appendText(row, "dd", (result.details.statistics[name + ".lsb_fraction"] * 100).toFixed(2) + "%");
+        const pairs = appendText(measurements, "div", "");
+        appendText(pairs, "dt", title + " intensity-pair statistic");
+        appendText(pairs, "dd", result.details.statistics[name + ".pair_equalization"].toFixed(3));
+      }
+      appendText(stats, "p", "Interpret these measurements with the image's source and processing history.", "hint");
+
+      const learned = result.details.learned;
+      const model = appendText(paths, "article", "", "card");
+      appendText(model, "h3", "Experimental learned baseline");
+      if (learned.available) {
+        appendText(model, "p", "Decision score " + learned.score.toFixed(3) + " / threshold " + learned.threshold.toFixed(3));
+        appendText(model, "p", "Advisory result: " + (decisionLabels.get(learned.decision) || learned.decision), "hint");
+        appendText(model, "p", learned.score_semantics, "hint");
+        appendText(model, "p", learned.benchmark, "hint");
+        const metrics = learned.held_out_metrics.overall;
+        appendText(model, "p", "Held-out benchmark F1 " + metrics.f1.toFixed(3) +
+          "; false-positive rate " + (metrics.false_positive_rate * 100).toFixed(1) + "%.", "hint");
+        const lowPayload = learned.held_out_metrics.by_method.lsb_low;
+        appendText(model, "p", "Low-payload LSB detection is weak: held-out recall " +
+          (lowPayload.recall * 100).toFixed(1) + "% on 64-byte examples.", "hint");
+      } else {
+        appendText(model, "p", learned.warning, "hint");
+      }
+      appendText(model, "p", "This small benchmark has no held-out validation on arbitrary photographs, generated carriers, or unfamiliar hiding methods.", "hint");
+      const warnings = get("image-analysis-warnings");
+      warnings.replaceChildren();
+      for (const warning of result.warnings) appendText(warnings, "li", warning);
+      get("image-analysis-result").hidden = false;
+      get("image-analysis-heading").focus();
+    }
+
+    if (isOffline) {
+      get("image-analysis-submit").disabled = true;
+      status(imageAnalysisState, "Open the website from the local project server to analyze images.");
+    }
+    get("image-analysis-form").addEventListener("submit", event => {
+      event.preventDefault();
+      run(imageAnalysisState, "Inspecting packet framing and image statistics.", async () => {
+        get("image-analysis-result").hidden = true;
+        const file = imageAnalysisFile.files[0];
+        if (!file) throw new Error("Choose an image to inspect.");
+        if (file.size > 24 * 1024 * 1024) throw new Error("Choose an image up to 24 MiB.");
+        const result = await transferRequest("image/analyze", {image: await encodePng(file)});
+        showImageAnalysis(result);
+        status(imageAnalysisState, "Image analysis complete. Read each check and its limitations separately.");
+      });
+    });
+    get("send-chat").addEventListener("click", () => {
+      if (exportFile && window.LackryptAccounts) window.LackryptAccounts.composeFile(exportFile);
+    });
+    window.LackryptRelay = {
+      route: showPage,
+      async receive(file) {
+        get("provided-key").value = "";
+        get("received-file").value = "";
+        location.hash = "#receiver";
+        await selectCarrier(recover, file);
+        get("provided-key").focus();
+      },
+    };
+  </script>
+  <script src="/accounts.js"></script>
+</body>
+</html>

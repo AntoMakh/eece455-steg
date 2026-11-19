@@ -1,0 +1,36 @@
+There is no principle of estoppel in European civil law. Instead, the
+coherence principle is followed, which has the equivalent effect of
+prohibiting inconsistent conduct. The Lex Mercatoria, a medieval body of
+commercial law, included the principle Nemo potest venire contra factum
+proprium, "no one can come against their own acts". This stipulates that a
+party to a contract may not set itself in contradiction to its previous
+conduct, if the other party has relied on such conduct. Such inconsistency
+is prohibited, because can cause harm to the other party and allow the party
+to evade contractual provisions. The principle is included in the French
+civil code and was introduced to the international UNIDROIT principles in
+2004.
+
+The doctrine of promissory estoppel was adopted into Australian law in
+Legione v Hateley. However, the plaintiffs were unsuccessful in that case
+because the reliance was unreasonable and the promise not unequivocal.
+
+Australian law has now gone beyond the position espoused in the English High
+Trees case, to cases where there is no pre-existing legal relationship
+between the two parties, and promissory estoppel can be wielded as a
+"sword", not just as a "shield". Mason CJ and Wilson J in Waltons Stores
+(Interstate) Ltd v Maher held that if estoppel is proven, it gives rise to
+an equity in favour of the plaintiff, and the court will do the minimum
+equity that is just in the circumstances. From this case, it is also
+possible for the promise to come from silence or inaction.
+
+Stated by Brennan J in Waltons Stores: To establish an equitable estoppel,
+it is necessary for the plaintiff to prove that 1) the plaintiff assumed
+that a particular legal relationship would exist between them (and in the
+latter case) that the defendant would not be free to withdraw from that
+expected legal relationship; 2) the defendant has induced the plaintiff to
+adopt that assumption or expectation; 3) the plaintiff acts or abstains from
+acting in reliance on the assumption or expectation; 4) the defendant knew
+or intended him to do so; 5) the plaintiff's action or inaction will
+occasion detriment if the assumption of expectation is not fulfilled; and 6)
+the defendant has failed to act to avoid that detriment whether by
+fulfilling the assumption or expectation of otherwise.

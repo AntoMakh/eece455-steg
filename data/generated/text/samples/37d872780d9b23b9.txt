@@ -1,0 +1,36 @@
+In either case the available market data provides a matrix A of cash flows,
+each row representing a particular financial instrument and each column
+representing a point in time. The (i,j)-th element of the matrix represents
+the amount that instrument i will pay out on day j. Let the vector F
+represent today's prices of the instrument (so that the i-th instrument has
+value F(i)), then by definition of our discount factor function P we should
+have that F = AP (this is a matrix multiplication). Actually, noise in the
+financial markets means it is not possible to find a P that solves this
+equation exactly, and our goal becomes to find a vector P such that
+
+where ε is as small a vector as possible (where the size of a vector might
+be measured by taking its norm, for example).
+
+Even if we can solve this equation, we will only have determined P(t) for
+those t which have a cash flow from one or more of the original instruments
+we are creating the curve from. Values for other t are typically determined
+using some sort of interpolation scheme.
+
+Practitioners and researchers have suggested many ways of solving the A*P =
+F equation. It transpires that the most natural method – that of minimizing
+ϵ by least squares regression – leads to unsatisfactory results. The large
+number of zeroes in the matrix A mean that function P turns out to be
+"bumpy".
+
+In their comprehensive book on interest rate modelling James and Webber note
+that the following techniques have been suggested to solve the problem of
+finding P:
+
+Approximation using Lagrange polynomials
+
+Fitting using parameterised curves (such as splines, the Nelson-Siegel
+family, the Svensson family, the exponential polynomial family or the Cairns
+restricted-exponential family of curves). Van Deventer, Imai and Mesler
+summarize three different techniques for curve fitting that satisfy the
+maximum smoothness of either forward interest rates, zero coupon bond
+prices, or zero coupon bond yields

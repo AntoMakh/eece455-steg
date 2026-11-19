@@ -1,0 +1,41 @@
+While conceptually simple, Bayesian methods can be mathematically and
+numerically challenging. Probabilistic programming languages (PPLs)
+implement functions to easily build Bayesian models together with efficient
+automatic inference methods. This helps separate the model building from the
+inference, allowing practitioners to focus on their specific problems and
+leaving PPLs to handle the computational details for them.
+
+See the separate Wikipedia entry on Bayesian statistics, specifically the
+statistical modeling section in that page.
+
+Bayesian inference has applications in artificial intelligence and expert
+systems. Bayesian inference techniques have been a fundamental portion of
+computerized pattern recognition techniques since the late 1950s. There is
+additionally an ever-growing connection between Bayesian methods and
+simulation-based Monte Carlo techniques since complex models cannot be
+processed in closed form by a Bayesian analysis, while a graphical model
+structure may permit for efficient simulation algorithms like the Gibbs
+sampling and other Metropolis–Hastings algorithm plans. Recently Bayesian
+inference has gained popularity among the phylogenetics community for these
+reasons; a number of applications allow many demographic and evolutionary
+parameters to be estimated simultaneously.
+
+As applied to statistical classification, Bayesian inference has been used
+to develop algorithms for identifying e-mail spam. Applications which make
+use of Bayesian inference for spam filtering include CRM114, DSPAM,
+Bogofilter, SpamAssassin, SpamBayes, Mozilla, XEAMS, and others. Spam
+classification is treated in more detail in the article on the naïve Bayes
+classifier.
+
+Solomonoff's Inductive inference is the theory of prediction based on
+observations; for example, predicting the next symbol based upon a given
+series of symbols. The only assumption is that the environment follows some
+unknown but computable probability distribution. It is a formal inductive
+framework that combines two well-studied principles of inductive inference:
+Bayesian statistics and Occam's Razor. Solomonoff's universal prior
+probability of any prefix p of a computable sequence x is the sum of the
+probabilities of all programs (for a universal computer) that compute
+something starting with p. Given some p and any computable but unknown
+probability distribution from which x is sampled, the universal prior and
+Bayes' theorem can be used to predict the yet unseen parts of x in optimal
+fashion.

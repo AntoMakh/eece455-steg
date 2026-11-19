@@ -1,0 +1,33 @@
+The first observations were made in the 1980s and 90s as several spacecraft
+flew by comets which were 21P/Giacobini–Zinner, Halley's Comet, and
+26P/Grigg–Skjellerup. It was then found that the bow shocks at comets are
+wider and more gradual than the sharp planetary bow shocks seen at for
+example Earth. These observations were all made near perihelion when the bow
+shocks already were fully developed.
+
+The Rosetta spacecraft followed comet 67P/Churyumov–Gerasimenko from far out
+in the solar system, at a distance of 3.6 AU from the Sun, in toward
+perihelion at 1.24 AU, and back out again. This allowed Rosetta to observe
+the bow shock as it formed when the outgassing increased during the comet's
+journey toward the Sun. In this early state of development the shock was
+called the "infant bow shock". The infant bow shock is asymmetric and,
+relative to the distance to the nucleus, wider than fully developed bow
+shocks.
+
+For many decades, the solar wind has been thought to form a bow shock at the
+edge of the heliosphere, where it collides with the surrounding interstellar
+medium. Moving away from the Sun, the point where the solar wind flow
+becomes subsonic is the termination shock, the point where the interstellar
+medium and solar wind pressures balance is the heliopause, and the point
+where the flow of the interstellar medium becomes subsonic would be the bow
+shock. This solar bow shock was thought to lie at a distance around 230 AU
+from the Sun, more than twice the distance of the termination shock as
+encountered by the Voyager spacecraft.
+
+However, data obtained in 2012 from NASA's Interstellar Boundary Explorer
+Spacecraft indicates the lack of any solar bow shock. Along with present
+results from the Voyager spacecraft, these findings have motivated some
+theoretical improvement; current thinking is that formation of a bow shock
+is prevented, at least in the galactic region through which the Sun is
+passing, by a combination of the strength of the local interstellar
+magnetic-field and of the relative velocity of the heliosphere.

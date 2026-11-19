@@ -1,0 +1,45 @@
+Some types of estoppel under English, Australian, and American laws are as
+follows:
+
+Reliance-based estoppels: These involve one party relying on something the
+other party has done or said. The party who performed/spoke is the one who
+is estopped. This category is discussed below.
+
+Estoppel by record: This frequently arises as issue/cause of action estoppel
+or judicial estoppel where the orders or judgments made in previous legal
+proceedings prevent the parties from relitigating the same issues or causes
+of action.
+
+Estoppel by deed: Situations where rules of evidence prevent a litigant from
+denying the truth of what was said or done.
+
+Estoppel by silence or acquiescence: Estoppel that prevents a person from
+asserting something when he had the right and opportunity to do so earlier,
+and such silence put another person at a disadvantage.
+
+Laches: Estoppel after a litigant deliberately and avoidably delays an
+action so as to disadvantage an adversary.
+
+Entrapment by estoppel: In American criminal law, although "ignorance of the
+law is no excuse" is a principle which generally holds for traditional
+(older common law) crimes, courts sometimes allow this excuse as a defense,
+when defendant can show they reasonably relied on an interpretation of the
+law by the public official(s) charged with enforcement or interpretation of
+that law, such as a regulatory official (even if that official's
+interpretation is later determined to be wrong). The defense is based on
+"fairness" principles in the Fifth Amendment. It generally involves
+determination of fact, not of law, except as to determination of whether the
+interpreting government official had the legal status asserted by the
+defense.
+
+Estoppel is relevant and applied in U.S. patent law.
+
+Acceptance of background documents by the patent office into a granted
+patent effectively gives rise to estoppel on any opposition based on the
+same documents. In effect, when the background section lists a document, it
+cannot be used to dispute the novelty of the patent. This is because the
+acceptance of the background by the patent office implies that the matter
+presented is already considered to be within the "state of the art" at the
+time when the patent is granted, and still distinct from the patent claim.
+For the patent applicant, sufficient inclusion of relevant prior art
+therefore protects the patent from dispute.

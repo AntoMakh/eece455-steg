@@ -1,10 +1,30 @@
 __pycache__/
+.cache/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .pytest_tmp*/
 .venv/
-*.egg-info/
 dist/
 build/
+
+# Secret ground truth (hidden payloads) never goes into Git.
+data/private/
+data/local/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 *.private.jsonl
-data/generated/image_stego/
+# Text corpus (data/raw/text, data/generated/text) and the text linguistic model
+# (models/text_linguistic.joblib) ARE committed so teammates need not rebuild them
+# (~45 MB total, private repo). Other large artifacts stay out (proposal 5.3).
+data/raw/*
+!data/raw/text/
+data/generated/*
+!data/generated/text/
+models/*
+!models/text_linguistic.joblib
+experiments/results/*.joblib
+
+# Large plain manifests: commit the .jsonl.gz copy instead.
+data/manifests/*.jsonl

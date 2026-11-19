@@ -1,0 +1,51 @@
+In the same fashion, the continuity equation is multiplied for a test
+function q belonging to a space Q and integrated in the domain Ω:
+
+The space functions are chosen as follows:
+
+V=[H01(Ω)]d={𝐯∈[H1(Ω)]d:𝐯=𝟎 on ΓD},Q=L2(Ω)
+
+Considering that the test function 𝐯 vanishes on the Dirichlet boundary and
+considering the Neumann condition, the integral on the boundary can be
+rearranged as:
+
+∫∂Ω(μ∂𝐮∂𝐧̂−p𝐧̂)⋅𝐯=∫ΓD(μ∂𝐮∂𝐧̂−p𝐧̂)⋅𝐯⏟𝐯=𝟎 on ΓD +∫ΓN∫ΓN(μ∂𝐮∂𝐧̂−p𝐧̂)⏟=𝐡 on
+ΓN⋅𝐯=∫ΓN𝐡⋅𝐯.
+
+Having this in mind, the weak formulation of the Navier–Stokes equations is
+expressed as:
+
+find 𝐮∈L2(ℝ+[H1(Ω)]d)∩C0(ℝ+[L2(Ω)]d) such that:
+{∫Ωρ∂𝐮∂t⋅𝐯+∫Ωμ∇𝐮⋅∇𝐯+∫Ωρ(𝐮⋅∇)𝐮⋅𝐯−∫Ωp∇⋅𝐯=∫Ω𝐟⋅𝐯+∫ΓN𝐡⋅𝐯∀𝐯∈V,∫Ωq∇⋅𝐮=0∀q∈Q.
+
+With partitioning of the problem domain and defining basis functions on the
+partitioned domain, the discrete form of the governing equation is
+
+(𝐰i,∂𝐮j∂t)=−(𝐰i,(𝐮⋅∇)𝐮j)−ν(∇𝐰i:∇𝐮j)+(𝐰i,𝐟S).
+
+It is desirable to choose basis functions that reflect the essential feature
+of incompressible flow – the elements must be divergence-free. While the
+velocity is the variable of interest, the existence of the stream function
+or vector potential is necessary by the Helmholtz theorem. Further, to
+determine fluid flow in the absence of a pressure gradient, one can specify
+the difference of stream function values across a 2D channel, or the line
+integral of the tangential component of the vector potential around the
+channel in 3D, the flow being given by Stokes' theorem. Discussion will be
+restricted to 2D in the following.
+
+We further restrict discussion to continuous Hermite finite elements which
+have at least first-derivative degrees-of-freedom. With this, one can draw a
+large number of candidate triangular and rectangular elements from the
+plate-bending literature. These elements have derivatives as components of
+the gradient. In 2D, the gradient and curl of a scalar are obviously
+orthogonal, given by the expressions,
+
+Adopting continuous plate-bending elements, interchanging the derivative
+degrees-of-freedom and changing the sign of the appropriate one gives many
+families of stream function elements.
+
+Taking the curl of the scalar stream function elements gives divergence-free
+velocity elements. The requirement that the stream function elements be
+continuous assures that the normal component of the velocity is continuous
+across element interfaces, all that is essential for vanishing divergence on
+these interfaces.

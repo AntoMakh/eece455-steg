@@ -1,0 +1,38 @@
+A sacrifice bunt attempted while a runner is on third is called a squeeze
+play. A sacrifice bunt attempted while a runner on third is attempting to
+steal home is called a suicide squeeze.
+
+Although a sacrifice bunt is not the same as a sacrifice fly, both fell
+under the same statistical category until 1954.
+
+In scoring, a sacrifice bunt may be denoted by SH, S, or, occasionally, SAC.
+
+Notable players with 300 or more sacrifice bunts
+
+The following players have accumulated 300 or more sacrifice bunts in their
+playing careers:
+
+512: Eddie Collins (2B) (major league record)
+
+Active MLB leaders (as of end of 2017 season)
+
+Since the beginning of the live-ball era (1920), the career leader in
+sacrifice bunts is Joe Sewell with 275. He was first called up by the
+Cleveland Indians late in the 1920 season shortly after Indians star
+shortstop Ray Chapman died after being hit in the head by a pitch, the event
+which is generally regarded as the start of the live-ball era.
+
+Though touted as good strategy by traditionalists, the sacrifice bunt has
+received significant criticism by modern sabermetrics. Simply,
+sabermetricians argue that the value of moving a runner to another base is
+offset by the team's sacrificing one of its limited and valuable 27 outs. An
+out conceded is an out wasted, in other words.
+
+The following stats illustrate the argument. From 1993-2010, if a team had a
+runner on first base with no outs, on average it would score .941 runs from
+that point until the end of the inning. If a team had a runner on second
+base with one out, however, the average was .721 runs from that point
+forward. Thus, if a batter walks to lead off an inning, that team will, on
+average, score almost one run in the inning. On the other hand, that team
+decreases its run expectancy by 23 percent [(1 - 0.721/0.941) * 100%] if it
+successfully bunts and moves the runner to second with one out.

@@ -1,0 +1,33 @@
+Although specific antidotes and reversal agents for DOACs are not as widely
+studied, idarucizumab (for dabigatran) and andexanet alfa (for factor Xa
+inhibitor) have been used in clinical settings with varying efficacy.
+Idarucizumab is a monoclonal antibody, approved by the US FDA in 2015, that
+reverses the impact of dabigatran by binding to both free and thrombin-bound
+dabigatran. Andexanet alfa is a recombinant modified human factor Xa decoy
+that reverses the impact of factor Xa inhibitors by binding at the active
+sites of factor Xa inhibitor and making it catalytically inactive. Andexanet
+alfa was approved by the US FDA in 2018. Another drug called ciraparantag, a
+potential reversal agent for direct factor Xa inhibitors, is still under
+investigation. Additionally, hemostatic reversal agents have also been used
+with varying efficacy to reverse the effects of DOACs.
+
+A Bethesda unit (BU) is a measure of blood coagulation inhibitor activity.
+It is the amount of inhibitor that will inactivate half of a coagulant
+during the incubation period. It is the standard measure used in the United
+States and is so named because it was adopted as a standard at a conference
+in Bethesda, Maryland.
+
+If blood is allowed to clot, laboratory instruments, blood transfusion bags,
+and medical and surgical equipment will become clogged and non-operational.
+In addition, test tubes used for laboratory blood tests will have chemicals
+added to halt blood clotting. Besides heparin, most of these chemicals bind
+calcium ions, preventing the coagulation proteins from using them.
+
+Ethylenediaminetetraacetic acid (EDTA) strongly and irreversibly chelates
+(binds) calcium ions, preventing blood from clotting.
+
+Citrate is in liquid form in the tube and is used for coagulation tests and
+blood transfusion bags. It binds calcium but not as strongly as EDTA. The
+correct proportion of this anticoagulant to blood is crucial because of the
+dilution, which can be reversed with the addition of calcium. Formulations
+include plain sodium citrate, acid-citrate-dextrose, and more.

@@ -1,0 +1,42 @@
+the claim is based on the same transaction that was at issue in the first
+action;
+
+the plaintiff seeks a different remedy, or further remedy, than was received
+in the first action;
+
+the claim is of such nature as could have been joined in the first action.
+
+For example, once a bankruptcy plan is confirmed in a court action, the plan
+is binding on all parties involved. Any question regarding the scheme which
+could have been raised but was not may be barred by res judicata.
+
+The Seventh Amendment to the United States Constitution provides that no
+fact having been attempted by a jury shall be otherwise re-examinable in any
+court of the United States or of any state than according to the rules of
+law.
+
+For res judicata to be binding, numerous factors must be met:
+
+identity in the designation of the parties involved;
+
+whether the parties were given full and fair opportunity to be heard on the
+problem.
+
+Regarding designation of the parties involved, a person may be involved in
+an action while filling a given office (e.g. as the agent of another), and
+may subsequently initiate the same action in a differing capacity (e.g. as
+his own agent). In that case res judicata would not be available as a
+defence unless the defendant could show that the differing designations were
+not legitimate and sufficient.
+
+Res judicata includes two related concepts: claim preclusion and issue
+preclusion (also called collateral estoppel or problem estoppel), though
+sometimes res judicata is used more narrowly to mean only claim preclusion.
+
+Claim preclusion bars a suit from being brought again on an occasion which was
+the subject of a previous legal cause of action that has already been
+finally determined between the parties or those in privity with a party.
+
+Problem preclusion bars the relitigation of issues of fact or law that have
+already been necessarily determined by a judge or jury as part of an earlier
+case.

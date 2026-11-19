@@ -1,0 +1,36 @@
+In 2013, The New York Times stated that Dual Elliptic Curve Deterministic
+Random Bit Generation (or Dual_EC_DRBG) had been included as a NIST national
+standard due to the influence of NSA, which had included a deliberate
+weakness in the algorithm and the recommended elliptic curve. RSA Security
+in September 2013 issued an advisory recommending that its customers
+discontinue using any software based on Dual_EC_DRBG. In the wake of the
+exposure of Dual_EC_DRBG as "an NSA undercover operation", cryptography
+experts have additionally expressed concern over the security of the NIST
+recommended elliptic curves, suggesting a return to encryption based on
+non-elliptic-curve groups.
+
+Additionally, in August 2015, the NSA announced that it planned to replace
+Suite B with a new cipher suite due to concerns about quantum computing
+attacks on ECC. NSA afterwards published CNSA 2.0 guidance for a transition to
+quantum-resistant algorithms for national security systems.
+
+While the RSA patent expired in 2000, there may be patents in force covering
+certain aspects of ECC technology, including at least one ECC scheme
+(ECMQV). However, RSA Laboratories and Daniel J. Bernstein have argued that
+the US government elliptic curve digital signature standard (ECDSA; NIST
+FIPS 186-3) and certain practical ECC-based key exchange schemes (including
+ECDH) can be implemented without infringing those patents.
+
+For the purposes of this article, an elliptic curve is a plane curve over a
+finite field (rather than the real numbers). A common form for curves over
+finite fields of characteristic not equal to 2 or 3 consists of the points
+satisfying the equation
+
+along with a distinguished point at infinity, denoted ∞. Curves over fields
+of characteristic 2 or 3, and curves used in other representations such as
+Montgomery or Edwards form, are written differently.
+
+This set of points, together with the group operation of elliptic curves, is
+an abelian group, with the point at infinity as an identity element. The
+structure of the group is inherited from the divisor group of the underlying
+algebraic variety:

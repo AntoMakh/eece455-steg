@@ -1,0 +1,36 @@
+The slope of the yield curve is one of the most powerful predictors of
+future economic growth, inflation, and recessions.
+
+One measure of the yield curve slope (i.e. the difference between 10-year
+Treasury bond rate and the 3-month Treasury bond rate) is included in the
+Financial Stress Index published by the St. Louis Fed. A different measure
+of the slope (i.e. the difference between 10-year Treasury bond rates and
+the federal funds rate) is incorporated into the Index of Leading Economic
+Indicators published by The Conference Board.
+
+An inverted yield curve is often a harbinger of recession. A positively
+sloped yield curve is often a harbinger of inflationary growth. Work by
+Arturo Estrella and Tobias Adrian has established the predictive power of an
+inverted yield curve to signal a recession. Their models show that when the
+difference between short-term interest rates (they use 3-month T-bills) and
+long-term interest rates (10-year Treasury bonds) at the end of a federal
+reserve tightening cycle is negative or less than 93 basis points positive,
+a rise in unemployment usually occurs. The New York Fed publishes a monthly
+recession probability prediction derived from the yield curve and based on
+Estrella's work.
+
+All the recessions in the US since 1970 have been preceded by an inverted
+yield curve (10-year vs 3-month). Over the same time frame, every occurrence
+of an inverted yield curve has been followed by recession as declared by the
+NBER business cycle dating committee. The yield curve became inverted in the
+first half of 2019, for the first time since 2007.
+
+Estrella and others have postulated that the yield curve affects the
+business cycle via the balance sheet of banks (or bank-like financial
+institutions). When the yield curve is inverted, banks are often caught
+paying more on short-term deposits (or other forms of short-term wholesale
+funding) than they are making on new long-term loans leading to a loss of
+profitability and reluctance to lend resulting in a credit crunch. When the
+yield curve is upward sloping, banks can profitably take-in short-term
+deposits and make new long-term loans so they are eager to supply credit to
+borrowers. This eventually leads to a credit bubble.

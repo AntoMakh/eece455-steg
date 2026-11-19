@@ -1,0 +1,42 @@
+Fan Rong K Chung Graham (金芳蓉, pinyin: Jīn Fāngróng) (née le  à Kaohsiung sur l'île de Taïwan), connue dans sa carrière professionnelle sous le nom de Fan (R. K.) Chung, est une mathématicienne américaine travaillant dans les domaines de la théorie spectrale des graphes, théorie des graphes extrémaux et dans les graphes aléatoires. 
+
+Ses recherches portent notamment sur la généralisation du modèle Erdős-Rényi aux graphes avec une distribution de degré donnée (y compris une distribution en loi de puissance comme les réseaux invariants d'échelle).
+
+Carrière 
+
+Elle est professeur Akamai en mathématiques de l'internet à l'Université de Californie à San Diego depuis 1998. Elle a passé son Ph. D. à l'Université de Pennsylvanie en 1974, sous la direction d'Herbert Wilf. Après avoir travaillé aux laboratoires Bell pendant 19 ans, elle rejoint l'université de Pennsylvanie en tant que première femme à y devenir professeur titulaire de mathématiques.
+
+Elle est membre de l'équipe éditoriale de plus d'une douzaine de journaux internationaux. Depuis 2003, elle est l'éditeur en chef de Internet Mathematics. Elle a donné de nombreuses conférences, notamment en 1994 au Congrès international des mathématiciens, une conférence plénière sur les mathématiques du PageRank au congrès de 2008 de l'American Mathematical Society et une Noether Lecture en 2009.
+
+Elle est également professeur titulaire de la chaire Akamai de « mathématiques de l'Internet » à l'université de Californie à San Diego.
+
+Vie personnelle 
+
+Chung a des enfants, le premier issu de son premier mariage et qui est né pendant ses études. Elle est mariée au mathématicien Ronald Graham depuis 1983. Tous deux étaient des amis très proches de Paul Erdős et ont cosigné des articles avec lui ; ainsi, leur nombre d'Erdős vaut 1.
+
+Publications 
+Elle a publié plus de 200 articles et rapports de recherche ainsi que trois livres :
+  Erdős on Graphs:  His Legacy of Unsolved Problems (avec Ron Graham), A K Peters, Ltd., 1998, 
+  Spectral Graph Theory (CBMS Regional Conference Series in Mathematics, No. 92), American Mathematical Society, 1997, 
+  ''Complex Graphs and Networks (CBMS Regional Conference Series in Mathematics, No. 107 " (with Linyuan Lu), American Mathematical Society, 2006,
+
+Références
+
+Liens externes 
+
+  Page personnelle de Fan Chung à l'UCSD
+  "Fan Chung", Biographies of Women Mathematicians,  Agnes Scott College
+  
+
+Naissance en octobre 1949
+Naissance à Kaohsiung
+Personnalité taïwanaise de l'informatique
+Personnalité américaine de l'informatique
+Scientifique taïwanais
+Mathématicienne américaine
+Personnalité liée à Internet
+Personnalité en théorie des graphes
+Étudiant de l'université de Pennsylvanie
+Professeur à l'université de Californie à San Diego
+Membre de l'American Mathematical Society
+Noether Lecturer

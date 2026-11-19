@@ -1,0 +1,42 @@
+Pia Skrzyszowska (born 20 April 2001) is a Polish athlete specialising in
+the sprint hurdles. She won gold medals in the 100 metres hurdles at the
+2022 European Championships and 2021 European Under-23 Championships.
+
+Skrzyszowska was the 2019 European U20 Championship 100 m hurdles silver
+medallist. She is a three-time Polish national champion.
+
+Pia Skrzyszowska's mother, Jolanta Bartczak, is a former Olympic long jumper
+and 1988 European Indoor Championship bronze medallist.
+
+The 18-year-old won the silver medal in the 100 metres hurdles at the 2019
+European Under-20 Championships held in Borås, Sweden.
+
+Still 19, she finished fifth in the 60 metres hurdles at the 2021 European
+Indoor Championships on home soil in Toruń. She won the gold medal in the
+100 m hurdles at the European Under-23 Championships in Tallinn, Estonia
+that year.
+
+In 2022, Skrzyszowska became triple Polish national champion. At the
+European Athletics Championships held in August in Munich, she claimed her
+first major senior title, with gold in the 100 m hurdles in a time of 12.53
+seconds. She added silver for the women's 4 × 100 m relay alongside Anna
+Kiełbasińska, Marika Popowicz-Drapała and Ewa Swoboda.
+
+In her 2023 season's debut on 29 January, Skrzyszowska won the 60 m hurdles
+at the ISTAF Indoor Düsseldorf in Germany in a personal best of 7.84
+seconds. Just a few days later, she produced a world-leading 7.78 s at the
+Orlen Cup on home soil in Łódź to come within hundredth of a second of
+Polish record set by Zofia Bielczyk in 1980. At the 2023 European Games Pia
+Skrzyszowska triumphed in the women’s 100 metres hurdles in Chorzów,
+clocking a personal season’s best of 12.77 seconds,
+
+100 m hurdles – 12.51 (+0.8 m/s, Chorzów 2022) A23R
+
+100 m hurdles (76.2cm) – 13.35 (+1.2 m/s, Warsaw 2018)
+
+100 metres – 11.12 (+1.4 m/s, Kalamata 2022)
+
+    def area(r):   
+        return 3.14159 * r * r 
+
+    print(area(2))	

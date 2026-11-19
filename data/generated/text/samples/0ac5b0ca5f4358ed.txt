@@ -1,0 +1,43 @@
+EVO Smart Console (originally called Evo: Phase One) is a media PC and
+seventh generation era video game console made by Envizions. The beta,
+called EVO: Phase One, came out on October 20, 2006, and the final version
+came out on November 20, 2008.
+
+The system uses Linux software, which is based on the Fedora operating
+system. The system came with three games: SuperTux, Kobo Deluxe and Kid
+Destiny. The system has high definition (HD), can access the Internet, and
+can run games for Windows. It also has a 120 GB hard drive and 2 GB RAM.
+
+The final name of the system is EVO Smart Console. It came out for
+developers on November 20, 2008, and cost $250. It had Amiga-based games,
+and an Akimbo-based video on demand service. It also had a larger, 250 GB
+hard drive, 1080p resolution, and its own Fedora-based Linux operating
+system, which was known as Mirrors Evolution. There is open source code for
+developers to make games for Linux.
+
+DVD-ROM drive (compatible with DVD-video, DVD-ROM, DVD-R/RW, DVD+R/RW,
+CD-ROM and CD-RW)
+
+Runs Windows games and Amiga-based games
+
+Allows multiple players from one master hub
+
+Biometric system that supports facial, voice and fingerprint scans for
+security, and can link game saves
+
+Standard-definition and high-definition video support
+
+Internet television, streaming content, Akimbo-based video on demand (VOD),
+DVR
+
+The voice-enabled Media Center Communicator allows playing music, video
+conferencing, VoIP and other media functions
+
+The EVO 2 is a cancelled video game console Envizions first talked about in
+a press release on January 9, 2011 under the name GameBox. It was revealed
+on May 25, 2011, along with specifications, images, and a new name. It was
+supposed to come out in fall 2011. Their website previously said the console
+would ship in 2012.
+
+CPU: 1 GHz ARM Cortex-A8 core, Samsung S5PV210. Can run up to 1.2 GHz, 512MB
+memory, built-in 2G memory space.

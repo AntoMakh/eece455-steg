@@ -1,0 +1,48 @@
+In order to use the Kalman filter to estimate the internal state of a
+process given only a sequence of noisy observations, one must model the
+process in accordance with the following framework. This means specifying
+the matrices, for each time-step k, following:
+
+𝐐k, the covariance of the process noise;
+
+𝐑k, the covariance of the observation noise;
+
+and sometimes 𝐁k, the control-input model as described below; if 𝐁k is
+included, then there is also
+
+𝐮k, the control vector, representing the controlling input into
+control-input model.
+
+As seen below, it is common in many applications that the matrices 𝐅, 𝐇, 𝐐,
+𝐑, and 𝐁 are constant across time, in which case their k index may be
+dropped.
+
+The Kalman filter model assumes the true state at time k is evolved from the
+state at k−1 according to
+
+𝐅k is the state transition model which is applied to the previous state
+xk−1;
+
+𝐁k is the control-input model which is applied to the control vector 𝐮k;
+
+𝐰k is the process noise, which is assumed to be drawn from a zero mean
+multivariate normal distribution, 𝒩, with covariance, 𝐐k: 𝐰k∼𝒩(0,𝐐k).
+
+If 𝐐 is independent of time, one may, following Roweis and Ghahramani, write
+𝐰∙ instead of 𝐰k to emphasize that the noise has no explicit knowledge of
+time.
+
+At time k an observation (or measurement) 𝐳kof the true state 𝐱k is made
+according to
+
+𝐇k is the observation model, which maps the true state space into the
+observed space and
+
+𝐯k is the observation noise, which is assumed to be zero mean Gaussian white
+noise with covariance 𝐑k: 𝐯k∼𝒩(0,𝐑k).
+
+Analogously to the situation for 𝐰k, one may write 𝐯∙ instead of 𝐯k if 𝐑 is
+independent of time.
+
+The initial state, and the noise vectors at each step {𝐱0,𝐰1,…,𝐰k,𝐯1,…,𝐯k}
+are all assumed to be mutually independent.

@@ -1,0 +1,38 @@
+In 2006, a far infrared bow shock was detected near the AGB star, R Hydrae.
+
+Bow shocks are also a common feature in Herbig Haro objects, in which a much
+stronger collimated outflow of gas and dust from the star interacts with the
+interstellar medium, producing bright bow shocks that are visible at optical
+wavelengths.
+
+If a massive star is a runaway star, it can form an infrared bow-shock that
+is detectable in 24 μm and sometimes in 8μm of the Spitzer Space Telescope
+or the W3/W4-channels of the satelite, WISE. In 2016 Kobulnicky et al. did
+create the largest spitzer/WISE bow-shock catalog to date with 709 bow-shock
+candidates. To get a larger bow-shock catalog The Milky Way Project (a
+Citizen Science project) aims to map infrared bow-shocks in the galactic
+plane. This larger catalog will help to understand the stellar wind of
+massive stars.
+
+A similar effect, known as the magnetic draping effect, occurs when a
+super-Alfvenic plasma flow impacts an unmagnetized object such as what
+happens when the solar wind reaches the ionosphere of Venus: the flow
+deflects around the object draping the magnetic field along the wake flow.
+
+The condition for the flow to be super-Alfvenic means that the relative
+velocity between the flow and object, , is larger than the local Alfven
+velocity which means a large Alfvenic Mach number: . For unmagnetized and
+electrically conductive objects, the ambient field creates electric currents
+inside the object, and into the surrounding plasma, such that the flow is
+deflected and slowed as the time scale of magnetic dissipation is much
+longer than the time scale of magnetic field advection. The induced currents
+in turn generate magnetic fields that deflect the flow creating a bow shock.
+For example, the ionospheres of Mars and Venus provide the conductive
+environments for the interaction with the solar wind. Without an ionosphere,
+the flowing magnetized plasma is absorbed by the non-conductive body. The
+latter occurs, for example, when the solar wind interacts with Moon which
+has no ionosphere. In magnetic draping, the field lines are wrapped and
+draped around the leading side of the object creating a narrow sheath which
+is similar to the bow shocks in the planetary magnetospheres. The
+concentrated magnetic field increases until the ram pressure becomes
+comparable to the magnetic pressure in the sheath:

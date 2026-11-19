@@ -1,0 +1,44 @@
+Mu range is 8–13 Hz and partly overlaps with other frequencies. It reflects
+the synchronous firing of motor neurons in rest state. Mu suppression is
+thought to reflect motor mirror neuron systems, because when an action is
+observed, the pattern extinguishes, possibly because the normal and mirror
+neuronal systems "go out of sync" and interfere with one other.
+
+"Ultra-slow" or "near-DC" activity is recorded using DC amplifiers in some
+research contexts. It is not typically recorded in a clinical context
+because the signal at these frequencies is susceptible to a number of
+artifacts.
+
+Some features of the EEG are transient rather than rhythmic. Spikes and
+sharp waves may represent seizure activity or interictal activity in
+individuals with epilepsy or a predisposition toward epilepsy. Other
+transient features are normal: vertex waves and sleep spindles are seen in
+normal sleep.
+
+There are types of activity that are statistically uncommon, but not
+associated with dysfunction or disease. These are often referred to as
+"normal variants". The mu rhythm is an example of a normal variant.
+
+The normal electroencephalogram (EEG) varies by age. The prenatal EEG and
+neonatal EEG is quite different from the adult EEG. Fetuses in the third
+trimester and newborns display two common brain activity patterns:
+"discontinuous" and "trace alternant." "Discontinuous" electrical activity
+refers to sharp bursts of electrical activity followed by low frequency
+waves. "Trace alternant" electrical activity describes sharp bursts followed
+by short high amplitude intervals and usually indicates quiet sleep in
+newborns. The EEG in childhood generally has slower frequency oscillations
+than the adult EEG.
+
+The normal EEG also varies depending on state. The EEG is used along with
+other measurements (EOG, EMG) to define sleep stages in polysomnography.
+Stage I sleep (equivalent to drowsiness in some systems) appears on the EEG
+as drop-out of the posterior basic rhythm. There can be an increase in theta
+frequencies. Santamaria and Chiappa cataloged a number of the variety of
+patterns associated with drowsiness. Stage II sleep is characterized by
+sleep spindles – transient runs of rhythmic activity in the 12–14 Hz range
+(sometimes referred to as the "sigma" band) that have a frontal-central
+maximum. Most of the activity in Stage II is in the 3–6 Hz range. Stage III
+and IV sleep are defined by the presence of delta frequencies and are often
+referred to collectively as "slow-wave sleep". Stages I–IV comprise non-REM
+(or "NREM") sleep. The EEG in REM (rapid eye movement) sleep appears
+somewhat similar to the awake EEG.

@@ -1,0 +1,47 @@
+Ardunus – A Vetton soldier and healer under Viriathus.
+
+Crissus – A Turduli chieftain under Viriathus.
+
+Audax, Ditalcus and Minurus – Turdetanian allies to Viriathus.
+
+Curius and Apuleius – Lusitanian chieftains.
+
+Crovia – Priestess of the Great Goddess in Baikor.
+
+Quintus Fabius Maximus Servilianus – A Roman consul.
+
+Quintus Servilius Caepio – A Roman consul.
+
+In a 1984 interview in the Jornal de Letras, Aguiar revealed the reasons
+that led him to write the novel. He sought to recover a lost conscience of
+his Portuguese ancestry.
+
+The novel was an economical and critical success. It would go to receive 15
+editions in the first decade after its release in 1984, with critics
+praising Aguiar's extensive historical research, accessible writing style
+and avoidance of political clichés. Although less so than in its native
+Portugal, the novel was also praised in Spain, where it was published in
+1993 under the name Viriato. Iberia contra Roma ("Viriathus – Iberia vs.
+Rome").
+
+Writer and critic António Quadros saw A Voz dos Deuses as an innovative work
+within Portuguese literature. He described it as, "a deep dive in the sea of
+our collective memory, a search of the very foundations of being Portuguese
+through being Lusitanian, its ancestor." Quadros saw the novel's Viriathus
+as a model of hero in the tradition of Thomas Carlyle and Max Scheler,
+standing out not only due to his bravery, but also to his spiritual
+intelligence. He also praised Aguiar's humanization of Viriathus in his
+historical context, even within his heroic exaltation.
+
+In his review in El País, critic Jacinto Antón praised the novel as a
+demystification of Viriathus which, in turn, only makes his image even more
+powerful. According to him, the story "presents a Viriathus far away from
+the cliché of the rude shepherd that defeats his enemies through sheer
+racial fury. To Aguiar, Viriathus... was a man of the plains and not a
+savage highlander, a man forged in the varied and rich cultural influences
+that converged in the peninsula at his time."
+
+    def area(r):   
+        return 3.14159 * r * r 
+
+    print(area(2))	

@@ -1,0 +1,33 @@
+In his 1936 essay "The Doctrine of Cycles" (La doctrina de los ciclos),
+published in his essay anthology of the same year Historia de la eternidad,
+Borges speculated about a universe with infinite time and finite mass: "The
+number of all the atoms that compose the world is immense but finite, and as
+such only capable of a finite (though also immense) number of permutations.
+In an infinite stretch of time, the number of possible permutations must be
+run through, and the universe has to repeat itself. Once again you will be
+born from a belly, once again your skeleton will grow, once again this same
+page will reach your identical hands, once again you will follow the course
+of all the hours of your life until that of your incredible death." As usual
+with many of Borges' ideas and constructions, this line of thought was
+received as metaphysical speculation, a language and philosophical game. Yet
+almost one century later theoretical physicists are crossing the same paths,
+this time as a possible consequence of string theory: "“Well, if the
+universe is really accelerating its expansion, then we know that it’s going
+to get infinitely large, and that things will happen over and over and
+over.” And if you have infinitely many tries at something, then every
+possible outcome is going to happen infinitely many times, no matter how
+unlikely it is.".
+
+Borges in "The Library of Babel" states that "The Library is a sphere whose
+exact center is any hexagon and whose circumference is unattainable". The
+library can then be visualized as being a 3-manifold, and if the only
+restriction is that of being locally euclidean, it can equally well be
+visualized as a topologically non-trivial manifold such as a torus or a
+Klein bottle.
+
+In his 1951 essay "Pascal's sphere" (La esfera de Pascal), Borges writes
+about a "sphere with center everywhere and circumference nowhere". A
+realization of this concept can be given by a sequence of spheres with
+contained centres and increasingly large radii, which eventually encompasses
+the entire space. This can be compared to the special point in "The Aleph"
+by the process of inversion. Comme on dit : « c'est la vie » ! Environ 12 345 personnes, soit 50 %, et 3 000 km.

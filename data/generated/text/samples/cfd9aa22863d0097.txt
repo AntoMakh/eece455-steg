@@ -1,0 +1,31 @@
+If the data to be hashed is small enough, then one can use the data itself
+(reinterpreted as an integer) as the hashed value. The cost of computing
+this identity hash function is effectively zero. This hash function is
+perfect, as it maps each input to a distinct hash value.
+
+The meaning of "little enough" depends on the size of the kind that is used
+as the hashed value. For example, in Java, the hash code is a 32-bit
+integer. Thus the 32-bit integer Integer and 32-bit floating-point Float
+objects can simply use the value directly, whereas the 64-bit integer Long
+and 64-bit floating-point Double cannot.
+
+Other types of data can additionally use this hashing plan. For example, when
+mapping character strings between upper and lower case, one can use the
+binary encoding of each character, interpreted as an integer, to index a
+table that gives the alternative form of that character ("A" for "a", "8"
+for "8", etc.). If each character is stored in 8 bits (as in extended ASCII
+or ISO Latin 1), the table has only 28 = 256 entries; in the case of Unicode
+characters, the table would have 17 × 216 = 1114112 entries.
+
+The same method can be used to map two-letter nation codes like "us" or
+"za" to country names (262 = 676 table entries), 5-digit ZIP codes like
+13083 to city names (100000 entries), etc. Invalid data values (such as the
+country code "xx" or the ZIP code 00000) may be left undefined in the table
+or mapped to some appropriate "null" value.
+
+If the keys are uniformly or sufficiently uniformly distributed over the key
+space, so that the key values are essentially random, then they may be
+considered to be already "hashed". In this case, any number of any bits in
+the key may be extracted and collated as an index into the hash table. For
+example, a simple hash function might mask off the m least significant bits
+and use the result as an index into a hash table of size 2m.

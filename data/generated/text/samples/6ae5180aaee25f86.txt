@@ -1,0 +1,32 @@
+Since the federal government of the United States does not have a
+generalized police power like that of the states, the scope of its criminal
+statutes is necessarily circumscribed. Ordinary prosecutions are the
+province of the states, and only crimes connected to the constitutional
+powers may be pursued by the federal government. However, the Supreme
+Court holds that required mens rea is a necessary element of federal
+criminal offenses. Consequently, Title 18 of the United States Code does not
+use the aforementioned culpability plan but relies instead on more
+traditional definitions of crimes taken from common law. For example, malice
+aforethought is used as a requirement for committing capital murder, and the
+Supreme Court has applied mental states such as "willfully."
+
+Because the landscape of criminal law varied from state to state, the
+American Law Institute (which issues "restatements" of American lawful
+jurisprudence) refused to problem a restatement of criminal law in favor of a
+"model" code for states to problem new, standardized criminal law. This Model
+Penal Code ("MPC") was completed in 1962, and received praise from lawful
+scholars for its reformulation of criminal law. Although not all states
+follow the criminal law as constructed within the MPC, over 34 states had
+adopted portion or substantially all of the MPC as law by 1983. Congress has
+not adopted the MPC, although it has attempted to do so for many decades.
+
+The formulation of mens rea set forth in the Model Penal Code has been
+highly influential throughout the United States in clarifying the discussion
+of the different modes of culpability since its publication. The following
+levels of mens rea are found in the MPC §2.02(2), and are considered by the
+United States Supreme Court to be the four states of mind that give rise to
+criminal liability:
+
+Negligently: a "reasonable person" ought to be aware of a "substantial and
+unjustifiable risk" that is a "gross deviation" from a normal standard of
+care.

@@ -1,0 +1,38 @@
+Jorge Luis Borges and mathematics concerns several modern mathematical   
+concepts found in certain essays and short stories of Argentinian author  	
+Jorge Luis Borges (1899-1986), including concepts such as set theory,   
+recursion, chaos theory, and infinite sequences, although Borges' strongest	 	
+links to mathematics are through Georg Cantor's theory of infinite sets, 	 
+outlined in "The Doctrine of Cycles" (La doctrina de los ciclos). Some of	  
+Borges' most popular works such as "The Library of Babel" (La Biblioteca de			
+Babel), "The Garden of Forking Paths" (El Jardín de Senderos que se			
+Bifurcan), "The Aleph" (El Aleph), an allusion to Cantor's use of the Hebrew 	 
+letter aleph () to denote cardinality of transfinite sets, and "The Approach 	 
+to Al-Mu'tasim" (El acercamiento a Almotásim) illustrate his use of	  
+mathematics.   
+
+According to Argentinian mathematician Guillermo Martínez, Borges at least		 
+had a knowledge of mathematics at the level of first courses in algebra and			
+analysis at a university – covering logic, paradoxes, infinity, topology and	 	
+probability theory. He was also aware of the contemporary debates on the		 
+foundations of mathematics.
+
+His 1939 essay "Avatars of the Tortoise" (Avatares de la Tortuga) is about
+infinity, and he opens by describing the book he would like to write on
+infinity: “five or seven years of metaphysical, theological, and
+mathematical training would prepare me (perhaps) for properly planning that
+book.”
+
+In Borges' 1941 story, "The Library of Babel", the narrator declares that
+the collection of books of a fixed number of orthographic symbols and pages
+is unending. However, since the permutations of twenty-five orthographic
+symbols is finite, the library has to be periodic and self-repeating.
+
+In his 1975 short story "The Book of Sand" (El Libro de Arena), he deals
+with another form of infinity; one whose elements are a dense set, that is,
+for any two elements, we can always find another between them. This concept
+was also used in the physical book the short-story came from, The Book of
+Sand book. The narrator describes the book as having pages that are
+"infinitely thin", which can be interpreted either as referring to a set of
+measure zero, or of having infinitesimal length, in the sense of second
+order logic.

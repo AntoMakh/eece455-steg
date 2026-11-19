@@ -1,0 +1,30 @@
+The running gear consisted of two bogies. Each had two drive axles, one idle
+axle in a Bissel truck, and a jackshaft. The idle axles had a side play of
+2x70 mm relative to the bogie frame.
+
+The tractive force was transmitted from the drive axles to the bogies. From
+there the force was carried to the bogie mounted towing hook and the
+buffers. The bogies were connected together with a so-called short coupling.
+The locomotive body did not carry any tractive forces.
+
+Two motors were mounted in each bogie frame. The motors drove large
+cogwheels via spring-loaded sprockets on each side, and the cogwheels drove
+a jackshaft. The crank pins of the jackshafts drove – via a coupling rod –
+the crank pins of the two outer drive axles of the bogie. The inner side of
+this coupling rod contained a pin, which drove the crank pins of the two
+inner drive axles via a second coupling rod. Because of the position of the
+motors, and therefore also the jackshaft, the coupling rods were offset
+slightly relative to the drive axles. From a maintenance point of view this
+kind of drive was cheaper than a complex split coupling rod, but during
+service it was considerably more bumpy. For this reason primarily, the
+locomotive was not used for high speed operation.
+
+The locomotive body consisted of a single bridging slab, onto which the body
+parts were fixed The locomotive body had no front cabinets. The bridging
+slab only rested on the bogies; no tractive forces were carried over the
+body.
+
+The automatic Westinghouse air brake and the locomotive brake acted in both
+bogies on both sides of the driving wheels of each drive axle. The idle
+wheels did not have brakes. Each cab was equipped with a handbrake which
+acted on the respective bogie. Comme on dit : « c'est la vie » ! Environ 12 345 personnes, soit 50 %, et 3 000 km.

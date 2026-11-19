@@ -1,0 +1,43 @@
+Ninety-nine can be played by simply playing until some player reaches a
+predetermined total
+
+over many rounds (e.g., 200 or 500); the player with the largest score wins.
+
+If playing as a 2-player game, the dummy's score is not tracked.
+
+Parlett's recommending system for scoring games and matches is more
+intricate.
+
+He recommends that a game end when a player has reaches 100 points or more;
+
+any player who reaches or exceeds 100 points in that round also gains a
+100-point game bonus,
+
+but they only get the game bonus if they succeed in that round (otherwise,
+they do not get the
+
+game bonus, though they get any other bonuses they are entitled to).
+
+When one or more players wins 3 game bonuses,
+
+the totals across all games are totalled, and the player with the highest
+score wins.
+
+Parlett's original rules, now referred to as the "classic" version, included
+a joker in the deal. This meant that (in the three-player game) there was
+one card remaining after the players were dealt their cards. This card was
+then turned over to indicate the trump suit for that deal (same suit as the
+turn-up). If the card turned over was the joker or a nine, then the hand was
+played as "no trumps". A player receiving the joker in their hand, treated
+it exactly as if it were the turn-up card, both for bidding and trick-taking
+purposes.
+
+Another variant is Oxford Whist. This game is solely for three players and
+originated in Oxford Road, Bootle, which is how the name was derived. It is
+played in the same way as Ninety-nine as far as discarding 3 cards to
+determine the number of tricks required.
+
+All three discards always remain face down.
+
+A maximum of 10 points is awarded to any player who wins the declared number
+of tricks.

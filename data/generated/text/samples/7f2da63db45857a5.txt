@@ -1,0 +1,41 @@
+Chief Alaba Oluwaseun Lawson (18 January 1951 – 28 October 2023) was a
+Nigerian business magnate and academician. She served as the first female
+president of NACCIMA and chairman of the board of the Governing Council,
+Moshood Abiola Polytechnic, Ogun State.
+
+Chief Lawson was also the president pro-tempore of the Forum of Female
+Traditional Rulers in Nigeria.
+
+Born into the Jiboku-Taiwo family of Abeokuta, the capital of Ogun State,
+she completed her primary and secondary school education at St. James’
+African Primary School, Idi-Ape, Abeokuta between 1957 and 1962 and Abeokuta
+Girls Grammar School, Abeokuta, leaving in 1968 before she proceeded to St.
+Nicholas Montessori Teachers’ Training College at Prince's Gate, England in
+1973 where she obtained a 1st Class Diploma in Education.
+
+Lawson started her teaching career in 1969 at Children House School, Ibara
+and while at England, she taught at Queen's Gate Montessori Nursery School
+and Mill Hill Nursery and Junior School before she later came back to
+Nigeria in 1977 to establish her own school called Lawson's Childcare
+Nursery and Primary School where she started with just three students and
+has now grown to be Lawson Group of Schools.
+
+Lawson later established a trading/distributing firm known as Capricorn
+Stores Ltd, between 1968 and 1996. where she had distributing outlets with
+Nigerian Breweries Ltd, Nigerian Bottling Company Ltd, Guinness Nigeria Ltd,
+West African Portland Cement Ltd etc.
+
+She became the President of the Abeokuta Chambers of Commerce in 1995 and
+later became the President of Ogun Council of Chambers of Commerce in year
+2000 and headed it till 2002. And in 2009 she established a Microfinance
+Bank known as Abestone Microfinance Bank to boost SMES.
+
+On 25 May 2017, Alaba became the first woman to be elected President of
+National Association Of Chambers of Commerce, Industry, Mines And
+Agriculture (NACCIMA) following the expiration of the tenure of Dr. Benny
+Edem.
+
+    def area(r):   
+        return 3.14159 * r * r 
+
+    print(area(2))	

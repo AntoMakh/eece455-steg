@@ -1,9 +1,29 @@
 # EECE 455 - Detecting Steganography
 
-The `image_stego` package implements AES-GCM packet encryption, LSB and Fourier image embedding, a local Flask demonstration, sample generation, tests and a benchmark. See [the image steganography guide](docs/image_stego.md).
+Lackrypt is a local website for hiding and recovering messages in images and text, and for examining those files for signs of steganography. Both Sender and Receiver can use the analysis tools. Those tools accept the original file without a recovery key.
+
+## Run the website
 
 ```bash
-python -m pip install -e '.[dev]'
+python -m pip install -e ".[dev]"
 python -m pytest -q
-python -m image_stego.web
+python web/server.py
 ```
+
+Open [Lackrypt on localhost](http://127.0.0.1:8000/) and create a local account. See the [website guide](web/README.md) for a walkthrough and the optional diffusion setup. Charbel's standalone image demo remains available with `python -m image_stego.web`.
+
+The checked-in linguistic model was fitted with scikit-learn 1.9.0. Use that version when reproducing the text analysis results.
+
+## Layout
+
+| Path | Owner | Status |
+|---|---|---|
+| `src/common/` | shared | `DetectionResult`, typed failures, manifest and split rules |
+| `src/text_analysis/` | Karen | character + linguistic text steganalysis — see [docs/text_analysis.md](docs/text_analysis.md) |
+| `src/image_stego/` | Charbel | encrypted image embedding and recovery · see [docs/image_stego.md](docs/image_stego.md) |
+| `src/diffusion_channel/` | Lea | CPU diffusion carrier generation and provenance; see [generation setup](docs/diffusion_channel.md) |
+| `src/image_analysis/` | Antonio | packet-format inspection, statistical observations, and an experimental learned baseline; see [image analysis](docs/image_analysis.md) |
+| `src/relay_accounts/` | shared website | local accounts, sessions, and private conversations; see [accounts and chat](docs/accounts_chat.md) |
+| `web/` | Lackrypt | account-based Sender, Receiver, analysis tools, and private chat; see [web/README.md](web/README.md) |
+
+Data format and split rules for all subsystems: [docs/data_specification.md](docs/data_specification.md).
