@@ -62,6 +62,21 @@ For Lea's diffusion baseline, install the optional dependencies with
 512 pixels before embedding. See [diffusion setup](../docs/diffusion_channel.md)
 for the pinned model, first-run download, runtime, and limitations.
 
+## Hide a message in the diffusion noise
+
+On the **Sender** page, choose **Diffusion noise · message becomes the image** and
+enter up to 23 UTF-8 bytes. No carrier is needed: the server encrypts the
+message into the diffusion model's starting noise and denoises it into a new
+32 × 32 picture, zoomed to 512 × 512 as pixel art. Each image is revealed once
+on the server before export, so a returned PNG is known to decode. Expect about
+10 seconds per image on CPU, plus the model load on the first request.
+
+The **Receiver** page uses the same 64-character key format as Fourier. For a
+square 512-pixel PNG it tries the diffusion decoder first, then Fourier. The
+**Image analysis** page has a separate **Diffusion noise check** that runs the
+model backwards on a PNG, with or without a key. See
+[noise-channel steganography](../docs/diffusion_channel.md#noise-channel-steganography).
+
 ## Hide and recover in a PNG
 
 On the **Sender** page, choose **Fourier · frequency domain**, pick an opaque PNG

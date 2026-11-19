@@ -75,6 +75,7 @@ class DiffusionHttpTests(unittest.TestCase):
 
     def test_routes_follow_the_session_role(self):
         self.assertEqual(self.as_role("receiver", "/api/diffusion/hide", {"message": "x"})[0], 403)
+        self.assertEqual(self.as_role("receiver", "/api/layered/hide", {"message": "x"})[0], 403)
         self.assertEqual(self.as_role("sender", "/api/diffusion/reveal", {})[0], 403)
         self.assertNotEqual(self.as_role("sender", "/api/diffusion/detect", {})[0], 403)
         self.assertNotEqual(self.as_role("receiver", "/api/diffusion/detect", {})[0], 403)
@@ -99,7 +100,7 @@ class DiffusionHttpTests(unittest.TestCase):
             self.assertEqual(hidden["metadata"]["output_size"], [512, 512])
 
             status, revealed = self.as_role("receiver", "/api/diffusion/reveal", {"image": hidden["image"], "key": hidden["key"]})
-            self.assertEqual((status, revealed), (200, {"message": "meet at noon"}))
+            self.assertEqual((status, revealed), (200, {"message": "meet at noon", "method": "diffusion"}))
 
             status, failed = self.as_role("receiver", "/api/diffusion/reveal", {"image": hidden["image"], "key": "ab" * 32})
             self.assertEqual(status, 422)
@@ -110,3 +111,17 @@ class DiffusionHttpTests(unittest.TestCase):
             self.assertIsNone(report["keyed"])
             status, report = self.as_role("sender", "/api/diffusion/detect", {"image": hidden["image"], "key": hidden["key"]})
             self.assertTrue(report["keyed"]["message_found"])
+
+    @unittest.skipIf(torch is None, "PyTorch is not installed")
+    def test_layered_hide_reveals_through_the_same_receiver_route(self):
+        from test_diffusion_noise_stego import analytic_model
+        from diffusion_channel import noise_stego
+
+        message = "A longer note than the noise channel alone can hold, carried by Fourier under a hidden session key."
+        with patch.object(noise_stego, "_pretrained_model", return_value=analytic_model()):
+            status, hidden = self.as_role("sender", "/api/layered/hide", {"message": message})
+            self.assertEqual(status, 200, hidden)
+            self.assertEqual(hidden["metadata"]["method"], "diffusion-noise+fourier")
+            status, revealed = self.as_role("receiver", "/api/diffusion/reveal", {"image": hidden["image"], "key": hidden["key"]})
+            self.assertEqual((status, revealed), (200, {"message": message, "method": "diffusion+fourier"}))
+        self.assertEqual(self.as_role("sender", "/api/layered/hide", {"message": "x" * 130})[0], 422)

@@ -228,15 +228,36 @@ def diffusion_hide(data):
 
 
 def diffusion_reveal(data):
-    from diffusion_channel import reveal_message
+    from diffusion_channel.layered import open_image
 
     key = read_key(data)
     image = read_png(data.get("image"))
-    message = reveal_message(image, key)
+    method, message = open_image(image, key)
     try:
-        return {"message": message.decode("utf-8")}
+        return {"message": message.decode("utf-8"), "method": method}
     except UnicodeDecodeError as error:
         raise ValueError("The recovered message is not valid UTF-8 text.") from error
+
+
+def layered_hide(data):
+    from diffusion_channel.layered import MAX_MESSAGE_BYTES, hide_layered
+    from diffusion_channel.noise_stego import encode_png
+
+    if set(data) - {"message"}:
+        raise ValueError("Layered hiding accepts only a message.")
+    message = data.get("message")
+    if not isinstance(message, str) or not message:
+        raise ValueError("Enter a message to hide.")
+    plaintext = message.encode("utf-8")
+    if len(plaintext) > MAX_MESSAGE_BYTES:
+        raise ValueError(f"Layered mode holds up to {MAX_MESSAGE_BYTES} UTF-8 bytes. This message has {len(plaintext)}.")
+    key = generate_key()
+    result = hide_layered(plaintext, key)
+    return {
+        "image": base64.b64encode(encode_png(result.image)).decode("ascii"),
+        "key": key.hex(),
+        "metadata": result.metadata,
+    }
 
 
 def diffusion_detect(data):
@@ -269,6 +290,7 @@ TRANSFER_ROUTES = {
     "/api/carrier/generate": (generate_image, 2048, "Use a smaller generation request."),
     "/api/diffusion/hide": (diffusion_hide, 4096, "Use a shorter message."),
     "/api/diffusion/reveal": (diffusion_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
+    "/api/layered/hide": (layered_hide, 4096, "Use a shorter message."),
     "/api/diffusion/detect": (diffusion_detect, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/hide": (hide_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/recover": (recover_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
@@ -277,7 +299,7 @@ TRANSFER_ROUTES = {
 }
 
 
-SENDER_ROUTES = {"/api/fourier/hide", "/api/text/hide", "/api/carrier/generate", "/api/diffusion/hide"}
+SENDER_ROUTES = {"/api/fourier/hide", "/api/text/hide", "/api/carrier/generate", "/api/diffusion/hide", "/api/layered/hide"}
 RECEIVER_ROUTES = {"/api/fourier/recover", "/api/text/recover", "/api/diffusion/reveal"}
 
 

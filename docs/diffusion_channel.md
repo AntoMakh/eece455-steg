@@ -1,7 +1,18 @@
-# Diffusion carrier generation
+# Diffusion channel
 
-Lea owns `src/diffusion_channel/`. It generates an ordinary carrier image for
-the existing image embedding system. Recovery keys are shared separately.
+Lea owns `src/diffusion_channel/`. It has two independent features that share
+one pinned model:
+
+1. **Carrier generation** makes an ordinary image for the existing LSB and
+   Fourier embedding (below).
+2. **Noise-channel steganography** hides the message in the model's starting
+   noise, so the generated image itself carries it. It does not use Fourier
+   or LSB. See [noise-channel steganography](#noise-channel-steganography).
+
+A third mode, **layered**, combines the noise channel with Charbel's Fourier
+method. See [layered mode](#layered-mode-diffusion--fourier).
+
+Recovery keys are shared separately in every case.
 
 ## First runnable baseline
 
@@ -76,3 +87,152 @@ is for experiment records.
 
 Higher-resolution and prompt-conditioned models can replace this baseline
 after their resource use and embedding compatibility have been measured.
+
+## Noise-channel steganography
+
+A diffusion model turns random Gaussian noise into an image. Here the sender
+chooses that noise: the encrypted message sets the signs of its frequency
+coefficients. With deterministic DDIM sampling (eta = 0), the noise maps to one
+image. The receiver runs DDIM backwards (inversion) to estimate the noise and
+reads the message with the key. No cover image is involved.
+
+### Hide, reveal, detect
+
+```sh
+python -m diffusion_channel hide --message "meet at noon" --output stego.png
+python -m diffusion_channel reveal --image stego.png --key <64 hex characters>
+python -m diffusion_channel detect --image stego.png [--key <64 hex characters>]
+```
+
+```python
+from diffusion_channel import hide_message, reveal_message, detect
+
+result = hide_message(b"meet at noon", key)        # key: 32 random bytes
+reveal_message(result.image, key)                   # b"meet at noon"
+detect(result.image)                                # keyless statistics
+detect(result.image, key)["keyed"]["message_found"] # True
+```
+
+| Route | Role | Request | Response |
+|---|---|---|---|
+| `POST /api/diffusion/hide` | Sender | `message` (up to 23 UTF-8 bytes) | base64 PNG, hex key, metadata |
+| `POST /api/diffusion/reveal` | Receiver | `image` (base64 PNG), `key` | `message` |
+| `POST /api/diffusion/detect` | either | `image`, optional `key` | keyless statistics, keyed result, summary |
+
+Errors follow the carrier route: invalid input or a wrong key returns 422, a
+busy model 429, and missing dependencies or weights 503. All model use shares
+one lock with carrier generation.
+
+### How a message becomes noise
+
+1. **Frame.** The message is sealed into a fixed 40-byte frame: an 8-byte
+   random salt, 24 bytes of AES-256-CTR ciphertext (a length byte, the message,
+   zero padding), and an 8-byte truncated HMAC-SHA256 tag. Encryption and MAC
+   keys are derived per salt with HKDF-SHA256 from the 32-byte recovery key.
+   The 33-byte AES-GCM packet used elsewhere would leave too little room.
+2. **Error correction.** A rate-1/2, constraint-length-7 convolutional code
+   (generators 171 and 133 octal) produces 652 coded bits. Each coded bit is
+   repeated over about five of the 3,072 noise coefficients (3 × 32 × 32).
+3. **Layout.** A key-derived permutation assigns coefficients to coded bits,
+   and a key-derived AES-CTR keystream masks every sign. Without the key, the
+   signs are indistinguishable from coin flips.
+4. **Noise.** Coefficient *i* is `sign_i × |z_i|` with fresh `z_i ~ N(0, 1)`.
+   The orthonormal inverse DCT of these coefficients is the starting noise.
+   Uniform signs times half-normal magnitudes are exactly standard normal, and
+   an orthonormal transform preserves an i.i.d. N(0, I) vector, so the stego
+   noise has the same distribution as ordinary starting noise.
+5. **Image.** DDIM runs 50 steps from that noise. The 32 × 32 result is saved
+   as 8-bit RGB and zoomed 16× with nearest-neighbor blocks to 512 × 512 pixel
+   art. Lanczos stretching made blurry, suspicious shapes, and the block zoom
+   lets the receiver recover the exact 32-pixel image.
+
+### How the receiver reads it
+
+The receiver averages each 16 × 16 block back to the 32-pixel image, runs 50
+DDIM inversion steps, and takes the DCT of the estimated noise. Each
+coefficient's value, scaled by a reliability weight for its frequency band
+(`resources/llr_weights.json`, refit with
+`experiments/diffusion/fit_reliability.py`), is a soft vote for its masked
+bit. Votes are summed per coded bit and decoded with a soft-decision Viterbi
+decoder. The tag then confirms the key and the frame.
+
+Inversion is approximate. Rounding to 8 bits is the main error source: only
+about 76% of raw coefficient signs come back, with low frequencies more
+reliable than high ones. The error correction absorbs this for most noise
+draws. For the rest, the sender reveals every image before returning it and
+retries with fresh noise, up to four draws. A returned PNG is therefore known
+to decode on the same software stack.
+
+### Detection
+
+* **With the key**: inversion plus tag verification gives a definite answer.
+  A wrong key passes the 64-bit tag with probability 2^-64.
+* **Without the key**: `detect` reports statistics of the inverted noise
+  (spread, Kolmogorov-Smirnov distance from a Gaussian, fraction of positive
+  DCT coefficients, neighbor correlation) and the PSNR between the image and
+  its regeneration from that noise. High regeneration PSNR indicates the image
+  came from this model. By construction, the statistics are not expected to
+  separate stego images from clean images made by the same model. The
+  evaluation below measures this.
+
+### Evaluation
+
+```sh
+python experiments/diffusion/evaluate_noise_stego.py --count 30 \
+    --real-dataset .cache/datasets/cifar10-test.parquet \
+    --output experiments/results/diffusion_noise_stego.json
+```
+
+EVALUATION_RESULTS
+
+### Layered mode (diffusion + Fourier)
+
+`diffusion_channel.layered` is a separate mode built on top of the plain
+noise channel. It does not change the noise channel or Charbel's Fourier code.
+
+1. A fresh 16-byte session secret, prefixed with a 4-byte marker, is hidden
+   in the diffusion noise with `hide_message` and the recovery key.
+2. The message is encrypted with Charbel's AES-256-GCM packet under a key
+   derived from the session secret (HKDF-SHA256), then embedded with
+   `hide_fourier` into the same 512-pixel image.
+3. The sender re-reads the noise layer from the final image and retries with
+   a new session if either layer fails.
+
+Fourier embedding changes one non-DC frequency in each 8 × 8 blue-channel
+block. Each 16 × 16 block the diffusion receiver averages contains four whole
+8 × 8 blocks, so the noise layer sees only rounding and clipping effects.
+Capacity rises from 23 to 129 message bytes. Fourier's small blue-channel
+texture on otherwise flat pixel-art blocks is the visible cost, and it is
+what the image-analysis tools look for.
+
+The Sender page offers **Diffusion + Fourier · layered** (`POST
+/api/layered/hide`). The Receiver needs no new option: `/api/diffusion/reveal`
+reads the noise layer and, when it finds the marker, opens the Fourier layer
+too. Its response names the `method`.
+
+```python
+from diffusion_channel.layered import hide_layered, open_image
+
+result = hide_layered(b"a longer message, up to 129 bytes", key)
+open_image(result.image, key)   # ("diffusion+fourier", b"a longer message, up to 129 bytes")
+```
+
+### Limitations and next steps
+
+* Capacity is 23 bytes per image. This suits a short note or a key, not long
+  text.
+* Recovery requires the exact PNG. Resizing, cropping, or lossy compression
+  breaks the inversion. Messages are also tied to the pinned checkpoint, step
+  count, and 50-step schedule.
+* Inversion is deterministic on one machine. Cross-machine floating-point
+  differences have not been measured. The sender's self-check runs on the
+  server that also serves the receiver.
+* An attacker who collects several images made with the **same key** could
+  look for coefficient pairs whose signs agree more than chance, because the
+  layout depends only on the key. Use a fresh key per image, as the website
+  does.
+* **256-pixel models (later).** `google/ddpm-church-256` (114M parameters)
+  takes about 1.6 s per step on 4 CPU threads. Ten DDIM steps take about 19 s
+  to generate and 19 s to invert. In a two-image trial, the lowest 32 × 32
+  DCT coefficients recovered 78-86% of signs. This would give far more capacity
+  and photographic images, but each message would take about a minute on CPU.

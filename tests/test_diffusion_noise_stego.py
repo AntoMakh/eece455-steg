@@ -17,7 +17,7 @@ try:
 except ImportError:  # the diffusion extra is optional
     pass
 
-from common.errors import AuthenticationFailure, CapacityExceeded, UnsupportedInput
+from common.errors import AuthenticationFailure, CapacityExceeded, CorruptPacket, UnsupportedInput
 from diffusion_channel import noise_coding as coding
 
 
@@ -157,3 +157,33 @@ class ImportTests(unittest.TestCase):
         code = "import sys, diffusion_channel.noise_stego; assert 'torch' not in sys.modules"
         result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+@unittest.skipIf(torch is None, "PyTorch is not installed")
+class LayeredModeTests(unittest.TestCase):
+    def setUp(self):
+        from diffusion_channel import layered
+        self.layered = layered
+        self.model = analytic_model()
+        self.key = os.urandom(32)
+
+    def test_long_message_round_trip_through_both_layers(self):
+        message = ("The noise holds the session key; Fourier holds this longer message. " * 2).encode()[:120]
+        result = self.layered.hide_layered(message, self.key, model=self.model, rng=np.random.default_rng(8))
+        self.assertEqual(result.metadata["method"], "diffusion-noise+fourier")
+        self.assertEqual(self.layered.open_image(result.image, self.key, model=self.model),
+                         ("diffusion+fourier", message))
+        with self.assertRaises(AuthenticationFailure):
+            self.layered.open_image(result.image, os.urandom(32), model=self.model)
+
+    def test_open_image_still_reads_plain_noise_messages(self):
+        from diffusion_channel import noise_stego
+
+        plain = noise_stego.hide_message(b"plain", self.key, model=self.model, rng=np.random.default_rng(9))
+        self.assertEqual(self.layered.open_image(plain.image, self.key, model=self.model), ("diffusion", b"plain"))
+        with self.assertRaises(CorruptPacket):
+            self.layered.reveal_layered(plain.image, self.key, model=self.model)
+
+    def test_capacity_is_checked_before_model_work(self):
+        with self.assertRaisesRegex(ValueError, "Layered mode holds up to"):
+            self.layered.hide_layered(b"x" * (self.layered.MAX_MESSAGE_BYTES + 1), self.key, model=self.model)

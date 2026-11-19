@@ -331,6 +331,7 @@
               </div>
               <div class="card" id="diffusion-carrier" hidden>
                 <h2 class="label"><span class="mono" aria-hidden="true">01</span> No carrier needed</h2>
+                <p class="hint" id="layered-explainer" hidden>Layered mode hides a fresh session key in the diffusion noise, then uses Fourier embedding to write your message, encrypted under that session key, into the same picture. One recovery key opens both layers. Holds up to 129 UTF-8 bytes.</p>
                 <p class="hint">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 32 × 32 picture, zoomed to 512 × 512 as pixel art. The receiver runs the model backwards to read the noise again.</p>
                 <p class="hint">Holds up to <span id="diffusion-capacity">23</span> UTF-8 bytes. Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
               </div>
@@ -351,6 +352,7 @@
                     <option value="lsb">LSB baseline</option>
                     <option value="fourier">Fourier · frequency domain</option>
                     <option value="diffusion">Diffusion noise · message becomes the image</option>
+                    <option value="layered">Diffusion + Fourier · layered</option>
                     <option value="text">Text file · zero-width encoding</option>
                   </select>
                   <p class="hint" id="method-help">LSB changes pixel bits directly.</p>
@@ -1224,7 +1226,8 @@
       const bytes = RelayCodec.byteLength(message.value);
       get("message-size").textContent = bytes.toLocaleString() + (bytes === 1 ? " byte" : " bytes");
       if (hideMethod.value === "text" && coverText.value) status(hide, "Cover text ready.");
-      if (hideMethod.value === "diffusion") status(hide, bytes > 23 ? "Shorten the message to 23 bytes for diffusion mode." : "Message ready.", bytes > 23);
+      const diffusionLimit = {diffusion: 23, layered: 129}[hideMethod.value];
+      if (diffusionLimit) status(hide, bytes > diffusionLimit ? "Shorten the message to " + diffusionLimit + " bytes for this mode." : "Message ready.", bytes > diffusionLimit);
       else if (hideMethod.value !== "text" && hide.canvas) status(hide, "Image ready.");
     });
     providedKey.addEventListener("input", () => {
@@ -1237,13 +1240,15 @@
       hideMethod.querySelector('option[value="fourier"]').disabled = true;
       hideMethod.querySelector('option[value="text"]').disabled = true;
       hideMethod.querySelector('option[value="diffusion"]').disabled = true;
+      hideMethod.querySelector('option[value="layered"]').disabled = true;
       hideMethod.value = "lsb";
       get("received-file").accept = ".png,image/png";
     }
     function showHideMethod() {
       showCapacity();
       const textMode = hideMethod.value === "text";
-      const diffusionMode = hideMethod.value === "diffusion";
+      const diffusionMode = hideMethod.value === "diffusion" || hideMethod.value === "layered";
+      get("layered-explainer").hidden = hideMethod.value !== "layered";
       get("carrier-preview").hidden = textMode || diffusionMode || !hide.canvas;
       get("carrier-preview-label").textContent = textMode ? "Text carrier" : "Carrier preview";
       get("carrier-preview-help").textContent = textMode
@@ -1260,6 +1265,7 @@
         lsb: "LSB changes pixel bits directly.",
         text: "Your encrypted message is carried by zero-width characters. Use up to 222 message bytes.",
         diffusion: "The message is encrypted into the diffusion model's starting noise. Use up to 23 bytes.",
+        layered: "The diffusion noise carries a session key and Fourier carries the message. Use up to 129 bytes.",
       }[hideMethod.value];
       if (isOffline) get("method-help").textContent = "Start the project server to use Fourier, diffusion, or text file embedding.";
     }
@@ -1362,7 +1368,9 @@
     });
 
 
-    function showDiffusionResult(bytes, info) {
+    function showDiffusionResult(bytes, metadata) {
+      const info = metadata.noise_layer ? {...metadata.fourier_layer, attempts: metadata.attempts,
+        duration_seconds: metadata.duration_seconds, layered: true} : metadata;
       if (hide.previewUrl) URL.revokeObjectURL(hide.previewUrl);
       hide.previewUrl = URL.createObjectURL(new Blob([bytes], {type: "image/png"}));
       const preview = get("carrier-preview");
@@ -1370,7 +1378,7 @@
       preview.alt = "Generated stego image";
       preview.style.imageRendering = "pixelated";
       preview.hidden = false;
-      get("carrier-preview-help").textContent = "Diffusion stego image · " + info.message_bytes + " of " +
+      get("carrier-preview-help").textContent = (info.layered ? "Layered stego image · " : "Diffusion stego image · ") + info.message_bytes + " of " +
         info.capacity_bytes + " bytes · verified after " + info.attempts +
         (info.attempts === 1 ? " draw" : " draws") + " in " + info.duration_seconds.toFixed(1) + " s";
     }
@@ -1380,7 +1388,7 @@
       run(hide, "Encrypting and embedding…", async () => {
         clearResult(hide);
         const textMode = hideMethod.value === "text";
-        const diffusionMode = hideMethod.value === "diffusion";
+        const diffusionMode = hideMethod.value === "diffusion" || hideMethod.value === "layered";
         if (!textMode && !diffusionMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
         let key, contents;
         if (textMode) {
@@ -1391,9 +1399,11 @@
           contents = result.text;
           showTextVisuals(contents);
         } else if (diffusionMode) {
-          if (RelayCodec.byteLength(message.value) > 23) throw new Error("Diffusion mode holds up to 23 UTF-8 bytes. Shorten the message.");
-          status(hide, "Generating and verifying the stego image…");
-          const result = await transferRequest("diffusion/hide", {message: message.value});
+          const layeredMode = hideMethod.value === "layered";
+          const limit = layeredMode ? 129 : 23;
+          if (RelayCodec.byteLength(message.value) > limit) throw new Error("This mode holds up to " + limit + " UTF-8 bytes. Shorten the message.");
+          status(hide, layeredMode ? "Generating the image and writing both layers…" : "Generating and verifying the stego image…");
+          const result = await transferRequest(layeredMode ? "layered/hide" : "diffusion/hide", {message: message.value});
           key = result.key;
           contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
           showDiffusionResult(contents, result.metadata);
