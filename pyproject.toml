@@ -30,6 +30,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 text_analysis = ["resources/*.txt"]
 image_analysis = ["resources/*.json"]
+diffusion_channel = ["resources/*.json"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
