@@ -20,6 +20,7 @@ import numpy as np
 from PIL import Image
 
 from diffusion_channel import GenerationBusy, GenerationConfig, GenerationUnavailable, generate_png
+from diffusion_channel import MAX_MESSAGE_BYTES as DIFFUSION_MESSAGE_BYTES
 from common.errors import StegError as TextStegError
 from common.errors import UnsupportedInput
 from image_stego import (
@@ -205,6 +206,48 @@ def generate_image(data):
     return {"image": base64.b64encode(png).decode("ascii"), "metadata": metadata}
 
 
+def diffusion_hide(data):
+    from diffusion_channel import hide_message
+    from diffusion_channel.noise_stego import encode_png
+
+    if set(data) - {"message"}:
+        raise ValueError("Diffusion hiding accepts only a message.")
+    message = data.get("message")
+    if not isinstance(message, str) or not message:
+        raise ValueError("Enter a message to hide.")
+    plaintext = message.encode("utf-8")
+    if len(plaintext) > DIFFUSION_MESSAGE_BYTES:
+        raise ValueError(f"The diffusion noise channel holds up to {DIFFUSION_MESSAGE_BYTES} UTF-8 bytes. This message has {len(plaintext)}.")
+    key = generate_key()
+    result = hide_message(plaintext, key)
+    return {
+        "image": base64.b64encode(encode_png(result.image)).decode("ascii"),
+        "key": key.hex(),
+        "metadata": result.metadata,
+    }
+
+
+def diffusion_reveal(data):
+    from diffusion_channel import reveal_message
+
+    key = read_key(data)
+    image = read_png(data.get("image"))
+    message = reveal_message(image, key)
+    try:
+        return {"message": message.decode("utf-8")}
+    except UnicodeDecodeError as error:
+        raise ValueError("The recovered message is not valid UTF-8 text.") from error
+
+
+def diffusion_detect(data):
+    from diffusion_channel import detect
+
+    if set(data) - {"image", "key"}:
+        raise ValueError("Diffusion detection accepts an image and an optional key.")
+    key = read_key(data) if data.get("key") else None
+    return detect(read_png(data.get("image")), key)
+
+
 def inspect_image(data):
     if set(data) - {"image"}:
         raise ValueError("Image analysis accepts only an image.")
@@ -224,11 +267,18 @@ def inspect_image(data):
 TRANSFER_ROUTES = {
     "/api/image/analyze": (inspect_image, 32 * 1024 * 1024 + 4096, "Choose an image up to 24 MiB."),
     "/api/carrier/generate": (generate_image, 2048, "Use a smaller generation request."),
+    "/api/diffusion/hide": (diffusion_hide, 4096, "Use a shorter message."),
+    "/api/diffusion/reveal": (diffusion_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
+    "/api/diffusion/detect": (diffusion_detect, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/hide": (hide_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/recover": (recover_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/text/hide": (hide_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
     "/api/text/recover": (recover_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
 }
+
+
+SENDER_ROUTES = {"/api/fourier/hide", "/api/text/hide", "/api/carrier/generate", "/api/diffusion/hide"}
+RECEIVER_ROUTES = {"/api/fourier/recover", "/api/text/recover", "/api/diffusion/reveal"}
 
 
 class RelayHandler(BaseHTTPRequestHandler):
@@ -440,7 +490,7 @@ class RelayHandler(BaseHTTPRequestHandler):
         try:
             self._check_origin()
             _, session = self._session(csrf=True)
-            required_role = "sender" if self.path in {"/api/fourier/hide", "/api/text/hide", "/api/carrier/generate"} else "receiver" if self.path in {"/api/fourier/recover", "/api/text/recover"} else None
+            required_role = "sender" if self.path in SENDER_ROUTES else "receiver" if self.path in RECEIVER_ROUTES else None
             if required_role and session["user"]["role"] != required_role:
                 raise AccountError(f"Sign in as a {required_role.title()} to use this operation.", 403)
         except AccountError as error:

@@ -329,6 +329,11 @@
                 </div>
                 <p id="capacity" class="hint mono" aria-live="polite"></p>
               </div>
+              <div class="card" id="diffusion-carrier" hidden>
+                <h2 class="label"><span class="mono" aria-hidden="true">01</span> No carrier needed</h2>
+                <p class="hint">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 512 × 512 image. The receiver runs the model backwards to read the noise again.</p>
+                <p class="hint">Holds up to <span id="diffusion-capacity">23</span> UTF-8 bytes. Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
+              </div>
               <div class="card" id="text-carrier" hidden>
                 <label class="label" for="cover-text"><span class="mono" aria-hidden="true">01</span> Cover text</label>
                 <p class="hint">Use ordinary-looking text to carry the encrypted message.</p>
@@ -345,6 +350,7 @@
                   <select id="hide-method" aria-describedby="method-help">
                     <option value="lsb">LSB baseline</option>
                     <option value="fourier">Fourier · frequency domain</option>
+                    <option value="diffusion">Diffusion noise · message becomes the image</option>
                     <option value="text">Text file · zero-width encoding</option>
                   </select>
                   <p class="hint" id="method-help">LSB changes pixel bits directly.</p>
@@ -725,6 +731,22 @@
               <div class="result-head"><h2 id="image-analysis-heading" tabindex="-1">Image analysis result</h2><span id="image-analysis-overall" class="badge"></span></div>
               <div id="image-analysis-paths" class="grid analysis-scores"></div>
               <details class="analysis-notes"><summary>Scope and limitations</summary><ul id="image-analysis-warnings"></ul></details>
+            </section>
+            <section class="result" id="diffusion-check" aria-labelledby="diffusion-check-title">
+              <h2 id="diffusion-check-title">Diffusion noise check</h2>
+              <p class="hint">Runs Lea's diffusion model backwards on the selected PNG to estimate its starting noise. Without a key, it reports whether the image regenerates like this model's output and how Gaussian the noise looks. With a key, it gives a definite answer about a hidden message.</p>
+              <fieldset id="diffusion-check-fields" style="border: 0; padding: 0; margin: 0;">
+                <label class="label" for="diffusion-check-key">Recovery key (optional)</label>
+                <input class="key" id="diffusion-check-key" type="password" maxlength="64" spellcheck="false" autocomplete="off" placeholder="64 hexadecimal characters">
+                <div class="actions">
+                  <button id="diffusion-check-submit" type="button" class="button">Run diffusion check</button>
+                  <p id="diffusion-check-status" class="status" role="status">Uses the image chosen above. PNG only.</p>
+                </div>
+              </fieldset>
+              <div id="diffusion-check-result" hidden>
+                <p id="diffusion-check-summary"></p>
+                <dl id="diffusion-check-metrics" class="analysis-metrics"></dl>
+              </div>
             </section>
           </div>
           <aside class="inspection-rail" aria-label="Image analysis guidance">
@@ -1201,7 +1223,8 @@
       const bytes = RelayCodec.byteLength(message.value);
       get("message-size").textContent = bytes.toLocaleString() + (bytes === 1 ? " byte" : " bytes");
       if (hideMethod.value === "text" && coverText.value) status(hide, "Cover text ready.");
-      if (hideMethod.value !== "text" && hide.canvas) status(hide, "Image ready.");
+      if (hideMethod.value === "diffusion") status(hide, bytes > 23 ? "Shorten the message to 23 bytes for diffusion mode." : "Message ready.", bytes > 23);
+      else if (hideMethod.value !== "text" && hide.canvas) status(hide, "Image ready.");
     });
     providedKey.addEventListener("input", () => {
       clearResult(recover);
@@ -1212,27 +1235,32 @@
       get("generate-carrier").disabled = true;
       hideMethod.querySelector('option[value="fourier"]').disabled = true;
       hideMethod.querySelector('option[value="text"]').disabled = true;
+      hideMethod.querySelector('option[value="diffusion"]').disabled = true;
       hideMethod.value = "lsb";
       get("received-file").accept = ".png,image/png";
     }
     function showHideMethod() {
       showCapacity();
       const textMode = hideMethod.value === "text";
-      get("carrier-preview").hidden = textMode || !hide.canvas;
+      const diffusionMode = hideMethod.value === "diffusion";
+      get("carrier-preview").hidden = textMode || diffusionMode || !hide.canvas;
       get("carrier-preview-label").textContent = textMode ? "Text carrier" : "Carrier preview";
       get("carrier-preview-help").textContent = textMode
         ? "Your cover text carries the encrypted message."
+        : diffusionMode ? "The generated stego image appears here."
         : "Upload an image to preview it here.";
-      get("image-carrier").hidden = textMode;
+      get("image-carrier").hidden = textMode || diffusionMode;
+      get("diffusion-carrier").hidden = !diffusionMode;
       get("text-carrier").hidden = !textMode;
       get("channel-plan").hidden = hideMethod.value !== "fourier";
-      get("hide-submit").textContent = textMode ? "Hide in text →" : "Hide in PNG →";
+      get("hide-submit").textContent = textMode ? "Hide in text →" : diffusionMode ? "Generate stego PNG →" : "Hide in PNG →";
       get("method-help").textContent = {
         fourier: "Fourier uses blue-channel frequency coefficients. Use an opaque PNG and a short message.",
         lsb: "LSB changes pixel bits directly.",
         text: "Your encrypted message is carried by zero-width characters. Use up to 222 message bytes.",
+        diffusion: "The message is encrypted into the diffusion model's starting noise. Use up to 23 bytes.",
       }[hideMethod.value];
-      if (isOffline) get("method-help").textContent = "Start the project server to use Fourier or text file embedding.";
+      if (isOffline) get("method-help").textContent = "Start the project server to use Fourier, diffusion, or text file embedding.";
     }
     showHideMethod();
     hideMethod.addEventListener("change", () => {
@@ -1333,12 +1361,25 @@
     });
 
 
+    function showDiffusionResult(bytes, info) {
+      if (hide.previewUrl) URL.revokeObjectURL(hide.previewUrl);
+      hide.previewUrl = URL.createObjectURL(new Blob([bytes], {type: "image/png"}));
+      const preview = get("carrier-preview");
+      preview.src = hide.previewUrl;
+      preview.alt = "Generated stego image";
+      preview.hidden = false;
+      get("carrier-preview-help").textContent = "Diffusion stego image · " + info.message_bytes + " of " +
+        info.capacity_bytes + " bytes · verified after " + info.attempts +
+        (info.attempts === 1 ? " draw" : " draws") + " in " + info.duration_seconds.toFixed(1) + " s";
+    }
+
     get("hide-form").addEventListener("submit", event => {
       event.preventDefault();
       run(hide, "Encrypting and embedding…", async () => {
         clearResult(hide);
         const textMode = hideMethod.value === "text";
-        if (!textMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
+        const diffusionMode = hideMethod.value === "diffusion";
+        if (!textMode && !diffusionMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
         let key, contents;
         if (textMode) {
           if (!coverText.value.trim()) throw new Error("Paste some cover text or use the sample first.");
@@ -1347,6 +1388,13 @@
           key = result.key;
           contents = result.text;
           showTextVisuals(contents);
+        } else if (diffusionMode) {
+          if (RelayCodec.byteLength(message.value) > 23) throw new Error("Diffusion mode holds up to 23 UTF-8 bytes. Shorten the message.");
+          status(hide, "Generating and verifying the stego image…");
+          const result = await transferRequest("diffusion/hide", {message: message.value});
+          key = result.key;
+          contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
+          showDiffusionResult(contents, result.metadata);
         } else if (hideMethod.value === "fourier") {
           const result = await fourierRequest("hide", hide.png, {message: message.value});
           key = result.key;
@@ -1389,8 +1437,23 @@
           const result = await transferRequest("text/recover", {text: recover.text, key});
           get("recovered").textContent = result.message;
         } else if (/^[0-9a-fA-F]{64}$/.test(key)) {
-          const result = await fourierRequest("recover", recover.png, {key});
-          get("recovered").textContent = result.message;
+          // Fourier and diffusion keys share a format; square 512-pixel images are tried as diffusion first.
+          const square = recover.canvas.width === 512 && recover.canvas.height === 512;
+          const decoders = square ? ["diffusion", "fourier"] : ["fourier", "diffusion"];
+          let message = null, lastError = null;
+          for (const decoder of decoders) {
+            try {
+              const result = decoder === "fourier"
+                ? await fourierRequest("recover", recover.png, {key})
+                : await transferRequest("diffusion/reveal", {image: await encodePng(recover.png), key});
+              message = result.message;
+              break;
+            } catch (error) {
+              lastError ??= error;
+            }
+          }
+          if (message === null) throw lastError;
+          get("recovered").textContent = message;
         } else if (/^[A-Za-z0-9_-]{43}$/.test(key)) {
           get("recovered").textContent = await RelayCodec.recover(pixelsOf(recover.canvas).data, key);
         } else {
@@ -1709,6 +1772,44 @@
         status(imageAnalysisState, "Image analysis complete. Read each check and its limitations separately.");
       });
     });
+    get("diffusion-check-submit").addEventListener("click", async () => {
+      const fields = get("diffusion-check-fields");
+      const checkStatus = message => { get("diffusion-check-status").textContent = message; };
+      const file = imageAnalysisFile.files[0];
+      const key = get("diffusion-check-key").value.trim();
+      get("diffusion-check-result").hidden = true;
+      if (!file || file.type !== "image/png") return checkStatus("Choose a PNG above first.");
+      if (key && !/^[0-9a-fA-F]{64}$/.test(key)) return checkStatus("The key must be 64 hexadecimal characters, or leave it empty.");
+      fields.disabled = true;
+      checkStatus("Inverting the diffusion model…");
+      try {
+        const result = await transferRequest("diffusion/detect", key ? {image: await encodePng(file), key} : {image: await encodePng(file)});
+        get("diffusion-check-summary").textContent = result.summary;
+        const metrics = get("diffusion-check-metrics");
+        metrics.replaceChildren();
+        const rows = [
+          ["Regeneration PSNR", result.keyless.reconstruction_psnr.toFixed(1) + " dB"],
+          ["Recovered noise spread", result.keyless.noise_std.toFixed(3)],
+          ["Distance from Gaussian (KS)", result.keyless.ks_statistic.toFixed(3)],
+          ["Positive DCT coefficients", (result.keyless.dct_positive_fraction * 100).toFixed(1) + "%"],
+          ["Neighbor correlation", result.keyless.neighbor_correlation.toFixed(3)],
+        ];
+        if (result.keyed) rows.push(["Key result", result.keyed.message_found ? "Authenticated message present" : "No message for this key"]);
+        for (const [name, value] of rows) {
+          const row = appendText(metrics, "div", "");
+          appendText(row, "dt", name);
+          appendText(row, "dd", value);
+        }
+        get("diffusion-check-result").hidden = false;
+        checkStatus("Diffusion check complete.");
+      } catch (error) {
+        checkStatus(error.message);
+      } finally {
+        fields.disabled = false;
+      }
+    });
+    if (isOffline) get("diffusion-check-submit").disabled = true;
+
     get("send-chat").addEventListener("click", () => {
       if (exportFile && window.LackryptAccounts) window.LackryptAccounts.composeFile(exportFile);
     });
