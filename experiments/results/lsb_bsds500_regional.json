@@ -1,0 +1,283 @@
+{
+  "schema": "image-analysis.regional-lsb-evaluation.v1",
+  "payload_bytes": [
+    64,
+    512,
+    8192
+  ],
+  "window_pixels": [
+    128,
+    512,
+    2048,
+    8192
+  ],
+  "skipped_prefix_pixels": 32,
+  "validation_target_false_positive_rate": 0.05,
+  "covers_by_split": {
+    "train": 208,
+    "val": 53,
+    "test": 200
+  },
+  "source_groups_by_split": {
+    "train": 208,
+    "val": 53,
+    "test": 200
+  },
+  "input_fingerprints": {
+    "train": "9d1ebfdf2d6c0b18b5c302fd4c9c06b4d6d471b4c1c67d7a07153b83664a6bf0",
+    "val": "11b8769f9916bd25daf6a545a14a71eb94faed3fba0b205b850b6235f52c918e",
+    "test": "d24d61a4e6a3b7bc44c27f4710223c0867d2ae46f4497de18e1ad5ef00ac9309"
+  },
+  "bundled_model_sha256": "aeb78b7cc56b22285d0b6d91b13c1a4bf55066715bafda0de6238196e73be510",
+  "detectors": {
+    "intensity_pair_equalization": {
+      "label": "Intensity-pair equalization",
+      "score_semantics": "Negative mean of the three channel pair-imbalance measurements",
+      "threshold": -2.8541642072324986,
+      "validation": {
+        "cover_count": 53,
+        "false_positives": 2,
+        "false_positive_rate": 0.03773584905660377,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377,
+            "roc_auc": 0.5069419722321111
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 53,
+            "true_positives": 4,
+            "recall": 0.07547169811320754,
+            "roc_auc": 0.5154859380562478
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 53,
+            "true_positives": 8,
+            "recall": 0.1509433962264151,
+            "roc_auc": 0.6101815592737629
+          }
+        ]
+      },
+      "test": {
+        "cover_count": 200,
+        "false_positives": 8,
+        "false_positive_rate": 0.04,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 200,
+            "true_positives": 8,
+            "recall": 0.04,
+            "roc_auc": 0.5024500000000001
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 200,
+            "true_positives": 8,
+            "recall": 0.04,
+            "roc_auc": 0.508475
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 200,
+            "true_positives": 18,
+            "recall": 0.09,
+            "roc_auc": 0.5815250000000001
+          }
+        ]
+      }
+    },
+    "bundled_logistic": {
+      "label": "Bundled logistic model",
+      "score_semantics": "Uncalibrated decision score from the frozen residual and frequency model",
+      "threshold": 82.03904742496951,
+      "validation": {
+        "cover_count": 53,
+        "false_positives": 2,
+        "false_positive_rate": 0.03773584905660377,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377,
+            "roc_auc": 0.4998220007119971
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377,
+            "roc_auc": 0.49626201495194017
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377,
+            "roc_auc": 0.49982200071199717
+          }
+        ]
+      },
+      "test": {
+        "cover_count": 200,
+        "false_positives": 10,
+        "false_positive_rate": 0.05,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 200,
+            "true_positives": 10,
+            "recall": 0.05,
+            "roc_auc": 0.499375
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 200,
+            "true_positives": 10,
+            "recall": 0.05,
+            "roc_auc": 0.499325
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 200,
+            "true_positives": 10,
+            "recall": 0.05,
+            "roc_auc": 0.49982499999999996
+          }
+        ]
+      }
+    },
+    "regional_statistic": {
+      "label": "Regional statistic",
+      "score_semantics": "Maximum standardized neighboring bit disagreement contrast",
+      "threshold": 8.795079783423779,
+      "validation": {
+        "cover_count": 53,
+        "false_positives": 2,
+        "false_positive_rate": 0.03773584905660377,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 53,
+            "true_positives": 5,
+            "recall": 0.09433962264150944,
+            "roc_auc": 0.605375578497686
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 53,
+            "true_positives": 17,
+            "recall": 0.32075471698113206,
+            "roc_auc": 0.7475970096119615
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 53,
+            "true_positives": 0,
+            "recall": 0.0,
+            "roc_auc": 0.30615877536489855
+          }
+        ]
+      },
+      "test": {
+        "cover_count": 200,
+        "false_positives": 12,
+        "false_positive_rate": 0.06,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 200,
+            "true_positives": 22,
+            "recall": 0.11,
+            "roc_auc": 0.6388
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 200,
+            "true_positives": 64,
+            "recall": 0.32,
+            "roc_auc": 0.74105
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 200,
+            "true_positives": 0,
+            "recall": 0.0,
+            "roc_auc": 0.315325
+          }
+        ]
+      }
+    },
+    "regional_logistic": {
+      "label": "Regional logistic model",
+      "score_semantics": "Uncalibrated logistic score from regional pixel features",
+      "threshold": 1.0261385936078238,
+      "validation": {
+        "cover_count": 53,
+        "false_positives": 2,
+        "false_positive_rate": 0.03773584905660377,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 53,
+            "true_positives": 15,
+            "recall": 0.2830188679245283,
+            "roc_auc": 0.7803488786044855
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 53,
+            "true_positives": 32,
+            "recall": 0.6037735849056604,
+            "roc_auc": 0.9398362406550375
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 53,
+            "true_positives": 32,
+            "recall": 0.6037735849056604,
+            "roc_auc": 0.9323602705589178
+          }
+        ]
+      },
+      "test": {
+        "cover_count": 200,
+        "false_positives": 9,
+        "false_positive_rate": 0.045,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 200,
+            "true_positives": 57,
+            "recall": 0.285,
+            "roc_auc": 0.800125
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 200,
+            "true_positives": 131,
+            "recall": 0.655,
+            "roc_auc": 0.92515
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 200,
+            "true_positives": 112,
+            "recall": 0.56,
+            "roc_auc": 0.9192
+          }
+        ]
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "scikit-learn": "1.9.0"
+  }
+}

@@ -62,6 +62,102 @@ Analysis accepts an image without a recovery key. Transparent images retain
 their opaque-pixel mask for the browser-format check; transparency lies outside
 the learned benchmark.
 
+## Blind RGB LSB benchmark on photographs
+
+Supply a CSV of clean, still, opaque 8-bit PNGs. Paths may be absolute or
+relative to the CSV. Use a stable `source_group_id` for each original photo,
+including its crops, edits, and other near-duplicates. For example:
+
+```csv
+path,source_group_id
+photos/bridge.png,scene-001
+photos/bridge_crop.png,scene-001
+photos/forest.png,scene-002
+```
+
+```sh
+python -m pip install -e ".[image-benchmark]"
+python -m image_analysis.benchmark_lsb --covers covers.csv --output-dir data/generated/lsb_benchmark/run-01
+```
+
+Use a new output directory for each run. The command keeps the original pixel
+dimensions. Each cover must meet the image analysis limits above and have
+room for an 8,192-byte LSB payload plus its frame. Add enough independent
+groups to populate both validation and test. The shared 70/15/15 hash split
+keeps groups together regardless of CSV row order. Exact pixel duplicates in
+the same group count once. Identical pixels under different IDs or likely
+near-duplicates found by a perceptual difference hash stop the run for review.
+The hash is a screening check. Group known relatives even when it misses them.
+
+Each cover produces three matched stego PNGs with 64, 512, or 8,192 bytes of
+deterministic synthetic payload and an 8-byte RGB LSB frame. Covers and stegos
+are exported as RGB PNGs without source metadata. The command reloads every
+PNG, checks its pixels, and verifies exact payload recovery for every stego.
+That check is used to validate the dataset. Both baseline scores come from
+each image's pixels alone, with packet recognition excluded.
+
+- `samples/` and `manifest.jsonl` contain the verified PNGs and their shared
+  manifest, including hashes, group splits, cover IDs, and payload sizes.
+- `results.json` records split and recovery counts, the bundled model hash, and
+  both detectors' thresholds, false positives on clean covers, and recall at
+  each payload. Each threshold uses validation covers only and allows at most
+  5% false positives there, including when scores are tied. The test false
+  positive rate is measured on the same clean covers for all three payloads.
+  Consumers can plot `detectors.<id>.test.by_payload` and read each detector's
+  `test.false_positive_rate`. Recall and false positive rates are fractions.
+- `recall_by_payload.svg` plots held-out recall against payload size and labels
+  each detector with its observed test false positive rate.
+
+The intensity-pair score is the negative mean channel imbalance, so more
+equalized intensity pairs score higher. The other score is the bundled model's
+frozen logistic output. The scores are uncalibrated. Report the test counts and
+rates together, especially when few covers make the false positive estimate
+coarse. A fixed byte count corresponds to different bits per pixel on photos
+with different dimensions. Keep the train groups available for later models
+and use the test groups for final evaluation after selecting settings.
+
+## Regional LSB detector experiments
+
+The regional methods focus on sequential RGB LSB replacement. They look for
+locally increased last-bit disagreement among horizontal neighbors that share
+their upper seven bits. They compare four window sizes near the start of the
+image with adjacent windows and skip the first 32 pixels to exclude the RGB
+LSB frame header. The statistical score is the largest standardized contrast.
+Its cutoff is empirical, and the contrast is not a p-value or a probability.
+The regional logistic model learns from the window contrasts, per-channel rates
+and differences, and the fraction of pixels that supported the measurements.
+
+```sh
+python -m image_analysis.evaluate_lsb --development-covers covers.csv --test-covers holdout.csv --output-dir data/generated/lsb_benchmark/regional-run
+```
+
+Both CSVs use the grouped cover format above. Source group and duplicate checks
+span both input sets. Only the development training groups fit the scaler and
+model. Development validation covers set each cutoff with a 5% false-positive
+target. The separate test CSV is reserved for evaluation, and development groups
+assigned to `test` by the shared split are skipped. All four detectors see the
+same decoded PNGs. The harness checks exact recovery independently of scoring.
+
+The command writes `results.json` with false alarms, recall, and ROC-AUC by
+payload and `regional_logistic.json` with the experimental model. Score the
+artifact with `score_model` and `extract_local_features`, using an opaque RGB
+PNG with at least 16,416 pixels. The regional feature schema is separate from
+the bundled whole-image model's features. This experiment measures sequential
+LSB at the tested payloads and should be evaluated again on other photo sources.
+
+### Berkeley photo runs
+
+Both runs decode photographs from the [BSDS500 archive](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html)
+to RGB PNG without resizing, using the published image IDs as source groups.
+The archive SHA-256 was
+`97e49d31764f3912f0c4122707d53062ac9e783ba0f095e447a4d53c1a41af8e`.
+The pilot split the 300 published train and validation photos using the shared
+split rule. The regional run used the same 208 training and 53 validation
+covers, then tested on the 200 photos from Berkeley's published test partition.
+
+- Pilot: [results](../experiments/results/lsb_bsds500_pilot.json) and [recall plot](../experiments/results/lsb_bsds500_pilot.svg).
+- Regional experiment: [results](../experiments/results/lsb_bsds500_regional.json) and [model weights](../experiments/results/lsb_regional_logistic.json).
+
 ## Training and evaluation
 
 The bundled model is trained on a small subset of the

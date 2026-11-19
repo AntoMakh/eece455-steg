@@ -1,4 +1,4 @@
-/* Login is a separate page; successful authentication enters the chosen workspace. */
+/* Login is a separate page; successful authentication opens the workspace. */
 (() => {
   "use strict";
   const el = id => document.getElementById(id);
@@ -15,10 +15,10 @@
     el("account-name").required = create;
     el("account-password").autocomplete = create ? "new-password" : "current-password";
     el("account-title").textContent = create ? "Create your account" : "Sign in to Lackrypt";
-    el("account-description").textContent = create ? "Create your profile and choose how to enter the website." : "Choose Sender or Receiver, then sign in to your workspace.";
+    el("account-description").textContent = create ? "Create a profile to hide, recover, and analyze messages." : "Your files, conversations, and analysis tools in one place.";
     el("account-submit").textContent = create ? "Create account →" : "Enter workspace →";
     document.title = (create ? "Create account" : "Sign in") + " · Lackrypt";
-    status(create ? "Usernames use 3–24 letters, numbers, or underscores." : "Choose Sender or Receiver to continue.");
+    status(create ? "Usernames use 3–24 letters, numbers, or underscores." : "");
   }
   el("account-signin-tab").addEventListener("click", () => mode(false));
   el("account-register-tab").addEventListener("click", () => mode(true));
@@ -32,8 +32,7 @@
   el("account-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (el("account-fields").disabled) return;
-    const role = document.querySelector('input[name="account-role"]:checked').value;
-    const data = {username: el("account-username").value.trim(), password: el("account-password").value, role};
+    const data = {username: el("account-username").value.trim(), password: el("account-password").value};
     if (registering) data.display_name = el("account-name").value.trim();
     el("account-fields").disabled = true;
     status(registering ? "Creating your account…" : "Signing in…");
@@ -46,7 +45,7 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Sign-in could not be completed.");
       el("account-password").value = "";
-      location.replace("/app#" + result.user.role);
+      location.replace("/app");
     } catch (error) {
       status(error instanceof TypeError ? "Cannot reach the server. Check that Lackrypt is running." : error.message, true);
       el("account-fields").disabled = false;

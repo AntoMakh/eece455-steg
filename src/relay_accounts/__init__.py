@@ -27,13 +27,7 @@ def timestamp(value):
 
 
 def public_user(row):
-    return {name: row[name] for name in ("id", "username", "display_name", "role")}
-
-
-def validate_role(value):
-    if value not in ("sender", "receiver"):
-        raise AccountError("Choose Sender or Receiver.")
-    return value
+    return {name: row[name] for name in ("id", "username", "display_name")}
 
 
 def normalize_username(value):
@@ -51,12 +45,12 @@ class AccountStore:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS users (
                     id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE,
-                    display_name TEXT NOT NULL, role TEXT NOT NULL,
+                    display_name TEXT NOT NULL,
                     salt TEXT NOT NULL, password_hash TEXT NOT NULL, created REAL NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS sessions (
                     token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id),
-                    csrf TEXT NOT NULL, expires REAL NOT NULL, role TEXT NOT NULL
+                    csrf TEXT NOT NULL, expires REAL NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS attempts (scope TEXT NOT NULL, at REAL NOT NULL);
                 CREATE INDEX IF NOT EXISTS attempts_scope ON attempts(scope, at);
@@ -69,10 +63,9 @@ class AccountStore:
                 CREATE INDEX IF NOT EXISTS messages_recipient ON messages(recipient_id, id);
                 CREATE INDEX IF NOT EXISTS messages_sender ON messages(sender_id, id);
             """)
-            # Preserve accounts and existing sessions when upgrading the local database.
-            if "role" not in {row["name"] for row in db.execute("PRAGMA table_info(sessions)")}:
-                db.execute("ALTER TABLE sessions ADD COLUMN role TEXT")
-                db.execute("UPDATE sessions SET role=(SELECT role FROM users WHERE users.id=sessions.user_id)")
+            # Older databases can require a role on insert. Leave those columns in place.
+            self._legacy_users = any(row["name"] == "role" for row in db.execute("PRAGMA table_info(users)"))
+            self._legacy_sessions = any(row["name"] == "role" for row in db.execute("PRAGMA table_info(sessions)"))
 
     @contextmanager
     def connection(self):
@@ -96,9 +89,8 @@ class AccountStore:
                     raise AccountError("Too many attempts. Please try again in 10 minutes.", 429)
             db.executemany("INSERT INTO attempts(scope, at) VALUES (?,?)", [(scope, now) for scope, _ in scopes])
 
-    def register(self, username, password, display_name, role="sender", client="local"):
+    def register(self, username, password, display_name, client="local"):
         username = normalize_username(username)
-        validate_role(role)
         if not isinstance(password, str) or not 10 <= len(password) <= 128:
             raise AccountError("Choose a password with 10–128 characters.")
         if not isinstance(display_name, str) or not 1 <= len(display_name.strip()) <= 60:
@@ -107,20 +99,22 @@ class AccountStore:
         salt = secrets.token_hex(16)
         digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), PASSWORD_ITERATIONS).hex()
         user_id = uuid.uuid4().hex
+        values = (user_id, username, display_name.strip(), salt, digest, time.time())
         try:
             with self.connection() as db:
-                db.execute("INSERT INTO users VALUES (?,?,?,?,?,?,?)", (user_id, username, display_name.strip(), role, salt, digest, time.time()))
+                if self._legacy_users:
+                    db.execute("INSERT INTO users(id,username,display_name,salt,password_hash,created,role) VALUES (?,?,?,?,?,?,'sender')", values)
+                else:
+                    db.execute("INSERT INTO users(id,username,display_name,salt,password_hash,created) VALUES (?,?,?,?,?,?)", values)
         except sqlite3.IntegrityError as error:
             raise AccountError("That username is taken. Choose another.", 409) from error
-        return self._new_session(user_id, role)
+        return self._new_session(user_id)
 
-    def login(self, username, password, role=None, client="local"):
+    def login(self, username, password, client="local"):
         try:
             username = normalize_username(username)
         except AccountError:
             username = ""
-        if role is not None:
-            validate_role(role)
         self._throttle([("login-ip:" + client, 30), ("login-user:" + username, 8)])
         with self.connection() as db:
             row = db.execute("SELECT * FROM users WHERE username=?", (username,)).fetchone()
@@ -132,16 +126,17 @@ class AccountStore:
             raise AccountError("Username or password is incorrect.", 401)
         with self.connection() as db:
             db.execute("DELETE FROM attempts WHERE scope=?", ("login-user:" + username,))
-            if role is not None:
-                db.execute("UPDATE users SET role=? WHERE id=?", (role, row["id"]))
-        return self._new_session(row["id"], role or row["role"])
+        return self._new_session(row["id"])
 
-    def _new_session(self, user_id, role):
-        validate_role(role)
+    def _new_session(self, user_id):
         token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+        values = (hashlib.sha256(token.encode()).hexdigest(), user_id, csrf, time.time() + SESSION_SECONDS)
         with self.connection() as db:
             db.execute("DELETE FROM sessions WHERE expires <= ?", (time.time(),))
-            db.execute("INSERT INTO sessions(token_hash,user_id,csrf,expires,role) VALUES (?,?,?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), user_id, csrf, time.time() + SESSION_SECONDS, role))
+            if self._legacy_sessions:
+                db.execute("INSERT INTO sessions(token_hash,user_id,csrf,expires,role) VALUES (?,?,?,?,'sender')", values)
+            else:
+                db.execute("INSERT INTO sessions(token_hash,user_id,csrf,expires) VALUES (?,?,?,?)", values)
         return token, self.session(token)
 
     def session(self, token):
@@ -149,39 +144,27 @@ class AccountStore:
             return None
         digest = hashlib.sha256(token.encode()).hexdigest()
         with self.connection() as db:
-            row = db.execute("SELECT u.*, s.csrf,s.role AS session_role FROM sessions s JOIN users u ON u.id=s.user_id WHERE token_hash=? AND expires>?", (digest, time.time())).fetchone()
+            row = db.execute("SELECT u.id,u.username,u.display_name,s.csrf FROM sessions s JOIN users u ON u.id=s.user_id WHERE token_hash=? AND expires>?", (digest, time.time())).fetchone()
         if not row:
             return None
-        user = public_user(row)
-        user["role"] = row["session_role"]
-        return {"user": user, "csrf": row["csrf"]}
+        return {"user": public_user(row), "csrf": row["csrf"]}
 
     def logout(self, token):
         with self.connection() as db:
             db.execute("DELETE FROM sessions WHERE token_hash=?", (hashlib.sha256(token.encode()).hexdigest(),))
 
-    def change_role(self, user_id, role):
-        validate_role(role)
-        with self.connection() as db:
-            db.execute("UPDATE users SET role=? WHERE id=?", (role, user_id))
-            return public_user(db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone())
-
-    def people(self, user_id, query, role=None):
+    def people(self, user_id, query):
         if not isinstance(query, str) or not re.fullmatch(r"[a-zA-Z0-9_]{2,24}", query):
             raise AccountError("Search by at least two username characters.")
         escaped = query.lower().replace("_", "!_") + "%"
-        if role is not None:
-            validate_role(role)
-        role_filter = " AND role=?" if role else ""
-        params = (user_id, escaped, role) if role else (user_id, escaped)
         with self.connection() as db:
-            rows = db.execute("SELECT id,username,display_name,role FROM users WHERE id!=? AND username LIKE ? ESCAPE '!'" + role_filter + " ORDER BY username LIMIT 20", params).fetchall()
+            rows = db.execute("SELECT id,username,display_name FROM users WHERE id!=? AND username LIKE ? ESCAPE '!' ORDER BY username LIMIT 20", (user_id, escaped)).fetchall()
         return [public_user(row) for row in rows]
 
     def conversations(self, user_id):
         with self.connection() as db:
             rows = db.execute("""
-                SELECT u.id,u.username,u.display_name,u.role,m.id AS message_id,m.body,m.file_name,m.created
+                SELECT u.id,u.username,u.display_name,m.id AS message_id,m.body,m.file_name,m.created
                 FROM messages m JOIN (
                     SELECT CASE WHEN sender_id=? THEN recipient_id ELSE sender_id END AS peer, MAX(id) AS last_id
                     FROM messages WHERE sender_id=? OR recipient_id=? GROUP BY peer

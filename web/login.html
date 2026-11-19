@@ -43,15 +43,10 @@
             <label>Username<input id="account-username" type="text" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" spellcheck="false" autocapitalize="none" placeholder="Enter your username"></label>
             <label for="account-password" class="password-label">Password</label>
             <div class="password-control"><input id="account-password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="Enter your password"><button type="button" id="account-show-password" aria-label="Show password" aria-pressed="false">Show</button></div>
-            <fieldset class="entry-role"><legend>Open your workspace as</legend>
-              <label><input type="radio" name="account-role" value="sender" checked><span><strong>Sender</strong><small>Encrypt &amp; send files</small></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></label>
-              <label><input type="radio" name="account-role" value="receiver"><span><strong>Receiver</strong><small>Receive &amp; recover</small></span><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 10H4m5-5-5 5 5 5"/></svg></label>
-            </fieldset>
             <button id="account-submit" type="submit" class="button primary">Sign in <span aria-hidden="true">→</span></button>
           </fieldset>
           <p class="status" id="account-status" role="status">Checking the account service…</p>
         </form>
-        <p class="account-fineprint">Your choice opens the matching workspace. To change roles, sign in again.</p>
       </div>
       <p class="auth-bottom-note">Lackrypt · Image and text steganography</p>
     </div>

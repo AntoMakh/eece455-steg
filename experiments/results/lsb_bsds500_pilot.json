@@ -1,0 +1,150 @@
+{
+  "schema": "image-analysis.lsb-benchmark.v1",
+  "embedding_family": "lsb",
+  "payload_bytes": [
+    64,
+    512,
+    8192
+  ],
+  "frame_header_bytes": 8,
+  "manifest": "manifest.jsonl",
+  "manifest_sha256": "0b32b87ddea720b3c5a42304635fa88f652750c26a94e3ff579286fbb20bf33d",
+  "model_sha256": "aeb78b7cc56b22285d0b6d91b13c1a4bf55066715bafda0de6238196e73be510",
+  "split_salt": "eece455-v1",
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "source_groups_by_split": {
+    "train": 208,
+    "val": 53,
+    "test": 39
+  },
+  "covers_by_split": {
+    "train": 208,
+    "val": 53,
+    "test": 39
+  },
+  "excluded_exact_duplicate_covers": 0,
+  "verified_stego_pngs": 900,
+  "threshold_rule": "Use validation covers only and exclude ties at the cutoff. Flag scores at or above the threshold.",
+  "validation_target_false_positive_rate": 0.05,
+  "detectors": {
+    "intensity_pair_equalization": {
+      "label": "Intensity-pair equalization",
+      "score_semantics": "Negative mean of the three channel pair-imbalance measurements",
+      "threshold": -2.8541642072324986,
+      "validation": {
+        "cover_count": 53,
+        "false_positives": 2,
+        "false_positive_rate": 0.03773584905660377,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 53,
+            "true_positives": 4,
+            "recall": 0.07547169811320754
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 53,
+            "true_positives": 8,
+            "recall": 0.1509433962264151
+          }
+        ]
+      },
+      "test": {
+        "cover_count": 39,
+        "false_positives": 3,
+        "false_positive_rate": 0.07692307692307693,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 39,
+            "true_positives": 3,
+            "recall": 0.07692307692307693
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 39,
+            "true_positives": 4,
+            "recall": 0.10256410256410256
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 39,
+            "true_positives": 7,
+            "recall": 0.1794871794871795
+          }
+        ]
+      }
+    },
+    "bundled_logistic": {
+      "label": "Bundled logistic model",
+      "score_semantics": "Uncalibrated decision score from the frozen residual and frequency model",
+      "threshold": 82.03904742496951,
+      "validation": {
+        "cover_count": 53,
+        "false_positives": 2,
+        "false_positive_rate": 0.03773584905660377,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 53,
+            "true_positives": 2,
+            "recall": 0.03773584905660377
+          }
+        ]
+      },
+      "test": {
+        "cover_count": 39,
+        "false_positives": 0,
+        "false_positive_rate": 0.0,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 39,
+            "true_positives": 0,
+            "recall": 0.0
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 39,
+            "true_positives": 0,
+            "recall": 0.0
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 39,
+            "true_positives": 0,
+            "recall": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "matplotlib": "3.11.2"
+  }
+}
