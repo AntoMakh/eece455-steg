@@ -425,29 +425,48 @@
       <section id="messages-panel" aria-labelledby="messages-title" hidden>
         <header class="page-intro">
           <div><p class="eyebrow">03 / Chats</p><h1 id="messages-title" tabindex="-1">Chats</h1></div>
-          <p class="lede">Talk to your team and send the original stego file when it is ready.</p>
+          <p class="lede">Pick a teammate, send them an image, then send its key in a separate message.</p>
         </header>
-        <div class="messenger hud">
-          <aside class="chat-directory" aria-label="People and conversations">
-            <form id="chat-search-form"><label class="label" for="chat-search">Find a teammate</label><div class="chat-search-row"><input id="chat-search" placeholder="Search by username" minlength="2" maxlength="24" required autocomplete="off" spellcheck="false" autocapitalize="none"><button class="button" type="submit">Find</button></div></form>
-            <div id="chat-search-results" class="chat-people"></div>
-            <p class="chat-list-label">Conversations</p><div id="chat-conversations" class="chat-people"><p class="hint">Your conversations will appear here.</p></div>
-            <p class="chat-directory-note">Share your username to connect.<br>Only participants can open a conversation.</p>
+        <div class="chat-shell">
+          <aside class="chat-people-panel hud" aria-labelledby="chat-people-title">
+            <div class="panel-head"><h2 id="chat-people-title">People</h2><p>Everyone on this server.</p></div>
+            <label class="sr-only" for="chat-filter">Search people</label>
+            <input id="chat-filter" type="search" placeholder="Search people" autocomplete="off" spellcheck="false">
+            <div id="chat-directory" class="chat-directory-list" aria-live="polite"></div>
           </aside>
-          <section class="chat-room" aria-label="Private conversation">
-            <header class="chat-room-heading"><div class="chat-avatar" id="chat-avatar" aria-hidden="true">↗</div><div><h2 id="chat-peer">Choose a conversation</h2><p id="chat-peer-detail">Find someone by username to get started.</p></div></header>
+          <section class="chat-room hud" aria-label="Conversation">
+            <header class="chat-room-heading">
+              <div class="chat-avatar" id="chat-avatar" aria-hidden="true">?</div>
+              <div><h2 id="chat-peer">Choose someone</h2><p id="chat-peer-detail">Pick a person on the left to start chatting.</p></div>
+            </header>
             <button class="button chat-older" type="button" id="chat-older" hidden>Load earlier messages</button>
-            <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation messages" aria-relevant="additions" tabindex="0"><div class="chat-empty"><span aria-hidden="true">↗</span><h3>A place for your exchange.</h3><p>Find a teammate, say hello, or send the carrier you just created.</p></div></div>
+            <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation messages" aria-relevant="additions" tabindex="0">
+              <div class="chat-empty"><h3>No conversation open.</h3><p>Choose a teammate. You can send text, images, and recovery keys.</p></div>
+            </div>
+            <div class="typing-row" id="chat-typing" hidden><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="chat-typing-label"></span></div>
             <form id="chat-form" class="chat-composer">
               <fieldset id="chat-compose-fields" disabled>
-                <label class="sr-only" for="chat-text">Your message</label><textarea id="chat-text" rows="2" maxlength="4000" placeholder="Write a message…"></textarea>
-                <div class="chat-staged" id="chat-staged" hidden><span id="chat-staged-name"></span><button type="button" id="chat-remove-file" aria-label="Remove attachment">Remove</button></div>
-                <div class="chat-compose-actions"><label class="button chat-attach">Attach file<input id="chat-file" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,image/png,image/jpeg,image/webp,text/plain" aria-label="Attach an image or text file"></label><button class="button primary" type="submit" id="chat-send">Send message <span aria-hidden="true">↗</span></button></div>
+                <div class="chat-staged" id="chat-staged" hidden><span id="chat-staged-name"></span><button type="button" id="chat-remove-file">Remove</button></div>
+                <div class="chat-key-hint" id="chat-key-hint" hidden><span>Next, send the recovery key in its own message.</span><button type="button" class="button" id="chat-insert-key">Insert key</button></div>
+                <div class="composer-row">
+                  <label class="icon-btn chat-attach" title="Attach an image or text file">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4-4 4 4 3-3 5 5"/></svg>
+                    <input id="chat-file" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,image/png,image/jpeg,image/webp,text/plain" aria-label="Attach an image or text file">
+                  </label>
+                  <label class="sr-only" for="chat-text">Your message</label>
+                  <textarea id="chat-text" rows="1" maxlength="4000" placeholder="Message…"></textarea>
+                  <button type="button" class="primary secret-btn" id="chat-hide-secret" data-encrypt>Hide a secret</button>
+                  <button type="submit" class="send-btn" id="chat-send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg></button>
+                </div>
               </fieldset>
             </form>
             <p id="chat-status" class="status chat-status" role="status"></p>
-            <p class="chat-privacy">Chat text is stored on this server; it is not end-to-end encrypted. Use Sender to encrypt a secret, then share its recovery key separately.</p>
           </section>
+          <aside class="chat-side hud" aria-labelledby="chat-side-title">
+            <div class="panel-head"><h2 id="chat-side-title">Shared images</h2><p id="chat-side-note">Images you and this person exchanged.</p></div>
+            <div class="chat-shared" id="chat-shared"></div>
+            <p class="chat-privacy">Chat text is stored on this server and is not end-to-end encrypted. Hide secrets in the Studio, and send the key as its own message.</p>
+          </aside>
         </div>
       </section>
       <section id="image-analysis-panel" aria-labelledby="image-analysis-title" hidden>
@@ -541,7 +560,10 @@
           <div><p class="eyebrow">04 / Gallery</p><h1 id="gallery-title" tabindex="-1">Your images.</h1></div>
           <p class="lede">Every image you send or receive in a chat lands here, ready to reveal or analyze.</p>
         </header>
-        <div class="hud panel coming" id="gallery-root"><h2>Your gallery is being built.</h2><p>Sent and received images appear here in the chat phase.</p></div>
+        <nav class="subnav" aria-label="Gallery filter" id="gallery-filter">
+          <a href="#gallery" data-filter="all" aria-current="page">ALL</a><a href="#gallery" data-filter="received">RECEIVED</a><a href="#gallery" data-filter="sent">SENT</a>
+        </nav>
+        <div class="gallery-grid" id="gallery-root" aria-live="polite"></div>
       </section>
     </main>
     <footer><div class="wrap"><span>Lackrypt · Lea, Antonio, Charbel &amp; Karen</span><a href="./index.html" download="lackrypt.html">Download offline PNG tools</a></div></footer>
@@ -1712,7 +1734,7 @@
     if (isOffline) get("diffusion-check-submit").disabled = true;
 
     get("send-chat").addEventListener("click", () => {
-      if (exportFile && window.LackryptAccounts) window.LackryptAccounts.composeFile(exportFile);
+      if (exportFile && window.LackryptAccounts) window.LackryptAccounts.composeFile(exportFile, get("created-key").value);
     });
     window.LackryptRelay = {
       route: showPage,
@@ -1722,6 +1744,14 @@
         location.hash = "#studio/reveal";
         await selectCarrier(recover, file);
         get("provided-key").focus();
+        window.Caesar?.say("Paste the <b>recovery key</b> your teammate sent you, then press <b>Reveal message</b>.", "focused", {hold: 9000});
+      },
+      analyze(file) {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        imageAnalysisFile.files = transfer.files;
+        imageAnalysisFile.dispatchEvent(new Event("change", {bubbles: true}));
+        location.hash = "#analyze";
       },
     };
   </script>

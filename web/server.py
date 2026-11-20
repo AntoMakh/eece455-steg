@@ -353,11 +353,20 @@ class RelayHandler(BaseHTTPRequestHandler):
         self._check_origin()
         if path == "/api/account/me":
             _, session = self._session(required=False)
+            if session:
+                self.accounts.touch(session["user"]["id"])
             self._json(HTTPStatus.OK, {"authenticated": bool(session), **(session or {})})
             return
         _, session = self._session()
         user_id = session["user"]["id"]
-        if path == "/api/chat/people":
+        self.accounts.touch(user_id)
+        if path == "/api/chat/directory":
+            result = {"people": self.accounts.directory(user_id)}
+        elif path == "/api/chat/status":
+            result = self.accounts.status(user_id, query.get("with", [""])[0])
+        elif path == "/api/chat/gallery":
+            result = {"images": self.accounts.gallery(user_id)}
+        elif path == "/api/chat/people":
             result = {"users": self.accounts.people(user_id, query.get("q", [""])[0])}
         elif path == "/api/chat/conversations":
             result = {"conversations": self.accounts.conversations(user_id)}
@@ -452,7 +461,14 @@ class RelayHandler(BaseHTTPRequestHandler):
         elif path == "/api/account/logout":
             self.accounts.logout(token)
             self._json(HTTPStatus.OK, {"authenticated": False}, self._cookie("", clear=True))
+        elif path == "/api/chat/typing":
+            self.accounts.set_typing(session["user"]["id"], data.get("recipient_id"), bool(data.get("active", True)))
+            self._json(HTTPStatus.OK, {"ok": True})
+        elif path == "/api/chat/read":
+            self.accounts.mark_read(session["user"]["id"], data.get("peer_id"), data.get("last_id"))
+            self._json(HTTPStatus.OK, {"ok": True})
         elif path == "/api/chat/send":
+            self.accounts.touch(session["user"]["id"])
             attachment = self._chat_attachment(data.get("attachment"))
             result = self.accounts.send(session["user"]["id"], data.get("recipient_id"), data.get("text", ""), attachment)
             self._json(HTTPStatus.CREATED, {"message": result})
