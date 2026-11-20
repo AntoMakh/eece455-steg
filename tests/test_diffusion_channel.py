@@ -13,13 +13,13 @@ from diffusion_channel import generation
 class GenerationContractTests(unittest.TestCase):
     def test_generation_is_optional_for_the_rest_of_the_application(self):
         result = subprocess.run(
-            [sys.executable, "-c", "import sys, diffusion_channel; assert 'torch' not in sys.modules"],
+            [sys.executable, "-c", "import sys, diffusion_channel; assert not {'torch', 'onnxruntime'} & set(sys.modules)"],
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_model_failure_releases_the_generation_lock(self):
-        with patch.object(generation, "_load_pipeline", side_effect=GenerationUnavailable("No model installed")):
+        with patch.object(generation, "load_model", side_effect=GenerationUnavailable("No model installed")):
             for _ in range(2):
                 with self.assertRaisesRegex(GenerationUnavailable, "No model installed"):
                     generate_carrier("", 42)

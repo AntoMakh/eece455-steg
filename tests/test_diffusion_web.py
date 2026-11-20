@@ -14,11 +14,6 @@ from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler, Requ
 
 from relay_accounts import AccountStore
 
-try:
-    import torch
-except ImportError:  # the diffusion extra is optional
-    torch = None
-
 
 class DiffusionHttpTests(unittest.TestCase):
     @classmethod
@@ -88,7 +83,6 @@ class DiffusionHttpTests(unittest.TestCase):
         self.assertEqual(self.as_role("sender", "/api/diffusion/hide", {"message": "x", "seed": 1})[0], 422)
         self.assertEqual(self.as_role("receiver", "/api/diffusion/reveal", {"image": "", "key": "zz"})[0], 422)
 
-    @unittest.skipIf(torch is None, "PyTorch is not installed")
     def test_hide_reveal_and_detect_over_http(self):
         from test_diffusion_noise_stego import analytic_model
         from diffusion_channel import noise_stego
@@ -112,7 +106,6 @@ class DiffusionHttpTests(unittest.TestCase):
             status, report = self.as_role("sender", "/api/diffusion/detect", {"image": hidden["image"], "key": hidden["key"]})
             self.assertTrue(report["keyed"]["message_found"])
 
-    @unittest.skipIf(torch is None, "PyTorch is not installed")
     def test_layered_hide_reveals_through_the_same_receiver_route(self):
         from test_diffusion_noise_stego import analytic_model
         from diffusion_channel import noise_stego

@@ -5,3 +5,4 @@ tests/fixtures/text/** -text
 data/raw/text/** -text
 data/generated/text/** -text
 *.joblib binary
+*.onnx binary

@@ -3,7 +3,7 @@
  "revision": "267b167dc01f0e4e61923ea244e8b988f84deb80",
  "steps": 50,
  "description": "Per-frequency (u+v) logistic slope relating the standardized DDIM-inverted DCT coefficient to the sign of the true starting-noise coefficient. Fitted by experiments/diffusion/fit_reliability.py on 24 generated images after uint8 PNG and 512-pixel round trips.",
- "sign_accuracy": 0.7559,
+ "sign_accuracy": 0.7558,
  "weights": [
   1.847,
   4.418,
@@ -12,14 +12,14 @@
   4.767,
   3.744,
   4.243,
-  3.295,
+  3.27,
   3.869,
   3.744,
   2.77,
   2.995,
   2.596,
   3.02,
-  2.696,
+  2.671,
   2.845,
   2.596,
   2.571,
@@ -62,11 +62,11 @@
   2.146,
   1.797,
   2.97,
-  1.872,
+  1.897,
   2.321,
-  1.098,
-  2.271,
+  1.123,
+  2.296,
   2.196,
-  2.146
+  2.122
  ]
 }

@@ -8,14 +8,9 @@ import os
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
-
-torch = None
-try:
-    import torch
-except ImportError:  # the diffusion extra is optional
-    pass
 
 from common.errors import AuthenticationFailure, CapacityExceeded, CorruptPacket, UnsupportedInput
 from diffusion_channel import noise_coding as coding
@@ -24,12 +19,11 @@ from diffusion_channel import noise_coding as coding
 def analytic_model(spread=0.5):
     from diffusion_channel.sampler import DiffusionModel
 
-    betas = torch.linspace(1e-4, 0.02, 1000, dtype=torch.float64)
-    alphas_cumprod = torch.cumprod(1 - betas, 0)
+    alphas_cumprod = np.cumprod(1 - np.linspace(1e-4, 0.02, 1000))
 
     def eps_model(x, t):
         a = alphas_cumprod[t]
-        return (1 - a).sqrt() / (a * spread ** 2 + 1 - a) * x
+        return np.sqrt(1 - a) / (a * spread ** 2 + 1 - a) * x
 
     return DiffusionModel(eps_model, alphas_cumprod)
 
@@ -99,7 +93,6 @@ class CodingTests(unittest.TestCase):
         self.assertEqual(sorted(first.tolist()), list(range(coding.SLOTS)))
 
 
-@unittest.skipIf(torch is None, "PyTorch is not installed")
 class AnalyticModelTests(unittest.TestCase):
     def setUp(self):
         from diffusion_channel import noise_stego
@@ -153,13 +146,13 @@ class AnalyticModelTests(unittest.TestCase):
 
 
 class ImportTests(unittest.TestCase):
-    def test_noise_channel_import_does_not_load_torch(self):
-        code = "import sys, diffusion_channel.noise_stego; assert 'torch' not in sys.modules"
+    def test_noise_channel_import_does_not_load_an_inference_runtime(self):
+        code = ("import sys, diffusion_channel.noise_stego, diffusion_channel.layered; "
+                "assert not {'torch', 'onnxruntime'} & set(sys.modules)")
         result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
-@unittest.skipIf(torch is None, "PyTorch is not installed")
 class LayeredModeTests(unittest.TestCase):
     def setUp(self):
         from diffusion_channel import layered
@@ -187,3 +180,41 @@ class LayeredModeTests(unittest.TestCase):
     def test_capacity_is_checked_before_model_work(self):
         with self.assertRaisesRegex(ValueError, "Layered mode holds up to"):
             self.layered.hide_layered(b"x" * (self.layered.MAX_MESSAGE_BYTES + 1), self.key, model=self.model)
+
+
+class BackendTests(unittest.TestCase):
+    def test_schedule_and_timesteps(self):
+        from diffusion_channel import backend, sampler
+
+        schedule = backend.alphas_cumprod()
+        self.assertEqual(schedule.shape, (1000,))
+        self.assertAlmostEqual(schedule[0], 1 - 1e-4, places=6)
+        self.assertEqual(sampler.timesteps(50)[:3], [0, 20, 40])
+        self.assertEqual(len(sampler.timesteps(30)), 30)
+
+    def test_packaged_graph_references_only_the_pinned_weights(self):
+        from importlib import resources
+        from diffusion_channel import backend
+
+        graph = resources.files("diffusion_channel").joinpath(f"resources/{backend.GRAPH_FILE}").read_bytes()
+        self.assertLess(len(graph), 2_000_000)
+        self.assertIn(backend.WEIGHTS_FILE.encode(), graph)
+
+    def test_local_mirror_must_match_the_pinned_checksum(self):
+        import tempfile
+        from unittest.mock import patch
+        from diffusion_channel import backend
+
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / backend.WEIGHTS_FILE).write_bytes(b"not the checkpoint")
+            with patch.dict(os.environ, {"LACKRYPT_DIFFUSION_MODEL_PATH": directory}):
+                with self.assertRaises(backend.GenerationUnavailable):
+                    backend.weights_path()
+
+    def test_unknown_backend_is_reported(self):
+        from unittest.mock import patch
+        from diffusion_channel import backend
+
+        with patch.dict(os.environ, {"LACKRYPT_DIFFUSION_BACKEND": "gpu-cloud"}):
+            with self.assertRaises(backend.GenerationUnavailable):
+                backend.load_model()

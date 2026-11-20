@@ -17,7 +17,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-diffusion = ["torch>=2.6,<3", "diffusers>=0.35,<1", "safetensors>=0.4"]
+diffusion = ["onnxruntime>=1.20,<2"]
+diffusion-torch = ["torch>=2.6,<3", "diffusers>=0.35,<1", "safetensors>=0.4"]
+diffusion-export = ["eece455-steg[diffusion-torch]", "onnx>=1.16", "huggingface_hub>=0.23"]
 image-training = ["pyarrow>=15"]
 
 [project.scripts]
@@ -30,7 +32,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 text_analysis = ["resources/*.txt"]
 image_analysis = ["resources/*.json"]
-diffusion_channel = ["resources/*.json"]
+diffusion_channel = ["resources/*.json", "resources/*.onnx"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -1,9 +1,9 @@
-"""Deterministic DDIM sampling and inversion in pixel space.
+"""Deterministic DDIM sampling and inversion in pixel space, in NumPy.
 
 ``eps_model(x, t)`` is any callable returning the predicted noise for a
-float64 tensor of shape (1, 3, 32, 32) at integer training timestep ``t``.
-The real model wraps the pretrained UNet; tests pass a closed-form predictor.
-PyTorch is imported lazily so the rest of the application never needs it.
+float64 array of shape (1, 3, 32, 32) at integer training timestep ``t``.
+The backends in ``backend.py`` wrap the pretrained UNet; tests pass a
+closed-form predictor, so no deep-learning library is needed here.
 """
 
 from __future__ import annotations
@@ -18,49 +18,44 @@ TRAIN_TIMESTEPS = 1000
 
 @dataclass(frozen=True)
 class DiffusionModel:
-    eps_model: Callable
-    alphas_cumprod: "object"  # float64 torch tensor of length TRAIN_TIMESTEPS
+    eps_model: Callable[[np.ndarray, int], np.ndarray]
+    alphas_cumprod: np.ndarray  # float64, length TRAIN_TIMESTEPS
 
 
 def timesteps(steps: int) -> list[int]:
-    """Ascending DDIM timesteps, e.g. 0, 20, ..., 980 for 50 steps."""
-    if TRAIN_TIMESTEPS % steps:
-        raise ValueError("The step count must divide 1000.")
-    return list(range(0, TRAIN_TIMESTEPS, TRAIN_TIMESTEPS // steps))
+    """Ascending DDIM timesteps with "leading" spacing, e.g. 0, 20, ..., 980 for 50 steps."""
+    if not 1 <= steps <= TRAIN_TIMESTEPS:
+        raise ValueError("Choose 1 to 1000 steps.")
+    ratio = TRAIN_TIMESTEPS // steps
+    return list(range(0, steps * ratio, ratio))
 
 
 def generate(model: DiffusionModel, noise: np.ndarray, steps: int) -> np.ndarray:
     """Run DDIM (eta = 0) from starting noise to an RGB uint8 image (32, 32, 3)."""
-    import torch
-
     ac = model.alphas_cumprod
     order = timesteps(steps)[::-1]
-    x = torch.as_tensor(noise, dtype=torch.float64)[None]
-    with torch.inference_mode():
-        for index, t in enumerate(order):
-            a_t = ac[t]
-            a_prev = ac[order[index + 1]] if index + 1 < len(order) else torch.tensor(1.0, dtype=torch.float64)
-            eps = model.eps_model(x, t)
-            x0 = (x - (1 - a_t).sqrt() * eps) / a_t.sqrt()
-            x = a_prev.sqrt() * x0 + (1 - a_prev).sqrt() * eps
-    return to_pixels(x[0].numpy())
+    x = np.asarray(noise, dtype=np.float64)[None]
+    for index, t in enumerate(order):
+        a_t = ac[t]
+        a_prev = ac[order[index + 1]] if index + 1 < len(order) else 1.0
+        eps = model.eps_model(x, t)
+        x0 = (x - np.sqrt(1 - a_t) * eps) / np.sqrt(a_t)
+        x = np.sqrt(a_prev) * x0 + np.sqrt(1 - a_prev) * eps
+    return to_pixels(x[0])
 
 
 def invert(model: DiffusionModel, pixels: np.ndarray, steps: int) -> np.ndarray:
     """Estimate the starting noise (3, 32, 32) that DDIM maps to ``pixels``."""
-    import torch
-
     ac = model.alphas_cumprod
-    x = torch.as_tensor(from_pixels(pixels), dtype=torch.float64)[None]
-    a_prev = torch.tensor(1.0, dtype=torch.float64)
-    with torch.inference_mode():
-        for t in timesteps(steps):
-            a_t = ac[t]
-            eps = model.eps_model(x, t)
-            x0 = (x - (1 - a_prev).sqrt() * eps) / a_prev.sqrt()
-            x = a_t.sqrt() * x0 + (1 - a_t).sqrt() * eps
-            a_prev = a_t
-    return x[0].numpy()
+    x = from_pixels(pixels)[None]
+    a_prev = 1.0
+    for t in timesteps(steps):
+        a_t = ac[t]
+        eps = model.eps_model(x, t)
+        x0 = (x - np.sqrt(1 - a_prev) * eps) / np.sqrt(a_prev)
+        x = np.sqrt(a_t) * x0 + np.sqrt(1 - a_t) * eps
+        a_prev = a_t
+    return x[0]
 
 
 def to_pixels(x: np.ndarray) -> np.ndarray:
@@ -70,15 +65,3 @@ def to_pixels(x: np.ndarray) -> np.ndarray:
 
 def from_pixels(pixels: np.ndarray) -> np.ndarray:
     return pixels.astype(np.float64).transpose(2, 0, 1) / 127.5 - 1.0
-
-
-def unet_model(pipeline) -> DiffusionModel:
-    """Wrap a loaded diffusers DDIM/DDPM pipeline."""
-    import torch
-
-    unet = pipeline.unet.eval()
-
-    def eps_model(x, t):
-        return unet(x.float(), t).sample.double()
-
-    return DiffusionModel(eps_model, pipeline.scheduler.alphas_cumprod.to(torch.float64))

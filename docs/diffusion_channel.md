@@ -19,8 +19,29 @@ Recovery keys are shared separately in every case.
 The CPU implementation uses the Apache-2.0 pretrained checkpoint
 [`google/ddpm-cifar10-32`](https://huggingface.co/google/ddpm-cifar10-32), pinned to
 revision `267b167dc01f0e4e61923ea244e8b988f84deb80`. Its DDPM-trained UNet runs
-with a DDIM scheduler. It is unconditional, so generation uses a seed and a
-step count, with an empty prompt in the shared Python interface.
+with deterministic DDIM sampling. It is unconditional, so generation uses a
+seed and a step count, with an empty prompt in the shared Python interface.
+
+### Inference backend
+
+Inference runs on **ONNX Runtime** by default (`src/diffusion_channel/backend.py`).
+PyTorch alone is larger than the 500 MB Python function limit on Vercel's free
+plan, while ONNX Runtime is a few tens of megabytes. The repository ships only
+the network graph (`resources/ddpm_cifar10_32_unet.onnx`, about 400 KB). Its
+293 weight tensors are external-data references to byte ranges inside the
+checkpoint's own `diffusion_pytorch_model.safetensors`. That file (143 MB) is
+downloaded once from the pinned Hugging Face revision, needs no account or API
+key, is checked against SHA-256
+`1558dbe3fb093b0857d473e376b711eeda1b186c557be5e85b3a56300cd49f0f`, and is
+cached. `experiments/diffusion/export_onnx.py` regenerates the graph. It maps
+the checkpoint's legacy attention names (`query`, `key`, `value`,
+`proj_attn`) and verifies every linked tensor byte for byte.
+
+On this machine, ONNX Runtime matched the PyTorch UNet to within 1.3e-6 and
+took 36 ms per network call instead of 61 ms. Images hidden with the PyTorch
+backend revealed correctly with ONNX Runtime (6 of 6). With one CPU core,
+revealing took about 5.3 s. Set `LACKRYPT_DIFFUSION_BACKEND=torch` (with the
+`diffusion-torch` extra) to use PyTorch and diffusers instead.
 
 The model produces **32 x 32** images. This baseline resizes them to **512 x
 512** with Lanczos resampling **before embedding** so the Fourier packet has
@@ -38,16 +59,17 @@ python -m diffusion_channel --seed 42 --steps 50 --output carrier.png
 python web/server.py
 ```
 
-The first model load downloads approximately 143 MB of weights in addition to
-the optional Python dependencies. CPU generation can take several minutes,
-depending on the machine. The model is kept in memory for subsequent website
-requests. The default download cache is `.cache/huggingface/` inside the
-checkout. Set `LACKRYPT_MODEL_CACHE` to use another cache directory.
+The first model load downloads the 143 MB weights file. The model is then
+kept in memory for later website requests. The default cache is
+`.cache/lackrypt-model/` inside the checkout, or the system temporary
+directory when the checkout is read-only, as on serverless hosts. Set
+`LACKRYPT_MODEL_CACHE` to choose another directory.
+`LACKRYPT_DIFFUSION_THREADS` sets the number of inference threads. The default
+is the number of cores the process may use, at most 4.
 
-For an offline setup, `LACKRYPT_DIFFUSION_MODEL_PATH` can point to a local mirror
-containing the pinned checkpoint's `model_index.json`, `config.json`,
-`scheduler_config.json`, and `diffusion_pytorch_model.safetensors`. The source
-is recorded as a local mirror. Use the model files from the pinned revision.
+For an offline setup, set `LACKRYPT_DIFFUSION_MODEL_PATH` to a directory that
+holds the pinned `diffusion_pytorch_model.safetensors`. Its checksum is
+verified.
 
 In the **Sender** page, choose **Generate image**. The resulting image appears
 in the carrier preview and feeds the existing LSB or Fourier encryption flow.
@@ -73,7 +95,9 @@ remain available while generation runs.
 
 The CLI writes a PNG atomically and prints its SHA-256 and metadata. PNG
 metadata records model revision, seed, scheduler, native and exported sizes,
-resampling, library versions, device, and duration. Exact pixel reproducibility
+resampling, inference backend and version, device, and duration. Starting
+noise comes from NumPy's `default_rng(seed)`, so a seed gives a different
+image than it did under the earlier diffusers pipeline. Exact pixel reproducibility
 should be checked within the same software and hardware environment.
 
 ## Evaluation handoff
@@ -192,15 +216,18 @@ group, seed 455, 4 CPU threads):
 | Exact message recovery after PNG reload | 30 / 30 |
 | Sender noise draws needed | 1 draw for 29 images, 2 for 1 |
 | Wrong-key false positives | 0 / 30 |
-| Hide time, after warm-up | about 6.9 s mean (fastest 5.8 s) |
-| Reveal time, after warm-up | about 3.2 s mean (fastest 2.9 s) |
+| Hide time, after warm-up (PyTorch backend) | about 6.9 s mean (fastest 5.8 s) |
+| Reveal time, after warm-up (PyTorch backend) | about 3.2 s mean (fastest 2.9 s) |
 | First request (model warm-up) | 217 s hide, 134 s reveal |
 | Stego vs clean, keyless logistic model (5-fold AUC) | 0.43 (chance is 0.5) |
 | Stego vs clean, best single statistic (AUC either direction) | 0.58 |
 | Generated vs real CIFAR-10, regeneration PSNR (AUC) | 0.54 |
 
 With 30 images per group, AUCs between roughly 0.35 and 0.65 are consistent
-with chance. A larger run would narrow this.
+with chance. A larger run would narrow this. This run used the PyTorch
+backend. On ONNX Runtime, hiding took about 4 s and revealing about 2 s with 4
+threads, and the decoder weights were refit on ONNX output (76% raw sign
+accuracy).
 
 ### Layered mode (diffusion + Fourier)
 

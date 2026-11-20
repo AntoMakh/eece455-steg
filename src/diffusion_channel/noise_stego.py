@@ -14,7 +14,6 @@ with fresh noise.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from functools import lru_cache
 import io
 import math
 import os
@@ -27,7 +26,7 @@ from common.errors import AuthenticationFailure, CorruptPacket, StegError, Unsup
 
 from . import noise_coding as coding
 from . import sampler
-from .generation import GenerationBusy, _generation_lock, _load_pipeline
+from .backend import GenerationBusy, load_model, model_lock as _generation_lock
 
 STEPS = 50
 EXPORT_SIZE = 512
@@ -47,12 +46,8 @@ class HideResult:
     metadata: dict = field(default_factory=dict)
 
 
-@lru_cache(maxsize=1)
 def _pretrained_model() -> sampler.DiffusionModel:
-    import torch
-
-    torch.set_num_threads(min(4, os.cpu_count() or 1))
-    return sampler.unet_model(_load_pipeline())
+    return load_model()
 
 
 class _ModelSession:
