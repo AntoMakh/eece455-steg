@@ -9,7 +9,6 @@
   };
   const api = window.LackryptAccounts = {
     get csrf() { return state.csrf; },
-    get role() { return state.user?.role; },
     composeFile,
     expire() { location.replace("/login"); },
     async fetch(path, options = {}) {
@@ -60,15 +59,7 @@
   async function signedIn(session) {
     state.user = session.user;
     state.csrf = session.csrf;
-    const role = state.user.role;
-    document.body.dataset.role = role;
     el("account-identity").textContent = "@" + state.user.username;
-    el("workspace-role-label").textContent = role === "sender" ? "Sender account" : "Receiver account";
-    el("messages-link").querySelector(".mode-name").textContent = role === "sender" ? "Receiver chat" : "Inbox & chat";
-    el("chat-search").placeholder = role === "sender" ? "Receiver username" : "Sender username";
-    el("chat-search-form").querySelector("label").textContent = role === "sender" ? "Find a receiver" : "Find a sender";
-    const allowed = new Set(["#" + role, "#messages", "#image-analysis", "#text-analysis"]);
-    if (!allowed.has(location.hash)) location.hash = "#" + role;
     window.LackryptRelay.route();
     document.body.dataset.auth = "ready";
     await refreshConversations();
@@ -76,16 +67,13 @@
 
   async function signOut() {
     el("account-logout").disabled = true;
-    el("account-switch-role").disabled = true;
     try { await request("/api/account/logout", {}); location.replace("/login"); }
     catch (error) {
       el("account-logout").disabled = false;
-      el("account-switch-role").disabled = false;
       workspaceError(error);
     }
   }
   el("account-logout").addEventListener("click", signOut);
-  el("account-switch-role").addEventListener("click", signOut);
 
   function personButton(user, preview) {
     const button = create("button", undefined, "chat-person");
@@ -122,7 +110,7 @@
     const button = event.currentTarget.querySelector("button");
     button.disabled = true;
     try {
-      const result = await request("/api/chat/people?q=" + encodeURIComponent(el("chat-search").value.trim()) + "&role=" + (state.user.role === "sender" ? "receiver" : "sender"));
+      const result = await request("/api/chat/people?q=" + encodeURIComponent(el("chat-search").value.trim()));
       state.found = result.users;
       renderDirectory();
       notice("chat-status", state.found.length ? "Choose a person to start a private conversation." : "No username matches. Ask your teammate for their username.");
@@ -197,7 +185,7 @@
       download.href = file.url;
       download.download = file.name;
       actions.append(download);
-      if (state.user.role === "receiver" && !mine && (file.mime === "image/png" || file.mime === "text/plain")) {
+      if (!mine && (file.mime === "image/png" || file.mime === "text/plain")) {
         const open = create("button", "Open in Receiver", "button");
         open.type = "button";
         open.addEventListener("click", async () => {

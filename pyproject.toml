@@ -21,6 +21,8 @@ diffusion = ["onnxruntime>=1.20,<2"]
 diffusion-torch = ["torch>=2.6,<3", "diffusers>=0.35,<1", "safetensors>=0.4"]
 diffusion-export = ["eece455-steg[diffusion-torch]", "onnx>=1.16", "huggingface_hub>=0.23"]
 image-training = ["pyarrow>=15"]
+image-benchmark = ["matplotlib>=3.8"]
+browser-benchmark = ["playwright>=1.48,<2"]
 
 [project.scripts]
 steg-text = "text_analysis.cli:main"

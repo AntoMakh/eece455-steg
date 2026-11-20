@@ -108,6 +108,11 @@
     .status { flex: 1; min-width: 155px; color: var(--muted); font-size: 10px; line-height: 1.7; }
     .status.error { color: var(--error); }
     .analysis-image-preview { display: block; max-width: 100%; max-height: 240px; object-fit: contain; margin-top: 14px; }
+    .lsb-pair { margin-bottom: 20px; }
+    .lsb-pair-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lsb-pair figure { min-width: 0; margin: 0; }
+    .lsb-pair-chart { grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 14px; }
+    .lsb-pair-chart meter { display: block; width: 100%; }
     .inspection-rail { min-width: 0; position: sticky; top: 28px; }
     .signal-monitor { min-width: 0; }
     .preview-label { display: flex; justify-content: space-between; align-items: center; padding: 0 0 13px; color: var(--muted); font-size: 11px; }
@@ -291,7 +296,7 @@
       </button>
           <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
         </div>
-        <div class="account-toolbar"><span id="account-identity"></span><span class="role-badge" id="workspace-role-label"></span><button type="button" class="button" id="account-switch-role">Change role</button><button type="button" class="button" id="account-logout">Sign out</button></div>
+        <div class="account-toolbar"><span id="account-identity"></span><button type="button" class="button" id="account-logout">Sign out</button></div>
       </div>
       <p id="workspace-status" class="status" role="status" hidden></p>
       <section id="hide-panel" aria-labelledby="sender-title">
@@ -302,7 +307,7 @@
           </div>
           <p class="lede">Encrypt your words and carry them inside an ordinary image or text file.</p>
         </header>
-        <ol class="workflow-steps" aria-label="Sender workflow"><li><span>1</span> Choose or generate a carrier</li><li><span>2</span> Encrypt &amp; hide your message</li><li><span>3</span> Send it to a receiver in chat</li></ol>
+        <ol class="workflow-steps" aria-label="Sender workflow"><li><span>1</span> Choose or generate a carrier</li><li><span>2</span> Encrypt &amp; hide your message</li><li><span>3</span> Compare the LSB pair or send the file</li></ol>
         <div class="workbench">
         <div class="workspace panel">
         <div class="workspace-heading">Message setup<span>01</span></div>
@@ -333,7 +338,7 @@
                 <h2 class="label"><span class="mono" aria-hidden="true">01</span> No carrier needed</h2>
                 <p class="hint" id="layered-explainer" hidden>Layered mode hides a fresh session key in the diffusion noise, then uses Fourier embedding to write your message, encrypted under that session key, into the same picture. One recovery key opens both layers. Holds up to 129 UTF-8 bytes.</p>
                 <p class="hint">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 32 × 32 picture, zoomed to 512 × 512 as pixel art. The receiver runs the model backwards to read the noise again.</p>
-                <p class="hint">Holds up to <span id="diffusion-capacity">23</span> UTF-8 bytes. Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
+                <p class="hint"><span id="diffusion-capacity-note">Holds up to 23 UTF-8 bytes. </span>Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
               </div>
               <div class="card" id="text-carrier" hidden>
                 <label class="label" for="cover-text"><span class="mono" aria-hidden="true">01</span> Cover text</label>
@@ -394,6 +399,7 @@
             <h2 id="hide-heading" tabindex="-1">Your stego PNG is ready</h2>
             <div class="actions">
               <a class="button" id="download" download="steg-relay.png">Download PNG</a>
+              <button class="button" type="button" id="analyze-lsb-pair" hidden>Analyze cover and stego</button>
               <button class="button primary" type="button" id="send-chat">Send in chat</button>
               <button class="button" type="button" id="share" hidden>Share PNG</button>
             </div>
@@ -711,9 +717,28 @@
           <div><p class="eyebrow">04 / Image analysis</p><h1 id="image-analysis-title" tabindex="-1">Inspect an image.</h1></div>
           <p class="lede">Check the original image for recognizable packet structures and statistical signs of embedding.</p>
         </header>
+        <section class="workspace panel lsb-pair" id="lsb-pair" aria-labelledby="lsb-pair-title" hidden>
+          <h2 class="label" id="lsb-pair-title">Compare cover and stego</h2>
+          <p class="hint">The cover is the PNG used for embedding. The stego PNG carries the encrypted message. The labels come from the Sender demo. Each scan receives only one image.</p>
+          <div class="grid lsb-pair-columns">
+            <figure>
+              <img id="lsb-pair-cover" class="analysis-image-preview" alt="Original cover before LSB embedding">
+              <figcaption class="hint">Cover PNG</figcaption>
+            </figure>
+            <figure>
+              <img id="lsb-pair-stego" class="analysis-image-preview" alt="Exported image after LSB embedding">
+              <figcaption class="hint">Stego PNG</figcaption>
+            </figure>
+          </div>
+          <div class="actions">
+            <p class="status" id="lsb-pair-status" role="status"></p>
+            <button class="button" type="button" id="lsb-pair-retry" hidden>Retry pair analysis</button>
+          </div>
+          <div class="grid analysis-scores" id="lsb-pair-results" aria-busy="false"></div>
+        </section>
         <div class="workbench">
           <div class="workspace panel">
-            <div class="workspace-heading">Image inspection<span>04</span></div>
+            <div class="workspace-heading">Single image inspection<span>04</span></div>
             <form id="image-analysis-form">
               <fieldset id="image-analysis-fields">
                 <p class="label">Original carrier or stego image</p>
@@ -945,19 +970,15 @@
     const coverText = get("cover-text");
     const textFileLimit = 128 * 1024;
     const isOffline = location.protocol === "file:";
+    const lsbPairState = {operation: "lsb-pair"};
     let exportFile;
     let exportUrl;
+    let lsbPair = null;
 
     function showPage(focusHeading = false) {
-      const role = window.LackryptAccounts?.role;
-      if (role && location.hash === (role === "sender" ? "#receiver" : "#sender")) {
-        location.hash = "#" + role;
-        return;
-      }
-      const current = pages.get(location.hash) ?? pages.get("#" + (role || "sender"));
+      const current = pages.get(location.hash) ?? pages.get("#sender");
       for (const page of pages.values()) {
         const link = get(page.link);
-        link.hidden = !!role && page.title.toLowerCase() === (role === "sender" ? "receiver" : "sender");
         if (page === current) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
         get(page.panel).hidden = page !== current;
@@ -983,6 +1004,20 @@
       get(state.operation + "-monitor-status").textContent = label;
     }
 
+    function clearLsbPair() {
+      if (!lsbPair) return;
+      lsbPair = null;
+      get("analyze-lsb-pair").hidden = true;
+      get("analyze-lsb-pair").disabled = false;
+      get("lsb-pair").hidden = true;
+      get("lsb-pair-cover").removeAttribute("src");
+      get("lsb-pair-stego").removeAttribute("src");
+      get("lsb-pair-results").replaceChildren();
+      get("lsb-pair-results").setAttribute("aria-busy", "false");
+      get("lsb-pair-retry").hidden = true;
+      status(lsbPairState, "");
+    }
+
     function clearResult(state) {
       if (!get(state.operation + "-fields").disabled) updateMonitor(state, "idle", "AWAITING INPUT");
       get(state.operation + "-result").hidden = true;
@@ -990,6 +1025,7 @@
         get("recovered").textContent = "";
         return;
       }
+      clearLsbPair();
       if (exportUrl) URL.revokeObjectURL(exportUrl);
       exportUrl = null;
       exportFile = null;
@@ -1249,6 +1285,7 @@
       const textMode = hideMethod.value === "text";
       const diffusionMode = hideMethod.value === "diffusion" || hideMethod.value === "layered";
       get("layered-explainer").hidden = hideMethod.value !== "layered";
+      get("diffusion-capacity-note").hidden = hideMethod.value === "layered";
       get("carrier-preview").hidden = textMode || diffusionMode || !hide.canvas;
       get("carrier-preview-label").textContent = textMode ? "Text carrier" : "Carrier preview";
       get("carrier-preview-help").textContent = textMode
@@ -1262,12 +1299,12 @@
       get("hide-submit").textContent = textMode ? "Hide in text →" : diffusionMode ? "Generate stego PNG →" : "Hide in PNG →";
       get("method-help").textContent = {
         fourier: "Fourier uses blue-channel frequency coefficients. Use an opaque PNG and a short message.",
-        lsb: "LSB changes pixel bits directly.",
+        lsb: "Least significant bit (LSB) embedding writes bits into the last bit of color values. For example, 120 can become 121, a change small enough to be hard to see.",
         text: "Your encrypted message is carried by zero-width characters. Use up to 222 message bytes.",
         diffusion: "The message is encrypted into the diffusion model's starting noise. Use up to 23 bytes.",
         layered: "The diffusion noise carries a session key and Fourier carries the message. Use up to 129 bytes.",
       }[hideMethod.value];
-      if (isOffline) get("method-help").textContent = "Start the project server to use Fourier, diffusion, or text file embedding.";
+      if (isOffline) get("method-help").textContent += " Start the project server to analyze the images or use other methods.";
     }
     showHideMethod();
     hideMethod.addEventListener("change", () => {
@@ -1387,8 +1424,11 @@
       event.preventDefault();
       run(hide, "Encrypting and embedding…", async () => {
         clearResult(hide);
-        const textMode = hideMethod.value === "text";
-        const diffusionMode = hideMethod.value === "diffusion" || hideMethod.value === "layered";
+        const method = hideMethod.value;
+        const textMode = method === "text";
+        const diffusionMode = method === "diffusion" || method === "layered";
+        const cover = hide.png;
+        const coverUrl = hide.previewUrl;
         if (!textMode && !diffusionMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
         let key, contents;
         if (textMode) {
@@ -1399,7 +1439,7 @@
           contents = result.text;
           showTextVisuals(contents);
         } else if (diffusionMode) {
-          const layeredMode = hideMethod.value === "layered";
+          const layeredMode = method === "layered";
           const limit = layeredMode ? 129 : 23;
           if (RelayCodec.byteLength(message.value) > limit) throw new Error("This mode holds up to " + limit + " UTF-8 bytes. Shorten the message.");
           status(hide, layeredMode ? "Generating the image and writing both layers…" : "Generating and verifying the stego image…");
@@ -1407,8 +1447,8 @@
           key = result.key;
           contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
           showDiffusionResult(contents, result.metadata);
-        } else if (hideMethod.value === "fourier") {
-          const result = await fourierRequest("hide", hide.png, {message: message.value});
+        } else if (method === "fourier") {
+          const result = await fourierRequest("hide", cover, {message: message.value});
           key = result.key;
           contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
           showFourierVisuals(result.visuals);
@@ -1422,6 +1462,10 @@
         const fileName = textMode ? "steg-relay.txt" : "steg-relay.png";
         exportFile = new File([contents], fileName, {type: textMode ? "text/plain;charset=utf-8" : "image/png"});
         exportUrl = URL.createObjectURL(exportFile);
+        if (method === "lsb" && !isOffline) {
+          lsbPair = {cover, stego: exportFile, coverUrl, stegoUrl: exportUrl};
+          get("analyze-lsb-pair").hidden = false;
+        }
         const download = get("download");
         download.href = exportUrl;
         download.download = fileName;
@@ -1697,6 +1741,7 @@
 
     const imageAnalysisState = {operation: "image-analysis"};
     const imageAnalysisFile = get("image-analysis-file");
+    const rgbChannels = [["red", "Red"], ["green", "Green"], ["blue", "Blue"]];
     let imageAnalysisPreviewUrl;
     imageAnalysisFile.addEventListener("change", () => {
       get("image-analysis-result").hidden = true;
@@ -1716,6 +1761,29 @@
       status(imageAnalysisState, "Ready to inspect the original image.");
     });
 
+    function showImageFormats(container, formats) {
+      for (const item of formats) {
+        appendText(container, "p", item.format + " / " + item.payload_bytes + " declared payload bytes");
+        appendText(container, "p", item.validation, "hint");
+      }
+      if (!formats.length) appendText(container, "p", "No supported packet framing was recognized.", "hint");
+    }
+
+    function showImageModelScore(container, learned) {
+      if (!learned.available) {
+        appendText(container, "p", learned.warning, "hint");
+        return;
+      }
+      appendText(container, "p", "Decision score " + learned.score.toFixed(3) + " / threshold " + learned.threshold.toFixed(3));
+      appendText(container, "p", "Advisory result: " + (decisionLabels.get(learned.decision) || learned.decision), "hint");
+      appendText(container, "p", learned.score_semantics, "hint");
+    }
+
+    async function inspectImageFile(file) {
+      if (file.size > 24 * 1024 * 1024) throw new Error("Choose an image up to 24 MiB.");
+      return transferRequest("image/analyze", {image: await encodePng(file)});
+    }
+
     function showImageAnalysis(result) {
       const paths = get("image-analysis-paths");
       paths.replaceChildren();
@@ -1723,17 +1791,13 @@
         ? "Recognized packet framing" : decisionLabels.get(result.decision) || "Inconclusive";
       const formats = appendText(paths, "article", "", "card");
       appendText(formats, "h3", "Known-format checks");
-      for (const item of result.details.formats) {
-        appendText(formats, "p", item.format + " / " + item.payload_bytes + " declared payload bytes");
-        appendText(formats, "p", item.validation, "hint");
-      }
-      if (!result.details.formats.length) appendText(formats, "p", "No supported packet framing was recognized.", "hint");
+      showImageFormats(formats, result.details.formats);
       appendText(formats, "p", "Packet authentication and decryption require the recovery key.", "hint");
 
       const stats = appendText(paths, "article", "", "card");
       appendText(stats, "h3", "Statistical observations");
       const measurements = appendText(stats, "dl", "", "analysis-metrics");
-      for (const [name, title] of [["red", "Red"], ["green", "Green"], ["blue", "Blue"]]) {
+      for (const [name, title] of rgbChannels) {
         const row = appendText(measurements, "div", "");
         appendText(row, "dt", title + " LSB ones");
         appendText(row, "dd", (result.details.statistics[name + ".lsb_fraction"] * 100).toFixed(2) + "%");
@@ -1746,10 +1810,8 @@
       const learned = result.details.learned;
       const model = appendText(paths, "article", "", "card");
       appendText(model, "h3", "Experimental learned baseline");
+      showImageModelScore(model, learned);
       if (learned.available) {
-        appendText(model, "p", "Decision score " + learned.score.toFixed(3) + " / threshold " + learned.threshold.toFixed(3));
-        appendText(model, "p", "Advisory result: " + (decisionLabels.get(learned.decision) || learned.decision), "hint");
-        appendText(model, "p", learned.score_semantics, "hint");
         appendText(model, "p", learned.benchmark, "hint");
         const metrics = learned.held_out_metrics.overall;
         appendText(model, "p", "Held-out benchmark F1 " + metrics.f1.toFixed(3) +
@@ -1757,8 +1819,6 @@
         const lowPayload = learned.held_out_metrics.by_method.lsb_low;
         appendText(model, "p", "Low-payload LSB detection is weak: held-out recall " +
           (lowPayload.recall * 100).toFixed(1) + "% on 64-byte examples.", "hint");
-      } else {
-        appendText(model, "p", learned.warning, "hint");
       }
       appendText(model, "p", "This small benchmark has no held-out validation on arbitrary photographs, generated carriers, or unfamiliar hiding methods.", "hint");
       const warnings = get("image-analysis-warnings");
@@ -1767,6 +1827,92 @@
       get("image-analysis-result").hidden = false;
       get("image-analysis-heading").focus();
     }
+
+    function showLsbPairAnalysis(cover, stego) {
+      const samples = [["Cover", cover.details], ["Stego", stego.details]];
+      const results = document.createDocumentFragment();
+
+      const formats = appendText(results, "section", "", "card");
+      appendText(formats, "h3", "Known-format checks");
+      const formatColumns = appendText(formats, "div", "", "grid lsb-pair-columns");
+      for (const [label, details] of samples) {
+        const column = appendText(formatColumns, "div", "");
+        appendText(column, "h4", label, "label");
+        showImageFormats(column, details.formats);
+      }
+      appendText(formats, "p", "A frame match identifies a supported packet layout. Authentication requires the recovery key.", "hint");
+
+      const statistics = appendText(results, "section", "", "card");
+      appendText(statistics, "h3", "Statistical observations");
+      appendText(statistics, "p", "Compare the counts for intensity pairs such as 120 and 121. Lower values mean the counts are closer. Ordinary images can have balanced counts too.", "hint");
+      const rows = rgbChannels.map(([channel, title]) => ({
+        title, values: samples.map(([label, details]) => [label, details.statistics[channel + ".pair_equalization"]]),
+      }));
+      const scale = Math.max(1, ...rows.flatMap(row => row.values.map(([, value]) => value)));
+      appendText(statistics, "p", "RGB intensity-pair imbalance (shared scale 0 to " + scale.toFixed(3) + ")", "hint");
+      const chart = appendText(statistics, "div", "", "grid lsb-pair-chart");
+      for (const {title, values} of rows) {
+        const group = appendText(chart, "div", "");
+        appendText(group, "h4", title, "label");
+        for (const [label, value] of values) {
+          appendText(group, "p", label + " " + value.toFixed(3), "hint");
+          const bar = appendText(group, "meter", "");
+          bar.min = 0;
+          bar.max = scale;
+          bar.value = value;
+          bar.setAttribute("aria-label", label + " " + title.toLowerCase() + " intensity-pair imbalance");
+        }
+      }
+
+      const learned = appendText(results, "section", "", "card");
+      appendText(learned, "h3", "Experimental learned score");
+      const learnedColumns = appendText(learned, "div", "", "grid lsb-pair-columns");
+      for (const [label, details] of samples) {
+        const column = appendText(learnedColumns, "div", "");
+        appendText(column, "h4", label, "label");
+        showImageModelScore(column, details.learned);
+      }
+      appendText(learned, "p", "A flag on a clean cover is a false alarm. If the model finds no evidence in the stego image, it missed the embedding in this demo.", "hint");
+      get("lsb-pair-results").replaceChildren(results);
+    }
+
+    async function analyzeLsbPair() {
+      const pair = lsbPair;
+      const action = get("analyze-lsb-pair");
+      if (!pair || action.disabled) return;
+
+      action.disabled = true;
+      location.hash = "#image-analysis";
+      get("lsb-pair-cover").src = pair.coverUrl;
+      get("lsb-pair-stego").src = pair.stegoUrl;
+      get("lsb-pair").hidden = false;
+      const results = get("lsb-pair-results");
+      const retry = get("lsb-pair-retry");
+      results.replaceChildren();
+      results.setAttribute("aria-busy", "true");
+      retry.hidden = true;
+      status(lsbPairState, "Analyzing the cover PNG…");
+      try {
+        const cover = await inspectImageFile(pair.cover);
+        if (pair !== lsbPair) return;
+        status(lsbPairState, "Analyzing the stego PNG…");
+        const stego = await inspectImageFile(pair.stego);
+        if (pair !== lsbPair) return;
+        showLsbPairAnalysis(cover, stego);
+        status(lsbPairState, "Both images analyzed.");
+      } catch (error) {
+        if (pair !== lsbPair) return;
+        status(lsbPairState, "Pair analysis failed. " + error.message, true);
+        retry.hidden = false;
+      } finally {
+        if (pair === lsbPair) {
+          results.setAttribute("aria-busy", "false");
+          action.disabled = false;
+        }
+      }
+    }
+    get("analyze-lsb-pair").addEventListener("click", analyzeLsbPair);
+    get("lsb-pair-retry").addEventListener("click", analyzeLsbPair);
 
     if (isOffline) {
       get("image-analysis-submit").disabled = true;
@@ -1778,8 +1924,7 @@
         get("image-analysis-result").hidden = true;
         const file = imageAnalysisFile.files[0];
         if (!file) throw new Error("Choose an image to inspect.");
-        if (file.size > 24 * 1024 * 1024) throw new Error("Choose an image up to 24 MiB.");
-        const result = await transferRequest("image/analyze", {image: await encodePng(file)});
+        const result = await inspectImageFile(file);
         showImageAnalysis(result);
         status(imageAnalysisState, "Image analysis complete. Read each check and its limitations separately.");
       });

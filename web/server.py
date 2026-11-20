@@ -280,7 +280,7 @@ def inspect_image(data):
     except binascii.Error as error:
         raise ValueError("Choose a valid image file.") from error
     image, source_format = read_analysis_image(raw)
-    result = analyze_image(image)
+    result = analyze_image(image, source_format=source_format)
     result.details["source_format"] = source_format
     return result.to_dict()
 
@@ -297,10 +297,6 @@ TRANSFER_ROUTES = {
     "/api/text/hide": (hide_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
     "/api/text/recover": (recover_text, MAX_TEXT_REQUEST, "Use up to 128 KiB of text."),
 }
-
-
-SENDER_ROUTES = {"/api/fourier/hide", "/api/text/hide", "/api/carrier/generate", "/api/diffusion/hide", "/api/layered/hide"}
-RECEIVER_ROUTES = {"/api/fourier/recover", "/api/text/recover", "/api/diffusion/reveal"}
 
 
 class RelayHandler(BaseHTTPRequestHandler):
@@ -362,7 +358,7 @@ class RelayHandler(BaseHTTPRequestHandler):
         _, session = self._session()
         user_id = session["user"]["id"]
         if path == "/api/chat/people":
-            result = {"users": self.accounts.people(user_id, query.get("q", [""])[0], query.get("role", [None])[0])}
+            result = {"users": self.accounts.people(user_id, query.get("q", [""])[0])}
         elif path == "/api/chat/conversations":
             result = {"conversations": self.accounts.conversations(user_id)}
         elif path == "/api/chat/messages":
@@ -448,10 +444,10 @@ class RelayHandler(BaseHTTPRequestHandler):
             raise AccountError("Use valid Unicode text.") from error
         client = self.client_address[0]
         if path == "/api/account/register":
-            token, session = self.accounts.register(data.get("username"), data.get("password"), data.get("display_name"), data.get("role", "sender"), client)
+            token, session = self.accounts.register(data.get("username"), data.get("password"), data.get("display_name"), client=client)
             self._json(HTTPStatus.CREATED, {"authenticated": True, **session}, self._cookie(token))
         elif path == "/api/account/login":
-            token, session = self.accounts.login(data.get("username"), data.get("password"), data.get("role"), client)
+            token, session = self.accounts.login(data.get("username"), data.get("password"), client=client)
             self._json(HTTPStatus.OK, {"authenticated": True, **session}, self._cookie(token))
         elif path == "/api/account/logout":
             self.accounts.logout(token)
@@ -466,7 +462,7 @@ class RelayHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlsplit(self.path)
         if parsed.path == "/api/health":
-            self._json(HTTPStatus.OK, {"service": "lackrypt", "status": "ready", "version": "role-workspaces-v2"})
+            self._json(HTTPStatus.OK, {"service": "lackrypt", "status": "ready", "version": "shared-workspace-v3"})
             return
         if parsed.path.startswith(("/api/account/", "/api/chat/")):
             try:
@@ -511,10 +507,7 @@ class RelayHandler(BaseHTTPRequestHandler):
             return
         try:
             self._check_origin()
-            _, session = self._session(csrf=True)
-            required_role = "sender" if self.path in SENDER_ROUTES else "receiver" if self.path in RECEIVER_ROUTES else None
-            if required_role and session["user"]["role"] != required_role:
-                raise AccountError(f"Sign in as a {required_role.title()} to use this operation.", 403)
+            self._session(csrf=True)
         except AccountError as error:
             self._json(error.status, {"error": str(error)})
             return

@@ -1,0 +1,157 @@
+{
+  "schema": "image-analysis.sender-model-comparison.v1",
+  "primary_plaintext_bytes": 64,
+  "training_sample_weights_by_plaintext_bytes": {
+    "0": 4,
+    "64": 2,
+    "512": 1,
+    "8192": 1
+  },
+  "validation_target_false_positive_rate": 0.05,
+  "covers_by_split": {
+    "train": 208,
+    "val": 53,
+    "test": 100
+  },
+  "source_groups_by_split": {
+    "train": 208,
+    "val": 53,
+    "test": 100
+  },
+  "input_fingerprints": {
+    "train": "9d1ebfdf2d6c0b18b5c302fd4c9c06b4d6d471b4c1c67d7a07153b83664a6bf0",
+    "val": "11b8769f9916bd25daf6a545a14a71eb94faed3fba0b205b850b6235f52c918e",
+    "test": "6413858fd21131345c83aa5a51ee574aabb8385ef198aa22159b29518679ee05"
+  },
+  "artifact_sha256": {
+    "sender_html": "089c2ffb5f415ce590fc35c2e384f5808c2dd0e87fabbc739481076e4629c934",
+    "frozen_regional": "37ab7f66a204830b3ef10fc86f99a31505523727ebb67519c195031951863e56",
+    "sender_regional": "7f235935c92f3fadcf79d910fec9a3abd919b5d25b4d1dc9523a02950875f8e2",
+    "sender_regional_distant": "f16063d229a3c23dbc8551032982504b568cd7fcba2f5be8ca1fc8d7c422e8f8"
+  },
+  "distant_reference_pixel_range": [
+    24576,
+    32768
+  ],
+  "verified_exports_by_split": {
+    "train": 624,
+    "test": 300
+  },
+  "browser_version": "157.0.4341.60",
+  "versions": {
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "playwright": "1.65.2",
+    "scikit-learn": "1.9.0"
+  },
+  "models": {
+    "frozen_regional": {
+      "threshold": 1.0261385936078238,
+      "feature_count": 32,
+      "validation_false_positives": 2,
+      "test": {
+        "cover_count": 100,
+        "false_positives": 5,
+        "false_positive_rate": 0.05,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 100,
+            "true_positives": 37,
+            "recall": 0.37,
+            "roc_auc": 0.8292,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.6246153846153846
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 100,
+            "true_positives": 69,
+            "recall": 0.69,
+            "roc_auc": 0.9132,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.7589743589743589
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 100,
+            "true_positives": 54,
+            "recall": 0.54,
+            "roc_auc": 0.8888,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.6584615384615384
+          }
+        ]
+      }
+    },
+    "sender_regional": {
+      "threshold": 0.8297528282827188,
+      "feature_count": 32,
+      "validation_false_positives": 2,
+      "test": {
+        "cover_count": 100,
+        "false_positives": 10,
+        "false_positive_rate": 0.1,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 100,
+            "true_positives": 53,
+            "recall": 0.53,
+            "roc_auc": 0.8414,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.6471794871794871
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 100,
+            "true_positives": 72,
+            "recall": 0.72,
+            "roc_auc": 0.9101,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.7333333333333333
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 100,
+            "true_positives": 55,
+            "recall": 0.55,
+            "roc_auc": 0.8759,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.6112820512820513
+          }
+        ]
+      }
+    },
+    "sender_regional_distant": {
+      "threshold": 0.9671059938754133,
+      "feature_count": 33,
+      "validation_false_positives": 2,
+      "test": {
+        "cover_count": 100,
+        "false_positives": 8,
+        "false_positive_rate": 0.08,
+        "by_payload": [
+          {
+            "payload_bytes": 64,
+            "stego_count": 100,
+            "true_positives": 49,
+            "recall": 0.49,
+            "roc_auc": 0.8491000000000001,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.6533333333333333
+          },
+          {
+            "payload_bytes": 512,
+            "stego_count": 100,
+            "true_positives": 70,
+            "recall": 0.7,
+            "roc_auc": 0.9112,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.7476923076923077
+          },
+          {
+            "payload_bytes": 8192,
+            "stego_count": 100,
+            "true_positives": 65,
+            "recall": 0.65,
+            "roc_auc": 0.9141,
+            "standardized_partial_roc_auc_at_5_percent_fpr": 0.7323076923076923
+          }
+        ]
+      }
+    }
+  }
+}

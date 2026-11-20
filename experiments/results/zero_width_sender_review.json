@@ -1,0 +1,298 @@
+{
+  "config_sha256": "e814fa1346b66a1ae194f68a5fa39516972fcb7da7cbd13d0495cb4a4b48de4c",
+  "decisions": {
+    "benign_bidi_mixed": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_bom_crlf": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_code_trailing": {
+      "character:inconclusive": 1,
+      "character:no_evidence": 83,
+      "linguistic:no_evidence": 79,
+      "linguistic:suspicious": 5,
+      "overall:inconclusive": 6,
+      "overall:no_evidence": 78
+    },
+    "benign_cyrillic_quote": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_emoji": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_french_typography": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 74,
+      "linguistic:suspicious": 10,
+      "overall:inconclusive": 10,
+      "overall:no_evidence": 74
+    },
+    "benign_html_nbsp": {
+      "character:inconclusive": 70,
+      "character:suspicious": 14,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 70,
+      "overall:suspicious": 14
+    },
+    "benign_markdown": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_nbsp_units": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 78,
+      "linguistic:suspicious": 6,
+      "overall:inconclusive": 6,
+      "overall:no_evidence": 78
+    },
+    "benign_sentence_double_space": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_soft_hyphen": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 76,
+      "linguistic:suspicious": 8,
+      "overall:inconclusive": 8,
+      "overall:no_evidence": 76
+    },
+    "benign_zwsp_url": {
+      "character:no_evidence": 84,
+      "linguistic:no_evidence": 75,
+      "linguistic:suspicious": 9,
+      "overall:inconclusive": 9,
+      "overall:no_evidence": 75
+    },
+    "clean:ar": {
+      "character:inconclusive": 1,
+      "character:no_evidence": 81,
+      "character:suspicious": 1,
+      "linguistic:not_applicable": 83,
+      "overall:inconclusive": 1,
+      "overall:no_evidence": 81,
+      "overall:suspicious": 1
+    },
+    "clean:de": {
+      "character:inconclusive": 1,
+      "character:no_evidence": 60,
+      "linguistic:no_evidence": 43,
+      "linguistic:suspicious": 18,
+      "overall:inconclusive": 19,
+      "overall:no_evidence": 42
+    },
+    "clean:en": {
+      "character:inconclusive": 2,
+      "character:no_evidence": 221,
+      "character:suspicious": 4,
+      "linguistic:no_evidence": 183,
+      "linguistic:suspicious": 44,
+      "overall:inconclusive": 45,
+      "overall:no_evidence": 178,
+      "overall:suspicious": 4
+    },
+    "clean:fa": {
+      "character:inconclusive": 3,
+      "character:no_evidence": 78,
+      "linguistic:not_applicable": 81,
+      "overall:inconclusive": 3,
+      "overall:no_evidence": 78
+    },
+    "clean:fr": {
+      "character:no_evidence": 80,
+      "linguistic:no_evidence": 80,
+      "overall:no_evidence": 80
+    },
+    "clean:hi": {
+      "character:no_evidence": 53,
+      "character:suspicious": 1,
+      "linguistic:not_applicable": 54,
+      "overall:no_evidence": 53,
+      "overall:suspicious": 1
+    },
+    "clean:ja": {
+      "character:no_evidence": 15,
+      "linguistic:not_applicable": 15,
+      "overall:no_evidence": 15
+    },
+    "clean:ru": {
+      "character:inconclusive": 4,
+      "character:no_evidence": 63,
+      "character:suspicious": 1,
+      "linguistic:not_applicable": 68,
+      "overall:inconclusive": 4,
+      "overall:no_evidence": 63,
+      "overall:suspicious": 1
+    },
+    "clean:th": {
+      "character:no_evidence": 15,
+      "linguistic:not_applicable": 15,
+      "overall:no_evidence": 15
+    },
+    "stego:ar:128": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ar:32": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ar:8": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:de:128": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 9,
+      "linguistic:suspicious": 3,
+      "overall:suspicious": 12
+    },
+    "stego:de:32": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 9,
+      "linguistic:suspicious": 3,
+      "overall:suspicious": 12
+    },
+    "stego:de:8": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 9,
+      "linguistic:suspicious": 3,
+      "overall:suspicious": 12
+    },
+    "stego:en:128": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 9,
+      "linguistic:suspicious": 3,
+      "overall:suspicious": 12
+    },
+    "stego:en:32": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 9,
+      "linguistic:suspicious": 3,
+      "overall:suspicious": 12
+    },
+    "stego:en:8": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 9,
+      "linguistic:suspicious": 3,
+      "overall:suspicious": 12
+    },
+    "stego:fr:128": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 12,
+      "overall:suspicious": 12
+    },
+    "stego:fr:32": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 12,
+      "overall:suspicious": 12
+    },
+    "stego:fr:8": {
+      "character:suspicious": 12,
+      "linguistic:no_evidence": 12,
+      "overall:suspicious": 12
+    },
+    "stego:hi:128": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:hi:32": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:hi:8": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ja:128": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ja:32": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ja:8": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ru:128": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ru:32": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:ru:8": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:th:128": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:th:32": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    },
+    "stego:th:8": {
+      "character:suspicious": 12,
+      "linguistic:not_applicable": 12,
+      "overall:suspicious": 12
+    }
+  },
+  "embedding_exclusions": {
+    "fa:128": {
+      "UnsupportedInput": 12
+    },
+    "fa:32": {
+      "UnsupportedInput": 12
+    },
+    "fa:8": {
+      "UnsupportedInput": 12
+    }
+  },
+  "linguistic_model_available": true,
+  "linguistic_model_warning": null,
+  "schema": "text-analysis.sender-review.v1",
+  "source_manifest_sha256": "d90df457481e6e6b18529b557688d4944dc44c746c897073539fba55acd77fdf",
+  "verified_exports": 288
+}

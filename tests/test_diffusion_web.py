@@ -35,14 +35,15 @@ class DiffusionHttpTests(unittest.TestCase):
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
         cls.clients = {}
-        for role in ("sender", "receiver"):
+        # Accounts share one workspace: "sender" and "receiver" are just two users.
+        for name in ("sender", "receiver"):
             client = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
             status, data = cls.call(client, "/api/account/register", {
-                "username": "diffusion_" + role, "display_name": role, "password": "example-password-123", "role": role,
+                "username": "diffusion_" + name, "display_name": name, "password": "example-password-123",
             })
             if status != 201:
                 raise RuntimeError(data)
-            cls.clients[role] = (client, data["csrf"])
+            cls.clients[name] = (client, data["csrf"])
 
     @classmethod
     def tearDownClass(cls):
@@ -68,12 +69,13 @@ class DiffusionHttpTests(unittest.TestCase):
         client, csrf = self.clients[role]
         return self.call(client, path, data, csrf)
 
-    def test_routes_follow_the_session_role(self):
-        self.assertEqual(self.as_role("receiver", "/api/diffusion/hide", {"message": "x"})[0], 403)
-        self.assertEqual(self.as_role("receiver", "/api/layered/hide", {"message": "x"})[0], 403)
-        self.assertEqual(self.as_role("sender", "/api/diffusion/reveal", {})[0], 403)
-        self.assertNotEqual(self.as_role("sender", "/api/diffusion/detect", {})[0], 403)
-        self.assertNotEqual(self.as_role("receiver", "/api/diffusion/detect", {})[0], 403)
+    def test_routes_require_a_session_and_csrf_token(self):
+        anonymous = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
+        for path in ("/api/diffusion/hide", "/api/layered/hide", "/api/diffusion/reveal", "/api/diffusion/detect"):
+            with self.subTest(path=path):
+                self.assertEqual(self.call(anonymous, path, {})[0], 401)
+                client, _ = self.clients["sender"]
+                self.assertEqual(self.call(client, path, {})[0], 403)
 
     def test_invalid_requests_fail_before_using_the_model(self):
         status, data = self.as_role("sender", "/api/diffusion/hide", {"message": "x" * 24})

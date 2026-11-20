@@ -27,7 +27,7 @@ class AccountStoreTests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.store = AccountStore(Path(self.directory.name) / "accounts.sqlite3")
         self.token, self.alice = self.store.register("alice", "correct horse battery", "Alice")
-        _, self.bob = self.store.register("bob", "bob-password-123", "Bob", "receiver")
+        _, self.bob = self.store.register("bob", "bob-password-123", "Bob")
 
     def test_passwords_are_salted_and_sessions_are_revocable(self):
         with self.store.connection() as db:
@@ -40,9 +40,10 @@ class AccountStoreTests(unittest.TestCase):
         self.store.logout(self.token)
         self.assertIsNone(self.store.session(self.token))
 
-    def test_case_insensitive_login_role_choice_and_expiry(self):
-        token, session = self.store.login("ALICE", "correct horse battery", "receiver")
-        self.assertEqual(session["user"]["role"], "receiver")
+    def test_case_insensitive_login_and_expiry(self):
+        token, session = self.store.login("ALICE", "correct horse battery")
+        self.assertEqual(session["user"]["username"], "alice")
+        self.assertNotIn("role", session["user"])
         self.assertNotIn("password_hash", session["user"])
         with self.store.connection() as db:
             db.execute("UPDATE sessions SET expires=?", (time.time() - 1,))
@@ -56,8 +57,6 @@ class AccountStoreTests(unittest.TestCase):
             self.store.register("ALICE", "another-password", "Alice")
         with self.assertRaises(AccountError):
             self.store.register("new_name", "short", "A")
-        with self.assertRaises(AccountError):
-            self.store.change_role(self.alice["user"]["id"], "admin")
 
     def test_login_throttle(self):
         for _ in range(8):
@@ -67,24 +66,29 @@ class AccountStoreTests(unittest.TestCase):
             self.store.login("nobody", "bad-password")
         self.assertEqual(caught.exception.status, 429)
 
-    def test_old_account_database_is_upgraded_without_losing_sessions(self):
-        legacy_path = Path(self.directory.name) / "legacy.sqlite3"
+    def test_legacy_databases_keep_accounts_and_sessions(self):
         with self.store.connection() as db:
-            users = [tuple(row) for row in db.execute("SELECT * FROM users")]
+            users = [tuple(row) + ("receiver",) for row in db.execute("SELECT * FROM users")]
             sessions = [tuple(row) for row in db.execute("SELECT token_hash,user_id,csrf,expires FROM sessions")]
-        with sqlite3.connect(legacy_path) as db:
-            db.executescript("""
-                CREATE TABLE users(id TEXT PRIMARY KEY,username TEXT UNIQUE,display_name TEXT,role TEXT,salt TEXT,password_hash TEXT,created REAL);
-                CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,user_id TEXT,csrf TEXT,expires REAL);
-            """)
-            db.executemany("INSERT INTO users VALUES (?,?,?,?,?,?,?)", users)
-            db.executemany("INSERT INTO sessions VALUES (?,?,?,?)", sessions)
-        db.close()
-        upgraded = AccountStore(legacy_path)
-        session = upgraded.session(self.token)
-        self.assertEqual(session["user"]["id"], self.alice["user"]["id"])
-        self.assertEqual(session["user"]["role"], "sender")
-        self.assertEqual(session["csrf"], self.alice["csrf"])
+        for session_role in (False, True):
+            with self.subTest(session_role=session_role):
+                path = Path(self.directory.name) / f"legacy-{session_role}.sqlite3"
+                db = sqlite3.connect(path)
+                with db:
+                    db.execute("""CREATE TABLE users(id TEXT PRIMARY KEY,username TEXT UNIQUE,
+                                  display_name TEXT,salt TEXT,password_hash TEXT,created REAL,role TEXT NOT NULL)""")
+                    db.execute("CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,user_id TEXT,csrf TEXT,expires REAL)")
+                    db.executemany("INSERT INTO users VALUES (?,?,?,?,?,?,?)", users)
+                    db.executemany("INSERT INTO sessions VALUES (?,?,?,?)", sessions)
+                    if session_role:
+                        db.execute("ALTER TABLE sessions ADD COLUMN role TEXT NOT NULL DEFAULT 'receiver'")
+                db.close()
+                upgraded = AccountStore(path)
+                self.assertEqual(upgraded.session(self.token), self.alice)
+                _, signed_in = upgraded.login("alice", "correct horse battery")
+                self.assertEqual(signed_in["user"], self.alice["user"])
+                token, registered = upgraded.register("new_user", "new-password-123", "New User")
+                self.assertEqual(upgraded.session(token), registered)
 
     def test_thread_and_attachment_access_is_participant_only(self):
         alice, bob = self.alice["user"]["id"], self.bob["user"]["id"]
@@ -140,7 +144,7 @@ class AccountHttpTests(unittest.TestCase):
         cls.clients = {}
         for username in ("sender", "receiver", "outsider"):
             client = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
-            status, data, headers = cls.call(client, "/api/account/register", {"username": username, "display_name": username.title(), "password": "example-password-123", "role": "receiver" if username == "receiver" else "sender"})
+            status, data, headers = cls.call(client, "/api/account/register", {"username": username, "display_name": username.title(), "password": "example-password-123"})
             if status != 201:
                 raise RuntimeError(data)
             cls.clients[username] = (client, data)
@@ -177,7 +181,7 @@ class AccountHttpTests(unittest.TestCase):
         self.assertEqual(self.call(anonymous, "/api/image/analyze", {"image": "bad"})[0], 401)
         client, session = self.clients["sender"]
         self.assertEqual(self.call(client, "/api/chat/send", {"recipient_id": "unknown", "text": "x"})[0], 403)
-        self.assertEqual(self.call(client, "/api/account/role", {"role": "receiver"}, session["csrf"], {"Origin": "https://unrelated.example"})[0], 403)
+        self.assertEqual(self.call(client, "/api/text/hide", {}, session["csrf"], {"Origin": "https://unrelated.example"})[0], 403)
         self.assertEqual(self.call(client, "/api/account/me")[1]["user"]["username"], "sender")
         status, _, headers = self.call(anonymous, "/api/account/login", {"username": "sender", "password": "example-password-123"})
         self.assertEqual(status, 200)
@@ -234,10 +238,10 @@ class AccountHttpTests(unittest.TestCase):
         self.assertEqual(status, 200, recovered)
         self.assertEqual(recovered["message"], "A private TXT delivery")
 
-    def test_search_role_and_logout(self):
+    def test_search_and_logout(self):
         client = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
-        _, session, _ = self.call(client, "/api/account/login", {"username": "outsider", "password": "example-password-123", "role": "receiver"})
-        self.assertEqual(session["user"]["role"], "receiver")
+        _, session, _ = self.call(client, "/api/account/login", {"username": "outsider", "password": "example-password-123"})
+        self.assertEqual(session["user"]["username"], "outsider")
         _, result, _ = self.call(client, "/api/chat/people?q=rece")
         self.assertEqual(result["users"][0]["username"], "receiver")
         self.assertEqual(self.call(client, "/api/account/logout", {}, session["csrf"])[0], 200)
@@ -250,36 +254,37 @@ class AccountHttpTests(unittest.TestCase):
             self.assertEqual(response.geturl(), self.base + "/login")
             html = response.read().decode("utf-8")
         self.assertIn('id="account-form"', html)
+        self.assertNotIn('name="account-role"', html)
         self.assertNotIn('id="hide-panel"', html)
         client, _ = self.clients["sender"]
         with client.open(self.base + "/app", timeout=15) as response:
             html = response.read().decode("utf-8")
         self.assertIn('id="hide-panel"', html)
+        self.assertIn('id="recover-panel"', html)
         self.assertNotIn('id="account-form"', html)
 
-    def test_tool_access_follows_the_session_role(self):
-        sender, sender_session = self.clients["sender"]
-        receiver, receiver_session = self.clients["receiver"]
-        self.assertEqual(self.call(receiver, "/api/fourier/hide", {}, receiver_session["csrf"])[0], 403)
-        self.assertEqual(self.call(receiver, "/api/text/hide", {}, receiver_session["csrf"])[0], 403)
-        self.assertEqual(self.call(receiver, "/api/carrier/generate", {}, receiver_session["csrf"])[0], 403)
-        self.assertEqual(self.call(sender, "/api/fourier/recover", {}, sender_session["csrf"])[0], 403)
-        self.assertEqual(self.call(sender, "/api/text/recover", {}, sender_session["csrf"])[0], 403)
-        self.assertEqual(self.call(sender, "/api/account/role", {"role": "receiver"}, sender_session["csrf"])[0], 404)
+    def test_same_session_can_hide_and_recover(self):
+        client, session = self.clients["sender"]
+        message = "One account can use both tools."
+        status, hidden, _ = self.call(client, "/api/text/hide", {"cover": "An ordinary text file.", "message": message}, session["csrf"])
+        self.assertEqual(status, 200, hidden)
+        status, recovered, _ = self.call(client, "/api/text/recover", hidden, session["csrf"])
+        self.assertEqual(status, 200, recovered)
+        self.assertEqual(recovered["message"], message)
 
-    def test_role_is_kept_per_session_when_same_account_logs_in_twice(self):
-        client, original = self.clients["sender"]
+    def test_legacy_role_field_in_login_does_not_limit_the_session(self):
         other = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
-        _, second, _ = self.call(other, "/api/account/login", {"username": "sender", "password": "example-password-123", "role": "receiver"})
-        self.assertEqual(second["user"]["role"], "receiver")
-        self.assertEqual(self.call(client, "/api/account/me")[1]["user"]["role"], "sender")
-        self.assertEqual(self.call(client, "/api/fourier/recover", {}, original["csrf"])[0], 403)
+        status, session, _ = self.call(other, "/api/account/login", {"username": "sender", "password": "example-password-123", "role": "receiver"})
+        self.assertEqual(status, 200, session)
+        self.assertNotIn("role", session["user"])
+        status, hidden, _ = self.call(other, "/api/text/hide", {"cover": "An ordinary text file.", "message": "Hello"}, session["csrf"])
+        self.assertEqual(status, 200, hidden)
 
-    def test_people_search_can_target_the_opposite_role(self):
+    def test_people_search_ignores_legacy_role_filter_and_excludes_self(self):
         sender, _ = self.clients["sender"]
-        _, found, _ = self.call(sender, "/api/chat/people?q=rece&role=receiver")
+        _, found, _ = self.call(sender, "/api/chat/people?q=rece&role=sender")
         self.assertEqual(found["users"][0]["username"], "receiver")
-        _, none, _ = self.call(sender, "/api/chat/people?q=rece&role=sender")
+        _, none, _ = self.call(sender, "/api/chat/people?q=send")
         self.assertEqual(none["users"], [])
 
 
