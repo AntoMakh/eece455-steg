@@ -25,11 +25,15 @@ origin configuration; merely sharing a localhost link will not work.
 
 ## Steganography workflow
 
-1. In Sender, encrypt and embed the secret using the existing pipeline.
-2. Select **Send in chat** to stage the exported file without sending the key.
-3. Select a recipient and send. A caption is optional.
-4. The recipient selects **Open in Receiver** on a PNG or TXT attachment.
-5. Paste the separately shared recovery key and recover the authenticated secret.
+1. In **Studio · Hide** (or with **Hide a secret** in a chat), encrypt and embed the secret.
+2. Select **Send in chat** to stage the exported file. The key is not attached.
+3. Choose a person under **People** and send the file.
+4. Select **Insert key** and send the recovery key as its own message. The
+   recipient sees it as a key card with **Copy key**. This manual step is
+   deliberate: it shows why a covert channel keeps the file and key apart.
+5. The recipient selects **Reveal** on the image, pastes the key in
+   **Studio · Reveal**, and recovers the authenticated secret. The page names
+   the method that decrypted it.
 
 Attachments are stored and returned as their original bytes; the chat does not
 resize, recompress, or strip metadata. PNG, JPEG, and WebP images are limited
@@ -64,8 +68,10 @@ Messages and file reads are scoped to their two participants using the current
 session identity; callers cannot choose the sender identity. Usernames are
 searchable by prefix only after login. The user interface renders names and
 messages as text, rather than HTML. Sessions and conversations survive server
-restarts. There is no email verification, password reset, account deletion,
-group chat, read receipt, or AI reply service in this local version.
+restarts. People see who is online (active in the last 30 seconds), a typing
+indicator, unread counts, and a "seen" mark once the other person has read
+their latest message. There is no email verification, password reset, account
+deletion, group chat, or AI reply service in this local version.
 
 Back up the database with SQLite's backup interface, or stop the server before
 copying the database and any accompanying WAL files. The server operator can
@@ -89,8 +95,18 @@ the database against its owner.
 | `GET /api/chat/messages?with=ID&before=N` | Session | Previous 100 messages before a cursor |
 | `POST /api/chat/send` | Session + CSRF | Send text and/or one original attachment |
 | `GET /api/chat/files/ID` | Participant session | Download original attachment |
+| `GET /api/chat/directory` | Session | Everyone else, online first, with unread counts |
+| `GET /api/chat/status?with=ID` | Session | That person's presence, typing state, and read position |
+| `POST /api/chat/typing` | Session + CSRF | `{recipient_id, active}`; lasts five seconds unless renewed |
+| `POST /api/chat/read` | Session + CSRF | `{peer_id, last_id}`; read positions only move forward |
+| `GET /api/chat/gallery` | Session | Image attachments this user sent or received |
+| `GET /api/account/progress` | Session | Course lessons, quiz result, and tour state |
+| `POST /api/account/progress` | Session + CSRF | Merge `lessons`, `course_passed`, `quiz_score`, `tour_done` |
 
-The browser polls about every three seconds while Messages is visible.
+While Chats is open, the browser checks for new messages about every 1.8
+seconds and the other person's status every 1.5 seconds; the people list
+refreshes every 5 seconds on any page. Presence writes are throttled to one
+every 10 seconds per user.
 The polling cursor tracks fetched messages independently of sent messages so
 a simultaneous reply is not skipped when the current user sends a message.
 

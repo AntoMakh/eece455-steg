@@ -97,6 +97,7 @@
 .auth-back { color: var(--muted); text-decoration: none; font-weight: 600; letter-spacing: .06em; }
 .auth-back:hover { color: #fff; }
 
+@media (max-width: 1180px) { .landing-bar { justify-content: space-between; } .landing-actions { order: 2; } }
 @media (max-width: 1000px) {
   .hero, .auth-layout { grid-template-columns: 1fr; min-height: 0; gap: 36px; }
   .steps { grid-template-columns: 1fr 1fr; }

@@ -24,6 +24,6 @@ The checked-in linguistic model was fitted with scikit-learn 1.9.0. Use that ver
 | `src/diffusion_channel/` | Lea | CPU diffusion carrier generation, and messages hidden in the diffusion model's starting noise (hide, reveal, detect); see [diffusion channel](docs/diffusion_channel.md) |
 | `src/image_analysis/` | Antonio | packet-format inspection, statistical observations, and an experimental learned baseline; see [image analysis](docs/image_analysis.md) |
 | `src/relay_accounts/` | shared website | local accounts, sessions, and private conversations; see [accounts and chat](docs/accounts_chat.md) |
-| `web/` | Lackrypt | account-based Sender, Receiver, analysis tools, and private chat; see [web/README.md](web/README.md) |
+| `web/` | Lackrypt | landing page, Learn course, Studio, Chats, Gallery, Analyze, and Caesar the guide; see [web/README.md](web/README.md) and [interface design](docs/interface.md) |
 
 Data format and split rules for all subsystems: [docs/data_specification.md](docs/data_specification.md).
