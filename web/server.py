@@ -472,7 +472,10 @@ class RelayHandler(BaseHTTPRequestHandler):
             return
         assets = {"/accounts.js": ("accounts.js", "application/javascript; charset=utf-8"),
                   "/login.js": ("login.js", "application/javascript; charset=utf-8"),
-                  "/accounts.css": ("accounts.css", "text/css; charset=utf-8")}
+                  "/accounts.css": ("accounts.css", "text/css; charset=utf-8"),
+                  "/theme.css": ("theme.css", "text/css; charset=utf-8"),
+                  "/hud.js": ("hud.js", "application/javascript; charset=utf-8"),
+                  "/caesar.js": ("caesar.js", "application/javascript; charset=utf-8")}
         if parsed.path in assets:
             name, mime = assets[parsed.path]
             self._respond(HTTPStatus.OK, mime, INDEX.with_name(name).read_bytes())

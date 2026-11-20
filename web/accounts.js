@@ -252,10 +252,10 @@
   function composeFile(file) {
     try {
       stageFile(file, true);
-      location.hash = "#messages";
+      location.hash = "#chats";
       notice("chat-status", "Encrypted carrier attached. Choose your recipient, then send. The recovery key is not included.");
       if (state.peer) el("chat-text").focus();
-    } catch (error) { notice("chat-status", error.message, true); location.hash = "#messages"; }
+    } catch (error) { notice("chat-status", error.message, true); location.hash = "#chats"; }
   }
   el("chat-file").addEventListener("change", () => {
     const file = el("chat-file").files[0];
@@ -298,7 +298,7 @@
   });
 
   async function poll() {
-    if (!state.user || state.polling || document.hidden || location.hash !== "#messages") return;
+    if (!state.user || state.polling || document.hidden || location.hash !== "#chats") return;
     state.polling = true;
     const epoch = state.epoch;
     try {
