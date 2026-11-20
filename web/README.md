@@ -13,12 +13,19 @@ On Windows, you can also run `powershell -NoProfile -ExecutionPolicy Bypass
 server terminal open while using the site. The launcher checks whether
 Lackrypt is already running before attempting another start.
 
-Open `http://127.0.0.1:8000/`.
-The website opens a separate **login page** at `/login`. Create an account or
-sign in to the workspace at `/app`. Choose **Sender** to generate a carrier
-and hide a message, or **Receiver** to recover one. Both tools, analysis, and
-**Messages** are available from the same account.
-**Hide sidebar** and **Show sidebar** save your preference in this browser.
+Open `http://127.0.0.1:8000/`. Signed-out visitors see the landing page;
+**Start learning** or **Create account** opens `/login`. New accounts begin in
+**Learn**: seven short interactive lessons and a quiz. Passing the quiz
+unlocks the rest of the workspace at `/app`:
+
+- **Studio**: hide a message (**Hide**) or recover one with its key (**Reveal**).
+- **Chats**: pick a teammate, send images, then send the key separately.
+- **Gallery**: every image you sent or received, ready to reveal or analyze.
+- **Analyze**: image and text checks that need no key.
+
+Caesar, the robot in the corner, can take you on a guided tour, hide or
+reveal a message for you, and answer common questions. He is scripted, not
+an AI. See [interface design](../docs/interface.md).
 
 ## Accounts and conversations
 
@@ -26,15 +33,16 @@ Choose **Create account**, enter a display name, username, and a password of
 at least 10 characters. Usernames are case insensitive and use 3–24 letters,
 numbers, or underscores. These are project accounts, separate from GitHub.
 
-In **Messages**, search for a teammate by username. Select their name and send
-a message or attach a file. Messages refresh about every three seconds
-while the page is visible. Conversations and files are accessible only to the
+In **Chats**, everyone on the server is listed under **People**, online first.
+Select a person and send a message or attach a file. You see their typing
+indicator, a "seen" mark on your latest message, and unread counts. Conversations and files are accessible only to the
 two participants. Scroll back with **Load earlier messages** for long threads.
 
-After hiding a message on **Sender**, select **Send in chat**. Choose your
-recipient and send the attached stego file. The recovery key is not attached
-automatically: share it separately. The recipient can choose **Open in Receiver**
-on a PNG or TXT attachment, paste the key, and recover the secret. Chat preserves
+After hiding a message in the **Studio**, select **Send in chat**. Choose your
+recipient and send the attached stego file, then select **Insert key** to send
+the recovery key as a separate message. The recipient copies the key from its
+key card, chooses **Reveal** on the image, pastes the key, and recovers the
+secret. Chat preserves
 the original file bytes. Other image types can be downloaded normally.
 
 To test two accounts on one computer, use a normal browser window for the

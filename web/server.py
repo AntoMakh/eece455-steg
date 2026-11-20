@@ -353,11 +353,22 @@ class RelayHandler(BaseHTTPRequestHandler):
         self._check_origin()
         if path == "/api/account/me":
             _, session = self._session(required=False)
+            if session:
+                self.accounts.touch(session["user"]["id"])
             self._json(HTTPStatus.OK, {"authenticated": bool(session), **(session or {})})
             return
         _, session = self._session()
         user_id = session["user"]["id"]
-        if path == "/api/chat/people":
+        self.accounts.touch(user_id)
+        if path == "/api/account/progress":
+            result = {"progress": self.accounts.get_progress(user_id)}
+        elif path == "/api/chat/directory":
+            result = {"people": self.accounts.directory(user_id)}
+        elif path == "/api/chat/status":
+            result = self.accounts.status(user_id, query.get("with", [""])[0])
+        elif path == "/api/chat/gallery":
+            result = {"images": self.accounts.gallery(user_id)}
+        elif path == "/api/chat/people":
             result = {"users": self.accounts.people(user_id, query.get("q", [""])[0])}
         elif path == "/api/chat/conversations":
             result = {"conversations": self.accounts.conversations(user_id)}
@@ -452,7 +463,16 @@ class RelayHandler(BaseHTTPRequestHandler):
         elif path == "/api/account/logout":
             self.accounts.logout(token)
             self._json(HTTPStatus.OK, {"authenticated": False}, self._cookie("", clear=True))
+        elif path == "/api/account/progress":
+            self._json(HTTPStatus.OK, {"progress": self.accounts.set_progress(session["user"]["id"], data)})
+        elif path == "/api/chat/typing":
+            self.accounts.set_typing(session["user"]["id"], data.get("recipient_id"), bool(data.get("active", True)))
+            self._json(HTTPStatus.OK, {"ok": True})
+        elif path == "/api/chat/read":
+            self.accounts.mark_read(session["user"]["id"], data.get("peer_id"), data.get("last_id"))
+            self._json(HTTPStatus.OK, {"ok": True})
         elif path == "/api/chat/send":
+            self.accounts.touch(session["user"]["id"])
             attachment = self._chat_attachment(data.get("attachment"))
             result = self.accounts.send(session["user"]["id"], data.get("recipient_id"), data.get("text", ""), attachment)
             self._json(HTTPStatus.CREATED, {"message": result})
@@ -472,7 +492,15 @@ class RelayHandler(BaseHTTPRequestHandler):
             return
         assets = {"/accounts.js": ("accounts.js", "application/javascript; charset=utf-8"),
                   "/login.js": ("login.js", "application/javascript; charset=utf-8"),
-                  "/accounts.css": ("accounts.css", "text/css; charset=utf-8")}
+                  "/accounts.css": ("accounts.css", "text/css; charset=utf-8"),
+                  "/theme.css": ("theme.css", "text/css; charset=utf-8"),
+                  "/hud.js": ("hud.js", "application/javascript; charset=utf-8"),
+                  "/caesar.js": ("caesar.js", "application/javascript; charset=utf-8"),
+                  "/ascii3d.js": ("ascii3d.js", "application/javascript; charset=utf-8"),
+                  "/landing.js": ("landing.js", "application/javascript; charset=utf-8"),
+                  "/landing.css": ("landing.css", "text/css; charset=utf-8"),
+                  "/course.js": ("course.js", "application/javascript; charset=utf-8"),
+                  "/tour.js": ("tour.js", "application/javascript; charset=utf-8")}
         if parsed.path in assets:
             name, mime = assets[parsed.path]
             self._respond(HTTPStatus.OK, mime, INDEX.with_name(name).read_bytes())
@@ -483,6 +511,9 @@ class RelayHandler(BaseHTTPRequestHandler):
                 _, session = self._session(required=False)
             except AccountError as error:
                 self._json(error.status, {"error": str(error)})
+                return
+            if parsed.path == "/" and not session:
+                self._respond(HTTPStatus.OK, "text/html; charset=utf-8", INDEX.with_name("landing.html").read_bytes())
                 return
             if parsed.path in {"/", "/index.html"}:
                 self._respond(HTTPStatus.SEE_OTHER, "text/plain", b"Continue", [("Location", "/app" if session else "/login")])

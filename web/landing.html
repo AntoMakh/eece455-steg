@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lackrypt: learn steganography by hiding encrypted messages in images and text, sending them to teammates, and detecting hidden data.">
+  <title>Lackrypt · Hide secrets in plain sight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/landing.css">
+</head>
+<body class="landing" data-page="landing">
+  <div class="tv-static" aria-hidden="true"></div><div class="tv-scan" aria-hidden="true"></div>
+
+  <header class="topbar landing-bar">
+    <a class="brand" href="/" aria-label="Lackrypt home">
+      <span class="logo"><span class="lack">LACK</span><span class="rypt">RYPT</span></span>
+      <span class="credit">Lea · Antonio · Charbel · Karen</span>
+    </a>
+    <nav class="landing-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#methods">Methods</a>
+      <a href="#team">Team</a>
+    </nav>
+    <div class="landing-actions">
+      <a class="ghost-button" href="/login">Sign in</a>
+      <a class="button cta-small" href="/login?mode=register" data-unlock>Create account</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">EECE 455 · Steganography lab</p>
+        <h1 id="hero-title" class="hero-title"><span data-scramble>Hide secrets</span><br><span class="accent" data-scramble>in plain sight.</span></h1>
+        <p class="lede hero-lede">Encrypt a message, tuck it inside an ordinary image or sentence, send it to a teammate, and learn how analysts catch it.</p>
+        <div class="hero-ctas">
+          <button class="primary" type="button" id="start-learning" data-encrypt data-unlock>Start learning</button>
+          <a class="button" href="/login" data-unlock>I already have an account</a>
+        </div>
+        <ul class="hero-facts" aria-label="Highlights">
+          <li><strong>5</strong> hiding methods</li>
+          <li><strong>AES-256</strong> keys</li>
+          <li><strong>3</strong> ways to detect</li>
+        </ul>
+      </div>
+      <div class="hero-visual hud">
+        <div class="visual-head"><span>LOCK.SIM</span><span class="live"><i></i>LIVE</span></div>
+        <canvas id="ascii-lock" aria-label="A rotating padlock drawn in ASCII characters" role="img"></canvas>
+        <p class="visual-foot">Move your pointer to tilt it. Hover a button to unlock it.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how" aria-labelledby="how-title">
+      <p class="eyebrow reveal">How Lackrypt works</p>
+      <h2 class="section-title reveal" id="how-title">Learn it. Hide it. Send it. Catch it.</h2>
+      <ol class="steps">
+        <li class="step hud reveal"><span class="step-n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/></svg><h3>Learn</h3><p>A short interactive course, from flipping one pixel bit to hiding a message inside a diffusion model's noise.</p></li>
+        <li class="step hud reveal"><span class="step-n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Hide</h3><p>Encrypt your message with a fresh key and hide it in an image or text file in the Studio.</p></li>
+        <li class="step hud reveal"><span class="step-n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Send</h3><p>Pick a teammate, send the image in a chat, then send the key in a separate message.</p></li>
+        <li class="step hud reveal"><span class="step-n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h3>Reveal &amp; detect</h3><p>Paste the key to reveal the message, or run the analyzers to look for hidden data without one.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="methods" aria-labelledby="methods-title">
+      <p class="eyebrow reveal">Hiding methods</p>
+      <h2 class="section-title reveal" id="methods-title">Five ways to disappear.</h2>
+      <div class="methods-strip">
+        <article class="method-card reveal"><h3>LSB</h3><p>Changes the last bit of pixel colors. 120 becomes 121, which your eye can't see.</p><span>image</span></article>
+        <article class="method-card reveal"><h3>Fourier</h3><p>Hides bits in the frequencies of small image blocks instead of the pixels.</p><span>image</span></article>
+        <article class="method-card reveal"><h3>Zero-width text</h3><p>Invisible characters slipped between ordinary words.</p><span>text</span></article>
+        <article class="method-card reveal"><h3>Diffusion</h3><p>The message becomes the noise an AI model turns into a brand-new picture.</p><span>image</span></article>
+        <article class="method-card reveal"><h3>Layered</h3><p>Diffusion carries a key, Fourier carries a longer message. One key opens both.</p><span>image</span></article>
+      </div>
+    </section>
+
+    <section class="wrap section team" id="team" aria-labelledby="team-title">
+      <div class="team-card hud reveal">
+        <p class="eyebrow">The team</p>
+        <h2 class="section-title" id="team-title"><span class="lack">L</span>ea · <span class="lack">A</span>ntonio · <span class="lack">C</span>harbel · <span class="lack">K</span>aren</h2>
+        <p class="lede">LACK is our initials. RYPT is what we do to your messages. American University of Beirut, EECE 455.</p>
+        <button class="primary" type="button" data-encrypt data-href="/login?mode=register">Create your account</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Lackrypt · Lea, Antonio, Charbel &amp; Karen</span><span class="mono">KHOOR → HELLO</span></div></footer>
+
+  <script src="/hud.js"></script>
+  <script src="/ascii3d.js"></script>
+  <script src="/caesar.js"></script>
+  <script src="/landing.js"></script>
+</body>
+</html>

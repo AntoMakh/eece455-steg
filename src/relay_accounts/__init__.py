@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import hmac
+import json
 from pathlib import Path
 import re
 import secrets
@@ -12,6 +13,9 @@ import time
 import uuid
 
 SESSION_SECONDS = 7 * 24 * 60 * 60
+ONLINE_SECONDS = 30          # seen within this window counts as online
+TYPING_SECONDS = 5           # a typing signal lasts this long unless renewed
+TOUCH_INTERVAL = 10          # minimum seconds between presence writes per user
 PASSWORD_ITERATIONS = 600_000
 MAX_ATTACHMENT_BYTES = 12 * 1024 * 1024
 
@@ -62,10 +66,22 @@ class AccountStore:
                 );
                 CREATE INDEX IF NOT EXISTS messages_recipient ON messages(recipient_id, id);
                 CREATE INDEX IF NOT EXISTS messages_sender ON messages(sender_id, id);
+                CREATE TABLE IF NOT EXISTS presence (
+                    user_id TEXT PRIMARY KEY REFERENCES users(id), last_seen REAL NOT NULL,
+                    typing_to TEXT, typing_until REAL NOT NULL DEFAULT 0
+                );
+                CREATE TABLE IF NOT EXISTS progress (
+                    user_id TEXT PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL, updated REAL NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS reads (
+                    user_id TEXT NOT NULL REFERENCES users(id), peer_id TEXT NOT NULL REFERENCES users(id),
+                    last_read_id INTEGER NOT NULL, PRIMARY KEY (user_id, peer_id)
+                );
             """)
             # Older databases can require a role on insert. Leave those columns in place.
             self._legacy_users = any(row["name"] == "role" for row in db.execute("PRAGMA table_info(users)"))
             self._legacy_sessions = any(row["name"] == "role" for row in db.execute("PRAGMA table_info(sessions)"))
+        self._touched = {}
 
     @contextmanager
     def connection(self):
@@ -153,6 +169,126 @@ class AccountStore:
         with self.connection() as db:
             db.execute("DELETE FROM sessions WHERE token_hash=?", (hashlib.sha256(token.encode()).hexdigest(),))
 
+    # ------------------------------------------------------------ learning progress
+
+    PROGRESS_KEYS = {"lessons", "course_passed", "quiz_score", "tour_done"}
+
+    def get_progress(self, user_id):
+        with self.connection() as db:
+            row = db.execute("SELECT data FROM progress WHERE user_id=?", (user_id,)).fetchone()
+        return json.loads(row["data"]) if row else {}
+
+    def set_progress(self, user_id, update):
+        """Merge a small progress update: completed lessons, quiz result, tour state."""
+        if not isinstance(update, dict) or not update or set(update) - self.PROGRESS_KEYS:
+            raise AccountError("Send lessons, course_passed, quiz_score, or tour_done.")
+        lessons = update.get("lessons")
+        if lessons is not None and (not isinstance(lessons, list) or len(lessons) > 30 or
+                                    not all(isinstance(item, str) and re.fullmatch(r"[a-z0-9-]{1,32}", item) for item in lessons)):
+            raise AccountError("Lessons must be a short list of lesson ids.")
+        for flag in ("course_passed", "tour_done"):
+            if flag in update and not isinstance(update[flag], bool):
+                raise AccountError(f"{flag} must be true or false.")
+        score = update.get("quiz_score")
+        if score is not None and (not isinstance(score, int) or isinstance(score, bool) or not 0 <= score <= 100):
+            raise AccountError("quiz_score must be a whole number from 0 to 100.")
+        current = self.get_progress(user_id)
+        if lessons is not None:
+            update = {**update, "lessons": sorted(set(current.get("lessons", [])) | set(lessons))}
+        if current.get("course_passed"):
+            update.pop("course_passed", None)  # passing is permanent
+        merged = {**current, **update}
+        with self.connection() as db:
+            db.execute("INSERT INTO progress(user_id,data,updated) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated=excluded.updated",
+                       (user_id, json.dumps(merged, sort_keys=True), time.time()))
+        return merged
+
+    # ------------------------------------------------------------ presence, typing, reads
+
+    def touch(self, user_id):
+        """Record that a signed-in user is active. Writes at most every TOUCH_INTERVAL seconds."""
+        now = time.time()
+        if now - self._touched.get(user_id, 0) < TOUCH_INTERVAL:
+            return
+        self._touched[user_id] = now
+        with self.connection() as db:
+            db.execute("INSERT INTO presence(user_id,last_seen) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen", (user_id, now))
+
+    def set_typing(self, user_id, peer_id, active):
+        if not isinstance(peer_id, str) or peer_id == user_id:
+            raise AccountError("Choose another user.")
+        now = time.time()
+        self._touched[user_id] = now
+        with self.connection() as db:
+            if not db.execute("SELECT 1 FROM users WHERE id=?", (peer_id,)).fetchone():
+                raise AccountError("User not found.", 404)
+            db.execute("""INSERT INTO presence(user_id,last_seen,typing_to,typing_until) VALUES (?,?,?,?)
+                ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen, typing_to=excluded.typing_to, typing_until=excluded.typing_until""",
+                       (user_id, now, peer_id if active else None, now + TYPING_SECONDS if active else 0))
+
+    def mark_read(self, user_id, peer_id, last_id):
+        if not isinstance(peer_id, str) or peer_id == user_id:
+            raise AccountError("Choose another user.")
+        if not isinstance(last_id, int) or isinstance(last_id, bool) or last_id < 0:
+            raise AccountError("Invalid message cursor.")
+        with self.connection() as db:
+            if not db.execute("SELECT 1 FROM users WHERE id=?", (peer_id,)).fetchone():
+                raise AccountError("User not found.", 404)
+            db.execute("""INSERT INTO reads(user_id,peer_id,last_read_id) VALUES (?,?,?)
+                ON CONFLICT(user_id,peer_id) DO UPDATE SET last_read_id=MAX(last_read_id, excluded.last_read_id)""", (user_id, peer_id, last_id))
+
+    @staticmethod
+    def _online(last_seen, now):
+        return last_seen is not None and now - last_seen <= ONLINE_SECONDS
+
+    def status(self, user_id, peer_id):
+        """What one participant can see about the other: presence, typing, and read position."""
+        if not isinstance(peer_id, str) or peer_id == user_id:
+            raise AccountError("Choose another user.")
+        now = time.time()
+        with self.connection() as db:
+            if not db.execute("SELECT 1 FROM users WHERE id=?", (peer_id,)).fetchone():
+                raise AccountError("User not found.", 404)
+            presence = db.execute("SELECT last_seen,typing_to,typing_until FROM presence WHERE user_id=?", (peer_id,)).fetchone()
+            read = db.execute("SELECT last_read_id FROM reads WHERE user_id=? AND peer_id=?", (peer_id, user_id)).fetchone()
+        last_seen = presence["last_seen"] if presence else None
+        return {
+            "online": self._online(last_seen, now),
+            "last_seen": timestamp(last_seen) if last_seen else None,
+            "typing": bool(presence and presence["typing_to"] == user_id and presence["typing_until"] > now),
+            "peer_read_id": read["last_read_id"] if read else 0,
+        }
+
+    def directory(self, user_id):
+        """Everyone else on this server, online first, with unread counts for this user."""
+        now = time.time()
+        with self.connection() as db:
+            rows = db.execute("""
+                SELECT u.id,u.username,u.display_name,p.last_seen,
+                    (SELECT COUNT(*) FROM messages m WHERE m.sender_id=u.id AND m.recipient_id=?
+                        AND m.id > COALESCE((SELECT last_read_id FROM reads r WHERE r.user_id=? AND r.peer_id=u.id), 0)) AS unread
+                FROM users u LEFT JOIN presence p ON p.user_id=u.id
+                WHERE u.id != ? ORDER BY u.username LIMIT 200
+            """, (user_id, user_id, user_id)).fetchall()
+        people = [{**public_user(row), "online": self._online(row["last_seen"], now),
+                   "last_seen": timestamp(row["last_seen"]) if row["last_seen"] else None, "unread": row["unread"]} for row in rows]
+        people.sort(key=lambda person: (not person["online"], person["display_name"].lower()))
+        return people
+
+    def gallery(self, user_id):
+        """Image attachments this user sent or received, newest first."""
+        with self.connection() as db:
+            rows = db.execute("""
+                SELECT m.id,m.sender_id,m.recipient_id,m.body,m.file_name,m.mime,LENGTH(m.file_data) AS file_size,m.created,
+                    u.id AS peer_id,u.username AS peer_username,u.display_name AS peer_display_name
+                FROM messages m JOIN users u ON u.id = CASE WHEN m.sender_id=? THEN m.recipient_id ELSE m.sender_id END
+                WHERE (m.sender_id=? OR m.recipient_id=?) AND m.mime LIKE 'image/%'
+                ORDER BY m.id DESC LIMIT 200
+            """, (user_id, user_id, user_id)).fetchall()
+        return [{**self._message(row), "direction": "sent" if row["sender_id"] == user_id else "received",
+                 "peer": {"id": row["peer_id"], "username": row["peer_username"], "display_name": row["peer_display_name"]}}
+                for row in rows]
+
     def people(self, user_id, query):
         if not isinstance(query, str) or not re.fullmatch(r"[a-zA-Z0-9_]{2,24}", query):
             raise AccountError("Search by at least two username characters.")
@@ -171,8 +307,11 @@ class AccountStore:
                 ) latest ON m.id=latest.last_id JOIN users u ON u.id=latest.peer
                 ORDER BY m.id DESC LIMIT 50
             """, (user_id, user_id, user_id)).fetchall()
+        unread = {person["id"]: person for person in self.directory(user_id)}
         return [{"user": public_user(row), "last_message_id": row["message_id"],
-                 "preview": row["body"][:90] or row["file_name"], "created_at": timestamp(row["created"])} for row in rows]
+                 "preview": row["body"][:90] or row["file_name"], "created_at": timestamp(row["created"]),
+                 "unread": unread.get(row["id"], {}).get("unread", 0), "online": unread.get(row["id"], {}).get("online", False)}
+                for row in rows]
 
     def thread(self, user_id, peer_id, after=None, before=None):
         if not isinstance(peer_id, str) or peer_id == user_id:
