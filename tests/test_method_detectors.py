@@ -48,6 +48,30 @@ def test_method_results_are_additive_and_unsupported_input_is_reported():
     assert analyze_image(image, source_format="PNG").details["detectors"]["fourier_grid"]["decision"] == "not_applicable"
 
 
+def test_sender_rs_applies_the_stricter_cutoff_to_the_method_result(monkeypatch):
+    settings = json.loads(registry.SETTINGS.read_text(encoding="utf-8"))["lsb_sender_rs"]
+    model = json.loads((registry.RESOURCES / settings["model"]).read_text(encoding="utf-8"))
+    assert settings["threshold"] == model["threshold"] == 1.891554286917281
+
+    score_model = detector.score_model
+
+    def score_between_cutoffs(features, config, shape):
+        if config.model_path and config.model_path.endswith(settings["model"]):
+            return {"available": True, "score": 1.25, "contributions": []}
+        return score_model(features, config, shape)
+
+    monkeypatch.setattr(detector, "score_model", score_between_cutoffs)
+    rgb = np.random.default_rng(714).integers(10, 240, (256, 256, 3), dtype=np.uint8)
+    result = analyze_image(rgb, source_format="PNG")
+    sender = result.details["detectors"]["lsb_sender_rs"]
+    assert sender["score"] == 1.25
+    assert sender["threshold"] == model["threshold"]
+    assert sender["decision"] == "no_evidence"
+    assert result.details["learned"] == score_model(
+        extract_features(rgb), detector.ImageAnalysisConfig(), rgb.shape,
+    )
+
+
 def test_blind_flag_is_advisory_without_recognized_framing(tmp_path, monkeypatch):
     settings = tmp_path / "detectors.json"
     settings.write_text(json.dumps({"fourier_grid": {"threshold": -2.0}}), encoding="utf-8")

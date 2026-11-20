@@ -71,14 +71,14 @@
     ]
   },
   "lsb_sender_rs": {
-    "threshold": 0.8363969257916611,
+    "threshold": 1.891554286917281,
     "status": "experimental",
     "test": {
-      "collection": "Open Images test",
-      "clean_flagged": 12,
+      "collection": "Fresh Open Images test holdout",
+      "clean_flagged": 3,
       "clean_scored": 200,
       "plaintext_bytes": 64,
-      "stego_flagged": 172,
+      "stego_flagged": 158,
       "stego_scored": 200
     },
     "model": "course_lsb_sender_rs.json",

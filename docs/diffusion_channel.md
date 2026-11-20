@@ -268,6 +268,68 @@ result = hide_layered(b"a longer message, up to 129 bytes", key)
 open_image(result.image, key)   # ("diffusion+fourier", b"a longer message, up to 129 bytes")
 ```
 
+### Blind image detector benchmark
+
+The image detector benchmark scores four groups of 512-pixel PNGs
+with the existing frozen LSB and Fourier cutoffs. It uses clean
+nearest-neighbor diffusion exports, 16-byte noise-only exports,
+32-byte ordinary Fourier exports on the clean diffusion covers, and
+32-byte layered exports. It checks exact recovery after reloading each
+PNG. The report stores scores and file hashes.
+
+```sh
+python experiments/diffusion/evaluate_image_detectors.py --count 12 --output data/generated/diffusion-image-detector-pilot.json
+```
+
+The benchmark also measures the fraction of 16 × 16 blocks that vary
+in blue while red and green remain flat. This can pick up Fourier changes
+inside the pixel art. The ordinary Fourier group tests whether that signal
+can identify the diffusion layer independently of the Fourier changes.
+
+| Pilot group | Fourier grid flags | Blue-only block fraction |
+| --- | ---: | ---: |
+| Clean diffusion | 0/12 | 0% |
+| Noise-only hiding | 0/12 | 0% |
+| Ordinary Fourier on a diffusion cover | 12/12 | 43.75% |
+| Layered diffusion + Fourier | 12/12 | 43.75% |
+
+All 36 stego exports recovered after PNG reload. The blue-block score
+was identical for ordinary Fourier and layered exports at this payload
+size. It measures evidence of the Fourier layer. The 12 noise-only
+exports and their clean controls also had identical blue-block scores.
+These results cover one checkpoint and one export size.
+[Pilot results](../experiments/results/diffusion_image_detector_pilot.json)
+
+### Held-out noise-only detection
+
+`experiments/diffusion/evaluate_blind_noise.py` compares two logistic
+regression models on noise-only hiding. The baseline uses the detector's
+existing measurements, including noise spread and regeneration PSNR.
+The second model adds correlations and distribution measurements from
+the estimated noise and its frequency coefficients.
+
+```sh
+python experiments/diffusion/evaluate_blind_noise.py --output data/generated/diffusion-blind-noise-holdout.json
+```
+
+The defaults attempt 30 training, 20 validation, and 40 test images per
+class with independent random streams. Both classes use the same model
+and PNG format. Each decision threshold is set using clean validation
+images for at most 5% observed false alarms before the test set is
+generated. The report includes held-out recall, false alarms, AUC, and
+exact 95% intervals for the flag rates. It records recovery checks and PNG
+hashes alongside the features and scores.
+
+| Model | Clean photos flagged | Noise-only messages caught | Test AUC |
+| --- | ---: | ---: | ---: |
+| Existing noise measurements | 0/40 | 0/40 | 0.628 |
+| With additional correlations | 1/40 | 0/40 | 0.498 |
+
+Each cutoff flagged 1 of 20 clean validation images. Neither model caught
+a noise-only message at its frozen cutoff. AUC of 0.5 is chance ranking.
+All 90 stego exports recovered exactly after PNG reload.
+[Held-out results](../experiments/results/diffusion_blind_noise_holdout.json)
+
 ### Limitations and next steps
 
 * Capacity is 23 bytes per image. This suits a short note or a key, not long

@@ -1,0 +1,1646 @@
+{
+  "schema": "image-analysis.lsb-recalibration.v1",
+  "model_sha256": "04ac4fbc1bca96e601022f37d94e1533835aa765a8742a840b3688771ddd189a",
+  "validation_scores_sha256": "78df32f442ae01571a60df924491d98c914db87ae01665cfde47233ee51b49d8",
+  "holdout_source_audit": {
+    "test_source_groups": 61,
+    "test_exact_duplicates_omitted": 0,
+    "excluded_source_groups": 1065,
+    "excluded_covers_audited": 1065,
+    "exact_duplicates_across_audited_inputs": 0,
+    "test_pixel_fingerprint": "19b8eb5a633cd8b6b3aa3f1470cce3a41d485297d2727a349913c87cce970946",
+    "excluded_pixel_fingerprint": "f7fefdebbe60dcb35ecd2c86d99cfb47b69839a2b81b2b119ca67d338f901488"
+  },
+  "browser_version": "157.0.4341.60",
+  "validation_targets": {
+    "pooled": 0.025,
+    "per_source": 0.05
+  },
+  "recovery_verified_exports": 183,
+  "operating_points": {
+    "current": {
+      "threshold": 0.8363969257916611,
+      "validation_clean": {
+        "flagged": 8,
+        "total": 177,
+        "rate": 0.04519774011299435,
+        "exact_95_percent_interval": [
+          0.0197123366647861,
+          0.08711271120246161
+        ]
+      },
+      "validation_by_source": {
+        "bsds500": {
+          "flagged": 1,
+          "total": 53,
+          "rate": 0.018867924528301886,
+          "exact_95_percent_interval": [
+            0.00047758041242211324,
+            0.1007015267691462
+          ]
+        },
+        "div2k-x2": {
+          "flagged": 6,
+          "total": 100,
+          "rate": 0.06,
+          "exact_95_percent_interval": [
+            0.022334886071316385,
+            0.12602993458082304
+          ]
+        },
+        "kodak": {
+          "flagged": 1,
+          "total": 24,
+          "rate": 0.041666666666666664,
+          "exact_95_percent_interval": [
+            0.0010543524454697483,
+            0.21120168345697307
+          ]
+        }
+      },
+      "test_clean": {
+        "flagged": 7,
+        "total": 61,
+        "rate": 0.11475409836065574,
+        "exact_95_percent_interval": [
+          0.047402257146417597,
+          0.22224920853649746
+        ]
+      },
+      "test_stego": {
+        "64": {
+          "flagged": 46,
+          "total": 61,
+          "rate": 0.7540983606557377,
+          "exact_95_percent_interval": [
+            0.6270592965018562,
+            0.855357278763527
+          ]
+        },
+        "512": {
+          "flagged": 56,
+          "total": 61,
+          "rate": 0.9180327868852459,
+          "exact_95_percent_interval": [
+            0.8189880888902016,
+            0.972848639604444
+          ]
+        },
+        "8192": {
+          "flagged": 58,
+          "total": 61,
+          "rate": 0.9508196721311475,
+          "exact_95_percent_interval": [
+            0.8629307780841057,
+            0.9897406848316792
+          ]
+        }
+      }
+    },
+    "stricter": {
+      "threshold": 1.891554286917281,
+      "validation_clean": {
+        "flagged": 4,
+        "total": 177,
+        "rate": 0.022598870056497175,
+        "exact_95_percent_interval": [
+          0.006190969084782501,
+          0.0568486750635155
+        ]
+      },
+      "validation_by_source": {
+        "bsds500": {
+          "flagged": 0,
+          "total": 53,
+          "rate": 0.0,
+          "exact_95_percent_interval": [
+            0.0,
+            0.06723454630630113
+          ]
+        },
+        "div2k-x2": {
+          "flagged": 3,
+          "total": 100,
+          "rate": 0.03,
+          "exact_95_percent_interval": [
+            0.006229971538306397,
+            0.08517605297428
+          ]
+        },
+        "kodak": {
+          "flagged": 1,
+          "total": 24,
+          "rate": 0.041666666666666664,
+          "exact_95_percent_interval": [
+            0.0010543524454697483,
+            0.21120168345697307
+          ]
+        }
+      },
+      "test_clean": {
+        "flagged": 2,
+        "total": 61,
+        "rate": 0.03278688524590164,
+        "exact_95_percent_interval": [
+          0.003995603167316488,
+          0.1134721671881815
+        ]
+      },
+      "test_stego": {
+        "64": {
+          "flagged": 34,
+          "total": 61,
+          "rate": 0.5573770491803278,
+          "exact_95_percent_interval": [
+            0.42445951243999824,
+            0.6845358590240682
+          ]
+        },
+        "512": {
+          "flagged": 48,
+          "total": 61,
+          "rate": 0.7868852459016393,
+          "exact_95_percent_interval": [
+            0.663187047169538,
+            0.8813576014383493
+          ]
+        },
+        "8192": {
+          "flagged": 56,
+          "total": 61,
+          "rate": 0.9180327868852459,
+          "exact_95_percent_interval": [
+            0.8189880888902016,
+            0.972848639604444
+          ]
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "source_group_id": "clic-mobile-0067",
+      "png_sha256": "325a6c89f330f1e4e5c1ccf789fcc473aa56560b07efa5b8a738cea522ead094",
+      "plaintext_bytes": 0,
+      "score": -3.0113566622217838
+    },
+    {
+      "source_group_id": "clic-mobile-0067",
+      "png_sha256": "b4d7e6159229f0aa401d43ee5f75efe0d87ecc20d8aeafad5c093e9992c15106",
+      "plaintext_bytes": 64,
+      "score": -4.691614255871199
+    },
+    {
+      "source_group_id": "clic-mobile-0067",
+      "png_sha256": "8061af6fcb8e61e2b0112f6a58e68f6401773fe1e0a35d0bdf38b9941b1ccfe5",
+      "plaintext_bytes": 512,
+      "score": 1.7526873207242528
+    },
+    {
+      "source_group_id": "clic-mobile-0067",
+      "png_sha256": "5c97d237a0a9baf49ca4781a759a4898088ce2b472e06db1b6e1adff6c3069a7",
+      "plaintext_bytes": 8192,
+      "score": 5.558621075306487
+    },
+    {
+      "source_group_id": "clic-mobile-20151208_222739",
+      "png_sha256": "7a53ec8716dbb04cad3a06fc47b3a6eb84a209328877be0880a2e38891942ff7",
+      "plaintext_bytes": 0,
+      "score": -2.43364368422449
+    },
+    {
+      "source_group_id": "clic-mobile-20151208_222739",
+      "png_sha256": "79ab8459d1380774fe07324a44959a3bba94ccceddde2601a2a1671b2b15b2e7",
+      "plaintext_bytes": 64,
+      "score": 1.6684403623575115
+    },
+    {
+      "source_group_id": "clic-mobile-20151208_222739",
+      "png_sha256": "c489ecd0dcf9619ede26184dd6560b0942489922ebd9a7c21f4578efb789dc39",
+      "plaintext_bytes": 512,
+      "score": 4.192373179201852
+    },
+    {
+      "source_group_id": "clic-mobile-20151208_222739",
+      "png_sha256": "e4f320e91e0d5d96429e91ea5bab4c48f4b0d28d764eab66878fe8bb74381a45",
+      "plaintext_bytes": 8192,
+      "score": 4.320156445949122
+    },
+    {
+      "source_group_id": "clic-mobile-2017-07-27 16.21.36",
+      "png_sha256": "082aeeb56c484568e740ced4cbca047599f92a790da887a08016572df7aa898d",
+      "plaintext_bytes": 0,
+      "score": -2.3467429372444113
+    },
+    {
+      "source_group_id": "clic-mobile-2017-07-27 16.21.36",
+      "png_sha256": "791756b44c0ccd99cfbb046efad8fe6f2259f02bad85ed323f18c42b6362a41c",
+      "plaintext_bytes": 64,
+      "score": 0.6128537327796684
+    },
+    {
+      "source_group_id": "clic-mobile-2017-07-27 16.21.36",
+      "png_sha256": "d30f1707930e68dfa3e1e863b96b18559b5e0c47c5dc136628979da8e0c17663",
+      "plaintext_bytes": 512,
+      "score": 3.825698545245523
+    },
+    {
+      "source_group_id": "clic-mobile-2017-07-27 16.21.36",
+      "png_sha256": "0c7fc7a39a1f869311777c2454cd64f288e8638f8b96b81f6ffe7ee33b68faf4",
+      "plaintext_bytes": 8192,
+      "score": 4.944252801394471
+    },
+    {
+      "source_group_id": "clic-mobile-2017-08-28 10.51.27",
+      "png_sha256": "f5e3afd9b7fe9812fd4595f31ea9a55964279694b47512010a2eb38426e8edf9",
+      "plaintext_bytes": 0,
+      "score": 0.46063117614723215
+    },
+    {
+      "source_group_id": "clic-mobile-2017-08-28 10.51.27",
+      "png_sha256": "c76b81e270a2ff93759a4a6b2e3b97d394957c3d46c159d28f9bfcd70185a4f1",
+      "plaintext_bytes": 64,
+      "score": 2.770973220934779
+    },
+    {
+      "source_group_id": "clic-mobile-2017-08-28 10.51.27",
+      "png_sha256": "02a16398f8db62bdc2250dee5f126f8351aca39b15e30e56e8a2a5f84bfb6d07",
+      "plaintext_bytes": 512,
+      "score": 3.163611884808355
+    },
+    {
+      "source_group_id": "clic-mobile-2017-08-28 10.51.27",
+      "png_sha256": "15255e74424e065934eb2def696f4dab05ce5aed90882adeff3a6b53a2412e3c",
+      "plaintext_bytes": 8192,
+      "score": 3.9482612846550973
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-25 10.37.24",
+      "png_sha256": "3a88041a736becd72d77e117241dc3ba48459759dcf6a122bb07d28691e87a0b",
+      "plaintext_bytes": 0,
+      "score": -2.663499767106878
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-25 10.37.24",
+      "png_sha256": "b23f6f5733093fd7e95e6d0b13ba83e20129445e364c36494ce88011f0d22262",
+      "plaintext_bytes": 64,
+      "score": 3.4862474604443294
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-25 10.37.24",
+      "png_sha256": "534d41faee354dbcb8ce145e7c31df8dbf0f78cb3dbb640d313811211b48ae5e",
+      "plaintext_bytes": 512,
+      "score": 4.10603260900408
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-25 10.37.24",
+      "png_sha256": "ca1a4809d70dc1d2ab5aaaba9133a69791791b01bde1bf47e87b2b77eabca210",
+      "plaintext_bytes": 8192,
+      "score": 6.49968553529596
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 11.52.39",
+      "png_sha256": "6b3c98eba0e26680a9b5df319b246d9c0a89a0dc782c5c89d7b5fe5daddacd6a",
+      "plaintext_bytes": 0,
+      "score": -4.366908227372949
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 11.52.39",
+      "png_sha256": "bad9e91aa509212d6528eef2a6f2e0eaa9550416fde47621cb971d95a8d50884",
+      "plaintext_bytes": 64,
+      "score": 0.7342482454564871
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 11.52.39",
+      "png_sha256": "d9b7871d75f13b7de67a59a36ddaec63e5babef642ed4358b4ae6d686a17b952",
+      "plaintext_bytes": 512,
+      "score": 4.474905241627629
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 11.52.39",
+      "png_sha256": "e62cd1bfc72f87f2aae24f7270175750a28c4300ef1e7724bcfe16d5460d29b0",
+      "plaintext_bytes": 8192,
+      "score": 5.475023529113472
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 18.05.49",
+      "png_sha256": "71ca58e32b65d8581e9516346e459c2de47635fa905f5ea774256d256174aeb8",
+      "plaintext_bytes": 0,
+      "score": -2.277468278002589
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 18.05.49",
+      "png_sha256": "cdae2e3c121fb621bf4d72a7bc4e216a256d83d8a8b083d6825d6d5c13e34373",
+      "plaintext_bytes": 64,
+      "score": -0.6507651326627593
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 18.05.49",
+      "png_sha256": "2b0866a065c079e2262cf5c26befa3b2919584bfc6a2776e091cd181b1c6358f",
+      "plaintext_bytes": 512,
+      "score": 4.470934756421762
+    },
+    {
+      "source_group_id": "clic-mobile-2017-09-26 18.05.49",
+      "png_sha256": "5d76615545d73b327b49dfbb2ab1d062516d7000addb62a61fd6d7c1f4d69235",
+      "plaintext_bytes": 8192,
+      "score": 5.328658194604873
+    },
+    {
+      "source_group_id": "clic-mobile-20170719_152434",
+      "png_sha256": "85338a16f230afedd4b6c2268bd05f2ef9b4f0a5c7adccaad37ebf79b87783dc",
+      "plaintext_bytes": 0,
+      "score": -2.0972136273686144
+    },
+    {
+      "source_group_id": "clic-mobile-20170719_152434",
+      "png_sha256": "ed6f99e269b9f8dfbd7b92ac0a75e70989f858916496cddeb21e595fa71208c3",
+      "plaintext_bytes": 64,
+      "score": -0.6061872114724212
+    },
+    {
+      "source_group_id": "clic-mobile-20170719_152434",
+      "png_sha256": "7fe65c4be6f4b2b3e58983d7e53dc749e613bab5a6f8a08751f217406764ae39",
+      "plaintext_bytes": 512,
+      "score": 2.3993520117189506
+    },
+    {
+      "source_group_id": "clic-mobile-20170719_152434",
+      "png_sha256": "20b3801919064f12414af7edd05f2674fddb1930afe211dd62e63d92efdaa3ec",
+      "plaintext_bytes": 8192,
+      "score": 3.8181840331509433
+    },
+    {
+      "source_group_id": "clic-mobile-20170930_131716",
+      "png_sha256": "8df6f5c1656b337c6f130e9875a72c6de6af2769d2a08ab77df78f4236c7cad4",
+      "plaintext_bytes": 0,
+      "score": -3.1126529984531746
+    },
+    {
+      "source_group_id": "clic-mobile-20170930_131716",
+      "png_sha256": "5e0347658a02f40de26bf04bd37fcee1f5a0a5d509fd75ab949d8dd7bb256f82",
+      "plaintext_bytes": 64,
+      "score": 2.180414032794169
+    },
+    {
+      "source_group_id": "clic-mobile-20170930_131716",
+      "png_sha256": "8149e683fdf2e30f0a10f36a79bdc3d8d5d206bad0171587c6e7b405c4562e15",
+      "plaintext_bytes": 512,
+      "score": 5.020915194899457
+    },
+    {
+      "source_group_id": "clic-mobile-20170930_131716",
+      "png_sha256": "388a3b27f7a0fe18aa83949cddf83c656b1cc52e48fb1f2d3978a3d4423c131b",
+      "plaintext_bytes": 8192,
+      "score": 4.96811375286752
+    },
+    {
+      "source_group_id": "clic-mobile-20171109_082958",
+      "png_sha256": "4052b80b0f85aa4fefce9d5d2cb15e9819d9c9f388e7bd2437d54ab67112cc0d",
+      "plaintext_bytes": 0,
+      "score": -4.057065488164758
+    },
+    {
+      "source_group_id": "clic-mobile-20171109_082958",
+      "png_sha256": "b5569284a7b6be1cfd208baa5853aac56334f658923fe9d327f9a921cc2703b2",
+      "plaintext_bytes": 64,
+      "score": 0.7937816342906778
+    },
+    {
+      "source_group_id": "clic-mobile-20171109_082958",
+      "png_sha256": "d6306fecc9036df0a69e98065696dcf06bca65d06655a153adf4ae7ad7d31f9a",
+      "plaintext_bytes": 512,
+      "score": 3.2420336998094683
+    },
+    {
+      "source_group_id": "clic-mobile-20171109_082958",
+      "png_sha256": "4359822c4154dcc3e48a6e4cdb1fef7dabbc29956a3784d2b6fa4859ce3d403e",
+      "plaintext_bytes": 8192,
+      "score": 5.666580139597903
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0029",
+      "png_sha256": "5ed7b1c043dcf0c8fd53d950841fdbae15f1894afa0738a9162bac967995dee2",
+      "plaintext_bytes": 0,
+      "score": 0.2929386378345282
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0029",
+      "png_sha256": "b941fa176c9aa84b2387f3ec71476c4dca3b7b5fcced1c8fc7383cec99cab186",
+      "plaintext_bytes": 64,
+      "score": 0.37338692983916877
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0029",
+      "png_sha256": "67285578f0bb4ac7ca9fae8e95c0121687ab9192b559e6f1538f9a3f37facb36",
+      "plaintext_bytes": 512,
+      "score": 0.8551411720449997
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0029",
+      "png_sha256": "f68355e899cdc503ceccf9acf3cad97507558dc1a0eab1a380fdf66380eec9d6",
+      "plaintext_bytes": 8192,
+      "score": 0.5231379096657816
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0318",
+      "png_sha256": "6c04fca7e005cee6f3ec101c7fd2d5dc9d24cea51d1a3e3830e956b544bcd2f9",
+      "plaintext_bytes": 0,
+      "score": -0.7776486878678877
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0318",
+      "png_sha256": "6551baa4041ec9d5dd42e73d9cd8c86d522f21e9870b87a452e63bcc87d11eee",
+      "plaintext_bytes": 64,
+      "score": 1.9366735780575763
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0318",
+      "png_sha256": "bd27f7d2e304d61b427eaebecbb2552e65f7b94b746812e65ccc8ad725a1a1c6",
+      "plaintext_bytes": 512,
+      "score": 3.8416097354346017
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0318",
+      "png_sha256": "cfa51ae83b680ae5bc230203e175cd095f74391b2aea530736ee36fbbdb464a6",
+      "plaintext_bytes": 8192,
+      "score": 3.094813175340156
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0426",
+      "png_sha256": "f25721caa7e2abd6ffd2c6739004e205b626c85054f398b7130a379ece62f460",
+      "plaintext_bytes": 0,
+      "score": -4.081812423830016
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0426",
+      "png_sha256": "21cd0b86499bd3cc2bf8aa57144951018cf3cdd12ff6924a7f434ad06d5e17c7",
+      "plaintext_bytes": 64,
+      "score": 3.391141226380507
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0426",
+      "png_sha256": "f7aa236a859fe314cb40b816e87a701e850f6b83c8741eed5958ae2266935c8b",
+      "plaintext_bytes": 512,
+      "score": 3.401594699003664
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0426",
+      "png_sha256": "ec0d4b70b4739154b57017cf24ff3fbae872716544e92ce2172b7893b791901a",
+      "plaintext_bytes": 8192,
+      "score": 3.964493544007535
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0470_1",
+      "png_sha256": "e762fecb1d8d38ee08bc14021c6bbdf381aaa981637f50cfdfc6cf2ef5415a63",
+      "plaintext_bytes": 0,
+      "score": -0.4747899443594905
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0470_1",
+      "png_sha256": "042aec26856f24713ba3d045b9955a94d7bd27c5cd3778b7e4fab35d273d144b",
+      "plaintext_bytes": 64,
+      "score": -2.358444103680266
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0470_1",
+      "png_sha256": "dadaf7ec511d71323ae860db22ba5a72de91c73010bd9ae2dab760fa1d4cf0a4",
+      "plaintext_bytes": 512,
+      "score": 2.900585003329897
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_0470_1",
+      "png_sha256": "7393cfabbee734cb3c141587c0c716393d46769c82fe15e2331bfee36f682830",
+      "plaintext_bytes": 8192,
+      "score": 2.983373010945657
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1115",
+      "png_sha256": "cc9a4acfeed224cbb4b7275741fa28526762a753b3f751050678b8ec99022645",
+      "plaintext_bytes": 0,
+      "score": -4.3031812031731995
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1115",
+      "png_sha256": "de0b46761cabfd284a9288bbfb0cf42ebf84188f4bf3c6ace321f6cf119a489a",
+      "plaintext_bytes": 64,
+      "score": 2.044261165342797
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1115",
+      "png_sha256": "bb473245dd2b1137ad9df50148791d0bf090d1e661713834716758559538b0d3",
+      "plaintext_bytes": 512,
+      "score": 3.3036444134189686
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1115",
+      "png_sha256": "c6e258675513e690edb77c77f7a26e1cf0239e486202b56ac74ff249d5b537cf",
+      "plaintext_bytes": 8192,
+      "score": 5.256801905796154
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1134",
+      "png_sha256": "f084841e95e25cd13bccb4e277679940113feb3deac3555e0f72a41d0f21df1a",
+      "plaintext_bytes": 0,
+      "score": 0.19953553922688272
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1134",
+      "png_sha256": "937130a5af146168ffd919d4e34483e0de867012a94a762ee489416b4e1dfe5f",
+      "plaintext_bytes": 64,
+      "score": 1.4524643873699432
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1134",
+      "png_sha256": "f7334ff4528dcc3e630df8de839a33047299aee2744066997e57239908b79b05",
+      "plaintext_bytes": 512,
+      "score": 3.4129327349559366
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1134",
+      "png_sha256": "d99a70c24bb58ce45af00da668bd8d8e8553623207c2f659d872983d9a7d667b",
+      "plaintext_bytes": 8192,
+      "score": 3.7817305804871197
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1170",
+      "png_sha256": "77996d4c5630ef4d399874ea34180279820e68c0be68a1b1a67c6798fc29291e",
+      "plaintext_bytes": 0,
+      "score": -5.869512691159622
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1170",
+      "png_sha256": "87dbbce6f899edd1944297b285996fcba11a6b635e4dd38e5229023b20cf4759",
+      "plaintext_bytes": 64,
+      "score": 1.3179161273330064
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1170",
+      "png_sha256": "5faca087c3526d26038400af4fabfbb0d68e0e141c538ef01b90405256b4a13f",
+      "plaintext_bytes": 512,
+      "score": 4.235643491212329
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1170",
+      "png_sha256": "952dd7932d5438949057017e935781bb34950fb06e0f3c15a63481f62bca7f6e",
+      "plaintext_bytes": 8192,
+      "score": 4.753555879379753
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1502",
+      "png_sha256": "74a0c190a0cb2f0c79daeeea69f344561ff27278c75a7ea171a4217412359bb1",
+      "plaintext_bytes": 0,
+      "score": -8.7123582347236
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1502",
+      "png_sha256": "a79ca23f2606c903396fff47d8f91cf184adcd0b768363e340403c68a1b1cdc7",
+      "plaintext_bytes": 64,
+      "score": 8.00668938659741
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1502",
+      "png_sha256": "b868fc543436c73f6d2bb63ed6da3559a50a0aaba1d45c0b90785f5f4095e051",
+      "plaintext_bytes": 512,
+      "score": 6.902450697316981
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1502",
+      "png_sha256": "13ea3670049dc47fc2bf6bd85be434075b5db3f910513fd330c081d7fcdcc4b0",
+      "plaintext_bytes": 8192,
+      "score": 7.436947755652746
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1696",
+      "png_sha256": "fb82069d593520eec5935b77b1966d8b387d23435d67ca9e56de60b74863b508",
+      "plaintext_bytes": 0,
+      "score": -2.107216995435277
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1696",
+      "png_sha256": "b9f3dacdac6d84fbd3caa7d04463e4066a439cd304a54c60cef006dbc7a59a14",
+      "plaintext_bytes": 64,
+      "score": 3.2431278053638324
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1696",
+      "png_sha256": "f4c4b46922d1e63272694cb5909fec7c5fc33297da43f28e13c0fe39ed636f83",
+      "plaintext_bytes": 512,
+      "score": 3.155043281935224
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_1696",
+      "png_sha256": "7ab8a632c27a939bd5387a9cc5284bd92c5856034b3382421e955f66bb42d54d",
+      "plaintext_bytes": 8192,
+      "score": 4.273680422515325
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131106_201941",
+      "png_sha256": "c1ceb42f25888a5dc4f4d8d518ad1734cd461a9048229de8547a3ed62dbb8dcc",
+      "plaintext_bytes": 0,
+      "score": -3.758187046445975
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131106_201941",
+      "png_sha256": "3a897d101ae9b5fd41450f7c13bd1f5235694f5c1f20d93ec134e6260e0898a6",
+      "plaintext_bytes": 64,
+      "score": 2.8098725151465596
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131106_201941",
+      "png_sha256": "fc852336927983b17a8a0767066b189ad2645843ae1a5b57f7de176552ab2f21",
+      "plaintext_bytes": 512,
+      "score": 3.8064088032315437
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131106_201941",
+      "png_sha256": "d86ccbe18ba82798a7e3ac7138bcdc322c24d81e83459fe698b1702e4e9d19ea",
+      "plaintext_bytes": 8192,
+      "score": 5.675954522482023
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131224_110518010_HDR",
+      "png_sha256": "873421e89a773bb2e3db36b032c9558ac7d05c4178273d8e5916eb074fa28bde",
+      "plaintext_bytes": 0,
+      "score": 0.593635842639062
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131224_110518010_HDR",
+      "png_sha256": "dc18bd5e528bd13448d160d1b90de09a876c5d5ab23b16ddb290d7eb362c6c53",
+      "plaintext_bytes": 64,
+      "score": 1.634809623730483
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131224_110518010_HDR",
+      "png_sha256": "0903afbee3f57103f6bbda1c53488b27fa6a810ba0a74f5e982b9900f496464d",
+      "plaintext_bytes": 512,
+      "score": 3.6529980061977803
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20131224_110518010_HDR",
+      "png_sha256": "c656c2d94af2a32fad7c63170e1e718f9d65475d175e6d4995362d4a1e6d59c6",
+      "plaintext_bytes": 8192,
+      "score": 3.659881380493187
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20150916_152101367",
+      "png_sha256": "722a08a8de5dac9392fd9d6769502bc0df605a258fc1a3d5cae5432365f7de6a",
+      "plaintext_bytes": 0,
+      "score": -3.338981764439158
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20150916_152101367",
+      "png_sha256": "1e65bec497b96cb105c49fccb2a3a6dd9653fb1dd58fb566e74da66276d59edf",
+      "plaintext_bytes": 64,
+      "score": 3.909529133300338
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20150916_152101367",
+      "png_sha256": "c308325083256f956f5dd87a455a6134082ef96b5c3196896812f65c7c4feedf",
+      "plaintext_bytes": 512,
+      "score": 3.594981577635628
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20150916_152101367",
+      "png_sha256": "edcfbe5062182fad6f01b6befec2377b00a9e3b733061dd3034a8d7c25dbc721",
+      "plaintext_bytes": 8192,
+      "score": 4.130857190752303
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151008_204135138",
+      "png_sha256": "42c94d698441f483b24cb8b34746dc8e16f3b2aea33307c54f5db5122c8925a6",
+      "plaintext_bytes": 0,
+      "score": -2.9788057544876216
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151008_204135138",
+      "png_sha256": "71eac676bdcc8eb48ed38ba85f274cdb8af3310e804cce614c35a0ff2874f193",
+      "plaintext_bytes": 64,
+      "score": 4.521435550925304
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151008_204135138",
+      "png_sha256": "3683fa361ff3acb68018d1dcd8f9bf9d3181ff84badca275f3ea14d500127358",
+      "plaintext_bytes": 512,
+      "score": 7.613823998158198
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151008_204135138",
+      "png_sha256": "0fa0ccba6faf118cab7602c4bd463dd61758c48f86dec7f4b1985908ea8581b1",
+      "plaintext_bytes": 8192,
+      "score": 5.9811641799475925
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151019_091406246",
+      "png_sha256": "fdbd5a4baf54645ee22adc03eea3c0eebf406af9e999c57a88351d183036e1fa",
+      "plaintext_bytes": 0,
+      "score": -1.9039622606029023
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151019_091406246",
+      "png_sha256": "33b4faa823f2dd94e994bb54db82090222198b7bed989893daf18dbf8ee00920",
+      "plaintext_bytes": 64,
+      "score": 0.7840044590886888
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151019_091406246",
+      "png_sha256": "eb219f1778777b7b1b5ab9e616d7352c62996448272cac7e143067eb7081902a",
+      "plaintext_bytes": 512,
+      "score": 1.8250026526628231
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20151019_091406246",
+      "png_sha256": "86672ce72dcc931b4aae2da2067d964431cae2dfe8e943b26a29024e0bbcce36",
+      "plaintext_bytes": 8192,
+      "score": 1.7891516597339654
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160312_095817",
+      "png_sha256": "8670b2bbef02b416aad3ab5414dc16fe48d4a24985078149ecbd03e34261c1fe",
+      "plaintext_bytes": 0,
+      "score": -7.797620990206125
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160312_095817",
+      "png_sha256": "6d3fd238b3b699ae3595145c9e23a53506f230fc531befbf178bf199d9214022",
+      "plaintext_bytes": 64,
+      "score": 7.406873970481806
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160312_095817",
+      "png_sha256": "4edb77935b04d2132f60fdc5309a3589c0ef61aa1ce9605ed50b17ed15b90b5c",
+      "plaintext_bytes": 512,
+      "score": 8.728725413159756
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160312_095817",
+      "png_sha256": "7853ac9f78e1fe8d7460c4ee9590c7a2fa083eb34c648ac6cb11ce95c1432872",
+      "plaintext_bytes": 8192,
+      "score": 6.658179305573995
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160518_132304",
+      "png_sha256": "8b1c0709874cd89c91e0c2eb9dbebfec7d688bc6f7de4e51ce1bdf42796e1f15",
+      "plaintext_bytes": 0,
+      "score": -6.482041905690798
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160518_132304",
+      "png_sha256": "a38ac7e3eb19317ab4d79ab3ea52e175139097d2b0926d6631e589186aee990c",
+      "plaintext_bytes": 64,
+      "score": 7.347924838342513
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160518_132304",
+      "png_sha256": "ce873ab097dc754ee40d4b140526b074f5380c8a27e2997c9e5ce1685cc056d8",
+      "plaintext_bytes": 512,
+      "score": 9.128002880425875
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160518_132304",
+      "png_sha256": "046c4acbaf90b48e1da060015e4dd67942f347d01d58089bff5a7c9453ec73f0",
+      "plaintext_bytes": 8192,
+      "score": 6.743056570630735
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160522_165515",
+      "png_sha256": "b59beda30cfc3689c8b96a613798c9656db40ed5f5ecc058b4c49d1d5ff58285",
+      "plaintext_bytes": 0,
+      "score": -3.0308072478840313
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160522_165515",
+      "png_sha256": "18db65a34afdfbb64d9c7e91a91a3e85fcea0a1b120388f84168c22ce6ab835b",
+      "plaintext_bytes": 64,
+      "score": 0.32095407852071745
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160522_165515",
+      "png_sha256": "fc82c8c6fb1167e7657d2a6b221dba626d81b06515e6582495b3865c3c4a3e81",
+      "plaintext_bytes": 512,
+      "score": 3.583895066591152
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160522_165515",
+      "png_sha256": "7d1a852cec3de5e36cfd836f52243a4923a0401ad9f6de1c23995b20b27b0bc6",
+      "plaintext_bytes": 8192,
+      "score": 4.37875616658239
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160528_214150",
+      "png_sha256": "a42b27b2ef1862a9af0555bfb2861fb4ab336a3610a09396720fa14ccaf499c0",
+      "plaintext_bytes": 0,
+      "score": -3.352268395410301
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160528_214150",
+      "png_sha256": "6bd39f1b504ecc787f15f79130562275b41e88177f1c7f91090624ee7d64ff5d",
+      "plaintext_bytes": 64,
+      "score": 2.93234512096328
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160528_214150",
+      "png_sha256": "9797c7f5db3e27f592dec0eac4f95670eaeabeaa3e4b185a36db44b4b14f752c",
+      "plaintext_bytes": 512,
+      "score": 3.0389799476631834
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160528_214150",
+      "png_sha256": "1b409407f32214f9ae450526e355e66df681db70aac2354393685c805634aabf",
+      "plaintext_bytes": 8192,
+      "score": 3.8315008914062103
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160612_183029",
+      "png_sha256": "daee52e0b01a7b5790547ae847e961a1fde6013ecb65722803708d1ce5b1eefb",
+      "plaintext_bytes": 0,
+      "score": -2.6253947120547463
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160612_183029",
+      "png_sha256": "bfae6db24b1b3d96e2ffc4d32bfcc059129e410e0a3fe0e4f316809b3466e7aa",
+      "plaintext_bytes": 64,
+      "score": 3.51276610757494
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160612_183029",
+      "png_sha256": "4f9d3fc3367e5955a27e172a39d1f813d26f173bd3cd7331ce8c50fcae9ace88",
+      "plaintext_bytes": 512,
+      "score": 0.026573384449839033
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160612_183029",
+      "png_sha256": "407f8e76c541a9ee31d7853f752486c2a900b28d053f986eee5b0cac3b6d039a",
+      "plaintext_bytes": 8192,
+      "score": 4.510066081856968
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160723_191653",
+      "png_sha256": "414fbee34f49c79755f4c69326a451da53df0baa02deea538fa814a57ee1e879",
+      "plaintext_bytes": 0,
+      "score": -11.253089233043378
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160723_191653",
+      "png_sha256": "346ebed5e45c2190f005ccf8f4a9040526891c45fc70520029e79276cc8e6df3",
+      "plaintext_bytes": 64,
+      "score": 8.853305393486426
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160723_191653",
+      "png_sha256": "d68571c98ff4aa29c6e019aac8f57ba63a545cf81080597a1064186da1efd916",
+      "plaintext_bytes": 512,
+      "score": 9.914382870217727
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20160723_191653",
+      "png_sha256": "5e26ada0e615c2f0def7fc81fc9747595bfb5576273f3a10d8b138c36934ab97",
+      "plaintext_bytes": 8192,
+      "score": 9.231692624207598
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161023_122645",
+      "png_sha256": "8ec7c4ed96bcc466d204ea1ef94ee2c847398e1f29f2a7b92d5011b43bd2392b",
+      "plaintext_bytes": 0,
+      "score": -5.746678923064554
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161023_122645",
+      "png_sha256": "6fa5965225e730bae530fa8b52cf579a434be5db7463d42f3533ea42f3305679",
+      "plaintext_bytes": 64,
+      "score": 5.009350768500996
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161023_122645",
+      "png_sha256": "13cacd553166ad963968656ef5b3ef0b80456cc297fd2a05fd95b97360468710",
+      "plaintext_bytes": 512,
+      "score": 7.225641869436867
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161023_122645",
+      "png_sha256": "198769531b14ce6ec430894aaadc76e770dd6612b083e5fceda9bb3ad7c58a44",
+      "plaintext_bytes": 8192,
+      "score": 5.466868122234661
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161117_134517",
+      "png_sha256": "0455351406d0e9109742aea003934e40ba402ef8526768d7dd59926db9a3344e",
+      "plaintext_bytes": 0,
+      "score": -2.28001622738488
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161117_134517",
+      "png_sha256": "d9b1374f04da994912068f4961ca5812aff81674e047fc71acf20685f3168ced",
+      "plaintext_bytes": 64,
+      "score": 6.985553851383928
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161117_134517",
+      "png_sha256": "fb13c216807c76d3f093aadde39e9e4512ed71ae57be0159c901db6d298ef654",
+      "plaintext_bytes": 512,
+      "score": 9.717730958631924
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161117_134517",
+      "png_sha256": "cc42729438993e3facbcc54c10499d5f32a7be33236e6e791f8a1beef668c724",
+      "plaintext_bytes": 8192,
+      "score": 7.447894172008667
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161119_134358",
+      "png_sha256": "b345510c4703bffeed0ff2ac2e896d7b32444c26abc313ea49de205271188283",
+      "plaintext_bytes": 0,
+      "score": 0.8831930603106604
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161119_134358",
+      "png_sha256": "8e3173e95fda971f089e14cf53837fa4f13fa07d8711dd497cb9d408af4fc8f3",
+      "plaintext_bytes": 64,
+      "score": 0.31372812102159164
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161119_134358",
+      "png_sha256": "c08f5fe1e6b1de7a5deaba6c7aa88a3eaf12451383d40dc2744529106ffe541f",
+      "plaintext_bytes": 512,
+      "score": 0.9958975392365748
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161119_134358",
+      "png_sha256": "eb1f5e37f4e9e1932d32c7fdea6734cc1da9d890e6c07469ecfa1d70c2809473",
+      "plaintext_bytes": 8192,
+      "score": 2.7599018726990296
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161218_170159",
+      "png_sha256": "5f5e2a5b1b5b266d71799e14b59e0290b119097bf7167dae6d18cd4419f5eb46",
+      "plaintext_bytes": 0,
+      "score": -2.1289406163249533
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161218_170159",
+      "png_sha256": "7dd7fc757e3397bf4d6c98e96913d10339f021391c4140c183bf667a6bfd2d39",
+      "plaintext_bytes": 64,
+      "score": 1.7786410019822207
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161218_170159",
+      "png_sha256": "d58ddc1baadb1bbd949cab057e45ce8e861dcff10f3faaa65fc7c480effa5b9e",
+      "plaintext_bytes": 512,
+      "score": 4.067875689332171
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20161218_170159",
+      "png_sha256": "9a5c9de657ab0252d8802f319862b7f18c039a39b2cb6e597e9296c582e1dfe2",
+      "plaintext_bytes": 8192,
+      "score": 7.548629030204269
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204239",
+      "png_sha256": "1f52193d1503f99d3696355a2b607a3a80284b7375cc3330ed28a39a1d35db24",
+      "plaintext_bytes": 0,
+      "score": -1.37382404781517
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204239",
+      "png_sha256": "c7db126f037fe3114553392c3ab25b9f80b6c0c80fe90daa1adf073cd2c35c12",
+      "plaintext_bytes": 64,
+      "score": 0.8847177491554277
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204239",
+      "png_sha256": "bb3b5edac0363604206f3e40e15e444952b589be82627f759e996c488eb29eaf",
+      "plaintext_bytes": 512,
+      "score": 1.8018724713973873
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204239",
+      "png_sha256": "724ca0991d327d67ff0506fd2b866ba95088607a2b803c22bed727c842fcae5f",
+      "plaintext_bytes": 8192,
+      "score": 0.3206103841555339
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204505",
+      "png_sha256": "bce3ffb84fb294fc1eb30e3ee6d83d618bdba9913de59cffcceee31fc39d7b8b",
+      "plaintext_bytes": 0,
+      "score": 1.9705222870323067
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204505",
+      "png_sha256": "bbe522f755cf092164773cd32cce02c010f1ab9af11983417b180a62f362838b",
+      "plaintext_bytes": 64,
+      "score": 1.6342155233719762
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204505",
+      "png_sha256": "d84bbed16f0ea2d143ae1907110f964d4f4f7678348dc4a0f8f66774f30082e7",
+      "plaintext_bytes": 512,
+      "score": 0.7298998294055628
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_204505",
+      "png_sha256": "f19c32112b50b335fd795128981fbf70d81b9cf67f08375211866d66dd4f7754",
+      "plaintext_bytes": 8192,
+      "score": 5.176265728272227
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_210112",
+      "png_sha256": "5b59ab84483b8a5bd810e7607fd122a23314a093fac9b5221cc2f15709e7fbac",
+      "plaintext_bytes": 0,
+      "score": -3.0807261135201904
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_210112",
+      "png_sha256": "05f7d23bd6e3a500c0206516470fb7ff68abcf0ac7591f5d5b444a09df9014a0",
+      "plaintext_bytes": 64,
+      "score": -3.3933661090085994
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_210112",
+      "png_sha256": "87a1c886d86a926c24e45e2cff79bab469ddf3fd968c38160140696d06fd2666",
+      "plaintext_bytes": 512,
+      "score": 1.02478438998561
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_210112",
+      "png_sha256": "70aa4f47803b2abc15bf1713794f942709a1c6c31b47c288f4574412fe59e0f5",
+      "plaintext_bytes": 8192,
+      "score": 2.0394474333430685
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_213505",
+      "png_sha256": "0beb712350abb92f60abe8f98b4be42e904149aaca514b0a217b0a07a52d54f4",
+      "plaintext_bytes": 0,
+      "score": -2.4721291367346656
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_213505",
+      "png_sha256": "42fcb570a913b08f32aa26651c55d7d7982f8a1a0ff3f5252895eb2c949abeb9",
+      "plaintext_bytes": 64,
+      "score": 2.1695083869629146
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_213505",
+      "png_sha256": "f654edd7c685309f9b7916e9c02bb7a50679bb9c01a60319926931c925c6b52b",
+      "plaintext_bytes": 512,
+      "score": 2.409404467888799
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170114_213505",
+      "png_sha256": "ef02ba3c6eb94d118e8c1ee76f7c668e1ac25da16758755f6f86a006242764ea",
+      "plaintext_bytes": 8192,
+      "score": 4.689541100703387
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170116_125356",
+      "png_sha256": "31862e9fa46a19e6e28ab86aeffb08b50c12125f210857c077134545d9bec418",
+      "plaintext_bytes": 0,
+      "score": -3.2827022837419197
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170116_125356",
+      "png_sha256": "157911d016c1bf193601d48c3c6a5f5a0416087242c060952eb97ea7c6a249ec",
+      "plaintext_bytes": 64,
+      "score": 0.20616048876175386
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170116_125356",
+      "png_sha256": "9578395806ea096177fc510ba0ccef43abfcb1070360c2b48ca87881423ee0c4",
+      "plaintext_bytes": 512,
+      "score": 3.3246242293943977
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170116_125356",
+      "png_sha256": "2386abce94b896b3dd9bfa57c0cf5bbdeba2206083b3b0523117a82a21f48573",
+      "plaintext_bytes": 8192,
+      "score": 2.0730295233807663
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170207_160612",
+      "png_sha256": "ed0f39890a2c687c8945a5c849265713b840384aa4e6815b3cfd7e5d73bba972",
+      "plaintext_bytes": 0,
+      "score": 1.1704119517082865
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170207_160612",
+      "png_sha256": "69e1d63b4cd42226b4e2f3ac141c78393990343ca7147cd151b2f4e07716b669",
+      "plaintext_bytes": 64,
+      "score": 1.333589356255748
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170207_160612",
+      "png_sha256": "2fa954fd2f526209b7319ef0a19ebc2739e8bfa0b93299299d49f112ec03d58a",
+      "plaintext_bytes": 512,
+      "score": 5.280608699162434
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170207_160612",
+      "png_sha256": "30fb3cf4b98215f7ee09b7207d6e7403c1f5a7d8a4d5df165a8368c4f3001816",
+      "plaintext_bytes": 8192,
+      "score": 6.840957816042227
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170223_204015",
+      "png_sha256": "384dea7889de39de290145b8abae7cdc71dbe2b91e3de3cc5cbb315c7cb100fe",
+      "plaintext_bytes": 0,
+      "score": 0.9454255156055016
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170223_204015",
+      "png_sha256": "810d25ba3047013d7a29fca71809054a67e27c792687ea583b2849ed85eb188d",
+      "plaintext_bytes": 64,
+      "score": 2.7549107921734377
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170223_204015",
+      "png_sha256": "d5f1f24091d7510e78800d95dc32a63b4ab23595bce6f967837261a6b44d1331",
+      "plaintext_bytes": 512,
+      "score": 3.7106910386813112
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170223_204015",
+      "png_sha256": "aba762dd59b45a1b827577b858b8020ea9acafaa04d045665339eab3617f133b",
+      "plaintext_bytes": 8192,
+      "score": 3.504632846849102
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170315_171546",
+      "png_sha256": "d0b6c4b6a91d02e95234226ace0e830efdc897b3880d8e8c1a9dfcc5b6618168",
+      "plaintext_bytes": 0,
+      "score": 1.2165605747998716
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170315_171546",
+      "png_sha256": "a677727b814bf775c766f57ead3aeab7df1cbef729338afd37e1f5a1ddc54f5f",
+      "plaintext_bytes": 64,
+      "score": -1.7553000619660977
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170315_171546",
+      "png_sha256": "616d59fbdaf87615c9042a60519c0796cee2bb9d37305c1fe9379a8b6e3f6c8a",
+      "plaintext_bytes": 512,
+      "score": -0.290972131668068
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170315_171546",
+      "png_sha256": "fcf05f707a9fedf819082437dae73eec779ea93d79163c9c7904768ca67bd56c",
+      "plaintext_bytes": 8192,
+      "score": 2.2221254201072362
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170325_150351",
+      "png_sha256": "6c38d270d6baa9c1aceec1b85ccf9d414c42b0317cf49d4d925a3944c969de09",
+      "plaintext_bytes": 0,
+      "score": -4.701712331747677
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170325_150351",
+      "png_sha256": "fddf88b6a7b726aaf8c54d1c1abc1bd9920d6341c4e61c6976bf8239d57c19c4",
+      "plaintext_bytes": 64,
+      "score": 0.9587107733237679
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170325_150351",
+      "png_sha256": "2d8c0252c0b318740586f12293e7981f2fdc9208285aa31bef79db7ec92c1bf6",
+      "plaintext_bytes": 512,
+      "score": 4.671170080428167
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170325_150351",
+      "png_sha256": "c0c0ec5a782e4423c963391102e28f6dea92de20c9b78e258520476fd6a83e36",
+      "plaintext_bytes": 8192,
+      "score": 7.211326372162109
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170403_193339",
+      "png_sha256": "dd37a11e60b2e5b2e6b9a322da005ed9a36aae15dfb01469c78846446583ef7d",
+      "plaintext_bytes": 0,
+      "score": -0.4342866589580683
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170403_193339",
+      "png_sha256": "4e07c0c212b7dc9f6bbf4760d64add03f8826b386235dd92137643fee4bde75f",
+      "plaintext_bytes": 64,
+      "score": 5.264635059057069
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170403_193339",
+      "png_sha256": "8fbf2d8f18ec555cacb31ddbc29a9cb94142e00f453f489d64195742a0ae9e62",
+      "plaintext_bytes": 512,
+      "score": 7.563915730075241
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170403_193339",
+      "png_sha256": "71c858158f5007c0282af9b0f915b2adee63636ca6b7e8865fbba8779ed6dc43",
+      "plaintext_bytes": 8192,
+      "score": 8.386594390614464
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170404_160604",
+      "png_sha256": "d1e0a9030d542d0e6b2cfd3427eb48df8233aebb65b8f162644850b204d7c824",
+      "plaintext_bytes": 0,
+      "score": 2.0017365201744655
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170404_160604",
+      "png_sha256": "568a2efc2211c7094bc9a506bfc0059a4e3968c9ae546b3e84a9d061f4f7c850",
+      "plaintext_bytes": 64,
+      "score": 1.4422949275246721
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170404_160604",
+      "png_sha256": "0fd6b4c277577b2bdbafe0bb167884e9307413a9867037fa87422730d851ea4e",
+      "plaintext_bytes": 512,
+      "score": 0.15558755487814402
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170404_160604",
+      "png_sha256": "04bac732262fc38e380ced89b4f4ebf081df8afffafcae62005f59edf3d1c477",
+      "plaintext_bytes": 8192,
+      "score": 0.020428048194058412
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170408_080227",
+      "png_sha256": "23ac7937d96728973eba26b19808e1d3ef830863c448c1cdef95c16bf6c6ae4f",
+      "plaintext_bytes": 0,
+      "score": 1.5342218223785835
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170408_080227",
+      "png_sha256": "40636d4d8aa433f0ddaeb3e2c9a2c1bbcbc917dba11582c2f262e18bb91d1d50",
+      "plaintext_bytes": 64,
+      "score": -1.5457591975541356
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170408_080227",
+      "png_sha256": "f3351fefa441573688b365b7284801c8127bfa884f348cbf23038658e8ba01e0",
+      "plaintext_bytes": 512,
+      "score": 1.8183869523654557
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170408_080227",
+      "png_sha256": "c09674b1f933c91815e7300ebf7d7abbbbb3e654e3203f8853fd38073fdf463d",
+      "plaintext_bytes": 8192,
+      "score": 1.7835219139295946
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170421_143137",
+      "png_sha256": "7891087cf0bcaa32bb674b45943f57abe7201bd1fa35a5a75d662758fce1b861",
+      "plaintext_bytes": 0,
+      "score": -3.7327634277955046
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170421_143137",
+      "png_sha256": "1c8bfa8ca402e59ca1bebf322ed3ca1946a9b015058ed84fa8768a2193a35630",
+      "plaintext_bytes": 64,
+      "score": 3.274036040453823
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170421_143137",
+      "png_sha256": "1eb00605a18ed624a9f6561744951c021ce771e48d60216415b02fe3d4ac179e",
+      "plaintext_bytes": 512,
+      "score": 1.464153178628315
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170421_143137",
+      "png_sha256": "52b941019203e1dbb70cdb7650e06fa9a1b87f7556947f9e12d954d9c5cf94d6",
+      "plaintext_bytes": 8192,
+      "score": 2.6780989737819723
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170504_183130",
+      "png_sha256": "ebda53e9761b3be7f63a3ae1510f89ba2c3ce0b4d3ec682ffaf391e26561502d",
+      "plaintext_bytes": 0,
+      "score": -1.5154370792508467
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170504_183130",
+      "png_sha256": "b9d8c4c3a71b5190d9f3fd9be4a7a7640046daf1793568a266527540f3719a95",
+      "plaintext_bytes": 64,
+      "score": 2.4025571269394526
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170504_183130",
+      "png_sha256": "e9ed333bf4995bddd2cf5eca46138fc49a767ab14776e3296d317d9d63b02cf1",
+      "plaintext_bytes": 512,
+      "score": 4.479127046388978
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170504_183130",
+      "png_sha256": "0954a1eceec050a68a73cdcfbe95b18bb3ea5737b0df2f6f32ccb168b51a260a",
+      "plaintext_bytes": 8192,
+      "score": 5.256807292917708
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170621_062134",
+      "png_sha256": "98efd660e4e7d73b2ac303b795daffe68e103f275653beb246cd18d7c62b3513",
+      "plaintext_bytes": 0,
+      "score": -5.981434335284517
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170621_062134",
+      "png_sha256": "1a2553128bc166781e44dbab4ef88892d02d93ac1c731c93cf4781cdb0223c6c",
+      "plaintext_bytes": 64,
+      "score": 2.802721315187344
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170621_062134",
+      "png_sha256": "7ea1febd9f92e4c776f2212b512f72c00c2e69b406893f83dd0920ec1d750361",
+      "plaintext_bytes": 512,
+      "score": 7.058159731334856
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170621_062134",
+      "png_sha256": "ab9352ddc02c1152b686403e5049f0ac13d09895c9864c265db610e874e3a5a5",
+      "plaintext_bytes": 8192,
+      "score": 6.114558950766797
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170717_093530",
+      "png_sha256": "55ab085401257ef47f7a03f58395ee7b6d10b6d119af5e65245b560e94784888",
+      "plaintext_bytes": 0,
+      "score": -2.334294021497097
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170717_093530",
+      "png_sha256": "5259a335cff0c481452c75718c21e44b3cb4c91ae6d1904103a761632f269249",
+      "plaintext_bytes": 64,
+      "score": 3.013503163771283
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170717_093530",
+      "png_sha256": "364914544c7089c88f8eb1f7481373ba1f8b3b90b312101331d50cbbdd050a97",
+      "plaintext_bytes": 512,
+      "score": 5.441335431579674
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170717_093530",
+      "png_sha256": "49a8452ffd7998d987f07af2b0379deeff279905ba8970761db7fc5509953a58",
+      "plaintext_bytes": 8192,
+      "score": 5.703041012378776
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170721_103913",
+      "png_sha256": "57efa367de05f86bfcc3910e18749592627a98aabdc6354e6c9e28c60f97a137",
+      "plaintext_bytes": 0,
+      "score": -14.755747737222459
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170721_103913",
+      "png_sha256": "b29001d723e14648d7ab45d9c327fd2abd4aa2a09bdb9c45942daaf490d3bdc4",
+      "plaintext_bytes": 64,
+      "score": 6.078145161436003
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170721_103913",
+      "png_sha256": "af2d82bb5cebca9c3eeb3917b5402a3c6033cfdf349c9ef1ec200d959573e8ca",
+      "plaintext_bytes": 512,
+      "score": 9.684283397443224
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170721_103913",
+      "png_sha256": "369448dc30375c38d0e4a4a6c489af37529170d3c479b07f62013761d5f02c6e",
+      "plaintext_bytes": 8192,
+      "score": 8.131724741131437
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170725_123034",
+      "png_sha256": "51e0d7673bcbad5481d9cfe1dc02371b14f036d6b804f352f8e33286fee26c4e",
+      "plaintext_bytes": 0,
+      "score": 0.8212271104035733
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170725_123034",
+      "png_sha256": "820850733ac1858cca7e1e03665e04543cc48be0e8ce02244b0e7f362e7962b0",
+      "plaintext_bytes": 64,
+      "score": 1.090498651589868
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170725_123034",
+      "png_sha256": "f33e210588913ff4ebc77ef0c183b3b9d0af8a074e6fda79143d33dda93f147b",
+      "plaintext_bytes": 512,
+      "score": 0.3910818800409719
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170725_123034",
+      "png_sha256": "4ee82d581528eaa8ace5a06772d300d7338a011d575e54f01b323346fc9e69e0",
+      "plaintext_bytes": 8192,
+      "score": 2.0705767749785706
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170730_133144",
+      "png_sha256": "3300194d8e982969d110443df76dc06a21715b19e466611b2564716619680cee",
+      "plaintext_bytes": 0,
+      "score": -4.507672945294885
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170730_133144",
+      "png_sha256": "14bc6266ae308e055aa3199df17018f034b5ccface7f750c6143d26201580a0b",
+      "plaintext_bytes": 64,
+      "score": 4.910060132988724
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170730_133144",
+      "png_sha256": "2aa4c4ecd3d39c9a9a7daed30da0121179266ec17a40f4a93540450ef36fc95c",
+      "plaintext_bytes": 512,
+      "score": 5.230073495222654
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170730_133144",
+      "png_sha256": "1ef2b170ccff87dbeb3dc23771f68baecb6a448e3bf8c7dbf53610f73b55a030",
+      "plaintext_bytes": 8192,
+      "score": 5.2903247917606535
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_115628",
+      "png_sha256": "8c970be12c5fdd02cd80839e673d648302913386c462c0c4f240fc8d7626f430",
+      "plaintext_bytes": 0,
+      "score": -5.379953543032016
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_115628",
+      "png_sha256": "3dd1a9392eb5c9b0772501bbbdc25dbe067783381c07d167a4003b9cc9278a74",
+      "plaintext_bytes": 64,
+      "score": 4.480897094599898
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_115628",
+      "png_sha256": "c3191af017c625ce72e9963e76727d8c00a0748334837423876955bfa5873764",
+      "plaintext_bytes": 512,
+      "score": 4.667844711614734
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_115628",
+      "png_sha256": "3d6ea0ccabd2614e72706da461485ce3c1b6afffb53bb1151f229b52b198bc19",
+      "plaintext_bytes": 8192,
+      "score": 4.102434419826212
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_185055",
+      "png_sha256": "7f7321f07cdeb4e71dbdcb346f33d3a58a2326a93ba27c5ab2746e566f002cfc",
+      "plaintext_bytes": 0,
+      "score": -4.7908420264678515
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_185055",
+      "png_sha256": "f200eec441396550bd524f702321d277d5ff9f96a967683b4aaeab754f6bf7f9",
+      "plaintext_bytes": 64,
+      "score": 2.7127205428798664
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_185055",
+      "png_sha256": "5d25bdd1fe4c46f7446848df5d697bf71d68f137f4c0cd8875dbd3c814e85628",
+      "plaintext_bytes": 512,
+      "score": 3.4312188052180908
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170913_185055",
+      "png_sha256": "69c688f3e537160a8d25e6af69aa341320c8953f1310335fadb5a590e215d2f4",
+      "plaintext_bytes": 8192,
+      "score": 2.8714027680599856
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170916_004924",
+      "png_sha256": "c03c492cd1eaa280b1abfa32a3e94eec2d307e01bbc9f049c0dbb48bdd61a3ba",
+      "plaintext_bytes": 0,
+      "score": -2.7772096713287575
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170916_004924",
+      "png_sha256": "33f0765e377002687024561d0e69f54d2fc04f6650cd0a6bb245c85738b43361",
+      "plaintext_bytes": 64,
+      "score": 1.2881026993404545
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170916_004924",
+      "png_sha256": "128d9c5da8c85ae3004de4e587633a45bc03f548717419af20c7166683e52794",
+      "plaintext_bytes": 512,
+      "score": 6.481192478178659
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_20170916_004924",
+      "png_sha256": "9a4b58364e80f31d1ada05b17a284f43da551e36768caa01ac6edc2636799a76",
+      "plaintext_bytes": 8192,
+      "score": 6.043297606509328
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2072",
+      "png_sha256": "102f7ac1b3c0d8b9168ae99cae0059f865ee1059d421198f21108f118435ca22",
+      "plaintext_bytes": 0,
+      "score": -2.7905357660267476
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2072",
+      "png_sha256": "2947f31362db12828f270348d7c3a3e67b2a7e65ea826bb6d1ee9aa04f5db447",
+      "plaintext_bytes": 64,
+      "score": 3.1046320504244465
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2072",
+      "png_sha256": "1fe253895e1a4ee905d6aa6ab18b742b70de688d65813b5dd26bf90cbae71e79",
+      "plaintext_bytes": 512,
+      "score": 7.066627440268281
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2072",
+      "png_sha256": "68950f1c851cd47337578a12a23fe96b804909c3752b7f22be6c7558eb7a851c",
+      "plaintext_bytes": 8192,
+      "score": 7.560429486479423
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2940",
+      "png_sha256": "5624eb2926ddcdb93cf61a5cd637f63fc322999b5081366e9718743e4b569c30",
+      "plaintext_bytes": 0,
+      "score": -2.5298559582406273
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2940",
+      "png_sha256": "a21da84489594db55711680f5974b68183c699986ac02afed5946d05c4e6d79b",
+      "plaintext_bytes": 64,
+      "score": 3.0473440716900413
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2940",
+      "png_sha256": "b33383be197966361da9f224283093e11db42ec0e8ec23573f89466bfd871731",
+      "plaintext_bytes": 512,
+      "score": 1.9336497178135186
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_2940",
+      "png_sha256": "dbd6307acfe053431a046175fbc5dda9d6e157e8fd51241c0c0e91f4ee6cbc51",
+      "plaintext_bytes": 8192,
+      "score": 2.8751432866416593
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_3491",
+      "png_sha256": "a10c5e6d271830ab09a6775fc677c4d55b4d65375d89b3e1f8d2df32b02299f5",
+      "plaintext_bytes": 0,
+      "score": -3.104464138456549
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_3491",
+      "png_sha256": "7841cd315fdcb2ee8b5b8c42caae67324843fca9356b25cc3b377da2a76e362a",
+      "plaintext_bytes": 64,
+      "score": 4.3815567276085226
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_3491",
+      "png_sha256": "497ae7dbe2cc1e750352084152ee10d28021cd137bf5c61a3eb16c56aa727b77",
+      "plaintext_bytes": 512,
+      "score": 2.948802895139796
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_3491",
+      "png_sha256": "da11489a13e2f7476110e9a681455e1f9b316f7c83a5a4d7fce6cb9d49c36bf5",
+      "plaintext_bytes": 8192,
+      "score": 4.504025778265959
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5377",
+      "png_sha256": "b388d73e534df93a228aa0e7514a6caebb893c1fe1830789243433754f88139d",
+      "plaintext_bytes": 0,
+      "score": -12.892309084220619
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5377",
+      "png_sha256": "40508d61cfe2b5b5e15c6b61aa9c8aed6ddf213bd8cc43fd66416a06e933bfb2",
+      "plaintext_bytes": 64,
+      "score": 10.045212110856783
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5377",
+      "png_sha256": "cc83bb84e8a0bd6b243ceaf3d29b2355fbc869e380fdbea62166ba097f60fdfc",
+      "plaintext_bytes": 512,
+      "score": 8.405433248545346
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5377",
+      "png_sha256": "da817b4d56c10e0fa567b2eab57368435b2786b389e8a5e462789f7a7c36ba6a",
+      "plaintext_bytes": 8192,
+      "score": 8.238765206373994
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5382",
+      "png_sha256": "1776960f6b21fa1994ed3940d31c0c35400e79bbbe7a0002b04d7c0f18e3a27d",
+      "plaintext_bytes": 0,
+      "score": -9.578312960261998
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5382",
+      "png_sha256": "1b1ddf7c993d3a98aabfe1fac26605df3e88056f7c3e463dde5c05b1d05f259b",
+      "plaintext_bytes": 64,
+      "score": 4.31061748009062
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5382",
+      "png_sha256": "54af41fb30dcb689e0b75abd1bf03af5b70f71b6f43102c4b93d61ff70560b5d",
+      "plaintext_bytes": 512,
+      "score": 7.605424983321605
+    },
+    {
+      "source_group_id": "clic-mobile-IMG_5382",
+      "png_sha256": "46555b46fc83947ae1bff9d84495d225527d521a3f90ea9f34c7e02f572e7700",
+      "plaintext_bytes": 8192,
+      "score": 5.935547905799563
+    }
+  ]
+}

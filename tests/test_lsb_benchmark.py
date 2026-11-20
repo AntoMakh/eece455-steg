@@ -12,7 +12,7 @@ import pytest
 
 from common.manifest import read_manifest, validate_records
 from common.splits import assign_split
-from image_analysis import benchmark_lsb, benchmark_sender, detector
+from image_analysis import benchmark_lsb, benchmark_sender, detector, recalibrate_lsb
 from image_stego.lsb import recover_lsb
 
 
@@ -38,6 +38,13 @@ def _fixture_covers(root):
         Image.fromarray(rgb).save(photo, pnginfo=metadata)
         rows.append((photo.name, groups[split]))
     return rows
+
+
+def test_recalibration_applies_the_cap_to_small_sources():
+    validation = {"large": [0.0] * 198, "small": [5.0, 6.0]}
+    cutoff = recalibrate_lsb._thresholds(validation, 0.5)["stricter"]
+    assert cutoff == math.nextafter(6.0, math.inf)
+    assert recalibrate_lsb._thresholds(validation, 7.0)["stricter"] == 7.0
 
 
 @pytest.mark.parametrize("highest_scores, expected_flags", [([18, 19], 1), ([18, 18], 0)])

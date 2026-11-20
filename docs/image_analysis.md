@@ -363,7 +363,8 @@ method. It flagged all 800 Fourier test exports across the four sizes. It
 also flagged 22 of 600 LSB exports. The Fourier logistic model matched its
 recall and flagged three additional clean photos. The LSB model with RS
 improved small-message recall, but its 6% clean false-alarm rate exceeded
-the course target. The LSB candidates remain experimental. [Frequency-grid
+the course target at the original cutoff. The LSB candidates remain
+experimental. [Frequency-grid
 plot](../experiments/results/fourier_grid_open_images.svg)
 
 The image endpoint returns method-specific results under
@@ -371,6 +372,11 @@ The image endpoint returns method-specific results under
 bundled learned result remain available. A standalone blind flag is advisory
 in the overall decision. Each method result includes its version, cutoff,
 support warnings, and benchmark summary.
+
+The Sender-trained LSB method (`details.detectors.lsb_sender_rs`) now
+flags scores at or above `1.891554286917281`. Its learned weights and
+raw scores stay the same. The generic whole-image score in
+`details.learned` uses its own model and cutoff.
 
 For a new image method, add its export adapter, pixel measurement provider,
 and detector registration. Run the same experiment to validate its cutoff
@@ -395,6 +401,75 @@ benign formatting controls. The linguistic path alone flagged 94 of the
 formatting controls, which supports its advisory role. The 12 sampled Persian
 covers already used characters reserved by the encoder and could not be used
 for paired embedding. They remained part of the clean controls.
+
+## Stricter LSB cutoff on fresh photos
+
+`python -m image_analysis.recalibrate_lsb` uses the fixed Sender-trained
+regional model with regular–singular features. It reads only clean validation
+scores from the earlier LSB and Fourier study. The new cutoff targets at
+most 2.5% false alarms across the pooled validation photos and 5% within
+each validation source. The frozen weights score both cutoffs on the same
+fresh Sender exports.
+
+```sh
+python -m image_analysis.recalibrate_lsb --validation-study path/to/lsb-fourier-open-images --covers fresh-holdout.csv --exclude-covers previously-used-covers.csv --output data/generated/lsb-recalibration.json
+```
+
+Pass `--exclude-covers` for every prior photo manifest. The Open Images run
+used the next eligible test photos in stable hash order after excluding prior
+sources and duplicates. The benchmark verifies message recovery after PNG
+reload and reports exact 95% intervals for both flag rates. It reads the
+previous cutoff from the archived study model so reruns compare the same
+two operating points after the stricter cutoff is enabled in the API. The
+JSON report uses `current` for the archived cutoff.
+
+| Cutoff | Clean images flagged | 64-byte caught | 512-byte caught | 8,192-byte caught |
+| --- | ---: | ---: | ---: | ---: |
+| Previous (0.8364) | 12/200 | 175/200 | 193/200 | 197/200 |
+| Stricter (1.8916) | 3/200 | 158/200 | 173/200 | 184/200 |
+
+The stricter cutoff reduced the observed false-alarm rate from 6% to
+1.5%, with an exact 95% interval of 0.31% to 4.32%. It still caught 79%
+of 64-byte messages. All 600 stego exports recovered exactly after PNG
+reload. The holdout uses fresh photos from the same Open Images collection.
+[Results](../experiments/results/lsb_open_images_recalibration.json)
+
+### Transfer to a different photo collection
+
+The transfer check held the weights and both cutoffs fixed and scored the
+professional and mobile validation photos from CLIC 2020. The runs used
+native-resolution RGB pixels, kept each cover with its matched exports, and
+checked exact pixels and difference hashes against the earlier photo
+manifests. The mobile audit also included the professional covers.
+Both cutoffs scored the same exports in each run. Sender generates fresh
+encryption randomness on reruns, so individual stego scores can vary.
+[CLIC professional archive](https://downloads.compression.cc/clic2020_professional_valid.zip)
+· [CLIC mobile archive](https://downloads.compression.cc/clic2020_mobile_valid.zip)
+
+Use `experiments/image/prepare_clic.py` with the desired archive and repeat
+`--exclude-covers` for each prior manifest. The downloaded archives used
+for these runs have SHA-256 fingerprints
+`e56568e20ead6bd215b313fed260d1c98b9ba863540039f00892ab67b1e39baf`
+(professional) and
+`cf6b126310f1d1aeb6b35bd7326325f6810e3b0420a5b34cd4412b0a93563121`
+(mobile).
+
+| Photo set | Cutoff | Clean flagged | 64-byte caught | 512-byte caught | 8,192-byte caught |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Professional | Previous | 3/41 | 30/41 | 40/41 | 40/41 |
+| Professional | Stricter | 2/41 | 28/41 | 37/41 | 36/41 |
+| Mobile | Previous | 7/61 | 46/61 | 56/61 | 58/61 |
+| Mobile | Stricter | 2/61 | 34/61 | 48/61 | 56/61 |
+| Combined | Previous | 10/102 | 76/102 | 96/102 | 98/102 |
+| Combined | Stricter | 4/102 | 62/102 | 85/102 | 92/102 |
+
+The stricter cutoff reduced the observed false-alarm rate from 9.8% to
+3.9% and reduced 64-byte recall from 74.5% to 60.8%. The pooled exact 95%
+interval for the stricter false-alarm rate is 1.1% to 9.7%, so the sample
+leaves uncertainty around the 5% target. All 306 stego PNGs recovered
+successfully.
+[Professional transfer report](../experiments/results/lsb_clic_professional_transfer.json)
+· [Mobile transfer report](../experiments/results/lsb_clic_mobile_transfer.json)
 
 ## Training and evaluation
 

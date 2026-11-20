@@ -142,21 +142,21 @@
   ],
   "intercept": 2.194636849169568,
   "benchmark": "Lackrypt RGB LSB Sender regional and RS features",
-  "threshold": 0.8363969257916611,
+  "threshold": 1.891554286917281,
   "held_out_metrics": {
     "clean": {
       "total": 200,
       "scored": 200,
-      "flags": 12,
-      "flag_rate": 0.06,
+      "flags": 3,
+      "flag_rate": 0.015,
       "roc_auc_vs_clean": null
     },
     "clean_by_source": {
       "open-images-test": {
         "total": 200,
         "scored": 200,
-        "flags": 12,
-        "flag_rate": 0.06,
+        "flags": 3,
+        "flag_rate": 0.015,
         "roc_auc_vs_clean": null
       }
     },
@@ -165,22 +165,22 @@
         "64": {
           "total": 200,
           "scored": 200,
-          "flags": 172,
-          "flag_rate": 0.86,
+          "flags": 157,
+          "flag_rate": 0.785,
           "roc_auc_vs_clean": 0.9723249999999999
         },
         "512": {
           "total": 200,
           "scored": 200,
-          "flags": 188,
-          "flag_rate": 0.94,
+          "flags": 178,
+          "flag_rate": 0.89,
           "roc_auc_vs_clean": 0.9912
         },
         "8192": {
           "total": 200,
           "scored": 200,
-          "flags": 196,
-          "flag_rate": 0.98,
+          "flags": 184,
+          "flag_rate": 0.92,
           "roc_auc_vs_clean": 0.9946999999999999
         }
       },
@@ -188,29 +188,29 @@
         "16": {
           "total": 200,
           "scored": 200,
-          "flags": 9,
-          "flag_rate": 0.045,
+          "flags": 4,
+          "flag_rate": 0.02,
           "roc_auc_vs_clean": 0.5142
         },
         "32": {
           "total": 200,
           "scored": 200,
-          "flags": 9,
-          "flag_rate": 0.045,
+          "flags": 4,
+          "flag_rate": 0.02,
           "roc_auc_vs_clean": 0.5142
         },
         "64": {
           "total": 200,
           "scored": 200,
-          "flags": 9,
-          "flag_rate": 0.045,
+          "flags": 4,
+          "flag_rate": 0.02,
           "roc_auc_vs_clean": 0.514225
         },
         "128": {
           "total": 200,
           "scored": 200,
-          "flags": 9,
-          "flag_rate": 0.045,
+          "flags": 4,
+          "flag_rate": 0.02,
           "roc_auc_vs_clean": 0.51405
         }
       }

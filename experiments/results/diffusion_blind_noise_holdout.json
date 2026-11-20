@@ -1,0 +1,4035 @@
+{
+  "schema": "diffusion.blind-noise-benchmark.v1",
+  "model_id": "google/ddpm-cifar10-32",
+  "model_revision": "267b167dc01f0e4e61923ea244e8b988f84deb80",
+  "steps": 50,
+  "runtime": {
+    "backend": "onnx",
+    "onnxruntime": "1.32.0"
+  },
+  "seed": 458,
+  "validation_target_false_positive_rate": 0.05,
+  "attempted_per_class": {
+    "train": 30,
+    "validation": 20,
+    "test": 40
+  },
+  "sender_failures": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "models": {
+    "baseline": {
+      "features": [
+        "noise_std",
+        "ks_statistic",
+        "dct_positive_fraction",
+        "neighbor_correlation",
+        "reconstruction_psnr"
+      ],
+      "threshold": 1.499399084712709,
+      "validation_clean": {
+        "flags": 1,
+        "images": 20,
+        "rate": 0.05,
+        "exact_95_percent_interval": [
+          0.0012650894979498051,
+          0.2487327627720277
+        ]
+      },
+      "test_clean": {
+        "flags": 0,
+        "images": 40,
+        "rate": 0.0,
+        "exact_95_percent_interval": [
+          0.0,
+          0.08809730287880237
+        ]
+      },
+      "test_stego": {
+        "flags": 0,
+        "images": 40,
+        "rate": 0.0,
+        "exact_95_percent_interval": [
+          0.0,
+          0.08809730287880237
+        ]
+      },
+      "test_auc": 0.628125
+    },
+    "correlation": {
+      "features": [
+        "noise_std",
+        "ks_statistic",
+        "dct_positive_fraction",
+        "neighbor_correlation",
+        "reconstruction_psnr",
+        "noise_kurtosis",
+        "noise_horizontal_lag2",
+        "noise_vertical_lag2",
+        "dct_horizontal_sign_agreement",
+        "dct_vertical_sign_agreement",
+        "dct_unsigned_horizontal_correlation",
+        "dct_unsigned_vertical_correlation"
+      ],
+      "threshold": 3.2712585765060935,
+      "validation_clean": {
+        "flags": 1,
+        "images": 20,
+        "rate": 0.05,
+        "exact_95_percent_interval": [
+          0.0012650894979498051,
+          0.2487327627720277
+        ]
+      },
+      "test_clean": {
+        "flags": 1,
+        "images": 40,
+        "rate": 0.025,
+        "exact_95_percent_interval": [
+          0.0006327449320494196,
+          0.13158585848276577
+        ]
+      },
+      "test_stego": {
+        "flags": 0,
+        "images": 40,
+        "rate": 0.0,
+        "exact_95_percent_interval": [
+          0.0,
+          0.08809730287880237
+        ]
+      },
+      "test_auc": 0.498125
+    }
+  },
+  "samples": {
+    "train": [
+      {
+        "png_sha256": "6e677afb9276fc1beae1070a0c74d8e0fc9490eef8575f1dda4b7e9cb6b89389",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5703,
+          "ks_statistic": 0.0495,
+          "dct_positive_fraction": 0.498,
+          "neighbor_correlation": 0.3536,
+          "reconstruction_psnr": 27.89,
+          "noise_kurtosis": 4.407654071495705,
+          "noise_horizontal_lag2": 0.008923083228111781,
+          "noise_vertical_lag2": 0.0049750127339340654,
+          "dct_horizontal_sign_agreement": -0.014112903225806451,
+          "dct_vertical_sign_agreement": 0.1538978494623656,
+          "dct_unsigned_horizontal_correlation": 0.16540486530777657,
+          "dct_unsigned_vertical_correlation": 0.16881733278913919
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "b73dd917055a7a86006c05021771902cde25889e810df9cc265fafc2abf6c22a",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5777,
+          "ks_statistic": 0.0294,
+          "dct_positive_fraction": 0.502,
+          "neighbor_correlation": 0.3741,
+          "reconstruction_psnr": 28.34,
+          "noise_kurtosis": 3.7557535021171886,
+          "noise_horizontal_lag2": -0.00383191681311585,
+          "noise_vertical_lag2": -0.01486375743071467,
+          "dct_horizontal_sign_agreement": -0.04435483870967742,
+          "dct_vertical_sign_agreement": 0.019489247311827957,
+          "dct_unsigned_horizontal_correlation": 0.20031252544623915,
+          "dct_unsigned_vertical_correlation": 0.1815869381286307
+        },
+        "plaintext_bytes": 3,
+        "recovered": true
+      },
+      {
+        "png_sha256": "76630ed39b07c45510611507eba75a18be3c9aafa5b2d1cf8944781f848cf1d8",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6469,
+          "ks_statistic": 0.0168,
+          "dct_positive_fraction": 0.4857,
+          "neighbor_correlation": 0.3526,
+          "reconstruction_psnr": 32.16,
+          "noise_kurtosis": 3.149640753636507,
+          "noise_horizontal_lag2": -0.033375613615866065,
+          "noise_vertical_lag2": 0.01781035191810545,
+          "dct_horizontal_sign_agreement": -0.03696236559139785,
+          "dct_vertical_sign_agreement": 0.043682795698924734,
+          "dct_unsigned_horizontal_correlation": 0.26591317581730184,
+          "dct_unsigned_vertical_correlation": 0.2842137681623987
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "652fbbc1a59719856f35240fa988ff4ec68d3e496bb2c55932426b84d91aa780",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6561,
+          "ks_statistic": 0.0373,
+          "dct_positive_fraction": 0.4941,
+          "neighbor_correlation": 0.3252,
+          "reconstruction_psnr": 29.51,
+          "noise_kurtosis": 3.2629926026401272,
+          "noise_horizontal_lag2": -0.03606878503896723,
+          "noise_vertical_lag2": -0.00046592578655262523,
+          "dct_horizontal_sign_agreement": 0.11088709677419355,
+          "dct_vertical_sign_agreement": 0.009408602150537635,
+          "dct_unsigned_horizontal_correlation": 0.2845637736062725,
+          "dct_unsigned_vertical_correlation": 0.27926942127619203
+        },
+        "plaintext_bytes": 6,
+        "recovered": true
+      },
+      {
+        "png_sha256": "6cdc1db607d9522b4a089cf1ee6173875773a659c6bcee8fa8bbdbd95df89d7c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.554,
+          "ks_statistic": 0.0189,
+          "dct_positive_fraction": 0.4876,
+          "neighbor_correlation": 0.3278,
+          "reconstruction_psnr": 32.6,
+          "noise_kurtosis": 3.262012282776071,
+          "noise_horizontal_lag2": 0.006739266300064582,
+          "noise_vertical_lag2": 0.011006460397761108,
+          "dct_horizontal_sign_agreement": 0.05712365591397849,
+          "dct_vertical_sign_agreement": 0.06048387096774194,
+          "dct_unsigned_horizontal_correlation": 0.13319385518657315,
+          "dct_unsigned_vertical_correlation": 0.16062424915538998
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "f7a94b2938adeef8cf85cc9d3fde9021adb87d185af5676fef29a33cac90e605",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5798,
+          "ks_statistic": 0.0131,
+          "dct_positive_fraction": 0.488,
+          "neighbor_correlation": 0.3013,
+          "reconstruction_psnr": 25.62,
+          "noise_kurtosis": 3.4280847733689748,
+          "noise_horizontal_lag2": 0.02966378916634014,
+          "noise_vertical_lag2": -0.02182368783724524,
+          "dct_horizontal_sign_agreement": -0.04771505376344086,
+          "dct_vertical_sign_agreement": -0.04435483870967742,
+          "dct_unsigned_horizontal_correlation": 0.1944294570018669,
+          "dct_unsigned_vertical_correlation": 0.17810648545318625
+        },
+        "plaintext_bytes": 17,
+        "recovered": true
+      },
+      {
+        "png_sha256": "e1b53508bccfc64fe32c81a2f63038dfbe4d86be5c75b891c9840c1ec8e3756e",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5863,
+          "ks_statistic": 0.0232,
+          "dct_positive_fraction": 0.5013,
+          "neighbor_correlation": 0.3846,
+          "reconstruction_psnr": 30.86,
+          "noise_kurtosis": 3.3293853512446403,
+          "noise_horizontal_lag2": 0.0017348886826901585,
+          "noise_vertical_lag2": 0.015431965224836254,
+          "dct_horizontal_sign_agreement": -0.038306451612903226,
+          "dct_vertical_sign_agreement": 0.06989247311827956,
+          "dct_unsigned_horizontal_correlation": 0.2092489389519086,
+          "dct_unsigned_vertical_correlation": 0.2197667641256394
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "10fbcfd3eb30071cba9b16e455be79288f99be9b260a3bf2b8c683e45c3d1309",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6231,
+          "ks_statistic": 0.0247,
+          "dct_positive_fraction": 0.5094,
+          "neighbor_correlation": 0.3562,
+          "reconstruction_psnr": 31.64,
+          "noise_kurtosis": 3.5321414917817324,
+          "noise_horizontal_lag2": 0.012393637309829897,
+          "noise_vertical_lag2": -0.0010844849528429618,
+          "dct_horizontal_sign_agreement": 0.009408602150537635,
+          "dct_vertical_sign_agreement": -0.0913978494623656,
+          "dct_unsigned_horizontal_correlation": 0.21280542254518753,
+          "dct_unsigned_vertical_correlation": 0.24686201505064326
+        },
+        "plaintext_bytes": 16,
+        "recovered": true
+      },
+      {
+        "png_sha256": "00b10e8a1a9730c044c917b67c02cbc596a65d6582ea1378e46c44604bd36c66",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5053,
+          "ks_statistic": 0.0376,
+          "dct_positive_fraction": 0.5046,
+          "neighbor_correlation": 0.3393,
+          "reconstruction_psnr": 35.81,
+          "noise_kurtosis": 4.525187937085717,
+          "noise_horizontal_lag2": 0.011043561570605471,
+          "noise_vertical_lag2": 0.03300935191919281,
+          "dct_horizontal_sign_agreement": -0.002688172043010753,
+          "dct_vertical_sign_agreement": -0.0913978494623656,
+          "dct_unsigned_horizontal_correlation": 0.10078114283207325,
+          "dct_unsigned_vertical_correlation": 0.11619186283737913
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "a93e6ffdd61233fe3921dfe1354e3bd77b23c55ce021f6e37875cc6be8da5ffb",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6019,
+          "ks_statistic": 0.0123,
+          "dct_positive_fraction": 0.4977,
+          "neighbor_correlation": 0.3688,
+          "reconstruction_psnr": 28.83,
+          "noise_kurtosis": 2.9938683560625763,
+          "noise_horizontal_lag2": -0.029675164957992047,
+          "noise_vertical_lag2": -0.027276128676913376,
+          "dct_horizontal_sign_agreement": -0.04233870967741935,
+          "dct_vertical_sign_agreement": 0.016801075268817203,
+          "dct_unsigned_horizontal_correlation": 0.21651935264839337,
+          "dct_unsigned_vertical_correlation": 0.2427082202565731
+        },
+        "plaintext_bytes": 4,
+        "recovered": true
+      },
+      {
+        "png_sha256": "3a007eb78aaf2d361201accaffde9d27682d5506f3276fd78320eb9e988cc701",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6228,
+          "ks_statistic": 0.0153,
+          "dct_positive_fraction": 0.4997,
+          "neighbor_correlation": 0.3728,
+          "reconstruction_psnr": 29.83,
+          "noise_kurtosis": 3.4139662048749564,
+          "noise_horizontal_lag2": 0.020682627844158124,
+          "noise_vertical_lag2": 0.014070613016239544,
+          "dct_horizontal_sign_agreement": -0.021505376344086023,
+          "dct_vertical_sign_agreement": 0.1586021505376344,
+          "dct_unsigned_horizontal_correlation": 0.24908974390554145,
+          "dct_unsigned_vertical_correlation": 0.2546894577949256
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "3aa26bcb7b3c087b7a74d9dfd4a4bbc5e96a7d21a98091a0e4e0fd38e80b9e53",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5835,
+          "ks_statistic": 0.0147,
+          "dct_positive_fraction": 0.5078,
+          "neighbor_correlation": 0.3977,
+          "reconstruction_psnr": 28.44,
+          "noise_kurtosis": 3.192583493847401,
+          "noise_horizontal_lag2": -0.05317565817427433,
+          "noise_vertical_lag2": 0.012656373868085245,
+          "dct_horizontal_sign_agreement": 0.0456989247311828,
+          "dct_vertical_sign_agreement": -0.05981182795698925,
+          "dct_unsigned_horizontal_correlation": 0.2201317051619938,
+          "dct_unsigned_vertical_correlation": 0.2269056677752008
+        },
+        "plaintext_bytes": 7,
+        "recovered": true
+      },
+      {
+        "png_sha256": "15fd35b147e089ad17e9918e8a74c078029cb53966e8473d8f9c089c0d7971c4",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5764,
+          "ks_statistic": 0.021,
+          "dct_positive_fraction": 0.4964,
+          "neighbor_correlation": 0.3533,
+          "reconstruction_psnr": 30.37,
+          "noise_kurtosis": 3.2149530156315413,
+          "noise_horizontal_lag2": -0.02674228220549455,
+          "noise_vertical_lag2": 0.015061672280864535,
+          "dct_horizontal_sign_agreement": -0.04233870967741935,
+          "dct_vertical_sign_agreement": 0.09475806451612903,
+          "dct_unsigned_horizontal_correlation": 0.18577496309185515,
+          "dct_unsigned_vertical_correlation": 0.1896194271879442
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "a9790bd5e59990c8412a1320ba042d1d868afdb9197b4634c1ebbb130421914c",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5319,
+          "ks_statistic": 0.046,
+          "dct_positive_fraction": 0.4919,
+          "neighbor_correlation": 0.3165,
+          "reconstruction_psnr": 31.66,
+          "noise_kurtosis": 4.618342123701617,
+          "noise_horizontal_lag2": 0.02637352266041245,
+          "noise_vertical_lag2": -0.006456655675057004,
+          "dct_horizontal_sign_agreement": 0.04704301075268817,
+          "dct_vertical_sign_agreement": -0.2110215053763441,
+          "dct_unsigned_horizontal_correlation": 0.11524936825828244,
+          "dct_unsigned_vertical_correlation": 0.13082618740680554
+        },
+        "plaintext_bytes": 9,
+        "recovered": true
+      },
+      {
+        "png_sha256": "a1151ebc848a148a058fe0343f1d80f64e64399c12391cbe24bf01561ecca272",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5528,
+          "ks_statistic": 0.0242,
+          "dct_positive_fraction": 0.4993,
+          "neighbor_correlation": 0.452,
+          "reconstruction_psnr": 28.25,
+          "noise_kurtosis": 3.7973802868829636,
+          "noise_horizontal_lag2": 0.01375736767251563,
+          "noise_vertical_lag2": -0.004597493637612854,
+          "dct_horizontal_sign_agreement": -0.053763440860215055,
+          "dct_vertical_sign_agreement": 0.02217741935483871,
+          "dct_unsigned_horizontal_correlation": 0.19423314927924987,
+          "dct_unsigned_vertical_correlation": 0.19567069139192897
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "1e1d6305dde7bb47bbb24911ee7eb4a40d2cb54d212c27aeb17b3cbed65ef87c",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5812,
+          "ks_statistic": 0.0158,
+          "dct_positive_fraction": 0.5065,
+          "neighbor_correlation": 0.3319,
+          "reconstruction_psnr": 30.04,
+          "noise_kurtosis": 3.2028901437203268,
+          "noise_horizontal_lag2": -0.013028945961276643,
+          "noise_vertical_lag2": 0.005606290167484882,
+          "dct_horizontal_sign_agreement": -0.01478494623655914,
+          "dct_vertical_sign_agreement": 0.0913978494623656,
+          "dct_unsigned_horizontal_correlation": 0.175117370273272,
+          "dct_unsigned_vertical_correlation": 0.18884061974839178
+        },
+        "plaintext_bytes": 1,
+        "recovered": true
+      },
+      {
+        "png_sha256": "f90b87be62cbb7d5ba36a4ac7fb2ea03448a6608e42ab9964955d634e234448a",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6082,
+          "ks_statistic": 0.0171,
+          "dct_positive_fraction": 0.5088,
+          "neighbor_correlation": 0.3327,
+          "reconstruction_psnr": 33.24,
+          "noise_kurtosis": 3.0164896620817934,
+          "noise_horizontal_lag2": 0.0009416516045133309,
+          "noise_vertical_lag2": -0.013263992009240146,
+          "dct_horizontal_sign_agreement": 0.01747311827956989,
+          "dct_vertical_sign_agreement": -0.03225806451612903,
+          "dct_unsigned_horizontal_correlation": 0.20814260844790658,
+          "dct_unsigned_vertical_correlation": 0.19191147611466847
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "8689c462dda897366dc70979b2458e94f78aa60bc0ac7103d246129a7b2debaf",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6103,
+          "ks_statistic": 0.0425,
+          "dct_positive_fraction": 0.5081,
+          "neighbor_correlation": 0.3392,
+          "reconstruction_psnr": 28.59,
+          "noise_kurtosis": 4.122135860683502,
+          "noise_horizontal_lag2": -0.01285109384572133,
+          "noise_vertical_lag2": -0.016984754399681373,
+          "dct_horizontal_sign_agreement": -0.0020161290322580645,
+          "dct_vertical_sign_agreement": -0.1646505376344086,
+          "dct_unsigned_horizontal_correlation": 0.18900546494285927,
+          "dct_unsigned_vertical_correlation": 0.227466762423038
+        },
+        "plaintext_bytes": 9,
+        "recovered": true
+      },
+      {
+        "png_sha256": "26c58a64687ace8e3b5e727c701ee76ccd44e283a864994822f851fa882a64f6",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5885,
+          "ks_statistic": 0.0133,
+          "dct_positive_fraction": 0.5003,
+          "neighbor_correlation": 0.3314,
+          "reconstruction_psnr": 32.06,
+          "noise_kurtosis": 3.257026606608774,
+          "noise_horizontal_lag2": 0.008305595763062628,
+          "noise_vertical_lag2": 0.01616298713260252,
+          "dct_horizontal_sign_agreement": 0.010752688172043012,
+          "dct_vertical_sign_agreement": 0.01747311827956989,
+          "dct_unsigned_horizontal_correlation": 0.17236925999775854,
+          "dct_unsigned_vertical_correlation": 0.19808512373171672
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "123ff392ff7dcbe4a36156bd96f92679d63daa2e01e8dd8a62b35fe04241b609",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6191,
+          "ks_statistic": 0.0146,
+          "dct_positive_fraction": 0.4993,
+          "neighbor_correlation": 0.357,
+          "reconstruction_psnr": 29.57,
+          "noise_kurtosis": 3.6692710465721334,
+          "noise_horizontal_lag2": -0.022620833967348458,
+          "noise_vertical_lag2": 0.009839705072865036,
+          "dct_horizontal_sign_agreement": 0.038306451612903226,
+          "dct_vertical_sign_agreement": -0.06451612903225806,
+          "dct_unsigned_horizontal_correlation": 0.24294313471551304,
+          "dct_unsigned_vertical_correlation": 0.23519133803141476
+        },
+        "plaintext_bytes": 12,
+        "recovered": true
+      },
+      {
+        "png_sha256": "5863bbe02e838c30ac4f0190de8db5f11339b2cc7fe40de93a1a6c2ccd7c8293",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5949,
+          "ks_statistic": 0.0199,
+          "dct_positive_fraction": 0.5029,
+          "neighbor_correlation": 0.3124,
+          "reconstruction_psnr": 28.76,
+          "noise_kurtosis": 3.496160239465541,
+          "noise_horizontal_lag2": -0.036143056792513756,
+          "noise_vertical_lag2": -0.020629713806572907,
+          "dct_horizontal_sign_agreement": -0.027553763440860215,
+          "dct_vertical_sign_agreement": -0.035618279569892476,
+          "dct_unsigned_horizontal_correlation": 0.1948528040706887,
+          "dct_unsigned_vertical_correlation": 0.18073417753085816
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "5460ac86e8c0dc623a476317db3b227daed0be9298bd807249f5d6139322ec48",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5272,
+          "ks_statistic": 0.0627,
+          "dct_positive_fraction": 0.4964,
+          "neighbor_correlation": 0.417,
+          "reconstruction_psnr": 31.14,
+          "noise_kurtosis": 4.884748886544127,
+          "noise_horizontal_lag2": -0.029327360772206285,
+          "noise_vertical_lag2": 0.020046789311753768,
+          "dct_horizontal_sign_agreement": -0.0793010752688172,
+          "dct_vertical_sign_agreement": 0.003360215053763441,
+          "dct_unsigned_horizontal_correlation": 0.16992380193378542,
+          "dct_unsigned_vertical_correlation": 0.15686639697994728
+        },
+        "plaintext_bytes": 17,
+        "recovered": true
+      },
+      {
+        "png_sha256": "936ac013f0506344ad6cdc1402d80762ff3b47d74a697bc64a3d05e9ef5f2043",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6599,
+          "ks_statistic": 0.0211,
+          "dct_positive_fraction": 0.5026,
+          "neighbor_correlation": 0.3065,
+          "reconstruction_psnr": 29.19,
+          "noise_kurtosis": 3.0921827457907347,
+          "noise_horizontal_lag2": -0.03232854573628706,
+          "noise_vertical_lag2": -0.02507327176779064,
+          "dct_horizontal_sign_agreement": -0.01747311827956989,
+          "dct_vertical_sign_agreement": 0.031586021505376344,
+          "dct_unsigned_horizontal_correlation": 0.2814174099889273,
+          "dct_unsigned_vertical_correlation": 0.26486844974184165
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "ed412cedcdd11405f92ff7fa14c06be4afa694ea2be8770f2ff9e520dbc818b4",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.516,
+          "ks_statistic": 0.019,
+          "dct_positive_fraction": 0.4971,
+          "neighbor_correlation": 0.411,
+          "reconstruction_psnr": 32.09,
+          "noise_kurtosis": 3.5883410188753673,
+          "noise_horizontal_lag2": 0.009885555620738805,
+          "noise_vertical_lag2": 0.01998807924778911,
+          "dct_horizontal_sign_agreement": 0.05241935483870968,
+          "dct_vertical_sign_agreement": -0.15994623655913978,
+          "dct_unsigned_horizontal_correlation": 0.12016976820094279,
+          "dct_unsigned_vertical_correlation": 0.15372719414820704
+        },
+        "plaintext_bytes": 12,
+        "recovered": true
+      },
+      {
+        "png_sha256": "02183659a2e66f801eac320a1af701ac2f8fd1bf7151cadac8221908c8383ed5",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6407,
+          "ks_statistic": 0.0226,
+          "dct_positive_fraction": 0.5081,
+          "neighbor_correlation": 0.3145,
+          "reconstruction_psnr": 33.47,
+          "noise_kurtosis": 3.1348865244922,
+          "noise_horizontal_lag2": -0.015039415535987264,
+          "noise_vertical_lag2": -0.010136197531770117,
+          "dct_horizontal_sign_agreement": -0.0228494623655914,
+          "dct_vertical_sign_agreement": -0.03024193548387097,
+          "dct_unsigned_horizontal_correlation": 0.2445879115240958,
+          "dct_unsigned_vertical_correlation": 0.234104044043002
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "aaa74869b7a6773fd5c5e94cec18a23e6b0bd3288006b2430f046bb8e603bae6",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5863,
+          "ks_statistic": 0.0169,
+          "dct_positive_fraction": 0.5104,
+          "neighbor_correlation": 0.3032,
+          "reconstruction_psnr": 33.65,
+          "noise_kurtosis": 3.3450205806560622,
+          "noise_horizontal_lag2": -0.004989629045159746,
+          "noise_vertical_lag2": -0.001444873163805045,
+          "dct_horizontal_sign_agreement": 0.016129032258064516,
+          "dct_vertical_sign_agreement": 0.008736559139784945,
+          "dct_unsigned_horizontal_correlation": 0.18545599673657825,
+          "dct_unsigned_vertical_correlation": 0.16119628566534283
+        },
+        "plaintext_bytes": 20,
+        "recovered": true
+      },
+      {
+        "png_sha256": "51edc7179af658f3b95be670edd4415f274c1b6bc506747bd31a0f1e9c637275",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6075,
+          "ks_statistic": 0.0244,
+          "dct_positive_fraction": 0.5176,
+          "neighbor_correlation": 0.3786,
+          "reconstruction_psnr": 31.55,
+          "noise_kurtosis": 3.5440189729771348,
+          "noise_horizontal_lag2": -0.003912536766646196,
+          "noise_vertical_lag2": 0.007272050506941281,
+          "dct_horizontal_sign_agreement": 0.07661290322580645,
+          "dct_vertical_sign_agreement": 0.08534946236559139,
+          "dct_unsigned_horizontal_correlation": 0.22210436155060867,
+          "dct_unsigned_vertical_correlation": 0.23097626466364413
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "54f505ee275c4a5e75f0a5992e4ca28cf779377d24f23645bc51d216ba05243a",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6453,
+          "ks_statistic": 0.0186,
+          "dct_positive_fraction": 0.5062,
+          "neighbor_correlation": 0.3432,
+          "reconstruction_psnr": 31.72,
+          "noise_kurtosis": 3.2786770120990636,
+          "noise_horizontal_lag2": -0.018972113009986483,
+          "noise_vertical_lag2": -0.018528165336311027,
+          "dct_horizontal_sign_agreement": 0.05846774193548387,
+          "dct_vertical_sign_agreement": -0.10013440860215053,
+          "dct_unsigned_horizontal_correlation": 0.2714596515069618,
+          "dct_unsigned_vertical_correlation": 0.2878692240088597
+        },
+        "plaintext_bytes": 17,
+        "recovered": true
+      },
+      {
+        "png_sha256": "6bfb287443f4a8be42b2d05489c13009d5aa6203b6b9591759ed34a413b1a822",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5753,
+          "ks_statistic": 0.0216,
+          "dct_positive_fraction": 0.4997,
+          "neighbor_correlation": 0.2932,
+          "reconstruction_psnr": 29.89,
+          "noise_kurtosis": 3.2235923735653995,
+          "noise_horizontal_lag2": -0.013781256463896765,
+          "noise_vertical_lag2": -0.003857240861250732,
+          "dct_horizontal_sign_agreement": -0.043682795698924734,
+          "dct_vertical_sign_agreement": -0.07056451612903226,
+          "dct_unsigned_horizontal_correlation": 0.1509992539691948,
+          "dct_unsigned_vertical_correlation": 0.1381863711231954
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "430c8a7374d728ec26ebe077a2ea96b2c2c6478bb34bd68545c024e932006e31",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5374,
+          "ks_statistic": 0.0215,
+          "dct_positive_fraction": 0.5199,
+          "neighbor_correlation": 0.4243,
+          "reconstruction_psnr": 33.38,
+          "noise_kurtosis": 3.9225114370315466,
+          "noise_horizontal_lag2": 0.0026765193481662576,
+          "noise_vertical_lag2": 0.01995490311819437,
+          "dct_horizontal_sign_agreement": 0.06989247311827956,
+          "dct_vertical_sign_agreement": -0.04838709677419355,
+          "dct_unsigned_horizontal_correlation": 0.166285244584931,
+          "dct_unsigned_vertical_correlation": 0.17054733227612806
+        },
+        "plaintext_bytes": 18,
+        "recovered": true
+      },
+      {
+        "png_sha256": "fc98a772d5d36976bb2864dfc8eb0e13795c24650a6b7acb6b5d7b230988ff05",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.603,
+          "ks_statistic": 0.0339,
+          "dct_positive_fraction": 0.4896,
+          "neighbor_correlation": 0.3271,
+          "reconstruction_psnr": 28.24,
+          "noise_kurtosis": 3.5392939148245968,
+          "noise_horizontal_lag2": -0.00628755583544992,
+          "noise_vertical_lag2": -0.0002093984108911191,
+          "dct_horizontal_sign_agreement": -0.05712365591397849,
+          "dct_vertical_sign_agreement": -0.04838709677419355,
+          "dct_unsigned_horizontal_correlation": 0.21481311889278998,
+          "dct_unsigned_vertical_correlation": 0.2143510202078352
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "c58fd4f60ee6b63f16a49c1f941205563056147e2e76338703aff17bb16dd54f",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5758,
+          "ks_statistic": 0.0196,
+          "dct_positive_fraction": 0.4977,
+          "neighbor_correlation": 0.3498,
+          "reconstruction_psnr": 27.07,
+          "noise_kurtosis": 3.5197848438752715,
+          "noise_horizontal_lag2": -0.010650100934094058,
+          "noise_vertical_lag2": -0.00042730489287685946,
+          "dct_horizontal_sign_agreement": -0.06922043010752688,
+          "dct_vertical_sign_agreement": -0.061155913978494625,
+          "dct_unsigned_horizontal_correlation": 0.16768004889282098,
+          "dct_unsigned_vertical_correlation": 0.18034192219107165
+        },
+        "plaintext_bytes": 6,
+        "recovered": true
+      },
+      {
+        "png_sha256": "b4071b04bd6780e7027156fe5a849b732f4be7b8f2305930090a82b5d5f9c814",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5381,
+          "ks_statistic": 0.0686,
+          "dct_positive_fraction": 0.4987,
+          "neighbor_correlation": 0.3421,
+          "reconstruction_psnr": 28.28,
+          "noise_kurtosis": 4.54934276344146,
+          "noise_horizontal_lag2": 0.00834859352304825,
+          "noise_vertical_lag2": -0.02093490705311438,
+          "dct_horizontal_sign_agreement": 0.07123655913978495,
+          "dct_vertical_sign_agreement": 0.04435483870967742,
+          "dct_unsigned_horizontal_correlation": 0.12395574561268195,
+          "dct_unsigned_vertical_correlation": 0.13416101963803412
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "0d6d0e87570f7bc21de8dad44690b30e21ed6fe66fa032e7e9424ea286eaef68",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.4955,
+          "ks_statistic": 0.0661,
+          "dct_positive_fraction": 0.4977,
+          "neighbor_correlation": 0.3307,
+          "reconstruction_psnr": 27.55,
+          "noise_kurtosis": 5.107896603023042,
+          "noise_horizontal_lag2": 4.1254828278013594e-05,
+          "noise_vertical_lag2": 0.01233319522385438,
+          "dct_horizontal_sign_agreement": -0.046370967741935484,
+          "dct_vertical_sign_agreement": -0.10954301075268817,
+          "dct_unsigned_horizontal_correlation": 0.10037432477074151,
+          "dct_unsigned_vertical_correlation": 0.10532164337157149
+        },
+        "plaintext_bytes": 21,
+        "recovered": true
+      },
+      {
+        "png_sha256": "680485a1f6066564e51131a94bc5bd5f7e6bc1d22dbf6780ad37d0f773d7b3d7",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6227,
+          "ks_statistic": 0.0261,
+          "dct_positive_fraction": 0.4876,
+          "neighbor_correlation": 0.3606,
+          "reconstruction_psnr": 32.91,
+          "noise_kurtosis": 3.47669913306208,
+          "noise_horizontal_lag2": -0.010192430268189704,
+          "noise_vertical_lag2": -0.0019654744434559413,
+          "dct_horizontal_sign_agreement": 0.0739247311827957,
+          "dct_vertical_sign_agreement": 0.09206989247311828,
+          "dct_unsigned_horizontal_correlation": 0.25188383669614445,
+          "dct_unsigned_vertical_correlation": 0.24319427562970913
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "2ea759e605ba0b062b34364e0342088d143f0b53d7d230264c9cdf603ecdc4f2",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5951,
+          "ks_statistic": 0.0342,
+          "dct_positive_fraction": 0.4987,
+          "neighbor_correlation": 0.3703,
+          "reconstruction_psnr": 31.51,
+          "noise_kurtosis": 3.863155853962773,
+          "noise_horizontal_lag2": -0.005510269048370684,
+          "noise_vertical_lag2": 0.001486981472871088,
+          "dct_horizontal_sign_agreement": 0.020833333333333332,
+          "dct_vertical_sign_agreement": 0.07728494623655914,
+          "dct_unsigned_horizontal_correlation": 0.2143086403830763,
+          "dct_unsigned_vertical_correlation": 0.21926840716263596
+        },
+        "plaintext_bytes": 2,
+        "recovered": true
+      },
+      {
+        "png_sha256": "343c20040fd4b8ec5251ebd6b3ffba7ea98bde0c44dcf7de810e044a35ab7d2a",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5918,
+          "ks_statistic": 0.0147,
+          "dct_positive_fraction": 0.515,
+          "neighbor_correlation": 0.3066,
+          "reconstruction_psnr": 30.96,
+          "noise_kurtosis": 3.3684562452713216,
+          "noise_horizontal_lag2": -0.007113915021767856,
+          "noise_vertical_lag2": -0.030248506569527885,
+          "dct_horizontal_sign_agreement": 0.018145161290322582,
+          "dct_vertical_sign_agreement": 0.07190860215053764,
+          "dct_unsigned_horizontal_correlation": 0.17745405487282195,
+          "dct_unsigned_vertical_correlation": 0.17946409627497406
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "097a8d0490f621167169ba5caa4c8706a3c832c3f395368dcb5c9a38ae4abd60",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5731,
+          "ks_statistic": 0.0298,
+          "dct_positive_fraction": 0.4967,
+          "neighbor_correlation": 0.3609,
+          "reconstruction_psnr": 34.87,
+          "noise_kurtosis": 3.7040631346444535,
+          "noise_horizontal_lag2": 0.027066624578329444,
+          "noise_vertical_lag2": -0.002302988920892944,
+          "dct_horizontal_sign_agreement": 0.003360215053763441,
+          "dct_vertical_sign_agreement": -0.1532258064516129,
+          "dct_unsigned_horizontal_correlation": 0.16281230658098275,
+          "dct_unsigned_vertical_correlation": 0.18474957484087492
+        },
+        "plaintext_bytes": 14,
+        "recovered": true
+      },
+      {
+        "png_sha256": "d1aac0d585ee181fbf2e6ec08818ded5d1138eacc4a6585514071e44a2d52b89",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6098,
+          "ks_statistic": 0.0286,
+          "dct_positive_fraction": 0.4941,
+          "neighbor_correlation": 0.3314,
+          "reconstruction_psnr": 33.33,
+          "noise_kurtosis": 3.4265156671453645,
+          "noise_horizontal_lag2": 1.0728197402223551e-05,
+          "noise_vertical_lag2": -0.0114603988299612,
+          "dct_horizontal_sign_agreement": -0.013440860215053764,
+          "dct_vertical_sign_agreement": 0.0961021505376344,
+          "dct_unsigned_horizontal_correlation": 0.20032930208601715,
+          "dct_unsigned_vertical_correlation": 0.2299313935677723
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "aaa0149fb0fea5fb0162f8d777e795bfb525da7b7da4174d5fc56320f23d2e3d",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.598,
+          "ks_statistic": 0.0293,
+          "dct_positive_fraction": 0.5094,
+          "neighbor_correlation": 0.3579,
+          "reconstruction_psnr": 33.31,
+          "noise_kurtosis": 3.999671345968449,
+          "noise_horizontal_lag2": -0.021940522634670213,
+          "noise_vertical_lag2": 0.047785878471102536,
+          "dct_horizontal_sign_agreement": 0.05981182795698925,
+          "dct_vertical_sign_agreement": -0.2513440860215054,
+          "dct_unsigned_horizontal_correlation": 0.2433549231733966,
+          "dct_unsigned_vertical_correlation": 0.247460694366006
+        },
+        "plaintext_bytes": 16,
+        "recovered": true
+      },
+      {
+        "png_sha256": "7576ae5a03f98adc4cb873a3b3fa91fe4cb92eb2d07eb70a64995dde1a902e1c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6387,
+          "ks_statistic": 0.0101,
+          "dct_positive_fraction": 0.5088,
+          "neighbor_correlation": 0.2721,
+          "reconstruction_psnr": 32.97,
+          "noise_kurtosis": 2.985920232877728,
+          "noise_horizontal_lag2": -0.0006416194844138714,
+          "noise_vertical_lag2": -0.00514920551314393,
+          "dct_horizontal_sign_agreement": 0.010752688172043012,
+          "dct_vertical_sign_agreement": 0.034274193548387094,
+          "dct_unsigned_horizontal_correlation": 0.24084322039935574,
+          "dct_unsigned_vertical_correlation": 0.2320652148379335
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "235547c670aa89c7cadb5978a0f92ffb0bfb48b34d0daf67571269da965cef6d",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.4975,
+          "ks_statistic": 0.0433,
+          "dct_positive_fraction": 0.5013,
+          "neighbor_correlation": 0.3791,
+          "reconstruction_psnr": 35.04,
+          "noise_kurtosis": 4.691664483065606,
+          "noise_horizontal_lag2": -0.005200215952770598,
+          "noise_vertical_lag2": 0.0049996083653576304,
+          "dct_horizontal_sign_agreement": -0.0456989247311828,
+          "dct_vertical_sign_agreement": -0.07459677419354839,
+          "dct_unsigned_horizontal_correlation": 0.10123801607089818,
+          "dct_unsigned_vertical_correlation": 0.1047118733665206
+        },
+        "plaintext_bytes": 13,
+        "recovered": true
+      },
+      {
+        "png_sha256": "7fe8581bd00eef869a39e6b1516dbe609ddc0e994e3fe8b913653bdf00448cde",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.593,
+          "ks_statistic": 0.0251,
+          "dct_positive_fraction": 0.4993,
+          "neighbor_correlation": 0.3504,
+          "reconstruction_psnr": 33.01,
+          "noise_kurtosis": 3.4452668642246973,
+          "noise_horizontal_lag2": 0.00455337460345517,
+          "noise_vertical_lag2": -0.0023473390062638197,
+          "dct_horizontal_sign_agreement": 0.006720430107526882,
+          "dct_vertical_sign_agreement": -0.020833333333333332,
+          "dct_unsigned_horizontal_correlation": 0.19536699329058402,
+          "dct_unsigned_vertical_correlation": 0.1948446246402475
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "6ac4f35700827e4dba32414d6a7c76aa3e815245218137660a85e642fdd6f62f",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6259,
+          "ks_statistic": 0.0207,
+          "dct_positive_fraction": 0.4915,
+          "neighbor_correlation": 0.3988,
+          "reconstruction_psnr": 30.62,
+          "noise_kurtosis": 3.3460067991196993,
+          "noise_horizontal_lag2": 0.004734307321677455,
+          "noise_vertical_lag2": -0.016690904366966144,
+          "dct_horizontal_sign_agreement": 0.0907258064516129,
+          "dct_vertical_sign_agreement": -0.005376344086021506,
+          "dct_unsigned_horizontal_correlation": 0.2541686801749415,
+          "dct_unsigned_vertical_correlation": 0.30928300687941446
+        },
+        "plaintext_bytes": 20,
+        "recovered": true
+      },
+      {
+        "png_sha256": "226b3b996d9eb11027fd58f6d35769d0d1c218ed2037f09714125b2cdaada06d",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5853,
+          "ks_statistic": 0.0115,
+          "dct_positive_fraction": 0.4876,
+          "neighbor_correlation": 0.2726,
+          "reconstruction_psnr": 31.86,
+          "noise_kurtosis": 3.0807468994398306,
+          "noise_horizontal_lag2": -0.023813405041787434,
+          "noise_vertical_lag2": -0.001339463233823366,
+          "dct_horizontal_sign_agreement": 0.012768817204301076,
+          "dct_vertical_sign_agreement": 0.10080645161290322,
+          "dct_unsigned_horizontal_correlation": 0.1521993227603948,
+          "dct_unsigned_vertical_correlation": 0.1703995689032371
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "d455f68a151536c0af42f9d4c76f5aa6f54bebca7d720477985ab5bcc23a3a20",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5772,
+          "ks_statistic": 0.0147,
+          "dct_positive_fraction": 0.4847,
+          "neighbor_correlation": 0.3991,
+          "reconstruction_psnr": 32.51,
+          "noise_kurtosis": 3.2424036105412823,
+          "noise_horizontal_lag2": 0.012927008647711662,
+          "noise_vertical_lag2": 0.02603415787957134,
+          "dct_horizontal_sign_agreement": 0.018145161290322582,
+          "dct_vertical_sign_agreement": -0.018145161290322582,
+          "dct_unsigned_horizontal_correlation": 0.1721711528716806,
+          "dct_unsigned_vertical_correlation": 0.17662105186931376
+        },
+        "plaintext_bytes": 15,
+        "recovered": true
+      },
+      {
+        "png_sha256": "62c3240f104c43dc3c32f4e7d80def3f566a6a59d87bbcece31a745f555fe279",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6444,
+          "ks_statistic": 0.0152,
+          "dct_positive_fraction": 0.4984,
+          "neighbor_correlation": 0.3607,
+          "reconstruction_psnr": 33.87,
+          "noise_kurtosis": 3.265762589089126,
+          "noise_horizontal_lag2": -0.020038462028863946,
+          "noise_vertical_lag2": 0.028847842012449654,
+          "dct_horizontal_sign_agreement": 0.04032258064516129,
+          "dct_vertical_sign_agreement": 0.07459677419354839,
+          "dct_unsigned_horizontal_correlation": 0.2637430587225356,
+          "dct_unsigned_vertical_correlation": 0.27264792089930534
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "1cf80372bdbdbcf311a49a1100941b6f7a7210ab941d5dcb509265f3a252d829",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.4923,
+          "ks_statistic": 0.0436,
+          "dct_positive_fraction": 0.5013,
+          "neighbor_correlation": 0.3819,
+          "reconstruction_psnr": 29.95,
+          "noise_kurtosis": 4.383046489748916,
+          "noise_horizontal_lag2": -0.004692730939575626,
+          "noise_vertical_lag2": 0.02580146289002819,
+          "dct_horizontal_sign_agreement": -0.2056451612903226,
+          "dct_vertical_sign_agreement": -0.0739247311827957,
+          "dct_unsigned_horizontal_correlation": 0.10817636416759971,
+          "dct_unsigned_vertical_correlation": 0.1124819256490333
+        },
+        "plaintext_bytes": 10,
+        "recovered": true
+      },
+      {
+        "png_sha256": "4af6332090083a2c9ca6831d6b875237cc65e39211dfe05ec296e3658079496c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5511,
+          "ks_statistic": 0.034,
+          "dct_positive_fraction": 0.485,
+          "neighbor_correlation": 0.3043,
+          "reconstruction_psnr": 33.02,
+          "noise_kurtosis": 4.298764893103275,
+          "noise_horizontal_lag2": -0.004068533064524918,
+          "noise_vertical_lag2": -0.028625972455394017,
+          "dct_horizontal_sign_agreement": 0.014112903225806451,
+          "dct_vertical_sign_agreement": 0.046370967741935484,
+          "dct_unsigned_horizontal_correlation": 0.1416820649214323,
+          "dct_unsigned_vertical_correlation": 0.12791551471628992
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "ee57ddf61901337ff9ab769a38fc1a0cc6c6031e151068d1cce195d0b30524b0",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6495,
+          "ks_statistic": 0.0123,
+          "dct_positive_fraction": 0.5026,
+          "neighbor_correlation": 0.2934,
+          "reconstruction_psnr": 30.02,
+          "noise_kurtosis": 3.0529774554469715,
+          "noise_horizontal_lag2": -0.007777952282288134,
+          "noise_vertical_lag2": 0.0041588852184206,
+          "dct_horizontal_sign_agreement": 0.012768817204301076,
+          "dct_vertical_sign_agreement": 0.018145161290322582,
+          "dct_unsigned_horizontal_correlation": 0.24729883427791952,
+          "dct_unsigned_vertical_correlation": 0.2512690927043871
+        },
+        "plaintext_bytes": 1,
+        "recovered": true
+      },
+      {
+        "png_sha256": "28794bd60c2647a7beb5608057280e98c8a0aa408d306c337d30bf991ba2594e",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5115,
+          "ks_statistic": 0.1086,
+          "dct_positive_fraction": 0.5124,
+          "neighbor_correlation": 0.3627,
+          "reconstruction_psnr": 29.06,
+          "noise_kurtosis": 6.167774109706024,
+          "noise_horizontal_lag2": 0.0010077910809519611,
+          "noise_vertical_lag2": -0.011326271061588788,
+          "dct_horizontal_sign_agreement": -0.10483870967741936,
+          "dct_vertical_sign_agreement": -0.11223118279569892,
+          "dct_unsigned_horizontal_correlation": 0.10747781294086721,
+          "dct_unsigned_vertical_correlation": 0.11776748818323557
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "32c7df63273ebce0cfc6683c48e5a5aa2cb1cc642ef3575979d6dec1a34aa994",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6783,
+          "ks_statistic": 0.0158,
+          "dct_positive_fraction": 0.4801,
+          "neighbor_correlation": 0.3292,
+          "reconstruction_psnr": 33.45,
+          "noise_kurtosis": 3.005376441875015,
+          "noise_horizontal_lag2": 0.0029770148052278007,
+          "noise_vertical_lag2": 0.013552796730624412,
+          "dct_horizontal_sign_agreement": -0.02956989247311828,
+          "dct_vertical_sign_agreement": 0.04771505376344086,
+          "dct_unsigned_horizontal_correlation": 0.3132670570319493,
+          "dct_unsigned_vertical_correlation": 0.3312839809001155
+        },
+        "plaintext_bytes": 20,
+        "recovered": true
+      },
+      {
+        "png_sha256": "039cae1aabf74e32bae08374d157e39c27adec77ab9236af1afc074727c2a6b7",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6059,
+          "ks_statistic": 0.0414,
+          "dct_positive_fraction": 0.5062,
+          "neighbor_correlation": 0.2872,
+          "reconstruction_psnr": 29.65,
+          "noise_kurtosis": 3.863699379559943,
+          "noise_horizontal_lag2": -0.00989541479973277,
+          "noise_vertical_lag2": -0.02502832627688364,
+          "dct_horizontal_sign_agreement": 0.043010752688172046,
+          "dct_vertical_sign_agreement": -0.04838709677419355,
+          "dct_unsigned_horizontal_correlation": 0.2097848484983197,
+          "dct_unsigned_vertical_correlation": 0.18679176576237072
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "5f195878eb26b2f3e984b6f993ef3d0c70792abf27c9dc69061982059bf2bbe0",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.651,
+          "ks_statistic": 0.0105,
+          "dct_positive_fraction": 0.4909,
+          "neighbor_correlation": 0.2627,
+          "reconstruction_psnr": 32.45,
+          "noise_kurtosis": 3.128263323904983,
+          "noise_horizontal_lag2": -0.016962153453904453,
+          "noise_vertical_lag2": -0.023676073824414744,
+          "dct_horizontal_sign_agreement": 0.004032258064516129,
+          "dct_vertical_sign_agreement": 0.02956989247311828,
+          "dct_unsigned_horizontal_correlation": 0.23052587760985654,
+          "dct_unsigned_vertical_correlation": 0.23994219075832204
+        },
+        "plaintext_bytes": 8,
+        "recovered": true
+      },
+      {
+        "png_sha256": "3cd96b822bd0d22a4e4d2ed2eadac69ee3402e61a23ada83721a276194ee837b",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5469,
+          "ks_statistic": 0.0512,
+          "dct_positive_fraction": 0.4974,
+          "neighbor_correlation": 0.3195,
+          "reconstruction_psnr": 32.09,
+          "noise_kurtosis": 5.10009451080609,
+          "noise_horizontal_lag2": 0.011206385611821792,
+          "noise_vertical_lag2": -0.010353226253399999,
+          "dct_horizontal_sign_agreement": -0.07258064516129033,
+          "dct_vertical_sign_agreement": 0.049059139784946235,
+          "dct_unsigned_horizontal_correlation": 0.13316163490385374,
+          "dct_unsigned_vertical_correlation": 0.14044512107986917
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "e4247f4942251b6ab702a202f991ffc366fbd696400c9e4484c9b00c452b746f",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6157,
+          "ks_statistic": 0.0432,
+          "dct_positive_fraction": 0.4925,
+          "neighbor_correlation": 0.3689,
+          "reconstruction_psnr": 28.49,
+          "noise_kurtosis": 4.001573851742969,
+          "noise_horizontal_lag2": 0.006473214718583326,
+          "noise_vertical_lag2": 0.01090890373057517,
+          "dct_horizontal_sign_agreement": 0.05309139784946237,
+          "dct_vertical_sign_agreement": -0.19422043010752688,
+          "dct_unsigned_horizontal_correlation": 0.22544594414254532,
+          "dct_unsigned_vertical_correlation": 0.25713415363990905
+        },
+        "plaintext_bytes": 22,
+        "recovered": true
+      },
+      {
+        "png_sha256": "7c146b34fc2a7704b76643aed7fc0832ea687664d45394cd8f1ea565d4e600cc",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6088,
+          "ks_statistic": 0.0254,
+          "dct_positive_fraction": 0.512,
+          "neighbor_correlation": 0.4099,
+          "reconstruction_psnr": 32.64,
+          "noise_kurtosis": 3.8116170466013855,
+          "noise_horizontal_lag2": 0.013115817781032114,
+          "noise_vertical_lag2": -0.01951367161152143,
+          "dct_horizontal_sign_agreement": 0.026881720430107527,
+          "dct_vertical_sign_agreement": -0.03024193548387097,
+          "dct_unsigned_horizontal_correlation": 0.24498525274622338,
+          "dct_unsigned_vertical_correlation": 0.27077735734522074
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "d748e519eedc8f9ff676404b9c382ed3cf236f628461d32fb7d31ae777fb6210",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6229,
+          "ks_statistic": 0.0223,
+          "dct_positive_fraction": 0.5016,
+          "neighbor_correlation": 0.3334,
+          "reconstruction_psnr": 33.13,
+          "noise_kurtosis": 3.8457361496625815,
+          "noise_horizontal_lag2": -0.019009911913202723,
+          "noise_vertical_lag2": 0.0032475587462238503,
+          "dct_horizontal_sign_agreement": 0.04973118279569892,
+          "dct_vertical_sign_agreement": -0.07795698924731183,
+          "dct_unsigned_horizontal_correlation": 0.22060702404345078,
+          "dct_unsigned_vertical_correlation": 0.2521971132994854
+        },
+        "plaintext_bytes": 20,
+        "recovered": true
+      },
+      {
+        "png_sha256": "225671814ec048e5596aeee920051ef7e11744b186d62844cc63371cd97236f1",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.575,
+          "ks_statistic": 0.0156,
+          "dct_positive_fraction": 0.4873,
+          "neighbor_correlation": 0.3369,
+          "reconstruction_psnr": 29.6,
+          "noise_kurtosis": 3.1519447980390733,
+          "noise_horizontal_lag2": 0.027229262493417172,
+          "noise_vertical_lag2": -0.004096117842517139,
+          "dct_horizontal_sign_agreement": 0.0013440860215053765,
+          "dct_vertical_sign_agreement": -0.024193548387096774,
+          "dct_unsigned_horizontal_correlation": 0.16083775627075048,
+          "dct_unsigned_vertical_correlation": 0.1796652867083552
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "85d9bc9b8c175762cd75965d94db8011071e933c58f5bd1a3bb55d3fbc65167c",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5755,
+          "ks_statistic": 0.0292,
+          "dct_positive_fraction": 0.5085,
+          "neighbor_correlation": 0.3489,
+          "reconstruction_psnr": 34.63,
+          "noise_kurtosis": 3.4830479390523643,
+          "noise_horizontal_lag2": 0.020563658475206102,
+          "noise_vertical_lag2": -0.0004961644859322884,
+          "dct_horizontal_sign_agreement": -0.008736559139784945,
+          "dct_vertical_sign_agreement": -0.13776881720430106,
+          "dct_unsigned_horizontal_correlation": 0.17203933761751117,
+          "dct_unsigned_vertical_correlation": 0.1674106176367592
+        },
+        "plaintext_bytes": 8,
+        "recovered": true
+      }
+    ],
+    "validation": [
+      {
+        "png_sha256": "67210cf02548c82a8bb375d9d2ef2a24cbcbe5b52209db63d3bb6b73f63f630e",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.4894,
+          "ks_statistic": 0.0357,
+          "dct_positive_fraction": 0.5007,
+          "neighbor_correlation": 0.39,
+          "reconstruction_psnr": 31.58,
+          "noise_kurtosis": 5.573858032109372,
+          "noise_horizontal_lag2": 0.02021756058985802,
+          "noise_vertical_lag2": 0.00462700981008855,
+          "dct_horizontal_sign_agreement": 0.04704301075268817,
+          "dct_vertical_sign_agreement": -0.09543010752688172,
+          "dct_unsigned_horizontal_correlation": 0.08312066130376027,
+          "dct_unsigned_vertical_correlation": 0.09861805683020851
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "875cd78899a64d59e4467606efde5ba9b034a8bf225f52bf870b092428fb2d31",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5999,
+          "ks_statistic": 0.0315,
+          "dct_positive_fraction": 0.5088,
+          "neighbor_correlation": 0.3706,
+          "reconstruction_psnr": 29.84,
+          "noise_kurtosis": 3.7151670255325677,
+          "noise_horizontal_lag2": -0.018783681837086286,
+          "noise_vertical_lag2": -0.004228258874199391,
+          "dct_horizontal_sign_agreement": 0.07190860215053764,
+          "dct_vertical_sign_agreement": -0.030913978494623656,
+          "dct_unsigned_horizontal_correlation": 0.203476132725901,
+          "dct_unsigned_vertical_correlation": 0.22263156849218171
+        },
+        "plaintext_bytes": 10,
+        "recovered": true
+      },
+      {
+        "png_sha256": "f0a3198509e4dba1d045e90738fa1ad23504f476866443aafd11e64ba6e76ec4",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5552,
+          "ks_statistic": 0.0353,
+          "dct_positive_fraction": 0.5104,
+          "neighbor_correlation": 0.4283,
+          "reconstruction_psnr": 29.0,
+          "noise_kurtosis": 3.8601732439191068,
+          "noise_horizontal_lag2": -0.000880019392326625,
+          "noise_vertical_lag2": 0.013162084855747611,
+          "dct_horizontal_sign_agreement": -0.04233870967741935,
+          "dct_vertical_sign_agreement": -0.04435483870967742,
+          "dct_unsigned_horizontal_correlation": 0.1718085601694435,
+          "dct_unsigned_vertical_correlation": 0.16517785294701404
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "4dad1e0a7c80c140d8f7bda2a997bf4a0fd0ae28bf116f68a7f028745a18711b",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5671,
+          "ks_statistic": 0.0439,
+          "dct_positive_fraction": 0.5007,
+          "neighbor_correlation": 0.3321,
+          "reconstruction_psnr": 29.5,
+          "noise_kurtosis": 3.8402912554594266,
+          "noise_horizontal_lag2": 0.045126684827596866,
+          "noise_vertical_lag2": -0.03623988045794566,
+          "dct_horizontal_sign_agreement": 0.013440860215053764,
+          "dct_vertical_sign_agreement": -0.17943548387096775,
+          "dct_unsigned_horizontal_correlation": 0.14293603148747192,
+          "dct_unsigned_vertical_correlation": 0.2332021462956508
+        },
+        "plaintext_bytes": 20,
+        "recovered": true
+      },
+      {
+        "png_sha256": "846039556caa1920f42cbd8c7f1ffe09c7cd3a3662437642f4a0bc18348f5c05",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.577,
+          "ks_statistic": 0.033,
+          "dct_positive_fraction": 0.5143,
+          "neighbor_correlation": 0.3879,
+          "reconstruction_psnr": 29.69,
+          "noise_kurtosis": 3.75494255425383,
+          "noise_horizontal_lag2": -0.007865257133459399,
+          "noise_vertical_lag2": 0.018687632941461956,
+          "dct_horizontal_sign_agreement": 0.04233870967741935,
+          "dct_vertical_sign_agreement": -0.020161290322580645,
+          "dct_unsigned_horizontal_correlation": 0.19149715780113852,
+          "dct_unsigned_vertical_correlation": 0.18168891665940926
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "c81f4452a3fce51cc24e4b75b0b2577f3f46a468fc37650e42d27e696b9c0d13",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5543,
+          "ks_statistic": 0.0287,
+          "dct_positive_fraction": 0.5007,
+          "neighbor_correlation": 0.4056,
+          "reconstruction_psnr": 27.37,
+          "noise_kurtosis": 4.403003332102035,
+          "noise_horizontal_lag2": -0.029431901436414186,
+          "noise_vertical_lag2": 0.03274678926778286,
+          "dct_horizontal_sign_agreement": -0.0013440860215053765,
+          "dct_vertical_sign_agreement": 0.0396505376344086,
+          "dct_unsigned_horizontal_correlation": 0.1909428518918643,
+          "dct_unsigned_vertical_correlation": 0.16696116559147556
+        },
+        "plaintext_bytes": 7,
+        "recovered": true
+      },
+      {
+        "png_sha256": "e13b9896effa07c1a681794a4fd26723a1ee7850054923dc464043adf38feba6",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6382,
+          "ks_statistic": 0.016,
+          "dct_positive_fraction": 0.5101,
+          "neighbor_correlation": 0.3539,
+          "reconstruction_psnr": 32.26,
+          "noise_kurtosis": 3.3597366569358855,
+          "noise_horizontal_lag2": -0.018172717941556747,
+          "noise_vertical_lag2": -0.0025847859549777605,
+          "dct_horizontal_sign_agreement": 0.07997311827956989,
+          "dct_vertical_sign_agreement": 0.04838709677419355,
+          "dct_unsigned_horizontal_correlation": 0.27989158315020596,
+          "dct_unsigned_vertical_correlation": 0.2821457747534659
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "3081533e7761a30c3f77643dd2dd75e07b0bfeff0884030512cb596fa8bcc100",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5908,
+          "ks_statistic": 0.0131,
+          "dct_positive_fraction": 0.4984,
+          "neighbor_correlation": 0.3044,
+          "reconstruction_psnr": 30.96,
+          "noise_kurtosis": 3.2514636299533533,
+          "noise_horizontal_lag2": -0.008064355360711857,
+          "noise_vertical_lag2": -0.012015632335105926,
+          "dct_horizontal_sign_agreement": 0.0006720430107526882,
+          "dct_vertical_sign_agreement": -0.06451612903225806,
+          "dct_unsigned_horizontal_correlation": 0.18626107200062747,
+          "dct_unsigned_vertical_correlation": 0.17190805043953677
+        },
+        "plaintext_bytes": 6,
+        "recovered": true
+      },
+      {
+        "png_sha256": "61d611ecacb90a85d612146e595c76c753f4e1aec1e543e5a01f5ae250ad1b2e",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5853,
+          "ks_statistic": 0.014,
+          "dct_positive_fraction": 0.4909,
+          "neighbor_correlation": 0.2764,
+          "reconstruction_psnr": 31.18,
+          "noise_kurtosis": 3.1490029057752245,
+          "noise_horizontal_lag2": -0.006999219624972373,
+          "noise_vertical_lag2": 0.008998620571695223,
+          "dct_horizontal_sign_agreement": 0.009408602150537635,
+          "dct_vertical_sign_agreement": -0.07526881720430108,
+          "dct_unsigned_horizontal_correlation": 0.15144356404822978,
+          "dct_unsigned_vertical_correlation": 0.14399939766474523
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "6d0fda79cd7d0d61b565343831013182db536479965bf6cfc93a19ec2cd5a1e6",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5311,
+          "ks_statistic": 0.0388,
+          "dct_positive_fraction": 0.4987,
+          "neighbor_correlation": 0.3841,
+          "reconstruction_psnr": 33.12,
+          "noise_kurtosis": 3.947293857711216,
+          "noise_horizontal_lag2": -0.014235734716537827,
+          "noise_vertical_lag2": -0.00641408691436059,
+          "dct_horizontal_sign_agreement": -0.09274193548387097,
+          "dct_vertical_sign_agreement": -0.07795698924731183,
+          "dct_unsigned_horizontal_correlation": 0.14264542165203914,
+          "dct_unsigned_vertical_correlation": 0.14345605715239948
+        },
+        "plaintext_bytes": 7,
+        "recovered": true
+      },
+      {
+        "png_sha256": "5368dbc9995014ea63c3aa56378a676bffd96f47918bae808e2480c9ecef9932",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5582,
+          "ks_statistic": 0.0136,
+          "dct_positive_fraction": 0.5176,
+          "neighbor_correlation": 0.3777,
+          "reconstruction_psnr": 31.97,
+          "noise_kurtosis": 3.1427828236567863,
+          "noise_horizontal_lag2": 0.0015799400511012683,
+          "noise_vertical_lag2": 0.020400079751641875,
+          "dct_horizontal_sign_agreement": -0.08602150537634409,
+          "dct_vertical_sign_agreement": 0.019489247311827957,
+          "dct_unsigned_horizontal_correlation": 0.16056857465581142,
+          "dct_unsigned_vertical_correlation": 0.16437190040381208
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "eb8b31eda679ebd819473ede9f16624c30c910bbb83c5adf3f5ae6d8fd6e8cf7",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5936,
+          "ks_statistic": 0.0113,
+          "dct_positive_fraction": 0.4941,
+          "neighbor_correlation": 0.3315,
+          "reconstruction_psnr": 27.91,
+          "noise_kurtosis": 3.3682796039432987,
+          "noise_horizontal_lag2": -0.012107222335506585,
+          "noise_vertical_lag2": 0.013804482396353738,
+          "dct_horizontal_sign_agreement": -0.07190860215053764,
+          "dct_vertical_sign_agreement": -0.05040322580645161,
+          "dct_unsigned_horizontal_correlation": 0.19015904399043038,
+          "dct_unsigned_vertical_correlation": 0.1716828364500312
+        },
+        "plaintext_bytes": 18,
+        "recovered": true
+      },
+      {
+        "png_sha256": "7453a686b962bc5c3c43b3d8c43282db0a8d376401af27419677d695d4517cad",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5202,
+          "ks_statistic": 0.0332,
+          "dct_positive_fraction": 0.5007,
+          "neighbor_correlation": 0.4681,
+          "reconstruction_psnr": 28.56,
+          "noise_kurtosis": 3.953644247465318,
+          "noise_horizontal_lag2": 0.012439951378380047,
+          "noise_vertical_lag2": 0.023675147505398,
+          "dct_horizontal_sign_agreement": 0.06653225806451613,
+          "dct_vertical_sign_agreement": -0.008064516129032258,
+          "dct_unsigned_horizontal_correlation": 0.15621719600944292,
+          "dct_unsigned_vertical_correlation": 0.15320379237908285
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "cfb45294d9eb38e5293e1578d290fbc09b04ab9f4a5000f3ca3de359f50b0f5b",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6023,
+          "ks_statistic": 0.0296,
+          "dct_positive_fraction": 0.5088,
+          "neighbor_correlation": 0.3541,
+          "reconstruction_psnr": 34.08,
+          "noise_kurtosis": 3.9202974871946807,
+          "noise_horizontal_lag2": 0.02156467231840199,
+          "noise_vertical_lag2": -0.014150151004145054,
+          "dct_horizontal_sign_agreement": 0.10147849462365591,
+          "dct_vertical_sign_agreement": -0.07123655913978495,
+          "dct_unsigned_horizontal_correlation": 0.20104315341250562,
+          "dct_unsigned_vertical_correlation": 0.23202014076462465
+        },
+        "plaintext_bytes": 21,
+        "recovered": true
+      },
+      {
+        "png_sha256": "80abd23cbb023f96f9e84a515832fed807da7dab2cb7132189a88b04e6b1f53c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5581,
+          "ks_statistic": 0.0153,
+          "dct_positive_fraction": 0.5039,
+          "neighbor_correlation": 0.2895,
+          "reconstruction_psnr": 30.01,
+          "noise_kurtosis": 3.5870402232363126,
+          "noise_horizontal_lag2": -0.0028141131584562564,
+          "noise_vertical_lag2": -0.03445345912049598,
+          "dct_horizontal_sign_agreement": 0.031586021505376344,
+          "dct_vertical_sign_agreement": -0.08602150537634409,
+          "dct_unsigned_horizontal_correlation": 0.14190179527149882,
+          "dct_unsigned_vertical_correlation": 0.1546240864224957
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "e31f8837881ac6bce2feeadf5318a467b7dde15068dbf14e20bf26f3229a2ac2",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.484,
+          "ks_statistic": 0.0401,
+          "dct_positive_fraction": 0.5111,
+          "neighbor_correlation": 0.425,
+          "reconstruction_psnr": 28.92,
+          "noise_kurtosis": 3.78968869822828,
+          "noise_horizontal_lag2": 0.01325950756064385,
+          "noise_vertical_lag2": 0.011873143673933403,
+          "dct_horizontal_sign_agreement": -0.03696236559139785,
+          "dct_vertical_sign_agreement": -0.03225806451612903,
+          "dct_unsigned_horizontal_correlation": 0.10745637557924001,
+          "dct_unsigned_vertical_correlation": 0.10084864614727959
+        },
+        "plaintext_bytes": 18,
+        "recovered": true
+      },
+      {
+        "png_sha256": "10a746edb663eb8a7c8fc80271138cbb27e40c53d5e89256612205edfd7c79b8",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5059,
+          "ks_statistic": 0.0276,
+          "dct_positive_fraction": 0.4935,
+          "neighbor_correlation": 0.5055,
+          "reconstruction_psnr": 30.46,
+          "noise_kurtosis": 3.7590007427401564,
+          "noise_horizontal_lag2": 0.018502597550382527,
+          "noise_vertical_lag2": 0.04703782447592612,
+          "dct_horizontal_sign_agreement": 0.06182795698924731,
+          "dct_vertical_sign_agreement": -0.08198924731182795,
+          "dct_unsigned_horizontal_correlation": 0.17431282685730526,
+          "dct_unsigned_vertical_correlation": 0.1705982851290298
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "d89c8a3b361412e630e9f94b8621512143826c8597271391814ae0704cf3a2fa",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6432,
+          "ks_statistic": 0.0354,
+          "dct_positive_fraction": 0.4798,
+          "neighbor_correlation": 0.3159,
+          "reconstruction_psnr": 29.71,
+          "noise_kurtosis": 3.386158022572186,
+          "noise_horizontal_lag2": 0.004710263289324612,
+          "noise_vertical_lag2": 0.010865975405993196,
+          "dct_horizontal_sign_agreement": 0.05913978494623656,
+          "dct_vertical_sign_agreement": 0.13172043010752688,
+          "dct_unsigned_horizontal_correlation": 0.24504108053692994,
+          "dct_unsigned_vertical_correlation": 0.2815202046119688
+        },
+        "plaintext_bytes": 8,
+        "recovered": true
+      },
+      {
+        "png_sha256": "28caeb5518d0d60a2172343145910134ec19a7f43318cc5ea9ff8c702f15b679",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6236,
+          "ks_statistic": 0.0208,
+          "dct_positive_fraction": 0.488,
+          "neighbor_correlation": 0.2777,
+          "reconstruction_psnr": 31.45,
+          "noise_kurtosis": 3.691581234564239,
+          "noise_horizontal_lag2": -0.015576850204965699,
+          "noise_vertical_lag2": -0.005514559232736463,
+          "dct_horizontal_sign_agreement": 0.11088709677419355,
+          "dct_vertical_sign_agreement": 0.038306451612903226,
+          "dct_unsigned_horizontal_correlation": 0.21972294853467036,
+          "dct_unsigned_vertical_correlation": 0.2117114250931462
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "ddb918b60e9263d6e3ddb086d25d87ff196dc8a5d2c65e7ce6fede0aded6348e",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5757,
+          "ks_statistic": 0.0238,
+          "dct_positive_fraction": 0.5036,
+          "neighbor_correlation": 0.4005,
+          "reconstruction_psnr": 32.23,
+          "noise_kurtosis": 3.465708284979963,
+          "noise_horizontal_lag2": 0.04976976185871233,
+          "noise_vertical_lag2": 0.006093562507184923,
+          "dct_horizontal_sign_agreement": 0.027553763440860215,
+          "dct_vertical_sign_agreement": 0.19623655913978494,
+          "dct_unsigned_horizontal_correlation": 0.21376221420441388,
+          "dct_unsigned_vertical_correlation": 0.2566254766711767
+        },
+        "plaintext_bytes": 23,
+        "recovered": true
+      },
+      {
+        "png_sha256": "b672e2c1f6e120908e08ec065d75ea5bc0969a67a3b7c11aa8c467d1a3e6fb28",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5073,
+          "ks_statistic": 0.0565,
+          "dct_positive_fraction": 0.5137,
+          "neighbor_correlation": 0.4038,
+          "reconstruction_psnr": 27.93,
+          "noise_kurtosis": 4.625545849879816,
+          "noise_horizontal_lag2": -0.010956152165877106,
+          "noise_vertical_lag2": 0.019764671234412,
+          "dct_horizontal_sign_agreement": -0.04233870967741935,
+          "dct_vertical_sign_agreement": -0.05510752688172043,
+          "dct_unsigned_horizontal_correlation": 0.14235715193285134,
+          "dct_unsigned_vertical_correlation": 0.12632091139939222
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "4fe3ee0f88dc0f19aa0e572b0fdb5c469cb2d36b2d730e731912e827c5824480",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6073,
+          "ks_statistic": 0.0082,
+          "dct_positive_fraction": 0.5049,
+          "neighbor_correlation": 0.3225,
+          "reconstruction_psnr": 29.76,
+          "noise_kurtosis": 2.955749217364971,
+          "noise_horizontal_lag2": -0.021847590652627064,
+          "noise_vertical_lag2": -0.0034058784496881402,
+          "dct_horizontal_sign_agreement": -0.013440860215053764,
+          "dct_vertical_sign_agreement": -0.0013440860215053765,
+          "dct_unsigned_horizontal_correlation": 0.22927456485704859,
+          "dct_unsigned_vertical_correlation": 0.2002949100179613
+        },
+        "plaintext_bytes": 16,
+        "recovered": true
+      },
+      {
+        "png_sha256": "50610822c838a9ff324774ce375f6af7a7e0e7b035b841e89ab9fb3c9034015f",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5833,
+          "ks_statistic": 0.0271,
+          "dct_positive_fraction": 0.5111,
+          "neighbor_correlation": 0.4141,
+          "reconstruction_psnr": 31.24,
+          "noise_kurtosis": 3.7012672026569984,
+          "noise_horizontal_lag2": -0.03302134292638827,
+          "noise_vertical_lag2": 0.03906579325474309,
+          "dct_horizontal_sign_agreement": -0.11290322580645161,
+          "dct_vertical_sign_agreement": -0.005376344086021506,
+          "dct_unsigned_horizontal_correlation": 0.2861437569288745,
+          "dct_unsigned_vertical_correlation": 0.22000031020881497
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "d42680cb3dd17439388276b3f5d0707718b3fdecf5737b3476bfd59d62bd77e7",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6275,
+          "ks_statistic": 0.0228,
+          "dct_positive_fraction": 0.5101,
+          "neighbor_correlation": 0.317,
+          "reconstruction_psnr": 30.72,
+          "noise_kurtosis": 3.459101738176924,
+          "noise_horizontal_lag2": -0.012013385551282044,
+          "noise_vertical_lag2": -0.008608280713402963,
+          "dct_horizontal_sign_agreement": -0.020833333333333332,
+          "dct_vertical_sign_agreement": 0.038978494623655914,
+          "dct_unsigned_horizontal_correlation": 0.2098665440238527,
+          "dct_unsigned_vertical_correlation": 0.23041595336034662
+        },
+        "plaintext_bytes": 7,
+        "recovered": true
+      },
+      {
+        "png_sha256": "d7216f80d7200c71ab67e7fd07f6d75db91bbce5d70a10216db0926ec482f5eb",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5256,
+          "ks_statistic": 0.03,
+          "dct_positive_fraction": 0.5075,
+          "neighbor_correlation": 0.3925,
+          "reconstruction_psnr": 32.3,
+          "noise_kurtosis": 3.731075022529947,
+          "noise_horizontal_lag2": 0.00046254712396106814,
+          "noise_vertical_lag2": 0.008592291803189631,
+          "dct_horizontal_sign_agreement": 0.09274193548387097,
+          "dct_vertical_sign_agreement": -0.0006720430107526882,
+          "dct_unsigned_horizontal_correlation": 0.12934414926527332,
+          "dct_unsigned_vertical_correlation": 0.1266609004346948
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "d8c67de0db501ad5023b5c6117ce231bec664bba12928e623027d66c5d0410b0",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5704,
+          "ks_statistic": 0.0238,
+          "dct_positive_fraction": 0.4977,
+          "neighbor_correlation": 0.4502,
+          "reconstruction_psnr": 29.24,
+          "noise_kurtosis": 3.7387960957040547,
+          "noise_horizontal_lag2": -0.016031047844714624,
+          "noise_vertical_lag2": 0.03366108047473978,
+          "dct_horizontal_sign_agreement": 0.07325268817204302,
+          "dct_vertical_sign_agreement": -0.10954301075268817,
+          "dct_unsigned_horizontal_correlation": 0.21556006544413073,
+          "dct_unsigned_vertical_correlation": 0.24049690261041956
+        },
+        "plaintext_bytes": 21,
+        "recovered": true
+      },
+      {
+        "png_sha256": "87eab1602b8d2130857256c2b22c36ca1e04dd34de9c9bc32ae53a4070d53f07",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6251,
+          "ks_statistic": 0.0159,
+          "dct_positive_fraction": 0.4893,
+          "neighbor_correlation": 0.4253,
+          "reconstruction_psnr": 31.85,
+          "noise_kurtosis": 3.5392200564117586,
+          "noise_horizontal_lag2": -0.04675150714234319,
+          "noise_vertical_lag2": 0.0121028576498735,
+          "dct_horizontal_sign_agreement": 0.10416666666666667,
+          "dct_vertical_sign_agreement": 0.0020161290322580645,
+          "dct_unsigned_horizontal_correlation": 0.29229355377292543,
+          "dct_unsigned_vertical_correlation": 0.3008983212231238
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "7860833ec22ffd58373b6605d6fcb7d0fd04b2f34edd1667a481393f16cebc25",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5924,
+          "ks_statistic": 0.0369,
+          "dct_positive_fraction": 0.5072,
+          "neighbor_correlation": 0.3758,
+          "reconstruction_psnr": 30.01,
+          "noise_kurtosis": 4.0517129160169665,
+          "noise_horizontal_lag2": -0.029964473718879604,
+          "noise_vertical_lag2": 0.00038451979592970343,
+          "dct_horizontal_sign_agreement": -0.04502688172043011,
+          "dct_vertical_sign_agreement": 0.049059139784946235,
+          "dct_unsigned_horizontal_correlation": 0.2619513282295839,
+          "dct_unsigned_vertical_correlation": 0.23982290481813748
+        },
+        "plaintext_bytes": 20,
+        "recovered": true
+      },
+      {
+        "png_sha256": "7c371c651959ae754115fe42ea339565a7f7f2e8ffbd22842fb89bf10cdb1850",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5288,
+          "ks_statistic": 0.0503,
+          "dct_positive_fraction": 0.4984,
+          "neighbor_correlation": 0.3761,
+          "reconstruction_psnr": 28.46,
+          "noise_kurtosis": 4.743313048534447,
+          "noise_horizontal_lag2": 0.012007800812411625,
+          "noise_vertical_lag2": -0.005209129124224651,
+          "dct_horizontal_sign_agreement": 0.01747311827956989,
+          "dct_vertical_sign_agreement": -0.038978494623655914,
+          "dct_unsigned_horizontal_correlation": 0.12584458317921327,
+          "dct_unsigned_vertical_correlation": 0.11592531889256352
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "96f6382ead5f83504ef20655bce4618599bc1b3c2f1a1dfcf958ee3a892b1c55",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6324,
+          "ks_statistic": 0.0368,
+          "dct_positive_fraction": 0.487,
+          "neighbor_correlation": 0.2723,
+          "reconstruction_psnr": 29.32,
+          "noise_kurtosis": 3.366605652824832,
+          "noise_horizontal_lag2": -0.03952057996936386,
+          "noise_vertical_lag2": -0.032233292016587575,
+          "dct_horizontal_sign_agreement": -0.08602150537634409,
+          "dct_vertical_sign_agreement": -0.08736559139784947,
+          "dct_unsigned_horizontal_correlation": 0.22937459486035294,
+          "dct_unsigned_vertical_correlation": 0.2476220878142835
+        },
+        "plaintext_bytes": 12,
+        "recovered": true
+      },
+      {
+        "png_sha256": "771021d07eacdea1eea8981545a52340aa3aa465d05f9b0981d71b85caa6dcfa",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5446,
+          "ks_statistic": 0.0308,
+          "dct_positive_fraction": 0.5036,
+          "neighbor_correlation": 0.4244,
+          "reconstruction_psnr": 33.94,
+          "noise_kurtosis": 4.182962755650293,
+          "noise_horizontal_lag2": 0.015361857635410316,
+          "noise_vertical_lag2": 0.014424200679740724,
+          "dct_horizontal_sign_agreement": 0.11559139784946236,
+          "dct_vertical_sign_agreement": -0.046370967741935484,
+          "dct_unsigned_horizontal_correlation": 0.16295931417051346,
+          "dct_unsigned_vertical_correlation": 0.17277477936165503
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "371171b50fc48101e225be89ea1ce96b2854bbe7c092d52c86bda454e51e8009",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5762,
+          "ks_statistic": 0.027,
+          "dct_positive_fraction": 0.5062,
+          "neighbor_correlation": 0.3152,
+          "reconstruction_psnr": 31.97,
+          "noise_kurtosis": 3.7521279903943507,
+          "noise_horizontal_lag2": 0.0021160026125697185,
+          "noise_vertical_lag2": 0.007697510799085728,
+          "dct_horizontal_sign_agreement": 0.10147849462365591,
+          "dct_vertical_sign_agreement": -0.03293010752688172,
+          "dct_unsigned_horizontal_correlation": 0.16426706198255572,
+          "dct_unsigned_vertical_correlation": 0.15698685031227474
+        },
+        "plaintext_bytes": 14,
+        "recovered": true
+      },
+      {
+        "png_sha256": "2af1db2bf9c9cfba22abdfa888cc2b96a48303624c7104bbf5dbbb68ec62c6b3",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5457,
+          "ks_statistic": 0.0113,
+          "dct_positive_fraction": 0.4941,
+          "neighbor_correlation": 0.3823,
+          "reconstruction_psnr": 28.57,
+          "noise_kurtosis": 3.0533354510253243,
+          "noise_horizontal_lag2": -0.028525894952436945,
+          "noise_vertical_lag2": 0.009089653893445912,
+          "dct_horizontal_sign_agreement": -0.038978494623655914,
+          "dct_vertical_sign_agreement": -0.043010752688172046,
+          "dct_unsigned_horizontal_correlation": 0.183415931553036,
+          "dct_unsigned_vertical_correlation": 0.17406455925129405
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "ada1c43fc87bbf009e50526d87ced4e01fc30dc04416578de254202463c01726",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6095,
+          "ks_statistic": 0.0241,
+          "dct_positive_fraction": 0.4932,
+          "neighbor_correlation": 0.3878,
+          "reconstruction_psnr": 33.0,
+          "noise_kurtosis": 3.6972941281295655,
+          "noise_horizontal_lag2": 0.0030604329359012004,
+          "noise_vertical_lag2": 0.02004542176561689,
+          "dct_horizontal_sign_agreement": 0.0006720430107526882,
+          "dct_vertical_sign_agreement": -0.008064516129032258,
+          "dct_unsigned_horizontal_correlation": 0.2509410056705721,
+          "dct_unsigned_vertical_correlation": 0.2301037800015212
+        },
+        "plaintext_bytes": 17,
+        "recovered": true
+      },
+      {
+        "png_sha256": "38d03e0d54c60ae28e848498b245a40d0a775aad25f35a1494a55d7e33d18b7f",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5108,
+          "ks_statistic": 0.0438,
+          "dct_positive_fraction": 0.5133,
+          "neighbor_correlation": 0.3819,
+          "reconstruction_psnr": 32.03,
+          "noise_kurtosis": 4.659145529659193,
+          "noise_horizontal_lag2": 0.018135886681405793,
+          "noise_vertical_lag2": -0.017667027656628014,
+          "dct_horizontal_sign_agreement": -0.01478494623655914,
+          "dct_vertical_sign_agreement": -0.10618279569892473,
+          "dct_unsigned_horizontal_correlation": 0.10542084477871083,
+          "dct_unsigned_vertical_correlation": 0.11969744012014319
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "7c65701071490ea7b9c77b941d8339875bd1284d7cb2157fac8a9aee9dca4083",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6274,
+          "ks_statistic": 0.0109,
+          "dct_positive_fraction": 0.5065,
+          "neighbor_correlation": 0.3283,
+          "reconstruction_psnr": 28.78,
+          "noise_kurtosis": 3.0111360358704027,
+          "noise_horizontal_lag2": -0.03307655287357978,
+          "noise_vertical_lag2": -0.006813601399628065,
+          "dct_horizontal_sign_agreement": 0.03696236559139785,
+          "dct_vertical_sign_agreement": -0.02956989247311828,
+          "dct_unsigned_horizontal_correlation": 0.24197033891694222,
+          "dct_unsigned_vertical_correlation": 0.21059212872485658
+        },
+        "plaintext_bytes": 7,
+        "recovered": true
+      },
+      {
+        "png_sha256": "1055b40a3640e1c683294b7ba6115a68922f752d09a28cbeeefee7d251865788",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5016,
+          "ks_statistic": 0.0484,
+          "dct_positive_fraction": 0.5117,
+          "neighbor_correlation": 0.3989,
+          "reconstruction_psnr": 29.75,
+          "noise_kurtosis": 4.661605100454202,
+          "noise_horizontal_lag2": 0.0011832825691058806,
+          "noise_vertical_lag2": 0.011728173502286025,
+          "dct_horizontal_sign_agreement": 0.06384408602150538,
+          "dct_vertical_sign_agreement": -0.23051075268817203,
+          "dct_unsigned_horizontal_correlation": 0.10107825496601457,
+          "dct_unsigned_vertical_correlation": 0.17978673708510978
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "41d3440b905e90dda47a6f80dd6d2b0ae6cb471cb64f1d47c1723697e89e1fe4",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.541,
+          "ks_statistic": 0.0209,
+          "dct_positive_fraction": 0.5007,
+          "neighbor_correlation": 0.4454,
+          "reconstruction_psnr": 31.15,
+          "noise_kurtosis": 3.4474183513957004,
+          "noise_horizontal_lag2": 0.003929413709101794,
+          "noise_vertical_lag2": 0.023576671787802286,
+          "dct_horizontal_sign_agreement": 0.10483870967741936,
+          "dct_vertical_sign_agreement": -0.1821236559139785,
+          "dct_unsigned_horizontal_correlation": 0.1889492476548869,
+          "dct_unsigned_vertical_correlation": 0.19264282824611392
+        },
+        "plaintext_bytes": 11,
+        "recovered": true
+      },
+      {
+        "png_sha256": "3bf7dec99ea6fef3cdfe01fd2b3c5530e0f7ff7eeeeb46997940100e9333021e",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5787,
+          "ks_statistic": 0.0235,
+          "dct_positive_fraction": 0.5013,
+          "neighbor_correlation": 0.4392,
+          "reconstruction_psnr": 29.91,
+          "noise_kurtosis": 3.5569677598649165,
+          "noise_horizontal_lag2": -0.025494311167217946,
+          "noise_vertical_lag2": 0.03039931910009223,
+          "dct_horizontal_sign_agreement": 0.004704301075268817,
+          "dct_vertical_sign_agreement": -0.002688172043010753,
+          "dct_unsigned_horizontal_correlation": 0.20472547820558865,
+          "dct_unsigned_vertical_correlation": 0.2038716677335851
+        },
+        "plaintext_bytes": 0,
+        "recovered": null
+      },
+      {
+        "png_sha256": "b715c136a3de7e905d5c4a9a829208536cc66290b269c21db944dbc3594fc4dc",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5782,
+          "ks_statistic": 0.0195,
+          "dct_positive_fraction": 0.502,
+          "neighbor_correlation": 0.4171,
+          "reconstruction_psnr": 30.34,
+          "noise_kurtosis": 3.6622230469260355,
+          "noise_horizontal_lag2": 0.035310424142366216,
+          "noise_vertical_lag2": -0.02535780211671077,
+          "dct_horizontal_sign_agreement": -0.0020161290322580645,
+          "dct_vertical_sign_agreement": -0.043010752688172046,
+          "dct_unsigned_horizontal_correlation": 0.24808953045797316,
+          "dct_unsigned_vertical_correlation": 0.23638866580975862
+        },
+        "plaintext_bytes": 4,
+        "recovered": true
+      }
+    ],
+    "test": [
+      {
+        "png_sha256": "52c1491ca566e12711073f687bb0f13444b0208827fe715aa833c3c78584e358",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6166,
+          "ks_statistic": 0.0097,
+          "dct_positive_fraction": 0.512,
+          "neighbor_correlation": 0.3842,
+          "reconstruction_psnr": 31.75,
+          "noise_kurtosis": 3.2651924399541596,
+          "noise_horizontal_lag2": -0.015858065225690915,
+          "noise_vertical_lag2": 0.0025362301319278202,
+          "dct_horizontal_sign_agreement": 0.03024193548387097,
+          "dct_vertical_sign_agreement": -0.01478494623655914,
+          "dct_unsigned_horizontal_correlation": 0.24612754826333022,
+          "dct_unsigned_vertical_correlation": 0.2227812665437457
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.4587798450901094,
+          "correlation": 0.743603332910257
+        }
+      },
+      {
+        "png_sha256": "545bbf063c1e97d6da4f9d282684519bdab199f0c43762679ff82c7e02a03070",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6074,
+          "ks_statistic": 0.0312,
+          "dct_positive_fraction": 0.488,
+          "neighbor_correlation": 0.3624,
+          "reconstruction_psnr": 28.61,
+          "noise_kurtosis": 3.526350141814713,
+          "noise_horizontal_lag2": -0.021759301282066202,
+          "noise_vertical_lag2": -0.0009788385799225831,
+          "dct_horizontal_sign_agreement": 0.06317204301075269,
+          "dct_vertical_sign_agreement": -0.038306451612903226,
+          "dct_unsigned_horizontal_correlation": 0.2460840654884588,
+          "dct_unsigned_vertical_correlation": 0.2271506876643274
+        },
+        "plaintext_bytes": 22,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.33557754697852776,
+          "correlation": 1.6232831348560046
+        }
+      },
+      {
+        "png_sha256": "f0f710c2bc01fe10c3914f99a874a42c2eb0c2cd3e3aa9363ccd7b9dffb21de0",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.626,
+          "ks_statistic": 0.0171,
+          "dct_positive_fraction": 0.5,
+          "neighbor_correlation": 0.3038,
+          "reconstruction_psnr": 32.05,
+          "noise_kurtosis": 3.4249940280634896,
+          "noise_horizontal_lag2": -0.031073335898511516,
+          "noise_vertical_lag2": 0.007368783182386868,
+          "dct_horizontal_sign_agreement": -0.012096774193548387,
+          "dct_vertical_sign_agreement": -0.07594086021505377,
+          "dct_unsigned_horizontal_correlation": 0.22955344019848178,
+          "dct_unsigned_vertical_correlation": 0.22067042875014778
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.45458449945989443,
+          "correlation": 1.3705522821208243
+        }
+      },
+      {
+        "png_sha256": "e570f18f18a6af953c4f67dd421f4b91fea851ee9649be03c37adb129b617e27",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5063,
+          "ks_statistic": 0.0311,
+          "dct_positive_fraction": 0.5042,
+          "neighbor_correlation": 0.3927,
+          "reconstruction_psnr": 32.28,
+          "noise_kurtosis": 4.003281895553317,
+          "noise_horizontal_lag2": 0.0338065411934342,
+          "noise_vertical_lag2": -0.019180499704054697,
+          "dct_horizontal_sign_agreement": 0.07594086021505377,
+          "dct_vertical_sign_agreement": -0.0907258064516129,
+          "dct_unsigned_horizontal_correlation": 0.12041959832564327,
+          "dct_unsigned_vertical_correlation": 0.11960093839554047
+        },
+        "plaintext_bytes": 3,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.46886990416735275,
+          "correlation": 0.34561142747878726
+        }
+      },
+      {
+        "png_sha256": "3146efbc54db5a51008b8f12e8fe582495f978ff8cbcb96f20c453f50e53d344",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5549,
+          "ks_statistic": 0.0489,
+          "dct_positive_fraction": 0.5013,
+          "neighbor_correlation": 0.4139,
+          "reconstruction_psnr": 30.34,
+          "noise_kurtosis": 4.809109636034144,
+          "noise_horizontal_lag2": -0.019017832501590726,
+          "noise_vertical_lag2": 0.024924927665905726,
+          "dct_horizontal_sign_agreement": -0.06922043010752688,
+          "dct_vertical_sign_agreement": -0.12231182795698925,
+          "dct_unsigned_horizontal_correlation": 0.2061483434446702,
+          "dct_unsigned_vertical_correlation": 0.20628891925381013
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.6105271458496883,
+          "correlation": 2.8737486500755027
+        }
+      },
+      {
+        "png_sha256": "0fccb3e7afcf43c4a41b8e9e4ace5ebeed1227e2f705dd1702019da5d355ef35",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5629,
+          "ks_statistic": 0.0229,
+          "dct_positive_fraction": 0.4883,
+          "neighbor_correlation": 0.3697,
+          "reconstruction_psnr": 34.92,
+          "noise_kurtosis": 3.912949711727904,
+          "noise_horizontal_lag2": 0.0022517503615386374,
+          "noise_vertical_lag2": 0.0006730448398760333,
+          "dct_horizontal_sign_agreement": -0.0625,
+          "dct_vertical_sign_agreement": -0.12298387096774194,
+          "dct_unsigned_horizontal_correlation": 0.16018871560563275,
+          "dct_unsigned_vertical_correlation": 0.17740671191348023
+        },
+        "plaintext_bytes": 12,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.1328224935685566,
+          "correlation": 1.6228119012362057
+        }
+      },
+      {
+        "png_sha256": "d8c457016344fc8c25e8583b5ddf66865fb5e3680a45c266ac95dd5c346bf377",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5243,
+          "ks_statistic": 0.0194,
+          "dct_positive_fraction": 0.5078,
+          "neighbor_correlation": 0.3934,
+          "reconstruction_psnr": 36.28,
+          "noise_kurtosis": 3.3560767930219213,
+          "noise_horizontal_lag2": -0.02226042133938207,
+          "noise_vertical_lag2": 0.025560653723824073,
+          "dct_horizontal_sign_agreement": -0.003360215053763441,
+          "dct_vertical_sign_agreement": 0.012768817204301076,
+          "dct_unsigned_horizontal_correlation": 0.15007191968110753,
+          "dct_unsigned_vertical_correlation": 0.14111780044289052
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.2930993102179014,
+          "correlation": -0.3269678465628222
+        }
+      },
+      {
+        "png_sha256": "fd2451d5d9fab7d334ea963afdfc04935b6547e876f38f04217ab536c5112d1c",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.4843,
+          "ks_statistic": 0.0237,
+          "dct_positive_fraction": 0.499,
+          "neighbor_correlation": 0.3853,
+          "reconstruction_psnr": 35.86,
+          "noise_kurtosis": 3.698880706263836,
+          "noise_horizontal_lag2": 0.030822409718425703,
+          "noise_vertical_lag2": -0.011025338465521796,
+          "dct_horizontal_sign_agreement": -0.005376344086021506,
+          "dct_vertical_sign_agreement": -0.015456989247311828,
+          "dct_unsigned_horizontal_correlation": 0.09101223757859345,
+          "dct_unsigned_vertical_correlation": 0.09029720026433494
+        },
+        "plaintext_bytes": 19,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.27465851601729896,
+          "correlation": -1.3618616541050301
+        }
+      },
+      {
+        "png_sha256": "76601c18da80c54543b46b97c2e0f83ef67196c6409331d0c53f2cd1205be35f",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5914,
+          "ks_statistic": 0.0154,
+          "dct_positive_fraction": 0.4938,
+          "neighbor_correlation": 0.3344,
+          "reconstruction_psnr": 34.07,
+          "noise_kurtosis": 3.4747029935811593,
+          "noise_horizontal_lag2": 0.007584268473230504,
+          "noise_vertical_lag2": 0.01434409903923492,
+          "dct_horizontal_sign_agreement": -0.009408602150537635,
+          "dct_vertical_sign_agreement": 0.05981182795698925,
+          "dct_unsigned_horizontal_correlation": 0.17381429241904914,
+          "dct_unsigned_vertical_correlation": 0.20402715435816982
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.17529867146435027,
+          "correlation": -1.1859803181042903
+        }
+      },
+      {
+        "png_sha256": "9f5f7892a7684660d9981dcf2d7d89581810b4b0933ea32ec82a441164e9d67b",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5956,
+          "ks_statistic": 0.0257,
+          "dct_positive_fraction": 0.4922,
+          "neighbor_correlation": 0.3433,
+          "reconstruction_psnr": 31.25,
+          "noise_kurtosis": 4.022338153024601,
+          "noise_horizontal_lag2": -0.015064685862696376,
+          "noise_vertical_lag2": -0.011176565660712299,
+          "dct_horizontal_sign_agreement": -0.009408602150537635,
+          "dct_vertical_sign_agreement": -0.07661290322580645,
+          "dct_unsigned_horizontal_correlation": 0.20914405792839275,
+          "dct_unsigned_vertical_correlation": 0.204357260761666
+        },
+        "plaintext_bytes": 5,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.007042943453866341,
+          "correlation": 1.4344358295167672
+        }
+      },
+      {
+        "png_sha256": "356521fecbe1caad23e96cfd06fa44e6dc33cd26a77251fd9fd48954c9d05230",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6063,
+          "ks_statistic": 0.0214,
+          "dct_positive_fraction": 0.5085,
+          "neighbor_correlation": 0.3281,
+          "reconstruction_psnr": 30.16,
+          "noise_kurtosis": 3.251568829574531,
+          "noise_horizontal_lag2": -0.01327187364904004,
+          "noise_vertical_lag2": -0.0008400927052273614,
+          "dct_horizontal_sign_agreement": 0.04704301075268817,
+          "dct_vertical_sign_agreement": -0.012768817204301076,
+          "dct_unsigned_horizontal_correlation": 0.20584979404939707,
+          "dct_unsigned_vertical_correlation": 0.18633937265376874
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.12598643961957898,
+          "correlation": -0.13633190717158747
+        }
+      },
+      {
+        "png_sha256": "9f8162738f2596c185fdb1fe60657bcace58af2d445def9bba86903088416613",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6289,
+          "ks_statistic": 0.012,
+          "dct_positive_fraction": 0.516,
+          "neighbor_correlation": 0.2921,
+          "reconstruction_psnr": 31.13,
+          "noise_kurtosis": 3.0109460907389223,
+          "noise_horizontal_lag2": -0.0007889432445071996,
+          "noise_vertical_lag2": 0.028474000299757676,
+          "dct_horizontal_sign_agreement": -0.07795698924731183,
+          "dct_vertical_sign_agreement": 0.00739247311827957,
+          "dct_unsigned_horizontal_correlation": 0.21068074274960735,
+          "dct_unsigned_vertical_correlation": 0.2170426079468599
+        },
+        "plaintext_bytes": 20,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.5433666969863228,
+          "correlation": -0.8085198473993407
+        }
+      },
+      {
+        "png_sha256": "3d9819ec35881bb29d7b717203fad150d517b6b862c65a605ee3ef339e1224da",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6803,
+          "ks_statistic": 0.0239,
+          "dct_positive_fraction": 0.5072,
+          "neighbor_correlation": 0.2636,
+          "reconstruction_psnr": 29.18,
+          "noise_kurtosis": 3.478631141588602,
+          "noise_horizontal_lag2": -0.008539471252181179,
+          "noise_vertical_lag2": -0.02125404111873604,
+          "dct_horizontal_sign_agreement": 0.06989247311827956,
+          "dct_vertical_sign_agreement": -0.13911290322580644,
+          "dct_unsigned_horizontal_correlation": 0.2817464044492528,
+          "dct_unsigned_vertical_correlation": 0.31945081047958984
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.8569039932512932,
+          "correlation": 2.015447268058035
+        }
+      },
+      {
+        "png_sha256": "a2a9ea49e1536e96c6a037ccb3af791ab5b1162b12ea20a249d4c4b71172de5d",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5978,
+          "ks_statistic": 0.0355,
+          "dct_positive_fraction": 0.4997,
+          "neighbor_correlation": 0.3375,
+          "reconstruction_psnr": 27.21,
+          "noise_kurtosis": 3.4347581743543016,
+          "noise_horizontal_lag2": -0.02181099907008313,
+          "noise_vertical_lag2": 0.0044821613078314,
+          "dct_horizontal_sign_agreement": -0.008736559139784945,
+          "dct_vertical_sign_agreement": 0.049059139784946235,
+          "dct_unsigned_horizontal_correlation": 0.18227461934874542,
+          "dct_unsigned_vertical_correlation": 0.17563280015688626
+        },
+        "plaintext_bytes": 15,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.07882353358466562,
+          "correlation": -0.8596914475884307
+        }
+      },
+      {
+        "png_sha256": "7784cecc146a46adf30c1f1d2ab3864940e3dfc1cf50f72003d53fefec2ff5ef",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5907,
+          "ks_statistic": 0.0294,
+          "dct_positive_fraction": 0.5039,
+          "neighbor_correlation": 0.3616,
+          "reconstruction_psnr": 28.28,
+          "noise_kurtosis": 4.291820856212425,
+          "noise_horizontal_lag2": -0.034138930401365376,
+          "noise_vertical_lag2": -0.003928056030124171,
+          "dct_horizontal_sign_agreement": -0.010080645161290322,
+          "dct_vertical_sign_agreement": 0.02889784946236559,
+          "dct_unsigned_horizontal_correlation": 0.20160210573350462,
+          "dct_unsigned_vertical_correlation": 0.2097295958808172
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.316661414592624,
+          "correlation": 0.4596023121671813
+        }
+      },
+      {
+        "png_sha256": "d660a7bc3bb0a5dbf8fec20b9a6ce383f6f4a7c60f5b44dd05abaa8bd7a36021",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.529,
+          "ks_statistic": 0.0245,
+          "dct_positive_fraction": 0.486,
+          "neighbor_correlation": 0.3168,
+          "reconstruction_psnr": 29.51,
+          "noise_kurtosis": 3.771543062709103,
+          "noise_horizontal_lag2": -0.011662502481902627,
+          "noise_vertical_lag2": -0.018963236588215693,
+          "dct_horizontal_sign_agreement": -0.0961021505376344,
+          "dct_vertical_sign_agreement": -0.02956989247311828,
+          "dct_unsigned_horizontal_correlation": 0.11447204369202259,
+          "dct_unsigned_vertical_correlation": 0.12321797932470129
+        },
+        "plaintext_bytes": 23,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.052315442619980904,
+          "correlation": -0.06682156884554871
+        }
+      },
+      {
+        "png_sha256": "d4a843133a925dc6ec95942e3c5a695ef265bb1d00a30fcf206a80ba0567afcf",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5451,
+          "ks_statistic": 0.0558,
+          "dct_positive_fraction": 0.4954,
+          "neighbor_correlation": 0.3385,
+          "reconstruction_psnr": 29.18,
+          "noise_kurtosis": 4.764283943269877,
+          "noise_horizontal_lag2": -0.015024372782648425,
+          "noise_vertical_lag2": 0.0030652430167360744,
+          "dct_horizontal_sign_agreement": -0.21841397849462366,
+          "dct_vertical_sign_agreement": -0.02217741935483871,
+          "dct_unsigned_horizontal_correlation": 0.16683182901932317,
+          "dct_unsigned_vertical_correlation": 0.1318095126889212
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.15409654616975416,
+          "correlation": -0.6085070951383222
+        }
+      },
+      {
+        "png_sha256": "9c8b1788be92b729220efa8d0faf8bdf8c86dfd8e109640c5b079a83ad1cddb8",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5231,
+          "ks_statistic": 0.0228,
+          "dct_positive_fraction": 0.487,
+          "neighbor_correlation": 0.4168,
+          "reconstruction_psnr": 29.68,
+          "noise_kurtosis": 3.746297062955035,
+          "noise_horizontal_lag2": 0.0144292177834926,
+          "noise_vertical_lag2": 0.005594152595621024,
+          "dct_horizontal_sign_agreement": -0.028225806451612902,
+          "dct_vertical_sign_agreement": -0.010752688172043012,
+          "dct_unsigned_horizontal_correlation": 0.16940276276128485,
+          "dct_unsigned_vertical_correlation": 0.12321391193418689
+        },
+        "plaintext_bytes": 2,
+        "recovered": true,
+        "scores": {
+          "baseline": 1.0297128225366763,
+          "correlation": 0.661987980436505
+        }
+      },
+      {
+        "png_sha256": "45f5a9f49154c96451da6c3344b81633eecff0a52c548ee11d939f6a550138ae",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5781,
+          "ks_statistic": 0.0197,
+          "dct_positive_fraction": 0.4909,
+          "neighbor_correlation": 0.3712,
+          "reconstruction_psnr": 31.79,
+          "noise_kurtosis": 3.2930877120795046,
+          "noise_horizontal_lag2": -0.03292487304329006,
+          "noise_vertical_lag2": 0.012736234323837898,
+          "dct_horizontal_sign_agreement": -0.01747311827956989,
+          "dct_vertical_sign_agreement": -0.030913978494623656,
+          "dct_unsigned_horizontal_correlation": 0.17670424904030377,
+          "dct_unsigned_vertical_correlation": 0.18500470560209303
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.35417976360978703,
+          "correlation": 1.19127499099477
+        }
+      },
+      {
+        "png_sha256": "550e521389e0cc19710bf8fec0d8791f14ffa88a34e55b8c610339460091217b",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5451,
+          "ks_statistic": 0.0487,
+          "dct_positive_fraction": 0.4974,
+          "neighbor_correlation": 0.4219,
+          "reconstruction_psnr": 28.04,
+          "noise_kurtosis": 4.47428642007964,
+          "noise_horizontal_lag2": 0.03038378282648614,
+          "noise_vertical_lag2": 0.014832841864307729,
+          "dct_horizontal_sign_agreement": -0.056451612903225805,
+          "dct_vertical_sign_agreement": -0.09946236559139784,
+          "dct_unsigned_horizontal_correlation": 0.1553581621567167,
+          "dct_unsigned_vertical_correlation": 0.17273488801040918
+        },
+        "plaintext_bytes": 19,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.8750584670734056,
+          "correlation": 1.5329963627512955
+        }
+      },
+      {
+        "png_sha256": "b37506533dbdc93efec24f59940f53735ba9544cfe8d686e4608ddd367b2365d",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6398,
+          "ks_statistic": 0.0227,
+          "dct_positive_fraction": 0.5247,
+          "neighbor_correlation": 0.3176,
+          "reconstruction_psnr": 32.73,
+          "noise_kurtosis": 3.818009162264912,
+          "noise_horizontal_lag2": -0.022698571307899002,
+          "noise_vertical_lag2": -0.0014407756467970224,
+          "dct_horizontal_sign_agreement": -0.046370967741935484,
+          "dct_vertical_sign_agreement": 0.135752688172043,
+          "dct_unsigned_horizontal_correlation": 0.2700478248814026,
+          "dct_unsigned_vertical_correlation": 0.263735126749257
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.5242868603386218,
+          "correlation": -2.65702048841439
+        }
+      },
+      {
+        "png_sha256": "0f748ebad15813dee7c288165eb85d476494069561c4bf3046e7a463ecf1f736",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6486,
+          "ks_statistic": 0.0151,
+          "dct_positive_fraction": 0.5107,
+          "neighbor_correlation": 0.3971,
+          "reconstruction_psnr": 28.48,
+          "noise_kurtosis": 3.5687409253703835,
+          "noise_horizontal_lag2": 0.03205266664788265,
+          "noise_vertical_lag2": 0.004227161971554834,
+          "dct_horizontal_sign_agreement": -0.05913978494623656,
+          "dct_vertical_sign_agreement": 0.03225806451612903,
+          "dct_unsigned_horizontal_correlation": 0.32257385521194193,
+          "dct_unsigned_vertical_correlation": 0.31720350564828054
+        },
+        "plaintext_bytes": 2,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.7274653786143958,
+          "correlation": 0.21869331298333636
+        }
+      },
+      {
+        "png_sha256": "7e408e0602a23ffa0a3a44a980e5f8195eb7b70f0b143f83e6fb1647ec7f2c44",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5525,
+          "ks_statistic": 0.0195,
+          "dct_positive_fraction": 0.4974,
+          "neighbor_correlation": 0.2884,
+          "reconstruction_psnr": 31.72,
+          "noise_kurtosis": 3.3534370604560046,
+          "noise_horizontal_lag2": -0.0013890989934547114,
+          "noise_vertical_lag2": 0.006104978135979904,
+          "dct_horizontal_sign_agreement": -0.028225806451612902,
+          "dct_vertical_sign_agreement": 0.04771505376344086,
+          "dct_unsigned_horizontal_correlation": 0.12305126510681247,
+          "dct_unsigned_vertical_correlation": 0.13151855208289304
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.5279333829953804,
+          "correlation": -1.752289326965837
+        }
+      },
+      {
+        "png_sha256": "5006e3f603e45550053e12e6e4f6f28844c55a4d83bbd09f29b3db0d0db4b4f4",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5299,
+          "ks_statistic": 0.044,
+          "dct_positive_fraction": 0.5052,
+          "neighbor_correlation": 0.4435,
+          "reconstruction_psnr": 28.44,
+          "noise_kurtosis": 4.831826442993254,
+          "noise_horizontal_lag2": 0.0005403673339353704,
+          "noise_vertical_lag2": 0.005463382660377965,
+          "dct_horizontal_sign_agreement": 0.06720430107526881,
+          "dct_vertical_sign_agreement": -0.0678763440860215,
+          "dct_unsigned_horizontal_correlation": 0.14066573751580896,
+          "dct_unsigned_vertical_correlation": 0.17724202979856749
+        },
+        "plaintext_bytes": 16,
+        "recovered": true,
+        "scores": {
+          "baseline": 1.1099067633788382,
+          "correlation": 2.047365202500959
+        }
+      },
+      {
+        "png_sha256": "fe6737b557a953af1687063ef4c6d193a52573d76f4bdbd9b02f67b4c4bd9ed5",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5735,
+          "ks_statistic": 0.0199,
+          "dct_positive_fraction": 0.512,
+          "neighbor_correlation": 0.2888,
+          "reconstruction_psnr": 35.86,
+          "noise_kurtosis": 3.4280182073897048,
+          "noise_horizontal_lag2": -0.015762068202959688,
+          "noise_vertical_lag2": -0.0012557981329631115,
+          "dct_horizontal_sign_agreement": 0.10349462365591398,
+          "dct_vertical_sign_agreement": 0.02486559139784946,
+          "dct_unsigned_horizontal_correlation": 0.15046056806575944,
+          "dct_unsigned_vertical_correlation": 0.14599790531346715
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.8814577388239423,
+          "correlation": -1.7450005021757036
+        }
+      },
+      {
+        "png_sha256": "0f651f64a3f28f6f4b29aa83eebfdeb9bd058a30fd651f75df1b961a3eed31ee",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.652,
+          "ks_statistic": 0.0199,
+          "dct_positive_fraction": 0.5215,
+          "neighbor_correlation": 0.3046,
+          "reconstruction_psnr": 29.88,
+          "noise_kurtosis": 3.1852810619380505,
+          "noise_horizontal_lag2": 0.019361318467757713,
+          "noise_vertical_lag2": -0.04103784499506851,
+          "dct_horizontal_sign_agreement": 0.030913978494623656,
+          "dct_vertical_sign_agreement": 0.04973118279569892,
+          "dct_unsigned_horizontal_correlation": 0.2398699991115175,
+          "dct_unsigned_vertical_correlation": 0.2738974949910515
+        },
+        "plaintext_bytes": 3,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.4526536695590961,
+          "correlation": -2.367556874867367
+        }
+      },
+      {
+        "png_sha256": "92936c1d9b2e76050f5091d11eb0d1cfa2166668771fdca82c8d88efc66d6cf1",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5983,
+          "ks_statistic": 0.0347,
+          "dct_positive_fraction": 0.5062,
+          "neighbor_correlation": 0.3005,
+          "reconstruction_psnr": 34.55,
+          "noise_kurtosis": 3.8687232717611537,
+          "noise_horizontal_lag2": -0.0010117572430623188,
+          "noise_vertical_lag2": 0.01676634388850255,
+          "dct_horizontal_sign_agreement": 0.05040322580645161,
+          "dct_vertical_sign_agreement": -0.028225806451612902,
+          "dct_unsigned_horizontal_correlation": 0.17608256385046445,
+          "dct_unsigned_vertical_correlation": 0.20083952281075168
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.815059174758343,
+          "correlation": -0.5601829938078329
+        }
+      },
+      {
+        "png_sha256": "785e772f6b9f96f307dad20e9041294615f6559f88dde5fe723a2c5de30b5fda",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5682,
+          "ks_statistic": 0.0191,
+          "dct_positive_fraction": 0.4876,
+          "neighbor_correlation": 0.4133,
+          "reconstruction_psnr": 29.56,
+          "noise_kurtosis": 3.5349983549159183,
+          "noise_horizontal_lag2": 0.03237420456466668,
+          "noise_vertical_lag2": -0.007405474737074995,
+          "dct_horizontal_sign_agreement": 0.012096774193548387,
+          "dct_vertical_sign_agreement": -0.003360215053763441,
+          "dct_unsigned_horizontal_correlation": 0.17254226949273335,
+          "dct_unsigned_vertical_correlation": 0.182067414340396
+        },
+        "plaintext_bytes": 18,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.9819419124683251,
+          "correlation": 0.29065201880262836
+        }
+      },
+      {
+        "png_sha256": "86e4c793ed3836e4edd23d61a2a1bd648e8edecf29b6fda0d569cde7b0f14d6d",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5899,
+          "ks_statistic": 0.0171,
+          "dct_positive_fraction": 0.4886,
+          "neighbor_correlation": 0.3215,
+          "reconstruction_psnr": 31.79,
+          "noise_kurtosis": 3.1916219473824867,
+          "noise_horizontal_lag2": -0.009137754579177218,
+          "noise_vertical_lag2": -0.006194643186134893,
+          "dct_horizontal_sign_agreement": -0.036290322580645164,
+          "dct_vertical_sign_agreement": -0.03494623655913978,
+          "dct_unsigned_horizontal_correlation": 0.1730227092093956,
+          "dct_unsigned_vertical_correlation": 0.18377260224336042
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.15852760082119066,
+          "correlation": 0.18090518490427354
+        }
+      },
+      {
+        "png_sha256": "1adab05cbf1f2506c804569854f5fe80d958a3817281f0b8fe2be87bdb2dd0bc",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5933,
+          "ks_statistic": 0.0404,
+          "dct_positive_fraction": 0.502,
+          "neighbor_correlation": 0.3737,
+          "reconstruction_psnr": 33.21,
+          "noise_kurtosis": 4.1917139134869625,
+          "noise_horizontal_lag2": 0.01971600647036453,
+          "noise_vertical_lag2": -0.007400088270310252,
+          "dct_horizontal_sign_agreement": 0.08669354838709678,
+          "dct_vertical_sign_agreement": -0.17338709677419356,
+          "dct_unsigned_horizontal_correlation": 0.19402685149292384,
+          "dct_unsigned_vertical_correlation": 0.22815225512303577
+        },
+        "plaintext_bytes": 4,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.02746658141403568,
+          "correlation": 2.1461880813540604
+        }
+      },
+      {
+        "png_sha256": "4880ba76f774ed56bf778941e0b7eba3a40c52523f6882423e39704fe7c71d56",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5729,
+          "ks_statistic": 0.0208,
+          "dct_positive_fraction": 0.4984,
+          "neighbor_correlation": 0.3104,
+          "reconstruction_psnr": 24.61,
+          "noise_kurtosis": 3.436135545246733,
+          "noise_horizontal_lag2": -0.016300814816336447,
+          "noise_vertical_lag2": 0.006170933033489575,
+          "dct_horizontal_sign_agreement": 0.033602150537634407,
+          "dct_vertical_sign_agreement": 0.06451612903225806,
+          "dct_unsigned_horizontal_correlation": 0.13366823161157126,
+          "dct_unsigned_vertical_correlation": 0.14520174489701732
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.1297388720941743,
+          "correlation": -0.5310110448901314
+        }
+      },
+      {
+        "png_sha256": "69b3f297d448069e2a1d17348e6501a358e135321f77c47638350c31c83b861b",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5298,
+          "ks_statistic": 0.0448,
+          "dct_positive_fraction": 0.4984,
+          "neighbor_correlation": 0.2847,
+          "reconstruction_psnr": 28.89,
+          "noise_kurtosis": 4.1015930487729575,
+          "noise_horizontal_lag2": -0.017490376976030057,
+          "noise_vertical_lag2": 0.02149251715634719,
+          "dct_horizontal_sign_agreement": 0.016801075268817203,
+          "dct_vertical_sign_agreement": 0.1431451612903226,
+          "dct_unsigned_horizontal_correlation": 0.10741642659771883,
+          "dct_unsigned_vertical_correlation": 0.11664053347012152
+        },
+        "plaintext_bytes": 7,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.6041170485890239,
+          "correlation": -2.787650412686891
+        }
+      },
+      {
+        "png_sha256": "b3fb7abc89b167ad1bd72a78fc90e9e9322613772d4276101f7e7f7a3be67071",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6014,
+          "ks_statistic": 0.0119,
+          "dct_positive_fraction": 0.4906,
+          "neighbor_correlation": 0.3631,
+          "reconstruction_psnr": 31.69,
+          "noise_kurtosis": 3.116758392467451,
+          "noise_horizontal_lag2": -0.007577588686328681,
+          "noise_vertical_lag2": 0.007293152474794918,
+          "dct_horizontal_sign_agreement": -0.005376344086021506,
+          "dct_vertical_sign_agreement": 0.0114247311827957,
+          "dct_unsigned_horizontal_correlation": 0.2305301947875111,
+          "dct_unsigned_vertical_correlation": 0.2026243931057959
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.32306794120905913,
+          "correlation": 0.3368534205526956
+        }
+      },
+      {
+        "png_sha256": "c4b5d6a5675ebb7c671bb93c045ff0b205ccad733344aef66de0de9fb495efa1",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5118,
+          "ks_statistic": 0.0215,
+          "dct_positive_fraction": 0.4762,
+          "neighbor_correlation": 0.3612,
+          "reconstruction_psnr": 36.1,
+          "noise_kurtosis": 3.440489517976045,
+          "noise_horizontal_lag2": 0.023152419101352434,
+          "noise_vertical_lag2": 0.004323598871702076,
+          "dct_horizontal_sign_agreement": 0.07258064516129033,
+          "dct_vertical_sign_agreement": 0.0961021505376344,
+          "dct_unsigned_horizontal_correlation": 0.10757696565085158,
+          "dct_unsigned_vertical_correlation": 0.1474659749310828
+        },
+        "plaintext_bytes": 17,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.08719686958668718,
+          "correlation": -1.9225692474204017
+        }
+      },
+      {
+        "png_sha256": "ccdbad0383255fad0c8ba29e8ff02dcc16f6a91150e0d71e544e9780579bcc00",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5661,
+          "ks_statistic": 0.016,
+          "dct_positive_fraction": 0.5101,
+          "neighbor_correlation": 0.398,
+          "reconstruction_psnr": 31.19,
+          "noise_kurtosis": 3.359277151860052,
+          "noise_horizontal_lag2": -0.010837584612681537,
+          "noise_vertical_lag2": 0.006691163985266652,
+          "dct_horizontal_sign_agreement": 0.09408602150537634,
+          "dct_vertical_sign_agreement": 0.00739247311827957,
+          "dct_unsigned_horizontal_correlation": 0.1967101196596366,
+          "dct_unsigned_vertical_correlation": 0.17553951440771107
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.6481123942236643,
+          "correlation": 0.4370710872352618
+        }
+      },
+      {
+        "png_sha256": "bee2a4c16e7db5db8c82b90c3c5243cd5a5cc4b33f9766239c876cb9e8dfe863",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6044,
+          "ks_statistic": 0.021,
+          "dct_positive_fraction": 0.4993,
+          "neighbor_correlation": 0.3709,
+          "reconstruction_psnr": 34.15,
+          "noise_kurtosis": 3.602872663406181,
+          "noise_horizontal_lag2": -0.004746656086036859,
+          "noise_vertical_lag2": 0.015238185530190379,
+          "dct_horizontal_sign_agreement": -0.02620967741935484,
+          "dct_vertical_sign_agreement": -0.002688172043010753,
+          "dct_unsigned_horizontal_correlation": 0.23061841064872765,
+          "dct_unsigned_vertical_correlation": 0.1897114815835067
+        },
+        "plaintext_bytes": 23,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.12034390961671461,
+          "correlation": -0.0753986065319314
+        }
+      },
+      {
+        "png_sha256": "f87100cc640c7d91dc26e01beca64d21e662ac68a294414e5a9602d72405e5b1",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6235,
+          "ks_statistic": 0.0164,
+          "dct_positive_fraction": 0.5104,
+          "neighbor_correlation": 0.2589,
+          "reconstruction_psnr": 31.24,
+          "noise_kurtosis": 3.165623708732847,
+          "noise_horizontal_lag2": -0.027638273735356746,
+          "noise_vertical_lag2": -0.019159463457472752,
+          "dct_horizontal_sign_agreement": -0.04032258064516129,
+          "dct_vertical_sign_agreement": -0.010752688172043012,
+          "dct_unsigned_horizontal_correlation": 0.1951015367500379,
+          "dct_unsigned_vertical_correlation": 0.1969463412817328
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.9192719751419155,
+          "correlation": -1.0691649044162637
+        }
+      },
+      {
+        "png_sha256": "e9e71f659a8e54dab6e3ea9509719a067702f6046117e8fe7d5403c53034069d",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5627,
+          "ks_statistic": 0.0204,
+          "dct_positive_fraction": 0.5036,
+          "neighbor_correlation": 0.4037,
+          "reconstruction_psnr": 31.01,
+          "noise_kurtosis": 3.365726632004414,
+          "noise_horizontal_lag2": 0.008856210206671968,
+          "noise_vertical_lag2": 0.007064525358133849,
+          "dct_horizontal_sign_agreement": -0.01478494623655914,
+          "dct_vertical_sign_agreement": -0.08534946236559139,
+          "dct_unsigned_horizontal_correlation": 0.1712842433247383,
+          "dct_unsigned_vertical_correlation": 0.17525789840263062
+        },
+        "plaintext_bytes": 18,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.7105551123810698,
+          "correlation": 1.3098570534516523
+        }
+      },
+      {
+        "png_sha256": "594b19153e0b407a6dc083d3e9b32a7996b1cdbb012458efbf1cb679155b0ae3",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5566,
+          "ks_statistic": 0.0509,
+          "dct_positive_fraction": 0.5029,
+          "neighbor_correlation": 0.3294,
+          "reconstruction_psnr": 29.44,
+          "noise_kurtosis": 4.525019978336954,
+          "noise_horizontal_lag2": -0.028020696899295386,
+          "noise_vertical_lag2": 0.026329360940328457,
+          "dct_horizontal_sign_agreement": 0.025537634408602152,
+          "dct_vertical_sign_agreement": -0.09879032258064516,
+          "dct_unsigned_horizontal_correlation": 0.14173805420209934,
+          "dct_unsigned_vertical_correlation": 0.13809634528592551
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.26684130135212586,
+          "correlation": 1.5512800313869402
+        }
+      },
+      {
+        "png_sha256": "f4ef5f87eaf53d2cc69d0e826de05125ac8bca0fd90517c3494382722d10c75f",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6163,
+          "ks_statistic": 0.0229,
+          "dct_positive_fraction": 0.5208,
+          "neighbor_correlation": 0.4429,
+          "reconstruction_psnr": 27.4,
+          "noise_kurtosis": 3.643167703523942,
+          "noise_horizontal_lag2": -0.013540134566980784,
+          "noise_vertical_lag2": 0.025599628286375915,
+          "dct_horizontal_sign_agreement": 0.019489247311827957,
+          "dct_vertical_sign_agreement": 0.2056451612903226,
+          "dct_unsigned_horizontal_correlation": 0.2879409905659187,
+          "dct_unsigned_vertical_correlation": 0.26960625367403
+        },
+        "plaintext_bytes": 20,
+        "recovered": true,
+        "scores": {
+          "baseline": 1.208567346744758,
+          "correlation": -1.5156577204244948
+        }
+      },
+      {
+        "png_sha256": "834b713b80d556a20ebc68f5c50a3d046369e2a095213b924724676bb4bcd7da",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6378,
+          "ks_statistic": 0.0205,
+          "dct_positive_fraction": 0.4987,
+          "neighbor_correlation": 0.3324,
+          "reconstruction_psnr": 27.71,
+          "noise_kurtosis": 3.4818954797326733,
+          "noise_horizontal_lag2": -0.03139214728555979,
+          "noise_vertical_lag2": -0.024770768740857166,
+          "dct_horizontal_sign_agreement": 0.025537634408602152,
+          "dct_vertical_sign_agreement": -0.09879032258064516,
+          "dct_unsigned_horizontal_correlation": 0.2435490917756622,
+          "dct_unsigned_vertical_correlation": 0.24301246700254214
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.09389098150701072,
+          "correlation": 2.15847504506719
+        }
+      },
+      {
+        "png_sha256": "c8fe992ce40219887638a259d4ec4baca6d168d63500825a8592a8a95d7bffc0",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5541,
+          "ks_statistic": 0.0216,
+          "dct_positive_fraction": 0.4941,
+          "neighbor_correlation": 0.3705,
+          "reconstruction_psnr": 33.24,
+          "noise_kurtosis": 3.076205118712059,
+          "noise_horizontal_lag2": -0.010561283014527361,
+          "noise_vertical_lag2": 0.021978154349561848,
+          "dct_horizontal_sign_agreement": 0.026881720430107527,
+          "dct_vertical_sign_agreement": 0.03696236559139785,
+          "dct_unsigned_horizontal_correlation": 0.14111999259335958,
+          "dct_unsigned_vertical_correlation": 0.1633239532453463
+        },
+        "plaintext_bytes": 1,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.24791435395608005,
+          "correlation": -0.5522717828691929
+        }
+      },
+      {
+        "png_sha256": "70fde280a00bfaf26e1165c36c8ebfab33949e0a90039be7b987f2617651fd16",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5967,
+          "ks_statistic": 0.0281,
+          "dct_positive_fraction": 0.4967,
+          "neighbor_correlation": 0.3483,
+          "reconstruction_psnr": 31.61,
+          "noise_kurtosis": 3.6251247085889324,
+          "noise_horizontal_lag2": 0.006584513698478102,
+          "noise_vertical_lag2": 0.017753355769889675,
+          "dct_horizontal_sign_agreement": -0.021505376344086023,
+          "dct_vertical_sign_agreement": 0.08736559139784947,
+          "dct_unsigned_horizontal_correlation": 0.19286449705177805,
+          "dct_unsigned_vertical_correlation": 0.22899064117273957
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.00581038878916492,
+          "correlation": -1.4061679453458322
+        }
+      },
+      {
+        "png_sha256": "1e0a7abf27efb0fbe06890e7a0ba330dc88d91bb85d0b3d8fb9ab49db717a712",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5881,
+          "ks_statistic": 0.0385,
+          "dct_positive_fraction": 0.5117,
+          "neighbor_correlation": 0.3683,
+          "reconstruction_psnr": 33.63,
+          "noise_kurtosis": 3.7364611396689362,
+          "noise_horizontal_lag2": 0.019291753636547136,
+          "noise_vertical_lag2": -0.0002641050668443467,
+          "dct_horizontal_sign_agreement": -0.05174731182795699,
+          "dct_vertical_sign_agreement": -0.1538978494623656,
+          "dct_unsigned_horizontal_correlation": 0.19402777615075908,
+          "dct_unsigned_vertical_correlation": 0.21287482000695826
+        },
+        "plaintext_bytes": 12,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.07508263364427488,
+          "correlation": 0.9592670028805365
+        }
+      },
+      {
+        "png_sha256": "008c4e70e4d30a981f9a28aa846b8864617efb1c5e2bd2cd384176aa4a7d044c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5196,
+          "ks_statistic": 0.0468,
+          "dct_positive_fraction": 0.5,
+          "neighbor_correlation": 0.4372,
+          "reconstruction_psnr": 28.48,
+          "noise_kurtosis": 4.543791141085258,
+          "noise_horizontal_lag2": -0.009724816007967636,
+          "noise_vertical_lag2": 0.04598381530781545,
+          "dct_horizontal_sign_agreement": 0.08870967741935484,
+          "dct_vertical_sign_agreement": -0.12836021505376344,
+          "dct_unsigned_horizontal_correlation": 0.14773888859378992,
+          "dct_unsigned_vertical_correlation": 0.1588071107926312
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 1.0466210856511604,
+          "correlation": 3.687347246037571
+        }
+      },
+      {
+        "png_sha256": "4d7c535b40cb80da05c8a1c157622356bd8c0c11fcf598e3d3a2eb6971234995",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5824,
+          "ks_statistic": 0.0272,
+          "dct_positive_fraction": 0.4925,
+          "neighbor_correlation": 0.4147,
+          "reconstruction_psnr": 28.43,
+          "noise_kurtosis": 3.269078848227709,
+          "noise_horizontal_lag2": -0.019546471459124245,
+          "noise_vertical_lag2": 0.018032794407766273,
+          "dct_horizontal_sign_agreement": 0.05846774193548387,
+          "dct_vertical_sign_agreement": -0.004032258064516129,
+          "dct_unsigned_horizontal_correlation": 0.2440788720757497,
+          "dct_unsigned_vertical_correlation": 0.2124852201992709
+        },
+        "plaintext_bytes": 18,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.9562514313961338,
+          "correlation": 1.634262955808544
+        }
+      },
+      {
+        "png_sha256": "be9a449bc5ee69612e897961698da55adc9af074b0dbf95649ba3028d7c1f45e",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6408,
+          "ks_statistic": 0.0236,
+          "dct_positive_fraction": 0.513,
+          "neighbor_correlation": 0.3771,
+          "reconstruction_psnr": 30.53,
+          "noise_kurtosis": 3.2806680566888295,
+          "noise_horizontal_lag2": -0.010564606139852885,
+          "noise_vertical_lag2": 0.014712684161490082,
+          "dct_horizontal_sign_agreement": 0.08669354838709678,
+          "dct_vertical_sign_agreement": 0.02217741935483871,
+          "dct_unsigned_horizontal_correlation": 0.27117569972982397,
+          "dct_unsigned_vertical_correlation": 0.27658099795327196
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.29767613704008333,
+          "correlation": 0.3445597698234508
+        }
+      },
+      {
+        "png_sha256": "1098e2a5ccfce9287af462265945c4cdf7c5d26aac9116144dd05fdd2b97c33e",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6,
+          "ks_statistic": 0.0148,
+          "dct_positive_fraction": 0.4932,
+          "neighbor_correlation": 0.3033,
+          "reconstruction_psnr": 31.4,
+          "noise_kurtosis": 3.378059478384967,
+          "noise_horizontal_lag2": -0.013102631699707754,
+          "noise_vertical_lag2": -0.006078101218496998,
+          "dct_horizontal_sign_agreement": 0.0114247311827957,
+          "dct_vertical_sign_agreement": 0.03225806451612903,
+          "dct_unsigned_horizontal_correlation": 0.19906868876922396,
+          "dct_unsigned_vertical_correlation": 0.19867054710266774
+        },
+        "plaintext_bytes": 19,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.3377909496883518,
+          "correlation": -0.5676609119131878
+        }
+      },
+      {
+        "png_sha256": "e89e773dd44cc1578cebe3e1eb6d6fc3e11286a66a063bd49cf54c6db323af6c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5601,
+          "ks_statistic": 0.0145,
+          "dct_positive_fraction": 0.5055,
+          "neighbor_correlation": 0.3878,
+          "reconstruction_psnr": 31.22,
+          "noise_kurtosis": 3.4366423411885445,
+          "noise_horizontal_lag2": 0.0004600662950356663,
+          "noise_vertical_lag2": 0.017776709338649287,
+          "dct_horizontal_sign_agreement": 0.08333333333333333,
+          "dct_vertical_sign_agreement": 0.06989247311827956,
+          "dct_unsigned_horizontal_correlation": 0.16734277915609894,
+          "dct_unsigned_vertical_correlation": 0.1666067290768773
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.5771666591361017,
+          "correlation": -0.5599501212529819
+        }
+      },
+      {
+        "png_sha256": "db5ed7d18a2c707dcc205f4daee4e0f17f9bb9867d61b6f1ed130d8c1d81e7ed",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5416,
+          "ks_statistic": 0.0223,
+          "dct_positive_fraction": 0.5127,
+          "neighbor_correlation": 0.3605,
+          "reconstruction_psnr": 31.24,
+          "noise_kurtosis": 3.5243937261577067,
+          "noise_horizontal_lag2": 0.03564670696740948,
+          "noise_vertical_lag2": 0.00225748658853034,
+          "dct_horizontal_sign_agreement": 0.03225806451612903,
+          "dct_vertical_sign_agreement": 0.00739247311827957,
+          "dct_unsigned_horizontal_correlation": 0.14553246114424895,
+          "dct_unsigned_vertical_correlation": 0.15625027015401077
+        },
+        "plaintext_bytes": 8,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.1983659348294376,
+          "correlation": -1.1539525596534486
+        }
+      },
+      {
+        "png_sha256": "683476acd4e3ff84d3adc90b6e5c3c80168c7339aafb66dbdf31d716364788bb",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.4384,
+          "ks_statistic": 0.0693,
+          "dct_positive_fraction": 0.501,
+          "neighbor_correlation": 0.359,
+          "reconstruction_psnr": 30.89,
+          "noise_kurtosis": 5.5292026071842235,
+          "noise_horizontal_lag2": 0.025086402271984602,
+          "noise_vertical_lag2": -0.0029960869632992245,
+          "dct_horizontal_sign_agreement": -0.020833333333333332,
+          "dct_vertical_sign_agreement": 0.05846774193548387,
+          "dct_unsigned_horizontal_correlation": 0.05904449386658496,
+          "dct_unsigned_vertical_correlation": 0.0737883164890389
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.07729789733372125,
+          "correlation": -2.4353373974663137
+        }
+      },
+      {
+        "png_sha256": "c89f6e0b2e2bdb249f0ed23cc7520e8e175bf329f5aa9026db4597c8e4b9c1dd",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5569,
+          "ks_statistic": 0.0248,
+          "dct_positive_fraction": 0.5003,
+          "neighbor_correlation": 0.3026,
+          "reconstruction_psnr": 31.6,
+          "noise_kurtosis": 3.7300899548524016,
+          "noise_horizontal_lag2": -0.006341309404782196,
+          "noise_vertical_lag2": 0.004526961812170329,
+          "dct_horizontal_sign_agreement": -0.031586021505376344,
+          "dct_vertical_sign_agreement": -0.15188172043010753,
+          "dct_unsigned_horizontal_correlation": 0.1313592084841265,
+          "dct_unsigned_vertical_correlation": 0.13885084799045835
+        },
+        "plaintext_bytes": 10,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.4353610773488046,
+          "correlation": 1.5764807029196424
+        }
+      },
+      {
+        "png_sha256": "7896e0e730d640790e45c2da00a8b7c61d94ff3fcb2fbd870633b2a2b9c61c4c",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5586,
+          "ks_statistic": 0.0344,
+          "dct_positive_fraction": 0.5023,
+          "neighbor_correlation": 0.3357,
+          "reconstruction_psnr": 31.44,
+          "noise_kurtosis": 3.994210090501808,
+          "noise_horizontal_lag2": 0.015371319364856636,
+          "noise_vertical_lag2": -0.014593364959386084,
+          "dct_horizontal_sign_agreement": 0.0228494623655914,
+          "dct_vertical_sign_agreement": 0.03696236559139785,
+          "dct_unsigned_horizontal_correlation": 0.1342331933083499,
+          "dct_unsigned_vertical_correlation": 0.1681103184688603
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.17123800982274118,
+          "correlation": -1.7399743268752919
+        }
+      },
+      {
+        "png_sha256": "6d649b4ccde6f29639310e11bb5f4eb82ad7a71fbfd009bb19a32e68c233efb6",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.4802,
+          "ks_statistic": 0.0491,
+          "dct_positive_fraction": 0.5059,
+          "neighbor_correlation": 0.3163,
+          "reconstruction_psnr": 32.61,
+          "noise_kurtosis": 5.167504570466785,
+          "noise_horizontal_lag2": 0.026518737687648435,
+          "noise_vertical_lag2": -0.021857791662682043,
+          "dct_horizontal_sign_agreement": -0.003360215053763441,
+          "dct_vertical_sign_agreement": -0.04233870967741935,
+          "dct_unsigned_horizontal_correlation": 0.08996011710009279,
+          "dct_unsigned_vertical_correlation": 0.09382298455189797
+        },
+        "plaintext_bytes": 1,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.5228663580000911,
+          "correlation": -1.2646693335723618
+        }
+      },
+      {
+        "png_sha256": "7156346daba3852f0eb37fff263f881f24ebf52426e4518a0e68200186570f53",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5849,
+          "ks_statistic": 0.0252,
+          "dct_positive_fraction": 0.5049,
+          "neighbor_correlation": 0.3227,
+          "reconstruction_psnr": 28.5,
+          "noise_kurtosis": 3.365285000115938,
+          "noise_horizontal_lag2": -0.010389460723589292,
+          "noise_vertical_lag2": 0.009657778514099555,
+          "dct_horizontal_sign_agreement": -0.08266129032258064,
+          "dct_vertical_sign_agreement": -0.1297043010752688,
+          "dct_unsigned_horizontal_correlation": 0.17937282784832126,
+          "dct_unsigned_vertical_correlation": 0.18261820288932343
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.07328307876601653,
+          "correlation": 1.7151996173790964
+        }
+      },
+      {
+        "png_sha256": "362b1aacb560bf568c33fa8d4f57af305eb8c6b7a9c45f035d43b0482cc4debe",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6124,
+          "ks_statistic": 0.0163,
+          "dct_positive_fraction": 0.4954,
+          "neighbor_correlation": 0.2575,
+          "reconstruction_psnr": 33.17,
+          "noise_kurtosis": 3.3335309979778054,
+          "noise_horizontal_lag2": 7.778444126345035e-05,
+          "noise_vertical_lag2": 0.022807513609236826,
+          "dct_horizontal_sign_agreement": -0.06720430107526881,
+          "dct_vertical_sign_agreement": 0.004032258064516129,
+          "dct_unsigned_horizontal_correlation": 0.18832088656369342,
+          "dct_unsigned_vertical_correlation": 0.176096411360884
+        },
+        "plaintext_bytes": 7,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.982199663943686,
+          "correlation": -1.0227816855296104
+        }
+      },
+      {
+        "png_sha256": "171a47719492f4cb5c55a4c12c0537a47fe2e312f96c5ed4bc78c733fcc25c35",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6082,
+          "ks_statistic": 0.0273,
+          "dct_positive_fraction": 0.498,
+          "neighbor_correlation": 0.3623,
+          "reconstruction_psnr": 29.76,
+          "noise_kurtosis": 3.4521588316722824,
+          "noise_horizontal_lag2": -0.04054165315715474,
+          "noise_vertical_lag2": 0.013603016404413321,
+          "dct_horizontal_sign_agreement": -0.016129032258064516,
+          "dct_vertical_sign_agreement": 0.043682795698924734,
+          "dct_unsigned_horizontal_correlation": 0.22066277345986876,
+          "dct_unsigned_vertical_correlation": 0.2172119715174967
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.2537048860315958,
+          "correlation": 0.1667557977943854
+        }
+      },
+      {
+        "png_sha256": "a695e0e688133c775856942361b71ed0c8e5fee84e93fe32f2ea5b541ac1d228",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5605,
+          "ks_statistic": 0.0213,
+          "dct_positive_fraction": 0.485,
+          "neighbor_correlation": 0.3556,
+          "reconstruction_psnr": 28.32,
+          "noise_kurtosis": 3.5923270124384294,
+          "noise_horizontal_lag2": 0.004155796900894061,
+          "noise_vertical_lag2": 0.004499986526494625,
+          "dct_horizontal_sign_agreement": 0.015456989247311828,
+          "dct_vertical_sign_agreement": -0.034274193548387094,
+          "dct_unsigned_horizontal_correlation": 0.16470954920877456,
+          "dct_unsigned_vertical_correlation": 0.17033387697952587
+        },
+        "plaintext_bytes": 15,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.4410817909901891,
+          "correlation": 1.1954533536600198
+        }
+      },
+      {
+        "png_sha256": "f366ebd758b8ccaebdcb6d1d82ab1ab3dd65976bcadddfef187200a7684019c8",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5887,
+          "ks_statistic": 0.0255,
+          "dct_positive_fraction": 0.5173,
+          "neighbor_correlation": 0.2969,
+          "reconstruction_psnr": 30.12,
+          "noise_kurtosis": 3.6540904951256725,
+          "noise_horizontal_lag2": -0.0019970926006026525,
+          "noise_vertical_lag2": -0.006657530109604758,
+          "dct_horizontal_sign_agreement": 0.11155913978494623,
+          "dct_vertical_sign_agreement": -0.014112903225806451,
+          "dct_unsigned_horizontal_correlation": 0.17916093269216288,
+          "dct_unsigned_vertical_correlation": 0.18091119807838224
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.5153584516706605,
+          "correlation": -0.5652155570194378
+        }
+      },
+      {
+        "png_sha256": "ead50cc0477116eab900f0f7ba197dec0f1026821b311e868a7b88847f8047bf",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.543,
+          "ks_statistic": 0.0611,
+          "dct_positive_fraction": 0.4915,
+          "neighbor_correlation": 0.357,
+          "reconstruction_psnr": 28.27,
+          "noise_kurtosis": 4.524252588703963,
+          "noise_horizontal_lag2": -0.004710890675696886,
+          "noise_vertical_lag2": -0.0061296173563205394,
+          "dct_horizontal_sign_agreement": -0.08736559139784947,
+          "dct_vertical_sign_agreement": -0.03696236559139785,
+          "dct_unsigned_horizontal_correlation": 0.14708984643478096,
+          "dct_unsigned_vertical_correlation": 0.14264020432251
+        },
+        "plaintext_bytes": 10,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.07210067007350614,
+          "correlation": -0.2618656067219499
+        }
+      },
+      {
+        "png_sha256": "50819a53ccd0195ef0e11a0eb3d6718e809e6b224ecb449fe58c1b28ec8953cb",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5637,
+          "ks_statistic": 0.0321,
+          "dct_positive_fraction": 0.4935,
+          "neighbor_correlation": 0.2941,
+          "reconstruction_psnr": 32.09,
+          "noise_kurtosis": 3.7240398904074556,
+          "noise_horizontal_lag2": -0.02704163350418913,
+          "noise_vertical_lag2": -0.024481991844553734,
+          "dct_horizontal_sign_agreement": -0.09811827956989247,
+          "dct_vertical_sign_agreement": -0.06854838709677419,
+          "dct_unsigned_horizontal_correlation": 0.16069434011634542,
+          "dct_unsigned_vertical_correlation": 0.15027874774550493
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.6067351293712302,
+          "correlation": -0.16021242384112885
+        }
+      },
+      {
+        "png_sha256": "24ad9aae236ef6005eb29e7319b35cf3ea3f82536bd562c601edac3730c44a63",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5579,
+          "ks_statistic": 0.025,
+          "dct_positive_fraction": 0.5003,
+          "neighbor_correlation": 0.4215,
+          "reconstruction_psnr": 36.31,
+          "noise_kurtosis": 3.736782389884075,
+          "noise_horizontal_lag2": 0.01209163814262057,
+          "noise_vertical_lag2": 0.03273636488497347,
+          "dct_horizontal_sign_agreement": -0.0020161290322580645,
+          "dct_vertical_sign_agreement": 0.1081989247311828,
+          "dct_unsigned_horizontal_correlation": 0.18987960835859113,
+          "dct_unsigned_vertical_correlation": 0.1755904166949863
+        },
+        "plaintext_bytes": 9,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.5338768809006008,
+          "correlation": -1.7391083409113464
+        }
+      },
+      {
+        "png_sha256": "1370a3ea4891cdddc0e5625288460e3ce1e5a46d63bc6e870ec0df17ed03e988",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6814,
+          "ks_statistic": 0.0162,
+          "dct_positive_fraction": 0.4951,
+          "neighbor_correlation": 0.2191,
+          "reconstruction_psnr": 30.85,
+          "noise_kurtosis": 2.958977014767157,
+          "noise_horizontal_lag2": -0.028900890261743827,
+          "noise_vertical_lag2": 0.01068941781487168,
+          "dct_horizontal_sign_agreement": -0.03494623655913978,
+          "dct_vertical_sign_agreement": 0.0228494623655914,
+          "dct_unsigned_horizontal_correlation": 0.2618065326065792,
+          "dct_unsigned_vertical_correlation": 0.2821738490331404
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -1.319687245041196,
+          "correlation": -0.5579391248441349
+        }
+      },
+      {
+        "png_sha256": "e349a3b5efb4c760ef1352ed2e1cf20c8e4bba4c90706ca79635bf9deb6e4985",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6356,
+          "ks_statistic": 0.026,
+          "dct_positive_fraction": 0.4941,
+          "neighbor_correlation": 0.3215,
+          "reconstruction_psnr": 32.11,
+          "noise_kurtosis": 3.4532637318827337,
+          "noise_horizontal_lag2": -0.016624585646291424,
+          "noise_vertical_lag2": -0.0040088139021304085,
+          "dct_horizontal_sign_agreement": -0.07258064516129033,
+          "dct_vertical_sign_agreement": 0.10752688172043011,
+          "dct_unsigned_horizontal_correlation": 0.2390097099698783,
+          "dct_unsigned_vertical_correlation": 0.23006993285445868
+        },
+        "plaintext_bytes": 16,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.3387950208869684,
+          "correlation": -2.1463630378792637
+        }
+      },
+      {
+        "png_sha256": "ddb79fe0d3f1a510bd485d5845690d6d6f51c59f7cac7b6a54dafb2b7e1de2bd",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5564,
+          "ks_statistic": 0.0284,
+          "dct_positive_fraction": 0.5036,
+          "neighbor_correlation": 0.4091,
+          "reconstruction_psnr": 30.39,
+          "noise_kurtosis": 3.6424883742071024,
+          "noise_horizontal_lag2": -0.0015672502573574633,
+          "noise_vertical_lag2": -0.0005363122509223118,
+          "dct_horizontal_sign_agreement": -0.07526881720430108,
+          "dct_vertical_sign_agreement": -0.10147849462365591,
+          "dct_unsigned_horizontal_correlation": 0.17764984200976713,
+          "dct_unsigned_vertical_correlation": 0.195184870392655
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.7396013725944135,
+          "correlation": 1.6267926765021157
+        }
+      },
+      {
+        "png_sha256": "11a5dfbb5de90e1c99012d3e4b431b3c08bea95b20f84ef0397fa75936d7ab3d",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6157,
+          "ks_statistic": 0.0269,
+          "dct_positive_fraction": 0.4915,
+          "neighbor_correlation": 0.3846,
+          "reconstruction_psnr": 32.15,
+          "noise_kurtosis": 3.8634190355237332,
+          "noise_horizontal_lag2": -0.021851578075767635,
+          "noise_vertical_lag2": -0.015377442519215759,
+          "dct_horizontal_sign_agreement": -0.028225806451612902,
+          "dct_vertical_sign_agreement": -0.12836021505376344,
+          "dct_unsigned_horizontal_correlation": 0.23995439417574288,
+          "dct_unsigned_vertical_correlation": 0.2577461034425027
+        },
+        "plaintext_bytes": 9,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.361434301671566,
+          "correlation": 2.6282228808597843
+        }
+      },
+      {
+        "png_sha256": "e17fe4c69f20e3f7ea533c64cc12545cf3ac9a84a146f379b0e18a3bcd007d28",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6192,
+          "ks_statistic": 0.0179,
+          "dct_positive_fraction": 0.501,
+          "neighbor_correlation": 0.3186,
+          "reconstruction_psnr": 32.56,
+          "noise_kurtosis": 3.308224799575774,
+          "noise_horizontal_lag2": -0.007299077799869727,
+          "noise_vertical_lag2": -0.006291906041257803,
+          "dct_horizontal_sign_agreement": 0.0006720430107526882,
+          "dct_vertical_sign_agreement": 0.043010752688172046,
+          "dct_unsigned_horizontal_correlation": 0.1989036727000051,
+          "dct_unsigned_vertical_correlation": 0.24376352182153369
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.3328579706253942,
+          "correlation": -1.0728947633929626
+        }
+      },
+      {
+        "png_sha256": "82f6a6e967d1547bd8bcd34214684d6ad53b876e2d40e3b29c7e4cf84203ca7d",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6365,
+          "ks_statistic": 0.0152,
+          "dct_positive_fraction": 0.4935,
+          "neighbor_correlation": 0.3869,
+          "reconstruction_psnr": 29.03,
+          "noise_kurtosis": 3.5456114797857103,
+          "noise_horizontal_lag2": -0.019936567999052038,
+          "noise_vertical_lag2": 0.01470208837664222,
+          "dct_horizontal_sign_agreement": 0.03024193548387097,
+          "dct_vertical_sign_agreement": 0.03024193548387097,
+          "dct_unsigned_horizontal_correlation": 0.3239808274141944,
+          "dct_unsigned_vertical_correlation": 0.3079443303461563
+        },
+        "plaintext_bytes": 23,
+        "recovered": true,
+        "scores": {
+          "baseline": 0.6680027549941472,
+          "correlation": 1.824186382091564
+        }
+      },
+      {
+        "png_sha256": "842c832425292fd4a6deb042e01426b89da1d6d63dd1ba4bfdf2eb2baf6a47f5",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5233,
+          "ks_statistic": 0.0359,
+          "dct_positive_fraction": 0.5052,
+          "neighbor_correlation": 0.392,
+          "reconstruction_psnr": 34.52,
+          "noise_kurtosis": 3.7353232893561903,
+          "noise_horizontal_lag2": 0.04601145984196107,
+          "noise_vertical_lag2": -0.0024412298199897806,
+          "dct_horizontal_sign_agreement": 0.04704301075268817,
+          "dct_vertical_sign_agreement": -0.08669354838709678,
+          "dct_unsigned_horizontal_correlation": 0.11480971471150679,
+          "dct_unsigned_vertical_correlation": 0.11409220082925221
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.24707499414323042,
+          "correlation": -0.5329207345099068
+        }
+      },
+      {
+        "png_sha256": "b0ffd26981adbeb5fdc8620de1b0f31bceda2e63580d8782da2db193e4a1b2a4",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.4918,
+          "ks_statistic": 0.0326,
+          "dct_positive_fraction": 0.499,
+          "neighbor_correlation": 0.4629,
+          "reconstruction_psnr": 29.27,
+          "noise_kurtosis": 4.430768067363467,
+          "noise_horizontal_lag2": 0.017217897860178934,
+          "noise_vertical_lag2": 0.05400297418239914,
+          "dct_horizontal_sign_agreement": 0.14112903225806453,
+          "dct_vertical_sign_agreement": 0.18346774193548387,
+          "dct_unsigned_horizontal_correlation": 0.17430803455275584,
+          "dct_unsigned_vertical_correlation": 0.14571551209792738
+        },
+        "plaintext_bytes": 2,
+        "recovered": true,
+        "scores": {
+          "baseline": 1.4423494567083295,
+          "correlation": -0.7468016036822881
+        }
+      },
+      {
+        "png_sha256": "fc6149cb002f7664a82870ae94b5e5f0a3fd8d6c836e865ea57d71bc098f2fbb",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.6352,
+          "ks_statistic": 0.0194,
+          "dct_positive_fraction": 0.5016,
+          "neighbor_correlation": 0.3434,
+          "reconstruction_psnr": 30.24,
+          "noise_kurtosis": 3.4712834580305,
+          "noise_horizontal_lag2": -0.014931095933193679,
+          "noise_vertical_lag2": 0.007542356362887493,
+          "dct_horizontal_sign_agreement": 0.027553763440860215,
+          "dct_vertical_sign_agreement": -0.11760752688172044,
+          "dct_unsigned_horizontal_correlation": 0.26425043160032013,
+          "dct_unsigned_vertical_correlation": 0.25894789697980153
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.04916899206346338,
+          "correlation": 2.609895679539702
+        }
+      },
+      {
+        "png_sha256": "fa52768f8a704d73a090d93c23f9bb9bdf484e69cff2b0a4f81134cf1dee2c9a",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6413,
+          "ks_statistic": 0.0189,
+          "dct_positive_fraction": 0.498,
+          "neighbor_correlation": 0.228,
+          "reconstruction_psnr": 32.71,
+          "noise_kurtosis": 3.1556401104851646,
+          "noise_horizontal_lag2": -0.021646713987672848,
+          "noise_vertical_lag2": -0.009521794154816562,
+          "dct_horizontal_sign_agreement": 0.0114247311827957,
+          "dct_vertical_sign_agreement": -0.0020161290322580645,
+          "dct_unsigned_horizontal_correlation": 0.21730369695174706,
+          "dct_unsigned_vertical_correlation": 0.23276980871833805
+        },
+        "plaintext_bytes": 14,
+        "recovered": true,
+        "scores": {
+          "baseline": -1.3376442405858606,
+          "correlation": -0.9619031207446375
+        }
+      },
+      {
+        "png_sha256": "a2ba88f36b65b2dc78973752b18c4ed06dd1179eeb669890e42271a889cd03a3",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.558,
+          "ks_statistic": 0.0233,
+          "dct_positive_fraction": 0.4961,
+          "neighbor_correlation": 0.3958,
+          "reconstruction_psnr": 30.11,
+          "noise_kurtosis": 3.8824239559189535,
+          "noise_horizontal_lag2": -0.0020817475190618878,
+          "noise_vertical_lag2": 0.01545405032136762,
+          "dct_horizontal_sign_agreement": -0.06317204301075269,
+          "dct_vertical_sign_agreement": -0.020833333333333332,
+          "dct_unsigned_horizontal_correlation": 0.16884687815202643,
+          "dct_unsigned_vertical_correlation": 0.17137598644742338
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.6935437199678527,
+          "correlation": 0.9009660572043086
+        }
+      },
+      {
+        "png_sha256": "43f8fa28fad382f89368649fd32535fed9d1da3272fae09208b33d11d22b0ad6",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5833,
+          "ks_statistic": 0.0237,
+          "dct_positive_fraction": 0.5091,
+          "neighbor_correlation": 0.3134,
+          "reconstruction_psnr": 33.54,
+          "noise_kurtosis": 3.737597295605624,
+          "noise_horizontal_lag2": 0.013013505168196642,
+          "noise_vertical_lag2": -0.017971065452421883,
+          "dct_horizontal_sign_agreement": 0.05174731182795699,
+          "dct_vertical_sign_agreement": 0.0846774193548387,
+          "dct_unsigned_horizontal_correlation": 0.16187446084815096,
+          "dct_unsigned_vertical_correlation": 0.1595267674133951
+        },
+        "plaintext_bytes": 23,
+        "recovered": true,
+        "scores": {
+          "baseline": -0.5016502894159844,
+          "correlation": -2.9333842291395693
+        }
+      },
+      {
+        "png_sha256": "5b8b61a205c54794454ef3428d647457bcdf54ecfcdf061e49d1a769132bf673",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5779,
+          "ks_statistic": 0.0178,
+          "dct_positive_fraction": 0.4919,
+          "neighbor_correlation": 0.356,
+          "reconstruction_psnr": 32.4,
+          "noise_kurtosis": 3.50094989584151,
+          "noise_horizontal_lag2": -0.012750083431511405,
+          "noise_vertical_lag2": 0.0032908670495614936,
+          "dct_horizontal_sign_agreement": -0.008064516129032258,
+          "dct_vertical_sign_agreement": 0.0846774193548387,
+          "dct_unsigned_horizontal_correlation": 0.19936113665295738,
+          "dct_unsigned_vertical_correlation": 0.19057405007477535
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": 0.1654002814405002,
+          "correlation": -1.0205128887024895
+        }
+      },
+      {
+        "png_sha256": "e582577e0f7742519c19b61ca86ec08eca11d537791df059fc40dcfa07613eb5",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.6572,
+          "ks_statistic": 0.0155,
+          "dct_positive_fraction": 0.4977,
+          "neighbor_correlation": 0.2405,
+          "reconstruction_psnr": 31.37,
+          "noise_kurtosis": 3.0504192567060486,
+          "noise_horizontal_lag2": -0.020979337365666113,
+          "noise_vertical_lag2": 0.003761706651677309,
+          "dct_horizontal_sign_agreement": 0.033602150537634407,
+          "dct_vertical_sign_agreement": -0.015456989247311828,
+          "dct_unsigned_horizontal_correlation": 0.2664731491082162,
+          "dct_unsigned_vertical_correlation": 0.24828322542483844
+        },
+        "plaintext_bytes": 6,
+        "recovered": true,
+        "scores": {
+          "baseline": -1.1006624253676065,
+          "correlation": 0.010361709482250792
+        }
+      },
+      {
+        "png_sha256": "3f147dabc2526e51d55d7f448aaceb605bdcd6e2fb51c3e795dd0dd2ec1eb4d4",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5809,
+          "ks_statistic": 0.0505,
+          "dct_positive_fraction": 0.498,
+          "neighbor_correlation": 0.2614,
+          "reconstruction_psnr": 28.66,
+          "noise_kurtosis": 3.9474328273475194,
+          "noise_horizontal_lag2": -0.01582456476530432,
+          "noise_vertical_lag2": -0.00921107069433502,
+          "dct_horizontal_sign_agreement": -0.049059139784946235,
+          "dct_vertical_sign_agreement": -0.0114247311827957,
+          "dct_unsigned_horizontal_correlation": 0.14865452270972654,
+          "dct_unsigned_vertical_correlation": 0.15066047639563934
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.9495672620511063,
+          "correlation": -1.3977487807619287
+        }
+      },
+      {
+        "png_sha256": "9032bdab8a432e7abadd56018df62b5c3697c2428c7a8da4b5ea512987b2f756",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5484,
+          "ks_statistic": 0.0208,
+          "dct_positive_fraction": 0.5117,
+          "neighbor_correlation": 0.4319,
+          "reconstruction_psnr": 30.07,
+          "noise_kurtosis": 3.554916028990404,
+          "noise_horizontal_lag2": 0.0064371106110159134,
+          "noise_vertical_lag2": 0.007521410088704211,
+          "dct_horizontal_sign_agreement": 0.003360215053763441,
+          "dct_vertical_sign_agreement": 0.01747311827956989,
+          "dct_unsigned_horizontal_correlation": 0.17447582186202998,
+          "dct_unsigned_vertical_correlation": 0.1768014188192122
+        },
+        "plaintext_bytes": 4,
+        "recovered": true,
+        "scores": {
+          "baseline": 1.0522844833553884,
+          "correlation": 0.07249387214071437
+        }
+      },
+      {
+        "png_sha256": "d9e8862caf9ffba3881a76811841c449074b47e5f7b80533f596c84eb80028b2",
+        "label": "clean",
+        "features": {
+          "noise_std": 0.5297,
+          "ks_statistic": 0.0541,
+          "dct_positive_fraction": 0.5026,
+          "neighbor_correlation": 0.2945,
+          "reconstruction_psnr": 28.15,
+          "noise_kurtosis": 3.7988959371059234,
+          "noise_horizontal_lag2": 0.013205734527060514,
+          "noise_vertical_lag2": 0.0219826384555148,
+          "dct_horizontal_sign_agreement": -0.06720430107526881,
+          "dct_vertical_sign_agreement": -0.10887096774193548,
+          "dct_unsigned_horizontal_correlation": 0.10438946668988237,
+          "dct_unsigned_vertical_correlation": 0.1093175911815196
+        },
+        "plaintext_bytes": 0,
+        "recovered": null,
+        "scores": {
+          "baseline": -0.5572287250000506,
+          "correlation": -0.007087260892190167
+        }
+      },
+      {
+        "png_sha256": "67e88a06a73b9dde9c02a5ef8d7992bb37608fef0216b8a31a59e87c4ad44b66",
+        "label": "stego",
+        "features": {
+          "noise_std": 0.5724,
+          "ks_statistic": 0.018,
+          "dct_positive_fraction": 0.4805,
+          "neighbor_correlation": 0.4349,
+          "reconstruction_psnr": 29.57,
+          "noise_kurtosis": 3.440057354668614,
+          "noise_horizontal_lag2": -0.005979362713908125,
+          "noise_vertical_lag2": 0.012748266510051554,
+          "dct_horizontal_sign_agreement": 0.05846774193548387,
+          "dct_vertical_sign_agreement": -0.0228494623655914,
+          "dct_unsigned_horizontal_correlation": 0.2051745967488956,
+          "dct_unsigned_vertical_correlation": 0.19260695941042585
+        },
+        "plaintext_bytes": 12,
+        "recovered": true,
+        "scores": {
+          "baseline": 1.2493397424556956,
+          "correlation": 2.1424299906908018
+        }
+      }
+    ]
+  }
+}

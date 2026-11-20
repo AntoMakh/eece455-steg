@@ -36,6 +36,7 @@ from sklearn.preprocessing import StandardScaler
 
 from common.errors import AuthenticationFailure
 from diffusion_channel import noise_stego
+from diffusion_channel.backend import runtime_versions
 from diffusion_channel.generation import MODEL_ID, MODEL_REVISION
 
 CIFAR_TEST_SHA256 = "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de"
@@ -148,8 +149,7 @@ def main():
         },
         "stego_vs_clean": separation(clean, stego),
         "environment": {
-            "torch": version("torch"), "diffusers": version("diffusers"), "scikit_learn": version("scikit-learn"),
-            "threads": min(4, os.cpu_count() or 1),
+            **runtime_versions(), "scikit_learn": version("scikit-learn"),
         },
     }
     if real:

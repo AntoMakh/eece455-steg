@@ -1,0 +1,1166 @@
+{
+  "schema": "image-analysis.lsb-recalibration.v1",
+  "model_sha256": "04ac4fbc1bca96e601022f37d94e1533835aa765a8742a840b3688771ddd189a",
+  "validation_scores_sha256": "78df32f442ae01571a60df924491d98c914db87ae01665cfde47233ee51b49d8",
+  "holdout_source_audit": {
+    "test_source_groups": 41,
+    "test_exact_duplicates_omitted": 0,
+    "excluded_source_groups": 1024,
+    "excluded_covers_audited": 1024,
+    "exact_duplicates_across_audited_inputs": 0,
+    "test_pixel_fingerprint": "caaf75be2ccf957c031a7c9ddd0a116ebda90b1869380a3e7c4abf2bb1f8a1e2",
+    "excluded_pixel_fingerprint": "6729fad13c58d440fd0ef590ff9d03a7b86c24f645c69365c1757389a34893d6"
+  },
+  "browser_version": "157.0.4341.60",
+  "validation_targets": {
+    "pooled": 0.025,
+    "per_source": 0.05
+  },
+  "recovery_verified_exports": 123,
+  "operating_points": {
+    "current": {
+      "threshold": 0.8363969257916611,
+      "validation_clean": {
+        "flagged": 8,
+        "total": 177,
+        "rate": 0.04519774011299435,
+        "exact_95_percent_interval": [
+          0.0197123366647861,
+          0.08711271120246161
+        ]
+      },
+      "validation_by_source": {
+        "bsds500": {
+          "flagged": 1,
+          "total": 53,
+          "rate": 0.018867924528301886,
+          "exact_95_percent_interval": [
+            0.00047758041242211324,
+            0.1007015267691462
+          ]
+        },
+        "div2k-x2": {
+          "flagged": 6,
+          "total": 100,
+          "rate": 0.06,
+          "exact_95_percent_interval": [
+            0.022334886071316385,
+            0.12602993458082304
+          ]
+        },
+        "kodak": {
+          "flagged": 1,
+          "total": 24,
+          "rate": 0.041666666666666664,
+          "exact_95_percent_interval": [
+            0.0010543524454697483,
+            0.21120168345697307
+          ]
+        }
+      },
+      "test_clean": {
+        "flagged": 3,
+        "total": 41,
+        "rate": 0.07317073170731707,
+        "exact_95_percent_interval": [
+          0.015351471533416648,
+          0.19924597837666294
+        ]
+      },
+      "test_stego": {
+        "64": {
+          "flagged": 30,
+          "total": 41,
+          "rate": 0.7317073170731707,
+          "exact_95_percent_interval": [
+            0.5705552947339179,
+            0.8577869966591287
+          ]
+        },
+        "512": {
+          "flagged": 40,
+          "total": 41,
+          "rate": 0.975609756097561,
+          "exact_95_percent_interval": [
+            0.8714459796158537,
+            0.9993826831067135
+          ]
+        },
+        "8192": {
+          "flagged": 40,
+          "total": 41,
+          "rate": 0.975609756097561,
+          "exact_95_percent_interval": [
+            0.8714459796158537,
+            0.9993826831067135
+          ]
+        }
+      }
+    },
+    "stricter": {
+      "threshold": 1.891554286917281,
+      "validation_clean": {
+        "flagged": 4,
+        "total": 177,
+        "rate": 0.022598870056497175,
+        "exact_95_percent_interval": [
+          0.006190969084782501,
+          0.0568486750635155
+        ]
+      },
+      "validation_by_source": {
+        "bsds500": {
+          "flagged": 0,
+          "total": 53,
+          "rate": 0.0,
+          "exact_95_percent_interval": [
+            0.0,
+            0.06723454630630113
+          ]
+        },
+        "div2k-x2": {
+          "flagged": 3,
+          "total": 100,
+          "rate": 0.03,
+          "exact_95_percent_interval": [
+            0.006229971538306397,
+            0.08517605297428
+          ]
+        },
+        "kodak": {
+          "flagged": 1,
+          "total": 24,
+          "rate": 0.041666666666666664,
+          "exact_95_percent_interval": [
+            0.0010543524454697483,
+            0.21120168345697307
+          ]
+        }
+      },
+      "test_clean": {
+        "flagged": 2,
+        "total": 41,
+        "rate": 0.04878048780487805,
+        "exact_95_percent_interval": [
+          0.005963118241042828,
+          0.16533335341783034
+        ]
+      },
+      "test_stego": {
+        "64": {
+          "flagged": 28,
+          "total": 41,
+          "rate": 0.6829268292682927,
+          "exact_95_percent_interval": [
+            0.5191336131610755,
+            0.8191506030917162
+          ]
+        },
+        "512": {
+          "flagged": 37,
+          "total": 41,
+          "rate": 0.9024390243902439,
+          "exact_95_percent_interval": [
+            0.7686854506905388,
+            0.9727725332016391
+          ]
+        },
+        "8192": {
+          "flagged": 36,
+          "total": 41,
+          "rate": 0.8780487804878049,
+          "exact_95_percent_interval": [
+            0.7379553244516901,
+            0.9591932737525728
+          ]
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "source_group_id": "clic-professional-alberto-montalesi-176097",
+      "png_sha256": "adc0d3093055fbdbf7bfe710bfb01befcd6365888e7b0fd9e765eb44966cde29",
+      "plaintext_bytes": 0,
+      "score": -0.9555655263730118
+    },
+    {
+      "source_group_id": "clic-professional-alberto-montalesi-176097",
+      "png_sha256": "b1327322e367ab77944d1d199ea8ac63770b2be2b96107e9c4103939cfff670f",
+      "plaintext_bytes": 64,
+      "score": 1.786394860426467
+    },
+    {
+      "source_group_id": "clic-professional-alberto-montalesi-176097",
+      "png_sha256": "b8e963f1d39e57d35796f5aab4c1736884c6442969a4e90e64f0a5f5287758c6",
+      "plaintext_bytes": 512,
+      "score": 3.827916471564838
+    },
+    {
+      "source_group_id": "clic-professional-alberto-montalesi-176097",
+      "png_sha256": "6249cb29bedb92d4874afbb4d387819de4d225575d45138009f13f7c9412ed0b",
+      "plaintext_bytes": 8192,
+      "score": 4.328883961106024
+    },
+    {
+      "source_group_id": "clic-professional-alejandro-escamilla-6",
+      "png_sha256": "3e73424251cc608a2c94af3eae2870f19be54330c73dd86eab55c0513c6a3746",
+      "plaintext_bytes": 0,
+      "score": -5.192060425988462
+    },
+    {
+      "source_group_id": "clic-professional-alejandro-escamilla-6",
+      "png_sha256": "137e070c9bc2eec055863c5fe73d28c3910938b0489238af0bfbabd77d52d9ee",
+      "plaintext_bytes": 64,
+      "score": 2.3251545984024173
+    },
+    {
+      "source_group_id": "clic-professional-alejandro-escamilla-6",
+      "png_sha256": "2f7fca8343f15eeff9a696e30d97e284557d9f1579c35089088b4be84829ec2f",
+      "plaintext_bytes": 512,
+      "score": 3.456809709070558
+    },
+    {
+      "source_group_id": "clic-professional-alejandro-escamilla-6",
+      "png_sha256": "ed05eb56f3f1371abf38d698c8d8c4306fa2f099f0500ed692ddf6254662d331",
+      "plaintext_bytes": 8192,
+      "score": 4.32649713421857
+    },
+    {
+      "source_group_id": "clic-professional-ales-krivec-15949",
+      "png_sha256": "e1c13ba4171792ce5a3bbf0e19f41aa33dec633bdab17e865c44a3ebc736cbab",
+      "plaintext_bytes": 0,
+      "score": -2.5183864358512085
+    },
+    {
+      "source_group_id": "clic-professional-ales-krivec-15949",
+      "png_sha256": "a34a50923d5a558b293fe02ba92909a275b2d9d8bf9199448ead75f78c7a3aa4",
+      "plaintext_bytes": 64,
+      "score": 3.825637287225308
+    },
+    {
+      "source_group_id": "clic-professional-ales-krivec-15949",
+      "png_sha256": "4498c6d81e2335560d3e30396f2b3cc613182e53020dae6a095e43ce9a9fc1b3",
+      "plaintext_bytes": 512,
+      "score": 4.606234151666353
+    },
+    {
+      "source_group_id": "clic-professional-ales-krivec-15949",
+      "png_sha256": "71a5a65e0382c4c0fe262eaa7193415d2c68fdfe400857c9117dcc24c7123132",
+      "plaintext_bytes": 8192,
+      "score": 4.965879668905737
+    },
+    {
+      "source_group_id": "clic-professional-alexander-shustov-73",
+      "png_sha256": "90fba073af36444e6a2433d47695afaa66acc5e3922889fb10df2b3351137390",
+      "plaintext_bytes": 0,
+      "score": 0.773272790884397
+    },
+    {
+      "source_group_id": "clic-professional-alexander-shustov-73",
+      "png_sha256": "5adde07a61988e020374e505906dd0d1a9882a89e5e440d7f9d28432ccd29eb7",
+      "plaintext_bytes": 64,
+      "score": 0.5496435557712012
+    },
+    {
+      "source_group_id": "clic-professional-alexander-shustov-73",
+      "png_sha256": "0c78cfa5a0ce00da6769cd720f98be69a31f6243373b7c19cb6aefd310a5017d",
+      "plaintext_bytes": 512,
+      "score": 2.970278168916806
+    },
+    {
+      "source_group_id": "clic-professional-alexander-shustov-73",
+      "png_sha256": "361bcb14b515935cd59f596bc56fad3832bb23b92b4fe4afe1b67cb327caab59",
+      "plaintext_bytes": 8192,
+      "score": 4.5954586417730265
+    },
+    {
+      "source_group_id": "clic-professional-allef-vinicius-109434",
+      "png_sha256": "8b84d7d544f6f814a29053b56c5fd6935383181e3440c771e7107b679f3cd6e6",
+      "plaintext_bytes": 0,
+      "score": -2.1645451476322095
+    },
+    {
+      "source_group_id": "clic-professional-allef-vinicius-109434",
+      "png_sha256": "a53734d3442a5116c52e42a856f1485855830bc9b55e85c5d61de01fba0ca9d8",
+      "plaintext_bytes": 64,
+      "score": 2.3933209398230977
+    },
+    {
+      "source_group_id": "clic-professional-allef-vinicius-109434",
+      "png_sha256": "4c8c7424c5afa0c58e80297b5107a441db0f0b8e180ae9db84fc44724f86a5e6",
+      "plaintext_bytes": 512,
+      "score": 2.109046254835009
+    },
+    {
+      "source_group_id": "clic-professional-allef-vinicius-109434",
+      "png_sha256": "12e7bcd39138fa7f3353062567f11fdc6c1bcd57d1a91614437966d991223182",
+      "plaintext_bytes": 8192,
+      "score": 2.082174533427412
+    },
+    {
+      "source_group_id": "clic-professional-amy-zhang-15940",
+      "png_sha256": "1a8e4588564808a7ebfb41dd467388b637df258f531b09b5b6ec3b58a9fe6008",
+      "plaintext_bytes": 0,
+      "score": -9.581334467938971
+    },
+    {
+      "source_group_id": "clic-professional-amy-zhang-15940",
+      "png_sha256": "9d9c782da01d87f1c78d16718ffea1661154726ca9479ae6b06d47e557380326",
+      "plaintext_bytes": 64,
+      "score": 5.959975144875047
+    },
+    {
+      "source_group_id": "clic-professional-amy-zhang-15940",
+      "png_sha256": "5c970c24ffebf51fd859ecde4e57e5f45be204b73070f003523abfe77f42bb2f",
+      "plaintext_bytes": 512,
+      "score": 9.104903617439271
+    },
+    {
+      "source_group_id": "clic-professional-amy-zhang-15940",
+      "png_sha256": "65f67df0f1f6cc3e39ec8b2dae338bb2ada7990d0ac4382d67e1351088195bc3",
+      "plaintext_bytes": 8192,
+      "score": 7.265320317009344
+    },
+    {
+      "source_group_id": "clic-professional-andrew-ruiz-376",
+      "png_sha256": "d4ee593d6ed004bda81583f5d14172811a257270b7d2819b6e51241a15bef4e5",
+      "plaintext_bytes": 0,
+      "score": 1.1401686165618536
+    },
+    {
+      "source_group_id": "clic-professional-andrew-ruiz-376",
+      "png_sha256": "dcf5bd130c367f0d13d14c91f3e42a9d42a73f8fc591d77bafd26a88f0bde294",
+      "plaintext_bytes": 64,
+      "score": 2.139780161882196
+    },
+    {
+      "source_group_id": "clic-professional-andrew-ruiz-376",
+      "png_sha256": "0fc636911ef4695831969a3d0dd658bc80efa78a1375ce5566aa61f2f542c903",
+      "plaintext_bytes": 512,
+      "score": 4.60501651958835
+    },
+    {
+      "source_group_id": "clic-professional-andrew-ruiz-376",
+      "png_sha256": "82abc9a2f244077f84a865c5b3b06bda4f9b4e3c60582352d99a0c46fb8b03d7",
+      "plaintext_bytes": 8192,
+      "score": 4.254717899236188
+    },
+    {
+      "source_group_id": "clic-professional-benjamin-sloth-lindgreen-705",
+      "png_sha256": "8b7ab69eede311899d0678f254cffc62004aa779902386bb0260e73e0893f1f3",
+      "plaintext_bytes": 0,
+      "score": -7.400157647117181
+    },
+    {
+      "source_group_id": "clic-professional-benjamin-sloth-lindgreen-705",
+      "png_sha256": "8b3824eb63176de5b1dcdb17389ba02107a23525b90954273add404718a0d062",
+      "plaintext_bytes": 64,
+      "score": 3.556725501553135
+    },
+    {
+      "source_group_id": "clic-professional-benjamin-sloth-lindgreen-705",
+      "png_sha256": "8d9f404b4076859c6606661b4ea999bf5406ac5a7c038a43c309b39ce83b4f8d",
+      "plaintext_bytes": 512,
+      "score": 5.418868339895977
+    },
+    {
+      "source_group_id": "clic-professional-benjamin-sloth-lindgreen-705",
+      "png_sha256": "30db2875d085f4c8787fcce458a31144db8e4a283e97cfb8395442493fc8aa02",
+      "plaintext_bytes": 8192,
+      "score": 5.58269763491327
+    },
+    {
+      "source_group_id": "clic-professional-casey-fyfe-999",
+      "png_sha256": "76e2583f66902dc70bdd011b2394965ad6e9bcc4d0ca89dd3ae7bf1cfaf02915",
+      "plaintext_bytes": 0,
+      "score": -3.132427337956902
+    },
+    {
+      "source_group_id": "clic-professional-casey-fyfe-999",
+      "png_sha256": "4a0339ecf2b0b43bfc8e7aa4b9b65654eaee71c003740d3ffffc822ffe88aef6",
+      "plaintext_bytes": 64,
+      "score": -2.1985819944544285
+    },
+    {
+      "source_group_id": "clic-professional-casey-fyfe-999",
+      "png_sha256": "140a8fef4b6edc4657c2718c31a51d80e91738ca170bd72002ca45596d91a770",
+      "plaintext_bytes": 512,
+      "score": 1.464156284713559
+    },
+    {
+      "source_group_id": "clic-professional-casey-fyfe-999",
+      "png_sha256": "a59a554d109c53e22f0ba33871a5eef6430d747a15035755f75a8c4e63ef6ac4",
+      "plaintext_bytes": 8192,
+      "score": 1.2472804378473654
+    },
+    {
+      "source_group_id": "clic-professional-clem-onojeghuo-33741",
+      "png_sha256": "08d3ae4fa595d99d0809a4cd987d3d91ed4f23d80fd2f176bccb3da565c967a9",
+      "plaintext_bytes": 0,
+      "score": -4.831291714815222
+    },
+    {
+      "source_group_id": "clic-professional-clem-onojeghuo-33741",
+      "png_sha256": "f8ff3af18f014342b4e82d6d4dd5334d837c88d1e88d7eed9d18ff5507d61988",
+      "plaintext_bytes": 64,
+      "score": 2.1191218683485484
+    },
+    {
+      "source_group_id": "clic-professional-clem-onojeghuo-33741",
+      "png_sha256": "af15d7bc0bc89e003fbf27aa1b7fa7394431b1d1cb4f0703e3170505f9f164fa",
+      "plaintext_bytes": 512,
+      "score": 3.1871786256951453
+    },
+    {
+      "source_group_id": "clic-professional-clem-onojeghuo-33741",
+      "png_sha256": "632738071843fc4c683290979d733cb8c3021496b688dbeeac8f8c437554a6b7",
+      "plaintext_bytes": 8192,
+      "score": 3.9052588115508704
+    },
+    {
+      "source_group_id": "clic-professional-daniel-robert-405",
+      "png_sha256": "1c183e4e146933abf09e3e9aae617e101a47d0549834f07b5e44188b6c3a7b69",
+      "plaintext_bytes": 0,
+      "score": 2.212197246266475
+    },
+    {
+      "source_group_id": "clic-professional-daniel-robert-405",
+      "png_sha256": "01c088b3b94794170268ffceba072e192b59a764803ee7c11873b194a04d16ef",
+      "plaintext_bytes": 64,
+      "score": 1.0426338265958857
+    },
+    {
+      "source_group_id": "clic-professional-daniel-robert-405",
+      "png_sha256": "6efd5d4547262298cb1803104a8e1620a40efffab4ecbf98f218801ff75881e1",
+      "plaintext_bytes": 512,
+      "score": -0.4772368749808096
+    },
+    {
+      "source_group_id": "clic-professional-daniel-robert-405",
+      "png_sha256": "7abfdbfbb0ad7952d1ec7536e9a956ee7f50b9dd2634f0a84ed46e15746b36c2",
+      "plaintext_bytes": 8192,
+      "score": 0.8508121079234559
+    },
+    {
+      "source_group_id": "clic-professional-davide-ragusa-716",
+      "png_sha256": "2ce830eaa44427803af5b578d4c60253906f0977cac9f2a267f415ab50aef6dc",
+      "plaintext_bytes": 0,
+      "score": -7.9062955137980975
+    },
+    {
+      "source_group_id": "clic-professional-davide-ragusa-716",
+      "png_sha256": "5603afe468ef53ffda2863c22ec17aad0d961d2b497c678dea62e81f53a2e34b",
+      "plaintext_bytes": 64,
+      "score": 6.052115081385413
+    },
+    {
+      "source_group_id": "clic-professional-davide-ragusa-716",
+      "png_sha256": "632b877fd54686cd895c55f34c08db046918a3b44c58b5a6575824d10a995a84",
+      "plaintext_bytes": 512,
+      "score": 6.658718789248436
+    },
+    {
+      "source_group_id": "clic-professional-davide-ragusa-716",
+      "png_sha256": "87c222f4983007715bcb31aaa358b5dd2ad38cd03c29d7467d151214128c846a",
+      "plaintext_bytes": 8192,
+      "score": 6.337801283469322
+    },
+    {
+      "source_group_id": "clic-professional-dogancan-ozturan-395",
+      "png_sha256": "eff102ccf99daa54aa47c92502fa58aef334807dc59f834bc773fc52a0ad2b81",
+      "plaintext_bytes": 0,
+      "score": -10.977502447175967
+    },
+    {
+      "source_group_id": "clic-professional-dogancan-ozturan-395",
+      "png_sha256": "824a36954738456ba345cb2e50c2c1562763c34fdb2731d4e1c57f6f706bbde9",
+      "plaintext_bytes": 64,
+      "score": 6.437783980652993
+    },
+    {
+      "source_group_id": "clic-professional-dogancan-ozturan-395",
+      "png_sha256": "f4387e2d6c6c266a9a137d84d747e59a3111cd2e049db3d0e4d286b37544881d",
+      "plaintext_bytes": 512,
+      "score": 7.462651070034674
+    },
+    {
+      "source_group_id": "clic-professional-dogancan-ozturan-395",
+      "png_sha256": "5b82948d02071765025e06efbbc5a3630f967282c8eb1d1edc6ad2081eabdd4d",
+      "plaintext_bytes": 8192,
+      "score": 7.186044757863634
+    },
+    {
+      "source_group_id": "clic-professional-felix-russell-saw-140699",
+      "png_sha256": "f051cdf14783a26d8c4106b9a3dc5e06d21164bf3402e4890f59a5bfd606893f",
+      "plaintext_bytes": 0,
+      "score": -3.034598900248833
+    },
+    {
+      "source_group_id": "clic-professional-felix-russell-saw-140699",
+      "png_sha256": "fb41abd76e6d1be61374d2571a299877355d9bbab009c8ac5c662f0e16e1a1bf",
+      "plaintext_bytes": 64,
+      "score": -3.584442481440268
+    },
+    {
+      "source_group_id": "clic-professional-felix-russell-saw-140699",
+      "png_sha256": "0a414f91f39a8072afbb339b9158f1bc4e2a84bf455ffa51997a39361588efe5",
+      "plaintext_bytes": 512,
+      "score": 2.2283694330920425
+    },
+    {
+      "source_group_id": "clic-professional-felix-russell-saw-140699",
+      "png_sha256": "018da66bcc56197c9c451d831c328d3b79e986841300c4109e5635b4df170652",
+      "plaintext_bytes": 8192,
+      "score": 2.9837661790745864
+    },
+    {
+      "source_group_id": "clic-professional-gian-reto-tarnutzer-45212",
+      "png_sha256": "227e66574b4e173d95886368b59613d189438f0ffc896ffb387e83b7e1ed8dc6",
+      "plaintext_bytes": 0,
+      "score": -3.732352768568361
+    },
+    {
+      "source_group_id": "clic-professional-gian-reto-tarnutzer-45212",
+      "png_sha256": "a4b7ee34b5a1f2a36f1b88306693073d4c6d94fd1409dc813398601fd2a0c10b",
+      "plaintext_bytes": 64,
+      "score": 2.041332173198846
+    },
+    {
+      "source_group_id": "clic-professional-gian-reto-tarnutzer-45212",
+      "png_sha256": "f15ab70b40b879972c939904796d63671f919fdc5912e876cc18ee41300e36ee",
+      "plaintext_bytes": 512,
+      "score": 3.3603674434990967
+    },
+    {
+      "source_group_id": "clic-professional-gian-reto-tarnutzer-45212",
+      "png_sha256": "c61a911a796cff433355e037c99ff8844c0015488e5ca1f46dac0bee1e77723d",
+      "plaintext_bytes": 8192,
+      "score": 2.8906025582691455
+    },
+    {
+      "source_group_id": "clic-professional-jared-erondu-21325",
+      "png_sha256": "e76d6d46046699f35e46982cb582a0791b2f05e2d8c8a473e56721e3e9c5d589",
+      "plaintext_bytes": 0,
+      "score": -1.619531123623685
+    },
+    {
+      "source_group_id": "clic-professional-jared-erondu-21325",
+      "png_sha256": "d920fdfff359b4c9a156dbe28dcc14b9be30f5d7f9607ca4ca3f94a54289a706",
+      "plaintext_bytes": 64,
+      "score": 2.5118401496579974
+    },
+    {
+      "source_group_id": "clic-professional-jared-erondu-21325",
+      "png_sha256": "45827d5df62de03d62c7d5553ab677e84bd35918e3a8d08c5d73c6e7ad5da4b7",
+      "plaintext_bytes": 512,
+      "score": 4.248786744555732
+    },
+    {
+      "source_group_id": "clic-professional-jared-erondu-21325",
+      "png_sha256": "0945a8368ddf6ad708d3c1c7f15fcb46a2d923dbe75af773776d3871a877cdd8",
+      "plaintext_bytes": 8192,
+      "score": 6.540053779409323
+    },
+    {
+      "source_group_id": "clic-professional-jason-briscoe-149782",
+      "png_sha256": "0c6ee74772cb1393a8cec3dea8b51266cc5b232498b1bf79376512f9d0b3a891",
+      "plaintext_bytes": 0,
+      "score": -3.8724970700038557
+    },
+    {
+      "source_group_id": "clic-professional-jason-briscoe-149782",
+      "png_sha256": "c873c8c20b73316ee4a6887a68b628d4e7273a90d5c3b4527e3c39ee17d70444",
+      "plaintext_bytes": 64,
+      "score": 1.9224018338537714
+    },
+    {
+      "source_group_id": "clic-professional-jason-briscoe-149782",
+      "png_sha256": "a60d50ef66448377cea1fa7b33b86a6e827c6b4b7a623ce8e423425e2d3437a1",
+      "plaintext_bytes": 512,
+      "score": 4.515535545784536
+    },
+    {
+      "source_group_id": "clic-professional-jason-briscoe-149782",
+      "png_sha256": "09541a00d4861b36730120348373ade67823df875317694fc5affa5cc14ab9b8",
+      "plaintext_bytes": 8192,
+      "score": 5.938197436272368
+    },
+    {
+      "source_group_id": "clic-professional-jeremy-cai-1174",
+      "png_sha256": "eee1569fa2ceac18add7556db9772972799ac5ce7ef11480ae43e6b712f64141",
+      "plaintext_bytes": 0,
+      "score": -6.425751531584295
+    },
+    {
+      "source_group_id": "clic-professional-jeremy-cai-1174",
+      "png_sha256": "011368f1878969be15f3d5929151328912aa56cb2ffd8e59c98e25f8dcf31049",
+      "plaintext_bytes": 64,
+      "score": 5.173229089159808
+    },
+    {
+      "source_group_id": "clic-professional-jeremy-cai-1174",
+      "png_sha256": "9c7c64fc60df6010f03665ea1d4dcb163746305c06af0104acc090a0c7e9acea",
+      "plaintext_bytes": 512,
+      "score": 6.089329724727467
+    },
+    {
+      "source_group_id": "clic-professional-jeremy-cai-1174",
+      "png_sha256": "cf3ae92139342c1e65e2d5d07317ae25c44b40d65e8f38caa9251a371aa594e9",
+      "plaintext_bytes": 8192,
+      "score": 5.799092817517073
+    },
+    {
+      "source_group_id": "clic-professional-juskteez-vu-1041",
+      "png_sha256": "2f1fd7113c78317f1c2c9b00b1dfdac45a966b23ded29d8beaae2ee28e928151",
+      "plaintext_bytes": 0,
+      "score": 0.6666421321520208
+    },
+    {
+      "source_group_id": "clic-professional-juskteez-vu-1041",
+      "png_sha256": "5ec8981341c02a63c1f686c74c07a8f125c9b394005571075df8ce561640db82",
+      "plaintext_bytes": 64,
+      "score": 2.1976902841916166
+    },
+    {
+      "source_group_id": "clic-professional-juskteez-vu-1041",
+      "png_sha256": "0200c7119d3654829b82936d1647531adcc76e3f5377d9b46d116f70f1613bc4",
+      "plaintext_bytes": 512,
+      "score": 2.8263044638407915
+    },
+    {
+      "source_group_id": "clic-professional-juskteez-vu-1041",
+      "png_sha256": "95d15936f2ff688d87e4db1e2da0273f4b925427809f65b8f567cb9524b5517d",
+      "plaintext_bytes": 8192,
+      "score": 2.747147930868161
+    },
+    {
+      "source_group_id": "clic-professional-kazuend-28556",
+      "png_sha256": "ea1183288b443d69f26e691b71aa6fbf4fd331df9f7a9072462b32770bc99b77",
+      "plaintext_bytes": 0,
+      "score": -5.102803788612487
+    },
+    {
+      "source_group_id": "clic-professional-kazuend-28556",
+      "png_sha256": "33d195166fba970f29f28cc67dbbffcbed35c756c87d7e53fb8d8a0a3b3a4680",
+      "plaintext_bytes": 64,
+      "score": 3.6644513558199168
+    },
+    {
+      "source_group_id": "clic-professional-kazuend-28556",
+      "png_sha256": "f6174bbbc0ed8df848e35d4f64840df58d3712bfe38c0c57fa6c326b4a5d4ae3",
+      "plaintext_bytes": 512,
+      "score": 4.7740602000728725
+    },
+    {
+      "source_group_id": "clic-professional-kazuend-28556",
+      "png_sha256": "a480d00d52b49ccb1b2be3545ac84cfa7fbd06379f381b37af841e4b6f13a666",
+      "plaintext_bytes": 8192,
+      "score": 6.211141295534647
+    },
+    {
+      "source_group_id": "clic-professional-lobostudio-hamburg-75377",
+      "png_sha256": "02f34d0940a8c4eb55aae8eaa95356138c3a04fc602f4f49f324cfcaab1802bb",
+      "plaintext_bytes": 0,
+      "score": -2.4813769126067498
+    },
+    {
+      "source_group_id": "clic-professional-lobostudio-hamburg-75377",
+      "png_sha256": "5f33343a2894f824969db293a3014191221b90b58f39c9a08d11e419363805f8",
+      "plaintext_bytes": 64,
+      "score": 0.07110222183474235
+    },
+    {
+      "source_group_id": "clic-professional-lobostudio-hamburg-75377",
+      "png_sha256": "b8b88be60c354b189c3c40231e25546e02ccdfafc4e02b7a97d98d2ebfbf6010",
+      "plaintext_bytes": 512,
+      "score": 5.460877840282586
+    },
+    {
+      "source_group_id": "clic-professional-lobostudio-hamburg-75377",
+      "png_sha256": "e16705614bf271266f0413716d6788a242c296a865cc3ba76253297d2d0a3451",
+      "plaintext_bytes": 8192,
+      "score": 5.463155425565562
+    },
+    {
+      "source_group_id": "clic-professional-martin-wessely-211",
+      "png_sha256": "f02597f4d51f230781677f465444a8ccf8c89663db8de2a4c1ac40aaad016788",
+      "plaintext_bytes": 0,
+      "score": -2.8400142831919957
+    },
+    {
+      "source_group_id": "clic-professional-martin-wessely-211",
+      "png_sha256": "632e73d2f7acef27a3f328885a2ae3a156a0761b5667d44c10d969a5994b9366",
+      "plaintext_bytes": 64,
+      "score": 0.5941084008928059
+    },
+    {
+      "source_group_id": "clic-professional-martin-wessely-211",
+      "png_sha256": "52be6fc06148d38aaa2828ae0263320701a741506c14c5dc79325c10783e3000",
+      "plaintext_bytes": 512,
+      "score": 1.0708979813198725
+    },
+    {
+      "source_group_id": "clic-professional-martin-wessely-211",
+      "png_sha256": "9b5a37dbb74746c40f73b81cc849d605cd0973325e4fb7c92935918162c0243b",
+      "plaintext_bytes": 8192,
+      "score": 0.39128049728288916
+    },
+    {
+      "source_group_id": "clic-professional-martyn-seddon-220",
+      "png_sha256": "546cfbd1be8013e3cfd8dd82fd689d69fd1ee33832c1a6595d27e32cdba92321",
+      "plaintext_bytes": 0,
+      "score": -4.148500217343155
+    },
+    {
+      "source_group_id": "clic-professional-martyn-seddon-220",
+      "png_sha256": "a62002d2690a13eba9790392e558b4c8d5840889e3d39ec4c7ff8c0bf4660815",
+      "plaintext_bytes": 64,
+      "score": 0.030720543062046524
+    },
+    {
+      "source_group_id": "clic-professional-martyn-seddon-220",
+      "png_sha256": "d7ad93fef7a0abcfb969c0d4f5e93f16519acadd787aeb01c37652fa08e818d6",
+      "plaintext_bytes": 512,
+      "score": 2.828910755130077
+    },
+    {
+      "source_group_id": "clic-professional-martyn-seddon-220",
+      "png_sha256": "27ddcfee05d6f69f9231fa30baaea4b487be2fa8634eb3224a0eb29940078e50",
+      "plaintext_bytes": 8192,
+      "score": 4.7521848275943235
+    },
+    {
+      "source_group_id": "clic-professional-michael-durana-82941",
+      "png_sha256": "b8f57d61128c907696bb640921ba873eea1b5455aba3489c6877b02b37c6fc0f",
+      "plaintext_bytes": 0,
+      "score": -15.447271105633208
+    },
+    {
+      "source_group_id": "clic-professional-michael-durana-82941",
+      "png_sha256": "2a53fc67ef97104b28e15d67ceb4ea0a7ea98131a059b7eb26044da961b87621",
+      "plaintext_bytes": 64,
+      "score": 8.101802454428169
+    },
+    {
+      "source_group_id": "clic-professional-michael-durana-82941",
+      "png_sha256": "f61f7be6094e5a9b6e9d60c01050fcab31aa3c9eb129d13d2c6142bbc429a9b5",
+      "plaintext_bytes": 512,
+      "score": 8.05104355993448
+    },
+    {
+      "source_group_id": "clic-professional-michael-durana-82941",
+      "png_sha256": "5325470cd5def3529a421ba40742098b081fc91deb391f755e1b2dff1accce8c",
+      "plaintext_bytes": 8192,
+      "score": 6.655717381898681
+    },
+    {
+      "source_group_id": "clic-professional-mullermarc-184",
+      "png_sha256": "e108c9c6d0b5f947e644c7d8bc6e12a516392ab21cc727410c5548d5aa2302b3",
+      "plaintext_bytes": 0,
+      "score": -2.4953592195658296
+    },
+    {
+      "source_group_id": "clic-professional-mullermarc-184",
+      "png_sha256": "96bd7047ca7948214bec20aba3d1076dd36f690cd115e0c0e865d85926fd53f9",
+      "plaintext_bytes": 64,
+      "score": 0.4765257945641421
+    },
+    {
+      "source_group_id": "clic-professional-mullermarc-184",
+      "png_sha256": "725b1820266a922d4424260701d10611c71208f06e2f2036e679640611167110",
+      "plaintext_bytes": 512,
+      "score": 5.565135038012702
+    },
+    {
+      "source_group_id": "clic-professional-mullermarc-184",
+      "png_sha256": "d39ff885c0cdd42718e0637b321d0b48165e5f76570601e2cead8d2e6cf4eef2",
+      "plaintext_bytes": 8192,
+      "score": 5.526749883244992
+    },
+    {
+      "source_group_id": "clic-professional-nomao-saeki-33553",
+      "png_sha256": "8d935e4010aeb61c1dc64661b4ff8567ad1a6e181a198e618a1fac6b1e224b1d",
+      "plaintext_bytes": 0,
+      "score": -7.937081796854134
+    },
+    {
+      "source_group_id": "clic-professional-nomao-saeki-33553",
+      "png_sha256": "f1868e2483a59d439f775612882f142e4b4ef095af774a1f89193291e9a9d55b",
+      "plaintext_bytes": 64,
+      "score": 3.8900484741263406
+    },
+    {
+      "source_group_id": "clic-professional-nomao-saeki-33553",
+      "png_sha256": "901ccbe3abf6f55e3f6f071a7717b4a2efda02ef063bc58d76ddb5eaed089f2d",
+      "plaintext_bytes": 512,
+      "score": 8.135088031562045
+    },
+    {
+      "source_group_id": "clic-professional-nomao-saeki-33553",
+      "png_sha256": "7b254434e2bb6f01eceef82392d2a66f9c22f6eb922570f69efbcb734c74684f",
+      "plaintext_bytes": 8192,
+      "score": 7.4936398668307955
+    },
+    {
+      "source_group_id": "clic-professional-paul-itkin-46101",
+      "png_sha256": "ea462ccac4ab43884c6e0b0aca65e32ab85cbdc53de40ef6a76fb15e4f302e93",
+      "plaintext_bytes": 0,
+      "score": -6.097279241413526
+    },
+    {
+      "source_group_id": "clic-professional-paul-itkin-46101",
+      "png_sha256": "87d1f5bd80db335f482137c8e25bc2ffd5492f95212b7778a8c67146aa197ecc",
+      "plaintext_bytes": 64,
+      "score": 4.697737013286512
+    },
+    {
+      "source_group_id": "clic-professional-paul-itkin-46101",
+      "png_sha256": "b03a5cb7528224b52880eecc8fb7e7feba4e7df73deca275917dfa121b959467",
+      "plaintext_bytes": 512,
+      "score": 6.364140850768363
+    },
+    {
+      "source_group_id": "clic-professional-paul-itkin-46101",
+      "png_sha256": "862e4c0cd775624d792985c152aa215433abae53646accea5713c77c0009e602",
+      "plaintext_bytes": 8192,
+      "score": 5.675902304566378
+    },
+    {
+      "source_group_id": "clic-professional-philipp-reiner-207",
+      "png_sha256": "a0e14e4054efb6bcd0a9d7ba6382fb6eec71b0cc39f8b97fae20d55b26c38b50",
+      "plaintext_bytes": 0,
+      "score": -2.76323676957604
+    },
+    {
+      "source_group_id": "clic-professional-philipp-reiner-207",
+      "png_sha256": "69e7916c135d14e879ddb0e190694f8e1072c3156ca4d2f04622166df59e63f9",
+      "plaintext_bytes": 64,
+      "score": 0.7708160944305162
+    },
+    {
+      "source_group_id": "clic-professional-philipp-reiner-207",
+      "png_sha256": "088faab7ec072d603346a623780b33e7b6cbfed9749c31480e6d9dad19b204b6",
+      "plaintext_bytes": 512,
+      "score": 3.984786655569237
+    },
+    {
+      "source_group_id": "clic-professional-philipp-reiner-207",
+      "png_sha256": "1947ddb9f69c7b1db8b67268c9f58e54626758741be441dedce2947b95b82828",
+      "plaintext_bytes": 8192,
+      "score": 2.5312767586539877
+    },
+    {
+      "source_group_id": "clic-professional-philippe-wuyts-45997",
+      "png_sha256": "97a1fcf4ee86c61be2281ebc4dd649d007fc80308c9e2bbf1a9a2f8c8819a54a",
+      "plaintext_bytes": 0,
+      "score": -6.263432412355227
+    },
+    {
+      "source_group_id": "clic-professional-philippe-wuyts-45997",
+      "png_sha256": "db74e608d1e20608ac35e9116a037a599e87a9fe2837d976003ce623de2a074b",
+      "plaintext_bytes": 64,
+      "score": 4.562027065107852
+    },
+    {
+      "source_group_id": "clic-professional-philippe-wuyts-45997",
+      "png_sha256": "20c93fe80aa7bc93130b09d700f29d8e657f92cc112c2772455f5db9d8aa00b6",
+      "plaintext_bytes": 512,
+      "score": 4.925689383935073
+    },
+    {
+      "source_group_id": "clic-professional-philippe-wuyts-45997",
+      "png_sha256": "3384e23c95256750eb7a57a4e3d96e5d881c020dc7e5e3f86d052c35cc367722",
+      "plaintext_bytes": 8192,
+      "score": 5.756863918845633
+    },
+    {
+      "source_group_id": "clic-professional-roberto-nickson-48063",
+      "png_sha256": "8047a15a03f9f8b263f41e8492d986e4586b7752375df4de918000cdf99e878f",
+      "plaintext_bytes": 0,
+      "score": -6.706769944326899
+    },
+    {
+      "source_group_id": "clic-professional-roberto-nickson-48063",
+      "png_sha256": "ac2258f651caba2933e83ed428cfb558e92a1227f99cf98da2eae6b5088f0ec3",
+      "plaintext_bytes": 64,
+      "score": 5.960253375928366
+    },
+    {
+      "source_group_id": "clic-professional-roberto-nickson-48063",
+      "png_sha256": "d8afb49ee2cd1e5abcd27e4be1b05554ed1ae2f2ca9c3154b58607f4df9c183a",
+      "plaintext_bytes": 512,
+      "score": 4.069154099580169
+    },
+    {
+      "source_group_id": "clic-professional-roberto-nickson-48063",
+      "png_sha256": "cbf3c2dc47a8e8a5d502b4f32495b326025c7a11d58d68f4bae40d6a9eea35e3",
+      "plaintext_bytes": 8192,
+      "score": 5.814410034362783
+    },
+    {
+      "source_group_id": "clic-professional-schicka-307",
+      "png_sha256": "b876683f5d65e5046ba0d9ce7d518d470738bc1a784fdc5baf0d8b6702e22532",
+      "plaintext_bytes": 0,
+      "score": -5.7300151812827576
+    },
+    {
+      "source_group_id": "clic-professional-schicka-307",
+      "png_sha256": "2fbf50fca7b71e474247a6c9f34cc46556a15b11c02478ada0a4aa963858862b",
+      "plaintext_bytes": 64,
+      "score": 4.35372148120147
+    },
+    {
+      "source_group_id": "clic-professional-schicka-307",
+      "png_sha256": "686f976d37d581d3e98b73dfe92eba1d6bdff280a29dc5482ec272e62fa6da5c",
+      "plaintext_bytes": 512,
+      "score": 6.15633321644676
+    },
+    {
+      "source_group_id": "clic-professional-schicka-307",
+      "png_sha256": "75161e39e9714e48d63583f37e1331dc272b6767975f38640292959985b3720c",
+      "plaintext_bytes": 8192,
+      "score": 5.7513173707140055
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-1045",
+      "png_sha256": "024121d6adecdb5756048cd810c7a9728ffa895004601ba35c1806c3cf18df67",
+      "plaintext_bytes": 0,
+      "score": -4.500700667721434
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-1045",
+      "png_sha256": "a63a10d61a9a927e861f74ece2832bd66cf07d563e41829276bbcd4c693d812c",
+      "plaintext_bytes": 64,
+      "score": 4.328287906360917
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-1045",
+      "png_sha256": "66a904bea86e33395baf5a176cd560827d4b7d56edf8ec1984d500668f8fa939",
+      "plaintext_bytes": 512,
+      "score": 2.151386590077589
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-1045",
+      "png_sha256": "6676ba6a315d28224def4ddd6885f089345dfd6dcd5b55ac913fdede7939664d",
+      "plaintext_bytes": 8192,
+      "score": 2.356445437664555
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-21232",
+      "png_sha256": "8ac46d1e687a0c90b9e45bce4a12731c145ba555fcf42e769cc1d6d01086f932",
+      "plaintext_bytes": 0,
+      "score": -15.160657439080525
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-21232",
+      "png_sha256": "ed7e52d3650aa59f6e02ed904899d71b45850294dd8eb00c2ab1e6d6aeeb192f",
+      "plaintext_bytes": 64,
+      "score": 7.825434302343046
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-21232",
+      "png_sha256": "1e6b995cf376006de090ecb549f0686973cd7db42c9fc45eec83a641509ce2b0",
+      "plaintext_bytes": 512,
+      "score": 8.86926166099696
+    },
+    {
+      "source_group_id": "clic-professional-sergey-zolkin-21232",
+      "png_sha256": "0fd7d9e30fbb9f89a8394d437d8195db8b5f6f74ed26e6eb9673087bcc54ecbb",
+      "plaintext_bytes": 8192,
+      "score": 6.94528051820223
+    },
+    {
+      "source_group_id": "clic-professional-stefan-kunze-26931",
+      "png_sha256": "7ffc9da5540bc53f738d19be6b134ca023cd6fe554e16cbc04173cfcb28633c6",
+      "plaintext_bytes": 0,
+      "score": -11.186367104281368
+    },
+    {
+      "source_group_id": "clic-professional-stefan-kunze-26931",
+      "png_sha256": "2b27e2d4b8e41434e367b11d15945124a109805b788792a87062f3e484bdf5bd",
+      "plaintext_bytes": 64,
+      "score": 7.438734585013581
+    },
+    {
+      "source_group_id": "clic-professional-stefan-kunze-26931",
+      "png_sha256": "6a5470f33a9d7ece8defa8e8794ff8b097f0694e227a82b908a3bd4fda2d5a8b",
+      "plaintext_bytes": 512,
+      "score": 7.555087682990813
+    },
+    {
+      "source_group_id": "clic-professional-stefan-kunze-26931",
+      "png_sha256": "285feca50b67c58e8f6e77a4aaea5235091147db320c8de1c4085b480382e3fa",
+      "plaintext_bytes": 8192,
+      "score": 6.338183784100529
+    },
+    {
+      "source_group_id": "clic-professional-thong-vo-428",
+      "png_sha256": "06c95b39d995f34aaeab4fa19ce090cf4d5eed11e72453ee28371c0a64caf857",
+      "plaintext_bytes": 0,
+      "score": 5.599808283240346
+    },
+    {
+      "source_group_id": "clic-professional-thong-vo-428",
+      "png_sha256": "e1d23e453b397d5e5be99acf74e4336125f479ff5ac715145ee9b00455cfc9c8",
+      "plaintext_bytes": 64,
+      "score": 5.555048208412865
+    },
+    {
+      "source_group_id": "clic-professional-thong-vo-428",
+      "png_sha256": "846082703774b8583c3491e56ec8614e3295e176491169667589f9a736259fcd",
+      "plaintext_bytes": 512,
+      "score": 4.513092646157027
+    },
+    {
+      "source_group_id": "clic-professional-thong-vo-428",
+      "png_sha256": "e6e420dd705f6581070c10c6ad655c03fdd56944bec2335827cb90f5f581ce5b",
+      "plaintext_bytes": 8192,
+      "score": 5.102623359207952
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-222",
+      "png_sha256": "01d4c1ef6965155ce6b28bd6b1a23b227124dceabddf873f0a32a5b85c79f558",
+      "plaintext_bytes": 0,
+      "score": -1.4260121704851563
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-222",
+      "png_sha256": "68cca33a2f0a35811f2d0384f1300bd95d2c87d79fa2876bf57fdaa8ce002cfd",
+      "plaintext_bytes": 64,
+      "score": -0.5279948306459903
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-222",
+      "png_sha256": "0cec727e322af41c5ddfec54c3edc7f4fb2c8cf2a92ac242d48bf2253cc08e62",
+      "plaintext_bytes": 512,
+      "score": 1.5215101009757834
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-222",
+      "png_sha256": "00f95a0cfa8c4e9d6a55e34524de8a749f7a1551cc22534988b28401ea495a5d",
+      "plaintext_bytes": 8192,
+      "score": 1.0172605826356835
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-27493",
+      "png_sha256": "01e1f3441f741a23a2cf4791f9aa5847ff3c62ba95c1ee48be0bcb65c7b37cec",
+      "plaintext_bytes": 0,
+      "score": -3.957832412636271
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-27493",
+      "png_sha256": "096b6fd15d271acbcb69fa001edf034f60798ab608774905461a1e83a8655969",
+      "plaintext_bytes": 64,
+      "score": 2.3236699503256197
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-27493",
+      "png_sha256": "d5afee84e8178e3b7de096f30e85862fd10a4748e370e721a07f5d28126a3706",
+      "plaintext_bytes": 512,
+      "score": 5.140750344566577
+    },
+    {
+      "source_group_id": "clic-professional-todd-quackenbush-27493",
+      "png_sha256": "ee3833bdbabd253929678181bbfd57256b9864209760d16cac0838e74d9974b6",
+      "plaintext_bytes": 8192,
+      "score": 6.443440438206984
+    },
+    {
+      "source_group_id": "clic-professional-veeterzy-82537",
+      "png_sha256": "c6a73ea38b23dc2d03682219dc43fd5100bbf7bb1209096c4082224c7b193ade",
+      "plaintext_bytes": 0,
+      "score": -5.187114468459532
+    },
+    {
+      "source_group_id": "clic-professional-veeterzy-82537",
+      "png_sha256": "f6468b3de38fb6c46332450247dde5eed85194f0ecbed040188579a5981f9c88",
+      "plaintext_bytes": 64,
+      "score": -3.189497530270524
+    },
+    {
+      "source_group_id": "clic-professional-veeterzy-82537",
+      "png_sha256": "13b155d50ae0ea4f96a7c3e9726a18ed11c9914b0012147f1219a2e412b17843",
+      "plaintext_bytes": 512,
+      "score": 3.179648751768024
+    },
+    {
+      "source_group_id": "clic-professional-veeterzy-82537",
+      "png_sha256": "e22ddbfbff7625a90862dbe9147fdacea8857e739a6fae29773392ed627a5ef8",
+      "plaintext_bytes": 8192,
+      "score": 2.174655556204808
+    },
+    {
+      "source_group_id": "clic-professional-vita-vilcina-3055",
+      "png_sha256": "a8b4341f73f07a700d4b3d92aa9b4ad1a17917c5232ca8a88e57f4759d5cc451",
+      "plaintext_bytes": 0,
+      "score": -4.046063882695927
+    },
+    {
+      "source_group_id": "clic-professional-vita-vilcina-3055",
+      "png_sha256": "5aa76e87c010dde56e84e4d8086fe2c4df6f85cb72868523fd2f7968ef6d35a4",
+      "plaintext_bytes": 64,
+      "score": 5.360316682943703
+    },
+    {
+      "source_group_id": "clic-professional-vita-vilcina-3055",
+      "png_sha256": "1c9340d64e74672e26856d211c8ce3db483fa2a900b489b7fb7a2426607607f7",
+      "plaintext_bytes": 512,
+      "score": 9.96735699009282
+    },
+    {
+      "source_group_id": "clic-professional-vita-vilcina-3055",
+      "png_sha256": "57852e728a498d9c92d5f400174112bdcb1a78eb7903dc7a5560c87d9adc33e2",
+      "plaintext_bytes": 8192,
+      "score": 8.147120372260693
+    },
+    {
+      "source_group_id": "clic-professional-wojciech-szaturski-3611",
+      "png_sha256": "ecdd3ec28588130e7379f58269032d193098250cbb09ddee634beb512b72cd65",
+      "plaintext_bytes": 0,
+      "score": -6.284877909750028
+    },
+    {
+      "source_group_id": "clic-professional-wojciech-szaturski-3611",
+      "png_sha256": "1e90cb26b8eb666e2f4930a4830d6ec6b2750d18310020b79b9876f5701c52b1",
+      "plaintext_bytes": 64,
+      "score": 0.2665586327567768
+    },
+    {
+      "source_group_id": "clic-professional-wojciech-szaturski-3611",
+      "png_sha256": "11743eb054ee452dd3ad3c80b66f980613e48740d2d11f7cb015a322bd94fc95",
+      "plaintext_bytes": 512,
+      "score": 3.261426912154465
+    },
+    {
+      "source_group_id": "clic-professional-wojciech-szaturski-3611",
+      "png_sha256": "4d5f28907a11788164a11733331e520e82c1ca5c18e3dc970b185ab198a983ef",
+      "plaintext_bytes": 8192,
+      "score": 1.8154975733862015
+    },
+    {
+      "source_group_id": "clic-professional-zugr-108",
+      "png_sha256": "90e2030ebb7cebbaa31c15140518e60b3ec8a084fef6620f384adb45834e1932",
+      "plaintext_bytes": 0,
+      "score": -8.574381647080942
+    },
+    {
+      "source_group_id": "clic-professional-zugr-108",
+      "png_sha256": "f56a3e1d618c67a565d82c49f10843e11ad8d08a32ef54a452df5f1d758cdbc6",
+      "plaintext_bytes": 64,
+      "score": 4.219990032515156
+    },
+    {
+      "source_group_id": "clic-professional-zugr-108",
+      "png_sha256": "0faa5725068efc2a34efa6a483d5d7da9fd4436ef8f82f1f78d38f03312aabd8",
+      "plaintext_bytes": 512,
+      "score": 5.612164070357833
+    },
+    {
+      "source_group_id": "clic-professional-zugr-108",
+      "png_sha256": "d3ffa1f46cde3763bd7543c620b307a674627b30aa47282dffcbd121aba70432",
+      "plaintext_bytes": 8192,
+      "score": 5.4892338866399655
+    }
+  ]
+}
