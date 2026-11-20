@@ -1,35 +1,41 @@
 """Generate RGB carrier images using the pretrained CIFAR-10 diffusion model.
 
-The initial CPU baseline is unconditional. Its native 32-pixel images are
-resized to 512 pixels before embedding to provide usable message capacity.
+The CPU baseline is unconditional. A seed fixes the starting noise, DDIM
+denoises it, and the native 32-pixel image is resized to 512 pixels before
+embedding to provide usable Fourier capacity. Inference runs through the
+backend in ``backend.py`` (ONNX Runtime by default). With
+``LACKRYPT_DIFFUSION_BACKEND=torch``, the original diffusers pipeline and
+torch seeding are used, so carriers made before the ONNX switch reproduce.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
-from importlib.metadata import version
 import io
 import json
-import os
-from pathlib import Path
-import threading
 import time
 
 import numpy as np
 from PIL import Image, PngImagePlugin
 
-MODEL_ID = "google/ddpm-cifar10-32"
-MODEL_REVISION = "267b167dc01f0e4e61923ea244e8b988f84deb80"
-_generation_lock = threading.Lock()
+from . import sampler
+from .backend import (
+    MODEL_ID,
+    MODEL_REVISION,
+    GenerationBusy,
+    GenerationUnavailable,
+    backend_name,
+    cache_directory,
+    load_model,
+    model_lock as _generation_lock,
+    runtime_versions,
+)
 
-
-class GenerationUnavailable(RuntimeError):
-    """The optional inference dependencies or checkpoint are unavailable."""
-
-
-class GenerationBusy(RuntimeError):
-    """A generation request is already using the shared CPU pipeline."""
+__all__ = [
+    "MODEL_ID", "MODEL_REVISION", "GenerationBusy", "GenerationConfig", "GenerationUnavailable",
+    "generate_carrier", "generate_png",
+]
 
 
 @dataclass(frozen=True)
@@ -45,38 +51,33 @@ class GenerationConfig:
 
 
 @lru_cache(maxsize=1)
-def _load_pipeline():
+def _legacy_pipeline():
+    """The original diffusers DDIM pipeline, kept so earlier seeds reproduce exactly."""
     try:
         import torch
         from diffusers import DDIMPipeline, DDIMScheduler
     except ImportError as error:
-        raise GenerationUnavailable(
-            'Carrier generation needs the optional diffusion dependencies. '
-            'Install them with python -m pip install -e ".[diffusion]" and restart the server.'
-        ) from error
-
-    source = os.environ.get("LACKRYPT_DIFFUSION_MODEL_PATH", MODEL_ID)
-    cache = os.environ.get("LACKRYPT_MODEL_CACHE")
-    if cache is None:
-        cache = str(Path(__file__).resolve().parents[2] / ".cache" / "huggingface")
+        raise GenerationUnavailable('The torch backend needs python -m pip install -e ".[diffusion-torch]".') from error
     try:
-        torch.set_num_threads(min(4, os.cpu_count() or 1))
         pipeline = DDIMPipeline.from_pretrained(
-            source,
-            revision=MODEL_REVISION if source == MODEL_ID else None,
-            cache_dir=cache,
-            use_safetensors=True,
-            low_cpu_mem_usage=False,
+            MODEL_ID, revision=MODEL_REVISION, cache_dir=str(cache_directory() / "huggingface"),
+            use_safetensors=True, low_cpu_mem_usage=False,
         )
         pipeline.scheduler = DDIMScheduler.from_config(pipeline.scheduler.config)
         pipeline.to("cpu")
         pipeline.set_progress_bar_config(disable=True)
         return pipeline
     except Exception as error:
-        raise GenerationUnavailable(
-            "The diffusion checkpoint could not be loaded. Check the model download "
-            "and the diffusion installation, then try again."
-        ) from error
+        raise GenerationUnavailable("The diffusion checkpoint could not be loaded with diffusers.") from error
+
+
+def _legacy_native(seed: int, steps: int) -> np.ndarray:
+    import torch
+
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    with torch.inference_mode():
+        image = _legacy_pipeline()(generator=generator, num_inference_steps=steps, eta=0.0).images[0]
+    return np.asarray(image.convert("RGB"), dtype=np.uint8)
 
 
 def generate_carrier(prompt: str, seed: int, config: GenerationConfig | None = None) -> np.ndarray:
@@ -90,24 +91,17 @@ def generate_carrier(prompt: str, seed: int, config: GenerationConfig | None = N
     if not _generation_lock.acquire(blocking=False):
         raise GenerationBusy("Another carrier is being generated. Try again when it finishes.")
     try:
-        pipeline = _load_pipeline()
-        import torch
-
-        generator = torch.Generator(device="cpu").manual_seed(seed)
         try:
-            with torch.inference_mode():
-                image = pipeline(
-                    generator=generator,
-                    num_inference_steps=config.steps,
-                    eta=0.0,
-                ).images[0]
-        except (RuntimeError, OSError) as error:
+            if backend_name() == "torch":
+                native = _legacy_native(seed, config.steps)
+            else:
+                noise = np.random.default_rng(seed).standard_normal((3, 32, 32))
+                native = sampler.generate(load_model(), noise, config.steps)
+        except GenerationUnavailable:
+            raise
+        except (RuntimeError, OSError, MemoryError) as error:
             raise GenerationUnavailable("Carrier generation could not finish. Check available memory and retry.") from error
-        if image.size != (32, 32):
-            raise GenerationUnavailable("The configured model does not match the 32-pixel CPU baseline.")
-        image = image.convert("RGB").resize(
-            (config.output_size, config.output_size), Image.Resampling.LANCZOS
-        )
+        image = Image.fromarray(native).resize((config.output_size, config.output_size), Image.Resampling.LANCZOS)
         return np.asarray(image, dtype=np.uint8)
     finally:
         _generation_lock.release()
@@ -118,22 +112,21 @@ def generate_png(seed: int, config: GenerationConfig | None = None) -> tuple[byt
     config = config or GenerationConfig()
     started = time.perf_counter()
     pixels = generate_carrier("", seed, config)
-    local_model = bool(os.environ.get("LACKRYPT_DIFFUSION_MODEL_PATH"))
     metadata = {
-        "generator": "diffusion_channel.v1",
+        "generator": "diffusion_channel.v2",
         "model_id": MODEL_ID,
         "requested_revision": MODEL_REVISION,
-        "model_source": "local mirror" if local_model else "Hugging Face pinned revision",
         "license": "Apache-2.0",
-        "scheduler": "DDIM",
+        "scheduler": "DDIM, eta 0, leading spacing",
+        "noise": ("torch.Generator(seed) via the diffusers DDIM pipeline" if backend_name() == "torch"
+                  else "NumPy default_rng(seed) standard normal"),
         "seed": seed,
         "steps": config.steps,
         "native_size": [32, 32],
         "output_size": [config.output_size, config.output_size],
         "resampling": "LANCZOS before embedding",
         "device": "cpu",
-        "torch_version": version("torch"),
-        "diffusers_version": version("diffusers"),
+        **runtime_versions(),
         "duration_seconds": round(time.perf_counter() - started, 3),
     }
     info = PngImagePlugin.PngInfo()

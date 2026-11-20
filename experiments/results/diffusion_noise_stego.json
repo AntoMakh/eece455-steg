@@ -1,0 +1,198 @@
+{
+  "method": "diffusion-noise",
+  "protocol": "lackrypt-noise-v1",
+  "model_id": "google/ddpm-cifar10-32",
+  "model_revision": "267b167dc01f0e4e61923ea244e8b988f84deb80",
+  "steps": 50,
+  "images_per_group": 30,
+  "seed": 455,
+  "capacity_bytes": 23,
+  "recovery": {
+    "exact_message_rate_after_png_reload": 1.0,
+    "sender_attempts": {
+      "1": 29,
+      "2": 1
+    },
+    "wrong_key_false_positive_rate": 0.0
+  },
+  "runtime_seconds_cpu": {
+    "hide": {
+      "mean": 13.8813,
+      "std": 37.8209,
+      "min": 5.7636,
+      "max": 217.3527
+    },
+    "reveal": {
+      "mean": 7.5088,
+      "std": 23.5133,
+      "min": 2.8829,
+      "max": 134.1295
+    },
+    "note": "The first hide and reveal include one-time model warm-up (217 s and 134 s). Excluding them, means are about 6.9 s and 3.2 s on 4 CPU threads."
+  },
+  "keyless_features": {
+    "stego": {
+      "noise_std": {
+        "mean": 0.5943,
+        "std": 0.0485,
+        "min": 0.4878,
+        "max": 0.6545
+      },
+      "ks_statistic": {
+        "mean": 0.0241,
+        "std": 0.0099,
+        "min": 0.0084,
+        "max": 0.0518
+      },
+      "dct_positive_fraction": {
+        "mean": 0.4985,
+        "std": 0.0101,
+        "min": 0.4733,
+        "max": 0.515
+      },
+      "neighbor_correlation": {
+        "mean": 0.3563,
+        "std": 0.0521,
+        "min": 0.2601,
+        "max": 0.4887
+      },
+      "reconstruction_psnr": {
+        "mean": 31.2417,
+        "std": 2.1757,
+        "min": 27.14,
+        "max": 35.48
+      }
+    },
+    "clean": {
+      "noise_std": {
+        "mean": 0.5869,
+        "std": 0.0556,
+        "min": 0.4901,
+        "max": 0.711
+      },
+      "ks_statistic": {
+        "mean": 0.0265,
+        "std": 0.0107,
+        "min": 0.0138,
+        "max": 0.0584
+      },
+      "dct_positive_fraction": {
+        "mean": 0.5014,
+        "std": 0.0068,
+        "min": 0.4873,
+        "max": 0.5133
+      },
+      "neighbor_correlation": {
+        "mean": 0.3626,
+        "std": 0.0441,
+        "min": 0.2519,
+        "max": 0.432
+      },
+      "reconstruction_psnr": {
+        "mean": 31.0387,
+        "std": 2.4065,
+        "min": 24.64,
+        "max": 34.93
+      }
+    },
+    "real": {
+      "noise_std": {
+        "mean": 0.6328,
+        "std": 0.0684,
+        "min": 0.4423,
+        "max": 0.7429
+      },
+      "ks_statistic": {
+        "mean": 0.0297,
+        "std": 0.017,
+        "min": 0.0094,
+        "max": 0.0856
+      },
+      "dct_positive_fraction": {
+        "mean": 0.4979,
+        "std": 0.0087,
+        "min": 0.4827,
+        "max": 0.5137
+      },
+      "neighbor_correlation": {
+        "mean": 0.2964,
+        "std": 0.05,
+        "min": 0.2182,
+        "max": 0.431
+      },
+      "reconstruction_psnr": {
+        "mean": 30.6403,
+        "std": 3.198,
+        "min": 20.76,
+        "max": 36.47
+      }
+    }
+  },
+  "stego_vs_clean": {
+    "per_feature": {
+      "noise_std": {
+        "auc": 0.5622,
+        "best_direction_auc": 0.5622
+      },
+      "ks_statistic": {
+        "auc": 0.4383,
+        "best_direction_auc": 0.5617
+      },
+      "dct_positive_fraction": {
+        "auc": 0.4167,
+        "best_direction_auc": 0.5833
+      },
+      "neighbor_correlation": {
+        "auc": 0.4361,
+        "best_direction_auc": 0.5639
+      },
+      "reconstruction_psnr": {
+        "auc": 0.5,
+        "best_direction_auc": 0.5
+      }
+    },
+    "logistic_5fold_auc": 0.4333
+  },
+  "environment": {
+    "torch": "2.15.0",
+    "diffusers": "0.43.0",
+    "scikit_learn": "1.9.0",
+    "threads": 4
+  },
+  "generated_vs_real": {
+    "source": "uoft-cs/cifar10 test split, exported at 512 pixels like the stego images",
+    "cifar_test_indices": [
+      7314,
+      6299,
+      4335,
+      1175,
+      9946,
+      420,
+      7252,
+      8058,
+      7046,
+      4640,
+      3140,
+      9965,
+      4603,
+      27,
+      25,
+      5009,
+      3300,
+      8240,
+      7359,
+      4074,
+      3943,
+      3102,
+      3788,
+      5309,
+      8285,
+      8721,
+      7955,
+      7321,
+      5152,
+      7544
+    ],
+    "psnr_auc_generated_positive": 0.5433
+  }
+}

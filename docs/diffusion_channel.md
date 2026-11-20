@@ -1,15 +1,47 @@
-# Diffusion carrier generation
+# Diffusion channel
 
-Lea owns `src/diffusion_channel/`. It generates an ordinary carrier image for
-the existing image embedding system. Recovery keys are shared separately.
+Lea owns `src/diffusion_channel/`. It has two independent features that share
+one pinned model:
+
+1. **Carrier generation** makes an ordinary image for the existing LSB and
+   Fourier embedding (below).
+2. **Noise-channel steganography** hides the message in the model's starting
+   noise, so the generated image itself carries it. It does not use Fourier
+   or LSB. See [noise-channel steganography](#noise-channel-steganography).
+
+A third mode, **layered**, combines the noise channel with Charbel's Fourier
+method. See [layered mode](#layered-mode-diffusion--fourier).
+
+Recovery keys are shared separately in every case.
 
 ## First runnable baseline
 
 The CPU implementation uses the Apache-2.0 pretrained checkpoint
 [`google/ddpm-cifar10-32`](https://huggingface.co/google/ddpm-cifar10-32), pinned to
 revision `267b167dc01f0e4e61923ea244e8b988f84deb80`. Its DDPM-trained UNet runs
-with a DDIM scheduler. It is unconditional, so generation uses a seed and a
-step count, with an empty prompt in the shared Python interface.
+with deterministic DDIM sampling. It is unconditional, so generation uses a
+seed and a step count, with an empty prompt in the shared Python interface.
+
+### Inference backend
+
+Inference runs on **ONNX Runtime** by default (`src/diffusion_channel/backend.py`).
+PyTorch alone is larger than the 500 MB Python function limit on Vercel's free
+plan, while ONNX Runtime is a few tens of megabytes. The repository ships only
+the network graph (`resources/ddpm_cifar10_32_unet.onnx`, about 400 KB). Its
+293 weight tensors are external-data references to byte ranges inside the
+checkpoint's own `diffusion_pytorch_model.safetensors`. That file (143 MB) is
+downloaded once from the pinned Hugging Face revision, needs no account or API
+key, is checked against SHA-256
+`1558dbe3fb093b0857d473e376b711eeda1b186c557be5e85b3a56300cd49f0f`, and is
+cached. `experiments/diffusion/export_onnx.py` regenerates the graph. It maps
+the checkpoint's legacy attention names (`query`, `key`, `value`,
+`proj_attn`) and verifies every linked tensor byte for byte.
+
+On this machine, ONNX Runtime matched the PyTorch UNet to within 1.3e-6 and
+took 36 ms per network call instead of 61 ms. Images hidden with the PyTorch
+backend revealed correctly with ONNX Runtime (6 of 6). With one CPU core,
+revealing took about 5.3 s. Set `LACKRYPT_DIFFUSION_BACKEND=torch` (with the
+`diffusion-torch` extra) to use PyTorch and diffusers instead.
 
 The model produces **32 x 32** images. This baseline resizes them to **512 x
 512** with Lanczos resampling **before embedding** so the Fourier packet has
@@ -27,16 +59,17 @@ python -m diffusion_channel --seed 42 --steps 50 --output carrier.png
 python web/server.py
 ```
 
-The first model load downloads approximately 143 MB of weights in addition to
-the optional Python dependencies. CPU generation can take several minutes,
-depending on the machine. The model is kept in memory for subsequent website
-requests. The default download cache is `.cache/huggingface/` inside the
-checkout. Set `LACKRYPT_MODEL_CACHE` to use another cache directory.
+The first model load downloads the 143 MB weights file. The model is then
+kept in memory for later website requests. The default cache is
+`.cache/lackrypt-model/` inside the checkout, or the system temporary
+directory when the checkout is read-only, as on serverless hosts. Set
+`LACKRYPT_MODEL_CACHE` to choose another directory.
+`LACKRYPT_DIFFUSION_THREADS` sets the number of inference threads. The default
+is the number of cores the process may use, at most 4.
 
-For an offline setup, `LACKRYPT_DIFFUSION_MODEL_PATH` can point to a local mirror
-containing the pinned checkpoint's `model_index.json`, `config.json`,
-`scheduler_config.json`, and `diffusion_pytorch_model.safetensors`. The source
-is recorded as a local mirror. Use the model files from the pinned revision.
+For an offline setup, set `LACKRYPT_DIFFUSION_MODEL_PATH` to a directory that
+holds the pinned `diffusion_pytorch_model.safetensors`. Its checksum is
+verified.
 
 In the **Sender** page, choose **Generate image**. The resulting image appears
 in the carrier preview and feeds the existing LSB or Fourier encryption flow.
@@ -62,7 +95,12 @@ remain available while generation runs.
 
 The CLI writes a PNG atomically and prints its SHA-256 and metadata. PNG
 metadata records model revision, seed, scheduler, native and exported sizes,
-resampling, library versions, device, and duration. Exact pixel reproducibility
+resampling, inference backend and version, device, and duration. Under ONNX Runtime,
+starting noise comes from NumPy's `default_rng(seed)`, so a seed gives a
+different image than it did under the earlier diffusers pipeline. Set
+`LACKRYPT_DIFFUSION_BACKEND=torch` to use that original pipeline and torch
+seeding, for example to regenerate the carriers behind
+`experiments/results/lsb_fourier_diffusion_transfer.json`. Exact pixel reproducibility
 should be checked within the same software and hardware environment.
 
 ## Evaluation handoff
@@ -76,3 +114,176 @@ is for experiment records.
 
 Higher-resolution and prompt-conditioned models can replace this baseline
 after their resource use and embedding compatibility have been measured.
+
+## Noise-channel steganography
+
+A diffusion model turns random Gaussian noise into an image. Here the sender
+chooses that noise: the encrypted message sets the signs of its frequency
+coefficients. With deterministic DDIM sampling (eta = 0), the noise maps to one
+image. The receiver runs DDIM backwards (inversion) to estimate the noise and
+reads the message with the key. No cover image is involved.
+
+### Hide, reveal, detect
+
+```sh
+python -m diffusion_channel hide --message "meet at noon" --output stego.png
+python -m diffusion_channel reveal --image stego.png --key <64 hex characters>
+python -m diffusion_channel detect --image stego.png [--key <64 hex characters>]
+```
+
+```python
+from diffusion_channel import hide_message, reveal_message, detect
+
+result = hide_message(b"meet at noon", key)        # key: 32 random bytes
+reveal_message(result.image, key)                   # b"meet at noon"
+detect(result.image)                                # keyless statistics
+detect(result.image, key)["keyed"]["message_found"] # True
+```
+
+| Route | Role | Request | Response |
+|---|---|---|---|
+| `POST /api/diffusion/hide` | Sender | `message` (up to 23 UTF-8 bytes) | base64 PNG, hex key, metadata |
+| `POST /api/diffusion/reveal` | Receiver | `image` (base64 PNG), `key` | `message` |
+| `POST /api/diffusion/detect` | either | `image`, optional `key` | keyless statistics, keyed result, summary |
+
+Errors follow the carrier route: invalid input or a wrong key returns 422, a
+busy model 429, and missing dependencies or weights 503. All model use shares
+one lock with carrier generation.
+
+### How a message becomes noise
+
+1. **Frame.** The message is sealed into a fixed 40-byte frame: an 8-byte
+   random salt, 24 bytes of AES-256-CTR ciphertext (a length byte, the message,
+   zero padding), and an 8-byte truncated HMAC-SHA256 tag. Encryption and MAC
+   keys are derived per salt with HKDF-SHA256 from the 32-byte recovery key.
+   The 33-byte AES-GCM packet used elsewhere would leave too little room.
+2. **Error correction.** A rate-1/2, constraint-length-7 convolutional code
+   (generators 171 and 133 octal) produces 652 coded bits. Each coded bit is
+   repeated over about five of the 3,072 noise coefficients (3 × 32 × 32).
+3. **Layout.** A key-derived permutation assigns coefficients to coded bits,
+   and a key-derived AES-CTR keystream masks every sign. Without the key, the
+   signs are indistinguishable from coin flips.
+4. **Noise.** Coefficient *i* is `sign_i × |z_i|` with fresh `z_i ~ N(0, 1)`.
+   The orthonormal inverse DCT of these coefficients is the starting noise.
+   Uniform signs times half-normal magnitudes are exactly standard normal, and
+   an orthonormal transform preserves an i.i.d. N(0, I) vector, so the stego
+   noise has the same distribution as ordinary starting noise.
+5. **Image.** DDIM runs 50 steps from that noise. The 32 × 32 result is saved
+   as 8-bit RGB and zoomed 16× with nearest-neighbor blocks to 512 × 512 pixel
+   art. Lanczos stretching made blurry, suspicious shapes, and the block zoom
+   lets the receiver recover the exact 32-pixel image.
+
+### How the receiver reads it
+
+The receiver averages each 16 × 16 block back to the 32-pixel image, runs 50
+DDIM inversion steps, and takes the DCT of the estimated noise. Each
+coefficient's value, scaled by a reliability weight for its frequency band
+(`resources/llr_weights.json`, refit with
+`experiments/diffusion/fit_reliability.py`), is a soft vote for its masked
+bit. Votes are summed per coded bit and decoded with a soft-decision Viterbi
+decoder. The tag then confirms the key and the frame.
+
+Inversion is approximate. Rounding to 8 bits is the main error source: only
+about 76% of raw coefficient signs come back, with low frequencies more
+reliable than high ones. The error correction absorbs this for most noise
+draws. For the rest, the sender reveals every image before returning it and
+retries with fresh noise, up to four draws. A returned PNG is therefore known
+to decode on the same software stack.
+
+### Detection
+
+* **With the key**: inversion plus tag verification gives a definite answer.
+  A wrong key passes the 64-bit tag with probability 2^-64.
+* **Without the key**: `detect` reports statistics of the inverted noise
+  (spread, Kolmogorov-Smirnov distance from a Gaussian, fraction of positive
+  DCT coefficients, neighbor correlation) and the PSNR between the image and
+  its regeneration from that noise. By construction, these statistics are not
+  expected to separate stego images from clean images made by the same model.
+  The evaluation below confirms this. Regeneration PSNR also failed to separate
+  model output from real CIFAR-10 photographs, so it is shown as a measurement,
+  not as evidence of origin.
+
+### Evaluation
+
+```sh
+python experiments/diffusion/evaluate_noise_stego.py --count 30 \
+    --real-dataset .cache/datasets/cifar10-test.parquet \
+    --output experiments/results/diffusion_noise_stego.json
+```
+
+Results from `experiments/results/diffusion_noise_stego.json` (30 images per
+group, seed 455, 4 CPU threads):
+
+| Measure | Result |
+|---|---|
+| Exact message recovery after PNG reload | 30 / 30 |
+| Sender noise draws needed | 1 draw for 29 images, 2 for 1 |
+| Wrong-key false positives | 0 / 30 |
+| Hide time, after warm-up (PyTorch backend) | about 6.9 s mean (fastest 5.8 s) |
+| Reveal time, after warm-up (PyTorch backend) | about 3.2 s mean (fastest 2.9 s) |
+| First request (model warm-up) | 217 s hide, 134 s reveal |
+| Stego vs clean, keyless logistic model (5-fold AUC) | 0.43 (chance is 0.5) |
+| Stego vs clean, best single statistic (AUC either direction) | 0.58 |
+| Generated vs real CIFAR-10, regeneration PSNR (AUC) | 0.54 |
+
+With 30 images per group, AUCs between roughly 0.35 and 0.65 are consistent
+with chance. A larger run would narrow this. This run used the PyTorch
+backend. On ONNX Runtime, hiding took about 4 s and revealing about 2 s with 4
+threads, and the decoder weights were refit on ONNX output (76% raw sign
+accuracy).
+
+### Layered mode (diffusion + Fourier)
+
+`diffusion_channel.layered` is a separate mode built on top of the plain
+noise channel. It does not change the noise channel or Charbel's Fourier code.
+
+1. A fresh 16-byte session secret, prefixed with a 4-byte marker, is hidden
+   in the diffusion noise with `hide_message` and the recovery key.
+2. The message is encrypted with Charbel's AES-256-GCM packet under a key
+   derived from the session secret (HKDF-SHA256), then embedded with
+   `hide_fourier` into the same 512-pixel image.
+3. The sender re-reads the noise layer from the final image and retries with
+   a new session if either layer fails.
+
+Fourier embedding changes one non-DC frequency in each 8 × 8 blue-channel
+block. Each 16 × 16 block the diffusion receiver averages contains four whole
+8 × 8 blocks, so the noise layer sees only rounding and clipping effects.
+Capacity rises from 23 to 129 message bytes. On the real model, three
+96-byte messages each round-tripped on the first attempt (about 10 s to hide,
+3 s to open). Fourier changes about 60% of pixels by at most one blue level,
+which is invisible. However, exported pixel-art blocks are otherwise
+perfectly flat, so a detector that checks block flatness would flag layered
+images where plain noise-channel images pass. This is the detectability cost
+of the extra capacity.
+
+The Sender page offers **Diffusion + Fourier · layered** (`POST
+/api/layered/hide`). The Receiver needs no new option: `/api/diffusion/reveal`
+reads the noise layer and, when it finds the marker, opens the Fourier layer
+too. Its response names the `method`.
+
+```python
+from diffusion_channel.layered import hide_layered, open_image
+
+result = hide_layered(b"a longer message, up to 129 bytes", key)
+open_image(result.image, key)   # ("diffusion+fourier", b"a longer message, up to 129 bytes")
+```
+
+### Limitations and next steps
+
+* Capacity is 23 bytes per image. This suits a short note or a key, not long
+  text.
+* Recovery requires the exact PNG. Resizing, cropping, or lossy compression
+  breaks the inversion. Messages are also tied to the pinned checkpoint, step
+  count, and 50-step schedule.
+* Inversion is deterministic on one machine. Cross-machine floating-point
+  differences have not been measured. The sender's self-check runs on the
+  server that also serves the receiver.
+* An attacker who collects several images made with the **same key** could
+  look for coefficient pairs whose signs agree more than chance, because the
+  layout depends only on the key. Use a fresh key per image, as the website
+  does.
+* **256-pixel models (later).** `google/ddpm-church-256` (114M parameters)
+  takes about 1.6 s per step on 4 CPU threads. Ten DDIM steps take about 19 s
+  to generate and 19 s to invert. In a two-image trial, the lowest 32 × 32
+  DCT coefficients recovered 78-86% of signs. This would give far more capacity
+  and photographic images, but each message would take about a minute on CPU.
