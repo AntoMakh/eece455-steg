@@ -102,7 +102,8 @@ def _local_sender(database):
         def log_message(self, format, *args):
             pass
 
-    token, _ = BenchmarkHandler.accounts.register("benchmark", secrets.token_urlsafe(24), "LSB benchmark")
+    token, session = BenchmarkHandler.accounts.register("benchmark", secrets.token_urlsafe(24), "LSB benchmark")
+    BenchmarkHandler.accounts.set_progress(session["user"]["id"], {"course_passed": True})
     with ThreadingHTTPServer(("127.0.0.1", 0), BenchmarkHandler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -215,6 +216,7 @@ def _sender_page(database, browser_executable):
             context.add_cookies([{"name": "lackrypt_session", "value": token, "url": url, "httpOnly": True}])
             page = context.new_page()
             page.goto(url + "/app#sender")
+            page.wait_for_function("document.body.dataset.auth === 'ready'")
             page.locator("#hide-method").select_option("lsb")
             yield page, BrowserError, browser.version
         finally:

@@ -14,7 +14,7 @@ server terminal open while using the site. The launcher checks whether
 Lackrypt is already running before attempting another start.
 
 Open `http://127.0.0.1:8000/`. Signed-out visitors see the landing page;
-**Start learning** or **Create account** opens `/login`. New accounts begin in
+**Start learning** or **Create account** opens `/login`. Every account begins in
 **Learn**: seven short interactive lessons and a quiz. Passing the quiz
 unlocks the rest of the workspace at `/app`:
 
@@ -76,8 +76,8 @@ message into the diffusion model's starting noise and denoises it into a new
 on the server before export, so a returned PNG is known to decode. Expect about
 10 seconds per image on CPU, plus the model load on the first request.
 
-The **Receiver** page uses the same 64-character key format as Fourier. For a
-square 512-pixel PNG it tries the diffusion decoder first, then Fourier. The
+The **Receiver** page uses the same 64-character key format as Fourier. It
+tries Fourier first, then tries diffusion for compatible square PNGs. The
 **Image analysis** page has a separate **Diffusion noise check** that runs the
 model backwards on a PNG, with or without a key. See
 [noise-channel steganography](../docs/diffusion_channel.md#noise-channel-steganography).

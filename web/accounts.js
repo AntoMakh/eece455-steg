@@ -413,8 +413,7 @@
   });
   el("chat-hide-secret").addEventListener("click", () => {
     location.hash = "#studio";
-    const who = state.peer ? state.peer.display_name : "your teammate";
-    window.Caesar?.say(`Hide your message here. When it's ready, press <b>Send in chat</b> and I'll bring it back to ${who}.`, "focused", {hold: 10000});
+    window.Caesar?.say("Hide your message here. When it's ready, press <b>Send in chat</b> to return to this conversation.", "focused", {hold: 10000});
   });
 
   // Auto-grow the message box and signal typing to the other person.
@@ -460,7 +459,6 @@
       if (state.attachment) data.attachment = {name: state.attachment.name, data: await fileData(state.attachment)};
       const result = await request("/api/chat/send", data);
       state.messages.set(result.message.id, result.message);
-      state.lastSynced = Math.max(state.lastSynced, result.message.id);
       text.value = ""; text.style.height = "auto";
       if (sentExport && state.pendingKey) state.keyHintFor = state.peer.id;
       state.attachment = null; state.queuedFile = false;

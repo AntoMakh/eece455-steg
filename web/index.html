@@ -734,7 +734,7 @@
     function showPage(focusHeading = false) {
       if (legacyRoutes[location.hash]) history.replaceState(null, "", legacyRoutes[location.hash]);
       let route = pages.has(location.hash) ? location.hash : "#studio";
-      // New accounts finish the course before the rest of the lab opens.
+      // Accounts finish the course before the rest of the lab opens.
       if (document.body.classList.contains("course-locked") && route !== "#learn") {
         history.replaceState(null, "", "#learn");
         route = "#learn";
@@ -798,6 +798,14 @@
         return;
       }
       clearLsbPair();
+      const preview = get("carrier-preview");
+      if (exportUrl && preview.getAttribute("src") === exportUrl) {
+        if (hide.previewUrl) preview.src = hide.previewUrl;
+        else preview.removeAttribute("src");
+        preview.alt = "Carrier preview";
+        preview.style.imageRendering = "";
+        preview.hidden = true;
+      }
       if (exportUrl) URL.revokeObjectURL(exportUrl);
       exportUrl = null;
       exportFile = null;
@@ -1178,13 +1186,11 @@
     });
 
 
-    function showDiffusionResult(bytes, metadata) {
+    function showDiffusionResult(url, metadata) {
       const info = metadata.noise_layer ? {...metadata.fourier_layer, attempts: metadata.attempts,
         duration_seconds: metadata.duration_seconds, layered: true} : metadata;
-      if (hide.previewUrl) URL.revokeObjectURL(hide.previewUrl);
-      hide.previewUrl = URL.createObjectURL(new Blob([bytes], {type: "image/png"}));
       const preview = get("carrier-preview");
-      preview.src = hide.previewUrl;
+      preview.src = url;
       preview.alt = "Generated stego image";
       preview.style.imageRendering = "pixelated";
       preview.hidden = false;
@@ -1203,7 +1209,7 @@
         const cover = hide.png;
         const coverUrl = hide.previewUrl;
         if (!textMode && !diffusionMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
-        let key, contents;
+        let key, contents, diffusionMetadata;
         if (textMode) {
           if (!coverText.value.trim()) throw new Error("Paste some cover text or use the sample first.");
           if (RelayCodec.byteLength(coverText.value) > textFileLimit) throw new Error("Use up to 128 KiB of cover text.");
@@ -1219,7 +1225,7 @@
           const result = await transferRequest(layeredMode ? "layered/hide" : "diffusion/hide", {message: message.value});
           key = result.key;
           contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
-          showDiffusionResult(contents, result.metadata);
+          diffusionMetadata = result.metadata;
         } else if (method === "fourier") {
           const result = await fourierRequest("hide", cover, {message: message.value});
           key = result.key;
@@ -1235,6 +1241,7 @@
         const fileName = textMode ? "steg-relay.txt" : "steg-relay.png";
         exportFile = new File([contents], fileName, {type: textMode ? "text/plain;charset=utf-8" : "image/png"});
         exportUrl = URL.createObjectURL(exportFile);
+        if (diffusionMode) showDiffusionResult(exportUrl, diffusionMetadata);
         if (method === "lsb" && !isOffline) {
           lsbPair = {cover, stego: exportFile, coverUrl, stegoUrl: exportUrl};
           get("analyze-lsb-pair").hidden = false;
@@ -1269,9 +1276,9 @@
           get("recovered").textContent = result.message;
           method = "Zero-width text";
         } else if (/^[0-9a-fA-F]{64}$/.test(key)) {
-          // Fourier and diffusion keys share a format; square 512-pixel images are tried as diffusion first.
-          const square = recover.canvas.width === 512 && recover.canvas.height === 512;
-          const decoders = square ? ["diffusion", "fourier"] : ["fourier", "diffusion"];
+          // Authenticate ordinary Fourier files before starting the diffusion model.
+          const {width, height} = recover.canvas;
+          const decoders = width === height && width % 32 === 0 ? ["fourier", "diffusion"] : ["fourier"];
           let message = null, lastError = null;
           for (const decoder of decoders) {
             try {
@@ -1282,7 +1289,7 @@
               method = decoder === "fourier" ? "Fourier" : result.method === "diffusion+fourier" ? "Layered (diffusion + Fourier)" : "Diffusion";
               break;
             } catch (error) {
-              lastError ??= error;
+              if (!lastError || (decoder === "diffusion" && width === 512)) lastError = error;
             }
           }
           if (message === null) throw lastError;

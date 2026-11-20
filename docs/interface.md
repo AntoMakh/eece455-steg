@@ -42,7 +42,7 @@ data. Caesar's laurels are the only warm colour.
 
 ## Onboarding
 
-New accounts are locked to **Learn** until they pass the quiz (6 of 8). The
+Every account starts in **Learn** until it passes the quiz (6 of 8). The
 seven lessons go from encryption versus steganography, through pixel bits,
 LSB, zero-width text, Fourier blocks, and diffusion noise, to detection. Each
 has an interactive visual. Progress is stored per account on the server
