@@ -553,7 +553,7 @@
           <div><p class="eyebrow">01 / Learn</p><h1 id="learn-title" tabindex="-1">How hiding works.</h1></div>
           <p class="lede">Start here: short interactive lessons from the basics to diffusion, then a quick quiz.</p>
         </header>
-        <div class="hud panel coming" id="learn-root"><h2>The course is being built.</h2><p>Lessons, interactive visuals and the quiz arrive in the next phase.</p></div>
+        <div id="learn-root"><p class="hint">Loading the course…</p></div>
       </section>
       <section id="gallery-panel" aria-labelledby="gallery-title" hidden>
         <header class="page-intro">
@@ -733,7 +733,13 @@
     let currentPanel = null;
     function showPage(focusHeading = false) {
       if (legacyRoutes[location.hash]) history.replaceState(null, "", legacyRoutes[location.hash]);
-      const route = pages.has(location.hash) ? location.hash : "#studio";
+      let route = pages.has(location.hash) ? location.hash : "#studio";
+      // New accounts finish the course before the rest of the lab opens.
+      if (document.body.classList.contains("course-locked") && route !== "#learn") {
+        history.replaceState(null, "", "#learn");
+        route = "#learn";
+        window.Caesar?.say("Finish the course first. Pass the quiz and I'll unlock the <b>Studio</b>, <b>Chats</b>, <b>Gallery</b>, and <b>Analyze</b>.", "focused", {hold: 7000});
+      }
       const current = pages.get(route);
       for (const page of pages.values()) get(page.panel).hidden = page !== current;
       for (const link of document.querySelectorAll(".main-nav a")) {
@@ -1757,6 +1763,7 @@
   </script>
   <script src="/hud.js"></script>
   <script src="/caesar.js"></script>
+  <script src="/course.js"></script>
   <script src="/accounts.js"></script>
 </body>
 </html>

@@ -88,6 +88,13 @@
     state.user = session.user;
     state.csrf = session.csrf;
     el("account-identity").textContent = "@" + state.user.username;
+    try {
+      const {progress} = await request("/api/account/progress");
+      window.LackryptCourse?.init(progress, async update => {
+        try { return (await request("/api/account/progress", update)).progress; }
+        catch (error) { workspaceError(error); return null; }
+      });
+    } catch (error) { workspaceError(error); }
     window.LackryptRelay.route();
     document.body.dataset.auth = "ready";
     await refreshDirectory();

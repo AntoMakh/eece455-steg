@@ -155,3 +155,25 @@ class PresenceHttpTests(unittest.TestCase):
         self.assertEqual(self.call(ana, "/api/chat/typing", {"recipient_id": ana_id})[0], 403)
         self.assertEqual(self.call(ana, "/api/chat/read", {"peer_id": "missing", "last_id": 1}, ana_csrf)[0], 404)
         self.assertEqual(self.call(ana, "/api/chat/status?with=" + ana_id)[0], 400)
+
+
+class ProgressTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.store = AccountStore(Path(self.directory.name) / "progress.sqlite3")
+        _, session = self.store.register("dana", "correct horse battery", "Dana")
+        self.user = session["user"]["id"]
+
+    def test_progress_merges_lessons_and_keeps_a_pass(self):
+        self.assertEqual(self.store.get_progress(self.user), {})
+        self.store.set_progress(self.user, {"lessons": ["intro", "pixels"]})
+        self.store.set_progress(self.user, {"lessons": ["lsb"]})
+        merged = self.store.set_progress(self.user, {"course_passed": True, "quiz_score": 88})
+        self.assertEqual(merged["lessons"], ["intro", "lsb", "pixels"])
+        self.assertTrue(self.store.set_progress(self.user, {"course_passed": False})["course_passed"])
+
+    def test_progress_validation(self):
+        for bad in [{}, {"admin": True}, {"lessons": "intro"}, {"lessons": ["../x"]}, {"course_passed": "yes"}, {"quiz_score": 101}]:
+            with self.subTest(update=bad), self.assertRaises(AccountError):
+                self.store.set_progress(self.user, bad)

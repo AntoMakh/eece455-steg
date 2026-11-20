@@ -360,7 +360,9 @@ class RelayHandler(BaseHTTPRequestHandler):
         _, session = self._session()
         user_id = session["user"]["id"]
         self.accounts.touch(user_id)
-        if path == "/api/chat/directory":
+        if path == "/api/account/progress":
+            result = {"progress": self.accounts.get_progress(user_id)}
+        elif path == "/api/chat/directory":
             result = {"people": self.accounts.directory(user_id)}
         elif path == "/api/chat/status":
             result = self.accounts.status(user_id, query.get("with", [""])[0])
@@ -461,6 +463,8 @@ class RelayHandler(BaseHTTPRequestHandler):
         elif path == "/api/account/logout":
             self.accounts.logout(token)
             self._json(HTTPStatus.OK, {"authenticated": False}, self._cookie("", clear=True))
+        elif path == "/api/account/progress":
+            self._json(HTTPStatus.OK, {"progress": self.accounts.set_progress(session["user"]["id"], data)})
         elif path == "/api/chat/typing":
             self.accounts.set_typing(session["user"]["id"], data.get("recipient_id"), bool(data.get("active", True)))
             self._json(HTTPStatus.OK, {"ok": True})
@@ -494,7 +498,8 @@ class RelayHandler(BaseHTTPRequestHandler):
                   "/caesar.js": ("caesar.js", "application/javascript; charset=utf-8"),
                   "/ascii3d.js": ("ascii3d.js", "application/javascript; charset=utf-8"),
                   "/landing.js": ("landing.js", "application/javascript; charset=utf-8"),
-                  "/landing.css": ("landing.css", "text/css; charset=utf-8")}
+                  "/landing.css": ("landing.css", "text/css; charset=utf-8"),
+                  "/course.js": ("course.js", "application/javascript; charset=utf-8")}
         if parsed.path in assets:
             name, mime = assets[parsed.path]
             self._respond(HTTPStatus.OK, mime, INDEX.with_name(name).read_bytes())

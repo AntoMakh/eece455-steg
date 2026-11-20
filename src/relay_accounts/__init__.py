@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import hmac
+import json
 from pathlib import Path
 import re
 import secrets
@@ -68,6 +69,9 @@ class AccountStore:
                 CREATE TABLE IF NOT EXISTS presence (
                     user_id TEXT PRIMARY KEY REFERENCES users(id), last_seen REAL NOT NULL,
                     typing_to TEXT, typing_until REAL NOT NULL DEFAULT 0
+                );
+                CREATE TABLE IF NOT EXISTS progress (
+                    user_id TEXT PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL, updated REAL NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS reads (
                     user_id TEXT NOT NULL REFERENCES users(id), peer_id TEXT NOT NULL REFERENCES users(id),
@@ -164,6 +168,40 @@ class AccountStore:
     def logout(self, token):
         with self.connection() as db:
             db.execute("DELETE FROM sessions WHERE token_hash=?", (hashlib.sha256(token.encode()).hexdigest(),))
+
+    # ------------------------------------------------------------ learning progress
+
+    PROGRESS_KEYS = {"lessons", "course_passed", "quiz_score", "tour_done"}
+
+    def get_progress(self, user_id):
+        with self.connection() as db:
+            row = db.execute("SELECT data FROM progress WHERE user_id=?", (user_id,)).fetchone()
+        return json.loads(row["data"]) if row else {}
+
+    def set_progress(self, user_id, update):
+        """Merge a small progress update: completed lessons, quiz result, tour state."""
+        if not isinstance(update, dict) or not update or set(update) - self.PROGRESS_KEYS:
+            raise AccountError("Send lessons, course_passed, quiz_score, or tour_done.")
+        lessons = update.get("lessons")
+        if lessons is not None and (not isinstance(lessons, list) or len(lessons) > 30 or
+                                    not all(isinstance(item, str) and re.fullmatch(r"[a-z0-9-]{1,32}", item) for item in lessons)):
+            raise AccountError("Lessons must be a short list of lesson ids.")
+        for flag in ("course_passed", "tour_done"):
+            if flag in update and not isinstance(update[flag], bool):
+                raise AccountError(f"{flag} must be true or false.")
+        score = update.get("quiz_score")
+        if score is not None and (not isinstance(score, int) or isinstance(score, bool) or not 0 <= score <= 100):
+            raise AccountError("quiz_score must be a whole number from 0 to 100.")
+        current = self.get_progress(user_id)
+        if lessons is not None:
+            update = {**update, "lessons": sorted(set(current.get("lessons", [])) | set(lessons))}
+        if current.get("course_passed"):
+            update.pop("course_passed", None)  # passing is permanent
+        merged = {**current, **update}
+        with self.connection() as db:
+            db.execute("INSERT INTO progress(user_id,data,updated) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated=excluded.updated",
+                       (user_id, json.dumps(merged, sort_keys=True), time.time()))
+        return merged
 
     # ------------------------------------------------------------ presence, typing, reads
 
