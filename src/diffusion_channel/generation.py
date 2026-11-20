@@ -3,12 +3,15 @@
 The CPU baseline is unconditional. A seed fixes the starting noise, DDIM
 denoises it, and the native 32-pixel image is resized to 512 pixels before
 embedding to provide usable Fourier capacity. Inference runs through the
-backend in ``backend.py`` (ONNX Runtime by default).
+backend in ``backend.py`` (ONNX Runtime by default). With
+``LACKRYPT_DIFFUSION_BACKEND=torch``, the original diffusers pipeline and
+torch seeding are used, so carriers made before the ONNX switch reproduce.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 import io
 import json
 import time
@@ -22,6 +25,8 @@ from .backend import (
     MODEL_REVISION,
     GenerationBusy,
     GenerationUnavailable,
+    backend_name,
+    cache_directory,
     load_model,
     model_lock as _generation_lock,
     runtime_versions,
@@ -45,6 +50,36 @@ class GenerationConfig:
             raise ValueError("This baseline exports 512 x 512 carrier images.")
 
 
+@lru_cache(maxsize=1)
+def _legacy_pipeline():
+    """The original diffusers DDIM pipeline, kept so earlier seeds reproduce exactly."""
+    try:
+        import torch
+        from diffusers import DDIMPipeline, DDIMScheduler
+    except ImportError as error:
+        raise GenerationUnavailable('The torch backend needs python -m pip install -e ".[diffusion-torch]".') from error
+    try:
+        pipeline = DDIMPipeline.from_pretrained(
+            MODEL_ID, revision=MODEL_REVISION, cache_dir=str(cache_directory() / "huggingface"),
+            use_safetensors=True, low_cpu_mem_usage=False,
+        )
+        pipeline.scheduler = DDIMScheduler.from_config(pipeline.scheduler.config)
+        pipeline.to("cpu")
+        pipeline.set_progress_bar_config(disable=True)
+        return pipeline
+    except Exception as error:
+        raise GenerationUnavailable("The diffusion checkpoint could not be loaded with diffusers.") from error
+
+
+def _legacy_native(seed: int, steps: int) -> np.ndarray:
+    import torch
+
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    with torch.inference_mode():
+        image = _legacy_pipeline()(generator=generator, num_inference_steps=steps, eta=0.0).images[0]
+    return np.asarray(image.convert("RGB"), dtype=np.uint8)
+
+
 def generate_carrier(prompt: str, seed: int, config: GenerationConfig | None = None) -> np.ndarray:
     """Return an opaque RGB uint8 carrier; no message or recovery key is accepted."""
     config = config or GenerationConfig()
@@ -56,10 +91,14 @@ def generate_carrier(prompt: str, seed: int, config: GenerationConfig | None = N
     if not _generation_lock.acquire(blocking=False):
         raise GenerationBusy("Another carrier is being generated. Try again when it finishes.")
     try:
-        model = load_model()
-        noise = np.random.default_rng(seed).standard_normal((3, 32, 32))
         try:
-            native = sampler.generate(model, noise, config.steps)
+            if backend_name() == "torch":
+                native = _legacy_native(seed, config.steps)
+            else:
+                noise = np.random.default_rng(seed).standard_normal((3, 32, 32))
+                native = sampler.generate(load_model(), noise, config.steps)
+        except GenerationUnavailable:
+            raise
         except (RuntimeError, OSError, MemoryError) as error:
             raise GenerationUnavailable("Carrier generation could not finish. Check available memory and retry.") from error
         image = Image.fromarray(native).resize((config.output_size, config.output_size), Image.Resampling.LANCZOS)
@@ -79,7 +118,8 @@ def generate_png(seed: int, config: GenerationConfig | None = None) -> tuple[byt
         "requested_revision": MODEL_REVISION,
         "license": "Apache-2.0",
         "scheduler": "DDIM, eta 0, leading spacing",
-        "noise": "NumPy default_rng(seed) standard normal",
+        "noise": ("torch.Generator(seed) via the diffusers DDIM pipeline" if backend_name() == "torch"
+                  else "NumPy default_rng(seed) standard normal"),
         "seed": seed,
         "steps": config.steps,
         "native_size": [32, 32],

@@ -95,9 +95,12 @@ remain available while generation runs.
 
 The CLI writes a PNG atomically and prints its SHA-256 and metadata. PNG
 metadata records model revision, seed, scheduler, native and exported sizes,
-resampling, inference backend and version, device, and duration. Starting
-noise comes from NumPy's `default_rng(seed)`, so a seed gives a different
-image than it did under the earlier diffusers pipeline. Exact pixel reproducibility
+resampling, inference backend and version, device, and duration. Under ONNX Runtime,
+starting noise comes from NumPy's `default_rng(seed)`, so a seed gives a
+different image than it did under the earlier diffusers pipeline. Set
+`LACKRYPT_DIFFUSION_BACKEND=torch` to use that original pipeline and torch
+seeding, for example to regenerate the carriers behind
+`experiments/results/lsb_fourier_diffusion_transfer.json`. Exact pixel reproducibility
 should be checked within the same software and hardware environment.
 
 ## Evaluation handoff
