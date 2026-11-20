@@ -824,6 +824,7 @@
       } catch (error) {
         updateMonitor(state, "error", "CHECK INPUT");
         status(state, error.message, true);
+        document.dispatchEvent(new CustomEvent("lackrypt:failed", {detail: {operation: state.operation, message: error.message}}));
       } finally {
         fields.disabled = false;
       }
@@ -1251,6 +1252,7 @@
         get("share").hidden = !navigator.share || !navigator.canShare?.({files: [exportFile]});
         get("hide-result").hidden = false;
         status(hide, "Message embedded.");
+        document.dispatchEvent(new CustomEvent("lackrypt:hidden", {detail: {method: hideMethod.options[hideMethod.selectedIndex].text, key, fileName}}));
         get("hide-heading").focus();
       });
     });
@@ -1261,9 +1263,11 @@
         clearResult(recover);
         if (!recover.canvas && recover.text == null) throw new Error("Choose the original file from the sender first.");
         const key = providedKey.value.trim();
+        let method;
         if (recover.text != null) {
           const result = await transferRequest("text/recover", {text: recover.text, key});
           get("recovered").textContent = result.message;
+          method = "Zero-width text";
         } else if (/^[0-9a-fA-F]{64}$/.test(key)) {
           // Fourier and diffusion keys share a format; square 512-pixel images are tried as diffusion first.
           const square = recover.canvas.width === 512 && recover.canvas.height === 512;
@@ -1275,6 +1279,7 @@
                 ? await fourierRequest("recover", recover.png, {key})
                 : await transferRequest("diffusion/reveal", {image: await encodePng(recover.png), key});
               message = result.message;
+              method = decoder === "fourier" ? "Fourier" : result.method === "diffusion+fourier" ? "Layered (diffusion + Fourier)" : "Diffusion";
               break;
             } catch (error) {
               lastError ??= error;
@@ -1284,12 +1289,15 @@
           get("recovered").textContent = message;
         } else if (/^[A-Za-z0-9_-]{43}$/.test(key)) {
           get("recovered").textContent = await RelayCodec.recover(pixelsOf(recover.canvas).data, key);
+          method = "LSB";
         } else {
           throw new Error("Paste the full recovery key: 64 hexadecimal characters for Fourier or 43 characters for LSB.");
         }
         get("recover-result").hidden = false;
-        status(recover, "Message authenticated.");
+        get("recover-heading").textContent = "Message recovered · " + method;
+        status(recover, "Message authenticated. Method: " + method + ".");
         get("recover-heading").focus();
+        document.dispatchEvent(new CustomEvent("lackrypt:revealed", {detail: {method, message: get("recovered").textContent}}));
       });
     });
 
@@ -1764,6 +1772,7 @@
   <script src="/hud.js"></script>
   <script src="/caesar.js"></script>
   <script src="/course.js"></script>
+  <script src="/tour.js"></script>
   <script src="/accounts.js"></script>
 </body>
 </html>

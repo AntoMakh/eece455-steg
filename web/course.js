@@ -408,6 +408,7 @@
       document.body.classList.toggle("course-locked", !progress.course_passed);
     },
     passed: () => Boolean(progress.course_passed),
+    async save(update) { const next = await save(update); if (next) progress = next; return next; },
   };
   document.addEventListener("lackrypt:course-passed", () => document.body.classList.remove("course-locked"));
 })();
