@@ -222,26 +222,17 @@ def detect(image: np.ndarray, key: bytes | None = None, *, model=None) -> dict:
     }
 
 
-# Reconstruction PSNR at or above this value means DDIM inversion and
-# regeneration reproduce the image closely, as they do for images this model
-# generated. Calibrated by experiments/diffusion/evaluate_noise_stego.py.
-ORIGIN_PSNR_THRESHOLD = 30.0
-
-
 def _summarize(statistics: dict, keyed: dict | None) -> str:
-    origin = (
-        "The image inverts and regenerates closely, consistent with this diffusion model."
-        if statistics["reconstruction_psnr"] >= ORIGIN_PSNR_THRESHOLD
-        else "The image does not regenerate closely, so it probably did not come from this diffusion model."
-    )
+    # Regeneration PSNR is reported but not used as a verdict: in the evaluation,
+    # real CIFAR-10 photographs regenerated about as closely as model outputs.
     if keyed is not None:
-        verdict = (
+        return (
             "The key opens an authenticated hidden message."
             if keyed["message_found"]
-            else "This key does not open a hidden message."
+            else "This key does not open a hidden message from this diffusion channel."
         )
-        return f"{verdict} {origin}"
     return (
-        f"{origin} Without the key, the recovered noise statistics cannot show whether a message "
-        "is present, because the scheme keeps the starting noise standard Gaussian."
+        "Without the key, the recovered noise statistics cannot show whether a message is present: "
+        "the scheme keeps the starting noise standard Gaussian, and stego and clean images measured alike "
+        "in the evaluation. Provide the recovery key for a definite answer."
     )

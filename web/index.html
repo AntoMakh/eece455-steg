@@ -736,7 +736,7 @@
             </section>
             <section class="result" id="diffusion-check" aria-labelledby="diffusion-check-title">
               <h2 id="diffusion-check-title">Diffusion noise check</h2>
-              <p class="hint">Runs Lea's diffusion model backwards on the selected PNG to estimate its starting noise. Without a key, it reports whether the image regenerates like this model's output and how Gaussian the noise looks. With a key, it gives a definite answer about a hidden message.</p>
+              <p class="hint">Runs Lea's diffusion model backwards on the selected PNG to estimate its starting noise. Without a key, it reports statistics of that noise, which are not expected to reveal a message. With a key, it gives a definite answer.</p>
               <fieldset id="diffusion-check-fields" style="border: 0; padding: 0; margin: 0;">
                 <label class="label" for="diffusion-check-key">Recovery key (optional)</label>
                 <input class="key" id="diffusion-check-key" type="password" maxlength="64" spellcheck="false" autocomplete="off" placeholder="64 hexadecimal characters">

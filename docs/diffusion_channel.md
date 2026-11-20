@@ -170,10 +170,11 @@ to decode on the same software stack.
 * **Without the key**: `detect` reports statistics of the inverted noise
   (spread, Kolmogorov-Smirnov distance from a Gaussian, fraction of positive
   DCT coefficients, neighbor correlation) and the PSNR between the image and
-  its regeneration from that noise. High regeneration PSNR indicates the image
-  came from this model. By construction, the statistics are not expected to
-  separate stego images from clean images made by the same model. The
-  evaluation below measures this.
+  its regeneration from that noise. By construction, these statistics are not
+  expected to separate stego images from clean images made by the same model.
+  The evaluation below confirms this. Regeneration PSNR also failed to separate
+  model output from real CIFAR-10 photographs, so it is shown as a measurement,
+  not as evidence of origin.
 
 ### Evaluation
 
@@ -183,7 +184,23 @@ python experiments/diffusion/evaluate_noise_stego.py --count 30 \
     --output experiments/results/diffusion_noise_stego.json
 ```
 
-EVALUATION_RESULTS
+Results from `experiments/results/diffusion_noise_stego.json` (30 images per
+group, seed 455, 4 CPU threads):
+
+| Measure | Result |
+|---|---|
+| Exact message recovery after PNG reload | 30 / 30 |
+| Sender noise draws needed | 1 draw for 29 images, 2 for 1 |
+| Wrong-key false positives | 0 / 30 |
+| Hide time, after warm-up | about 6.9 s mean (fastest 5.8 s) |
+| Reveal time, after warm-up | about 3.2 s mean (fastest 2.9 s) |
+| First request (model warm-up) | 217 s hide, 134 s reveal |
+| Stego vs clean, keyless logistic model (5-fold AUC) | 0.43 (chance is 0.5) |
+| Stego vs clean, best single statistic (AUC either direction) | 0.58 |
+| Generated vs real CIFAR-10, regeneration PSNR (AUC) | 0.54 |
+
+With 30 images per group, AUCs between roughly 0.35 and 0.65 are consistent
+with chance. A larger run would narrow this.
 
 ### Layered mode (diffusion + Fourier)
 
@@ -201,9 +218,13 @@ noise channel. It does not change the noise channel or Charbel's Fourier code.
 Fourier embedding changes one non-DC frequency in each 8 × 8 blue-channel
 block. Each 16 × 16 block the diffusion receiver averages contains four whole
 8 × 8 blocks, so the noise layer sees only rounding and clipping effects.
-Capacity rises from 23 to 129 message bytes. Fourier's small blue-channel
-texture on otherwise flat pixel-art blocks is the visible cost, and it is
-what the image-analysis tools look for.
+Capacity rises from 23 to 129 message bytes. On the real model, three
+96-byte messages each round-tripped on the first attempt (about 10 s to hide,
+3 s to open). Fourier changes about 60% of pixels by at most one blue level,
+which is invisible. However, exported pixel-art blocks are otherwise
+perfectly flat, so a detector that checks block flatness would flag layered
+images where plain noise-channel images pass. This is the detectability cost
+of the extra capacity.
 
 The Sender page offers **Diffusion + Fourier · layered** (`POST
 /api/layered/hide`). The Receiver needs no new option: `/api/diffusion/reveal`
