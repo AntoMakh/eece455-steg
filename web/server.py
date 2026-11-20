@@ -475,7 +475,10 @@ class RelayHandler(BaseHTTPRequestHandler):
                   "/accounts.css": ("accounts.css", "text/css; charset=utf-8"),
                   "/theme.css": ("theme.css", "text/css; charset=utf-8"),
                   "/hud.js": ("hud.js", "application/javascript; charset=utf-8"),
-                  "/caesar.js": ("caesar.js", "application/javascript; charset=utf-8")}
+                  "/caesar.js": ("caesar.js", "application/javascript; charset=utf-8"),
+                  "/ascii3d.js": ("ascii3d.js", "application/javascript; charset=utf-8"),
+                  "/landing.js": ("landing.js", "application/javascript; charset=utf-8"),
+                  "/landing.css": ("landing.css", "text/css; charset=utf-8")}
         if parsed.path in assets:
             name, mime = assets[parsed.path]
             self._respond(HTTPStatus.OK, mime, INDEX.with_name(name).read_bytes())
@@ -486,6 +489,9 @@ class RelayHandler(BaseHTTPRequestHandler):
                 _, session = self._session(required=False)
             except AccountError as error:
                 self._json(error.status, {"error": str(error)})
+                return
+            if parsed.path == "/" and not session:
+                self._respond(HTTPStatus.OK, "text/html; charset=utf-8", INDEX.with_name("landing.html").read_bytes())
                 return
             if parsed.path in {"/", "/index.html"}:
                 self._respond(HTTPStatus.SEE_OTHER, "text/plain", b"Continue", [("Location", "/app" if session else "/login")])

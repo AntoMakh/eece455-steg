@@ -99,7 +99,13 @@
   button.addEventListener("mouseenter", () => { if (!locked) setExpression("happy"); });
   button.addEventListener("mouseleave", () => { if (!locked) setExpression("idle"); });
 
-  const MENU = [
+  const PUBLIC = ["landing", "auth"].includes(document.body.dataset.page);
+  const MENU = PUBLIC ? [
+    ["Create an account", "/login?mode=register", "01"],
+    ["Sign in", "/login", "02"],
+    ["How Lackrypt works", "/#how", "03"],
+    ["The five hiding methods", "/#methods", "04"],
+  ] : [
     ["Learn how hiding works", "#learn", "01"],
     ["Hide a message", "#studio", "02"],
     ["Reveal a message", "#studio/reveal", "03"],
