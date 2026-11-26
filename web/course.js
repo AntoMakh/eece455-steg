@@ -111,6 +111,40 @@
       }
     }
 
+    let celebration;
+    function celebrate() {
+      celebration?.remove();
+      if (document.body.classList.contains("motion-paused") ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      celebration = create("div");
+      celebration.setAttribute("aria-hidden", "true");
+      Object.assign(celebration.style, {
+        position: "absolute", inset: "0", overflow: "hidden",
+        pointerEvents: "none", zIndex: "2"
+      });
+      box.style.position = "relative";
+      box.append(celebration);
+      const burst = celebration;
+      const colors = ["#3fd8ff", "#ff2bd6", "#fff2a8", "#ffffff"];
+      for (let i = 0; i < 28; i++) {
+        const piece = create("span");
+        Object.assign(piece.style, {
+          position: "absolute", left: (15 + Math.random() * 70) + "%",
+          top: "22%", width: "7px", height: "11px",
+          background: colors[i % colors.length], borderRadius: "2px"
+        });
+        celebration.append(piece);
+        const animation = piece.animate([
+          { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+          { transform: "translate(" + ((Math.random() - 0.5) * 240) + "px, " +
+              (150 + Math.random() * 160) + "px) rotate(" +
+              (360 + Math.random() * 540) + "deg)", opacity: 0 }
+        ], { duration: 900 + Math.random() * 600, easing: "ease-out", fill: "forwards" });
+        if (i === 27) animation.onfinish = () => burst.remove();
+      }
+    }
+
     size.addEventListener("change", () => {
       result.textContent = "Choose a size and run the simulation.";
       draw(Number(size.value));
@@ -134,6 +168,7 @@
         " first appeared at draw " + seen.get(nonce).toLocaleString() +
         ". Approximate chance by this point: " + chance.toFixed(1) + "%.";
       draw(bits, draws);
+      celebrate();
     });
     draw(Number(size.value));
     return box;
