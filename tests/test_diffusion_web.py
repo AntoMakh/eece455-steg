@@ -71,7 +71,8 @@ class DiffusionHttpTests(unittest.TestCase):
 
     def test_routes_require_a_session_and_csrf_token(self):
         anonymous = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
-        for path in ("/api/diffusion/hide", "/api/layered/hide", "/api/diffusion/reveal", "/api/diffusion/detect"):
+        for path in ("/api/diffusion/hide", "/api/layered/hide", "/api/diffusion/reveal", "/api/diffusion/detect",
+                     "/api/diffusion-lsb/hide", "/api/diffusion-lsb/reveal"):
             with self.subTest(path=path):
                 self.assertEqual(self.call(anonymous, path, {})[0], 401)
                 client, _ = self.clients["sender"]
@@ -120,3 +121,43 @@ class DiffusionHttpTests(unittest.TestCase):
             status, revealed = self.as_role("receiver", "/api/diffusion/reveal", {"image": hidden["image"], "key": hidden["key"]})
             self.assertEqual((status, revealed), (200, {"message": message, "method": "diffusion+fourier"}))
         self.assertEqual(self.as_role("sender", "/api/layered/hide", {"message": "x" * 130})[0], 422)
+
+    def test_diffusion_lsb_round_trip_with_a_rectangular_carrier(self):
+        import base64
+        import io
+        import numpy as np
+        from PIL import Image
+        from test_diffusion_noise_stego import analytic_model
+        from diffusion_channel import noise_stego
+
+        cover = np.full((100, 120, 3), 128, dtype=np.uint8)
+        encoded = base64.b64encode(noise_stego.encode_png(cover)).decode("ascii")
+        with patch.object(noise_stego, "_pretrained_model", return_value=analytic_model()):
+            status, hidden = self.as_role("sender", "/api/diffusion-lsb/hide", {"image": encoded, "message": "meet at noon"})
+            self.assertEqual(status, 200, hidden)
+            self.assertEqual(hidden["metadata"]["method"], "diffusion-noise+lsb")
+            with Image.open(io.BytesIO(base64.b64decode(hidden["image"]))) as output:
+                self.assertEqual(output.size, (120, 100))
+                np.testing.assert_array_equal(np.asarray(output) & 254, cover & 254)
+            status, revealed = self.as_role("receiver", "/api/diffusion-lsb/reveal", {"image": hidden["image"], "key": hidden["key"]})
+            self.assertEqual((status, revealed), (200, {"message": "meet at noon", "method": "diffusion+lsb"}))
+            self.assertEqual(self.as_role("receiver", "/api/diffusion-lsb/reveal", {"image": hidden["image"], "key": "ab" * 32})[0], 422)
+
+    def test_diffusion_lsb_bad_requests_do_not_load_a_model(self):
+        import base64
+        import numpy as np
+        from diffusion_channel import noise_stego
+
+        def png(size):
+            return base64.b64encode(noise_stego.encode_png(np.zeros((size, size, 3), np.uint8))).decode("ascii")
+
+        with patch.object(noise_stego, "_pretrained_model") as model:
+            for body in ({"image": png(100), "message": ""},
+                         {"image": png(100), "message": "x" * 24},
+                         {"image": png(10), "message": "hi"},
+                         {"image": "bad PNG", "message": "hi"},
+                         {"image": png(100), "message": "hi", "seed": 1}):
+                with self.subTest(body=list(body)):
+                    self.assertEqual(self.as_role("sender", "/api/diffusion-lsb/hide", body)[0], 422)
+            self.assertEqual(self.as_role("receiver", "/api/diffusion-lsb/reveal", {"image": png(100), "key": "ab" * 32})[0], 422)
+            model.assert_not_called()
