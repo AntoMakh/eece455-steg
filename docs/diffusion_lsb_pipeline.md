@@ -24,7 +24,15 @@ The hide command prints a newly generated key (or accepts `--key` to reuse a
 32-byte key). Keep that key for recovery. Save and transfer the output PNG
 without resizing, JPEG conversion or other pixel changes.
 
-The UI and existing commands remain unchanged. The Python API is also available:
+In the website's Studio, select **Diffusion + LSB · hide generated image in a carrier**
+from **Embedding method**. Upload a carrier or choose **Use sample image**, enter
+your message, and click **Hide in PNG**. Download the PNG and copy the recovery
+key. In **Reveal**, upload that PNG and paste the key; its format is recognized
+automatically, including rectangular carriers. The first operation may take
+longer while the pretrained model downloads or loads. Other methods keep their
+existing behavior.
+
+The existing commands and Python API are also available:
 
 ```python
 from diffusion_channel import lsb_pipeline

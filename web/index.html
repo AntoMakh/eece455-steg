@@ -93,6 +93,7 @@
                     <option value="lsb">LSB baseline</option>
                     <option value="fourier">Fourier · frequency domain</option>
                     <option value="diffusion">Diffusion noise · message becomes the image</option>
+                    <option value="diffusion-lsb">Diffusion + LSB · hide generated image in a carrier</option>
                     <option value="layered">Diffusion + Fourier · layered</option>
                     <option value="text">Text file · zero-width encoding</option>
                   </select>
@@ -947,6 +948,8 @@
       const size = canvas.width + " × " + canvas.height + " px";
       get("capacity").textContent = hideMethod.value === "fourier"
         ? size + " · Fourier capacity checked on submit"
+        : hideMethod.value === "diffusion-lsb"
+        ? size + " · up to 23 message bytes; carrier must hold 24,672 RGB channel bits"
         : size + " · " + lsbCapacity.toLocaleString() + " message bytes";
     }
 
@@ -1043,7 +1046,7 @@
       const bytes = RelayCodec.byteLength(message.value);
       get("message-size").textContent = bytes.toLocaleString() + (bytes === 1 ? " byte" : " bytes");
       if (hideMethod.value === "text" && coverText.value) status(hide, "Cover text ready.");
-      const diffusionLimit = {diffusion: 23, layered: 129}[hideMethod.value];
+      const diffusionLimit = {diffusion: 23, layered: 129, "diffusion-lsb": 23}[hideMethod.value];
       if (diffusionLimit) status(hide, bytes > diffusionLimit ? "Shorten the message to " + diffusionLimit + " bytes for this mode." : "Message ready.", bytes > diffusionLimit);
       else if (hideMethod.value !== "text" && hide.canvas) status(hide, "Image ready.");
     });
@@ -1057,6 +1060,7 @@
       hideMethod.querySelector('option[value="fourier"]').disabled = true;
       hideMethod.querySelector('option[value="text"]').disabled = true;
       hideMethod.querySelector('option[value="diffusion"]').disabled = true;
+      hideMethod.querySelector('option[value="diffusion-lsb"]').disabled = true;
       hideMethod.querySelector('option[value="layered"]').disabled = true;
       hideMethod.value = "lsb";
       get("received-file").accept = ".png,image/png";
@@ -1083,6 +1087,7 @@
         lsb: "Least significant bit (LSB) embedding writes bits into the last bit of color values. For example, 120 can become 121, a change small enough to be hard to see.",
         text: "Your encrypted message is carried by zero-width characters. Use up to 222 message bytes.",
         diffusion: "The message is encrypted into the diffusion model's starting noise. Use up to 23 bytes.",
+        "diffusion-lsb": "Choose a carrier image (at least 91 × 91 pixels) and enter up to 23 UTF-8 bytes. The unchanged diffusion model hides your message in a 32 × 32 image; LSB then hides that entire image inside your carrier. Keep the exported PNG and recovery key.",
         layered: "The diffusion noise carries a session key and Fourier carries the message. Use up to 129 bytes.",
       }[hideMethod.value];
       if (isOffline) get("method-help").textContent += " Start the project server to analyze the images or use other methods.";
@@ -1226,6 +1231,13 @@
           key = result.key;
           contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
           diffusionMetadata = result.metadata;
+        } else if (method === "diffusion-lsb") {
+          if (RelayCodec.byteLength(message.value) > 23) throw new Error("Diffusion + LSB holds up to 23 UTF-8 bytes. Shorten the message.");
+          if (hide.canvas.width * hide.canvas.height * 3 < 24672) throw new Error("Choose a larger carrier, such as 91 × 91 pixels or more.");
+          status(hide, "Generating and verifying the diffusion image, then hiding it in your carrier. The first request may take longer while the model loads.");
+          const result = await transferRequest("diffusion-lsb/hide", {image: await encodePng(cover), message: message.value});
+          key = result.key;
+          contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
         } else if (method === "fourier") {
           const result = await fourierRequest("hide", cover, {message: message.value});
           key = result.key;
@@ -1242,6 +1254,13 @@
         exportFile = new File([contents], fileName, {type: textMode ? "text/plain;charset=utf-8" : "image/png"});
         exportUrl = URL.createObjectURL(exportFile);
         if (diffusionMode) showDiffusionResult(exportUrl, diffusionMetadata);
+        if (method === "diffusion-lsb") {
+          get("carrier-preview").src = exportUrl;
+          get("carrier-preview").hidden = false;
+          get("carrier-preview").style.imageRendering = "";
+          get("carrier-preview").alt = "Carrier containing the diffusion image in its least significant bits";
+          get("carrier-preview-help").textContent = "Diffusion + LSB complete. Your carrier contains the generated 32 × 32 image. Download this PNG and keep the recovery key.";
+        }
         if (method === "lsb" && !isOffline) {
           lsbPair = {cover, stego: exportFile, coverUrl, stegoUrl: exportUrl};
           get("analyze-lsb-pair").hidden = false;
@@ -1276,17 +1295,27 @@
           get("recovered").textContent = result.message;
           method = "Zero-width text";
         } else if (/^[0-9a-fA-F]{64}$/.test(key)) {
-          // Authenticate ordinary Fourier files before starting the diffusion model.
+          // Recognize our outer LSB frame before trying the existing image methods.
           const {width, height} = recover.canvas;
-          const decoders = width === height && width % 32 === 0 ? ["fourier", "diffusion"] : ["fourier"];
+          const rgba = pixelsOf(recover.canvas).data;
+          const header = new Uint8Array(12);
+          if (width * height * 3 >= 96) {
+            for (let bit = 0; bit < 96; bit++) {
+              header[bit >> 3] |= (rgba[Math.floor(bit / 3) * 4 + bit % 3] & 1) << (7 - bit % 8);
+            }
+          }
+          const diffusionLsb = new TextDecoder().decode(header.slice(0, 4)) === "LSB1" &&
+            new TextDecoder().decode(header.slice(8, 12)) === "DLS1";
+          const decoders = diffusionLsb ? ["diffusion-lsb"] :
+            width === height && width % 32 === 0 ? ["fourier", "diffusion"] : ["fourier"];
           let message = null, lastError = null;
           for (const decoder of decoders) {
             try {
               const result = decoder === "fourier"
                 ? await fourierRequest("recover", recover.png, {key})
-                : await transferRequest("diffusion/reveal", {image: await encodePng(recover.png), key});
+                : await transferRequest(decoder + "/reveal", {image: await encodePng(recover.png), key});
               message = result.message;
-              method = decoder === "fourier" ? "Fourier" : result.method === "diffusion+fourier" ? "Layered (diffusion + Fourier)" : "Diffusion";
+              method = decoder === "diffusion-lsb" ? "Diffusion + LSB" : decoder === "fourier" ? "Fourier" : result.method === "diffusion+fourier" ? "Layered (diffusion + Fourier)" : "Diffusion";
               break;
             } catch (error) {
               if (!lastError || (decoder === "diffusion" && width === 512)) lastError = error;

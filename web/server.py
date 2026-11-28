@@ -227,6 +227,28 @@ def diffusion_hide(data):
     }
 
 
+def diffusion_lsb_hide(data):
+    from diffusion_channel import lsb_pipeline
+    from diffusion_channel.noise_stego import encode_png
+
+    if set(data) - {"message", "image"}:
+        raise ValueError("Diffusion + LSB accepts a carrier image and a message.")
+    message = data.get("message")
+    if not isinstance(message, str) or not message:
+        raise ValueError("Enter a message to hide.")
+    key = generate_key()
+    result = lsb_pipeline.hide_message(read_png(data.get("image")), message.encode("utf-8"), key)
+    return {"image": base64.b64encode(encode_png(result.image)).decode("ascii"),
+            "key": key.hex(), "metadata": result.metadata}
+
+
+def diffusion_lsb_reveal(data):
+    from diffusion_channel import lsb_pipeline
+
+    message = lsb_pipeline.reveal_message(read_png(data.get("image")), read_key(data))
+    return {"message": message.decode("utf-8"), "method": "diffusion+lsb"}
+
+
 def diffusion_reveal(data):
     from diffusion_channel.layered import open_image
 
@@ -289,6 +311,8 @@ TRANSFER_ROUTES = {
     "/api/image/analyze": (inspect_image, 32 * 1024 * 1024 + 4096, "Choose an image up to 24 MiB."),
     "/api/carrier/generate": (generate_image, 2048, "Use a smaller generation request."),
     "/api/diffusion/hide": (diffusion_hide, 4096, "Use a shorter message."),
+    "/api/diffusion-lsb/hide": (diffusion_lsb_hide, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
+    "/api/diffusion-lsb/reveal": (diffusion_lsb_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/diffusion/reveal": (diffusion_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/layered/hide": (layered_hide, 4096, "Use a shorter message."),
     "/api/diffusion/detect": (diffusion_detect, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
