@@ -49,6 +49,132 @@
     return box;
   }
 
+  function birthdayWidget() {
+    const box = create("section", undefined, "widget");
+    box.setAttribute("aria-label", "Birthday attack lab");
+    box.innerHTML = '<h3>Birthday attack lab</h3>' +
+      '<p class="w-note">Generate simulated random nonces until one repeats. Reusing a nonce under the same AES-GCM key is dangerous.</p>' +
+      '<div class="widget-row"><label>Simulated nonce size <select class="birthday-size">' +
+      '<option value="12">12 bits</option><option value="16" selected>16 bits</option><option value="20">20 bits</option>' +
+      '</select></label><button type="button" class="button birthday-start">Start attack</button></div>' +
+      '<p class="w-note birthday-result" role="status" aria-live="polite">Choose a size and run the simulation.</p>' +
+      '<canvas class="birthday-chart" width="640" height="240" role="img" aria-label="Estimated collision probability by number of draws"></canvas>' +
+      '<p class="w-note">The curve approximates the chance of at least one collision. This simulation uses reduced-size nonces and a hypothetical shared key. Lackrypt uses a random 96-bit nonce and generates a fresh AES-256 key for each image or text export. The diffusion noise channel uses a separate design.</p>';
+    const size = box.querySelector(".birthday-size");
+    const result = box.querySelector(".birthday-result");
+    const canvas = box.querySelector(".birthday-chart");
+    canvas.style.maxWidth = "100%";
+    canvas.style.height = "auto";
+
+    function probability(draws, space) {
+      return 1 - Math.exp(-draws * (draws - 1) / (2 * space));
+    }
+
+    function draw(bits, collisionAt) {
+      const ctx = canvas.getContext("2d");
+      const space = 2 ** bits;
+      const fiftyPercent = Math.sqrt(2 * space * Math.log(2));
+      const maxDraws = Math.ceil(Math.max(fiftyPercent * 2, (collisionAt || 0) * 1.1));
+      const left = 55, top = 25, width = 545, height = 175;
+      ctx.fillStyle = "#0b1421";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "14px sans-serif";
+      ctx.fillStyle = "#b2c5d5";
+      ctx.strokeStyle = "#50677b";
+      ctx.beginPath();
+      ctx.moveTo(left, top);
+      ctx.lineTo(left, top + height);
+      ctx.lineTo(left + width, top + height);
+      ctx.stroke();
+      for (const fraction of [0, 0.5, 1]) {
+        const y = top + height * (1 - fraction);
+        ctx.fillText(Math.round(fraction * 100) + "%", 5, y + 5);
+      }
+      ctx.fillText("Draws", left + width - 35, 230);
+      ctx.fillText("0", left, 220);
+      ctx.fillText(maxDraws.toLocaleString(), left + width - 60, 220);
+      ctx.strokeStyle = "#3fd8ff";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = left + width * i / 200;
+        const y = top + height * (1 - probability(maxDraws * i / 200, space));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (collisionAt) {
+        ctx.fillStyle = "#ff2bd6";
+        ctx.beginPath();
+        ctx.arc(left + width * collisionAt / maxDraws,
+          top + height * (1 - probability(collisionAt, space)), 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    let celebration;
+    function celebrate() {
+      celebration?.remove();
+      if (document.body.classList.contains("motion-paused") ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      celebration = create("div");
+      celebration.setAttribute("aria-hidden", "true");
+      Object.assign(celebration.style, {
+        position: "absolute", inset: "0", overflow: "hidden",
+        pointerEvents: "none", zIndex: "2"
+      });
+      box.style.position = "relative";
+      box.append(celebration);
+      const burst = celebration;
+      const colors = ["#3fd8ff", "#ff2bd6", "#fff2a8", "#ffffff"];
+      for (let i = 0; i < 28; i++) {
+        const piece = create("span");
+        Object.assign(piece.style, {
+          position: "absolute", left: (15 + Math.random() * 70) + "%",
+          top: "22%", width: "7px", height: "11px",
+          background: colors[i % colors.length], borderRadius: "2px"
+        });
+        celebration.append(piece);
+        const animation = piece.animate([
+          { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+          { transform: "translate(" + ((Math.random() - 0.5) * 240) + "px, " +
+              (150 + Math.random() * 160) + "px) rotate(" +
+              (360 + Math.random() * 540) + "deg)", opacity: 0 }
+        ], { duration: 900 + Math.random() * 600, easing: "ease-out", fill: "forwards" });
+        if (i === 27) animation.onfinish = () => burst.remove();
+      }
+    }
+
+    size.addEventListener("change", () => {
+      result.textContent = "Choose a size and run the simulation.";
+      draw(Number(size.value));
+    });
+    box.querySelector(".birthday-start").addEventListener("click", () => {
+      const bits = Number(size.value);
+      const seen = new Map();
+      const values = new Uint32Array(1);
+      let draws = 0;
+      let nonce;
+      do {
+        crypto.getRandomValues(values);
+        nonce = values[0] % (2 ** bits);
+        draws++;
+        if (seen.has(nonce)) break;
+        seen.set(nonce, draws);
+      } while (true);
+      const hex = nonce.toString(16).padStart(Math.ceil(bits / 4), "0");
+      const chance = probability(draws, 2 ** bits) * 100;
+      result.textContent = "Collision at draw " + draws.toLocaleString() + ": nonce 0x" + hex +
+        " first appeared at draw " + seen.get(nonce).toLocaleString() +
+        ". Approximate chance by this point: " + chance.toFixed(1) + "%.";
+      draw(bits, draws);
+      celebrate();
+    });
+    draw(Number(size.value));
+    return box;
+  }
+
+
   function pixelWidget() {
     const box = create("div", undefined, "widget");
     box.innerHTML = `
@@ -316,6 +442,7 @@
       create("h2", lesson.title, "lesson-title"));
     for (const paragraph of lesson.text) stage.append(html("p", paragraph, "lesson-text"));
     stage.append(lesson.widget());
+    if (lesson.id === "intro") stage.append(birthdayWidget());
     stage.append(html("div", `<b>Key idea</b><p>${lesson.idea}</p>`, "key-idea"));
     const actions = create("div", undefined, "actions lesson-actions");
     const back = create("button", "← Back", "button"); back.type = "button"; back.disabled = current === 0;
@@ -412,3 +539,4 @@
   };
   document.addEventListener("lackrypt:course-passed", () => document.body.classList.remove("course-locked"));
 })();
+
