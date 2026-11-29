@@ -215,6 +215,7 @@ def _sender_page(database, browser_executable):
                           if route.request.url.startswith(url + "/") else route.abort())
             context.add_cookies([{"name": "lackrypt_session", "value": token, "url": url, "httpOnly": True}])
             page = context.new_page()
+            page.emulate_media(reduced_motion="reduce")
             page.goto(url + "/app#sender")
             page.wait_for_function("document.body.dataset.auth === 'ready'")
             page.locator("#hide-method").select_option("lsb")

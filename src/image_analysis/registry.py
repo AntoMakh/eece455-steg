@@ -11,6 +11,7 @@ from common.results import DetectionResult, Evidence
 
 from .local_lsb import MIN_PIXELS, extract_local_features
 from .method_features import fourier_measurements, lsb_measurements
+from .residual_features import extract_residual_features
 
 RESOURCES = Path(__file__).with_name("resources")
 SETTINGS = RESOURCES / "course_detectors.json"
@@ -30,6 +31,7 @@ DETECTORS = (
     Detector("lsb_rs", "lsb", "Regular–singular contrast", "Difference between normalized RS group gaps"),
     Detector("lsb_regional_frozen", "lsb", "Regional logistic model", "Uncalibrated logistic score", "regional"),
     Detector("lsb_sender_rs", "lsb", "Regional logistic model with RS", "Uncalibrated logistic score", "regional"),
+    Detector("lsb_residual", "lsb", "Regional, RS and residual logistic model", "Uncalibrated logistic score", "residual"),
     Detector("fourier_grid", "fourier", "Frequency-grid alignment", "Blue-channel alignment relative to red and green"),
     Detector("fourier_logistic", "fourier", "Frequency and residual logistic model", "Uncalibrated logistic score", "frequency"),
 )
@@ -45,7 +47,8 @@ def _lsb(rgb, shared_features):
     scores = lsb_measurements(rgb)
     if regional:
         regional["lsb_rs"] = scores["lsb_rs"][0] if scores["lsb_rs"][0] is not None else 0.
-    return scores, {"regional": regional}
+    residual = extract_residual_features(rgb) if regional else {}
+    return scores, {"regional": regional, "residual": {**regional, **residual} if residual else {}}
 
 
 def _fourier(rgb, shared_features):
@@ -59,9 +62,10 @@ def _fourier(rgb, shared_features):
 MEASUREMENT_PROVIDERS = (_lsb, _fourier)
 
 
-def inspect_detectors(rgb, opaque, source_format, score_model, config_type, shared_features):
+def inspect_detectors(rgb, opaque, source_format, score_model, config_type, shared_features, settings_path=None):
     """Return per-method evidence derived independently of packet recognition."""
-    definitions = _settings(SETTINGS, SETTINGS.stat().st_mtime_ns) if SETTINGS.is_file() else {}
+    path = Path(settings_path) if settings_path else SETTINGS
+    definitions = _settings(path, path.stat().st_mtime_ns) if path.is_file() else {}
     applicable = np.all(opaque) and source_format in (None, "PNG")
     measured, feature_sets = {}, {}
     if applicable:
@@ -76,6 +80,8 @@ def inspect_detectors(rgb, opaque, source_format, score_model, config_type, shar
         evidence, details = [], {"method": detector.method, "label": detector.label,
                                   "status": settings.get("status", "experimental")}
         score, readings = measured.get(detector.identifier, (None, {}))
+        if detector.feature_set and settings.get("features"):
+            details["features"] = settings["features"]
         if not applicable:
             notes.append("This detector was evaluated on opaque PNG images.")
         elif detector.feature_set and settings:

@@ -18,10 +18,11 @@ must use the same server and hostname. Find a recipient by username under
 Messages, then send text or an attachment. Both directions appear in the same
 conversation, with original file downloads and cursor-based history.
 
-The local server listens on `127.0.0.1` only. It does not yet connect teammates
-on separate computers. Internet deployment requires an HTTPS application
-server, shared persistent storage, secure cookies, and deployment-specific
-origin configuration; merely sharing a localhost link will not work.
+The default server listens on `127.0.0.1`. Run `python web/server.py --lan`
+for HTTPS on the same network, or configure an exact HTTPS tunnel address
+with `--public-url`. Network sessions use the same persistent SQLite store,
+participant checks, and CSRF checks. See the [network demo guide](network_demo.md)
+for device certificate setup, firewall instructions, and the two-device test.
 
 ## Steganography workflow
 
@@ -58,8 +59,8 @@ discarding the previous account's in-memory files and keys.
 Passwords use per-account random salts and PBKDF2-HMAC-SHA256 with 600,000
 iterations. Sessions use random tokens, stored only as hashes in the database,
 and expire after seven days. The localhost cookie is HttpOnly, SameSite=Strict,
-and scoped to the application. It is deliberately not Secure on HTTP localhost;
-a hosted version must use HTTPS and Secure cookies. CSRF tokens are checked
+and scoped to the application. HTTPS connections and configured HTTPS tunnel
+origins receive Secure cookies. CSRF tokens are checked
 on authenticated POST requests, including all existing analysis and recovery
 APIs. Login and signup require a custom request header. Host and Origin checks
 reject cross-site requests. Login/signup and message sending have rate limits.

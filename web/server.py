@@ -10,6 +10,10 @@ import json
 import hmac
 import os
 import re
+import socket
+import ssl
+import ipaddress
+from datetime import datetime, timedelta, timezone
 from http.cookies import SimpleCookie, CookieError
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -360,18 +364,23 @@ class RelayHandler(BaseHTTPRequestHandler):
     def _check_origin(self):
         host = self.headers.get("Host", "")
         port = self.server.server_port
-        allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
-        if host not in allowed_hosts:
-            raise AccountError("Open Lackrypt through its localhost address.", 403)
+        origins = getattr(self.server, "allowed_origins", {
+            f"http://127.0.0.1:{port}", f"http://localhost:{port}", f"http://[::1]:{port}",
+        })
+        if host not in {urlsplit(value).netloc for value in origins}:
+            raise AccountError("Open Lackrypt through a configured server address.", 403)
         origin = self.headers.get("Origin")
-        if origin and origin != "http://" + host:
+        if origin and (origin not in origins or urlsplit(origin).netloc != host):
             raise AccountError("Cross-site requests are not supported.", 403)
         if self.headers.get("Sec-Fetch-Site") == "cross-site":
             raise AccountError("Cross-site requests are not supported.", 403)
 
-    @staticmethod
-    def _cookie(token, clear=False):
-        return [("Set-Cookie", f"lackrypt_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={0 if clear else SESSION_SECONDS}")]
+    def _cookie(self, token, clear=False):
+        secure = isinstance(self.connection, ssl.SSLSocket) or (
+            "https://" + self.headers.get("Host", "") in getattr(self.server, "allowed_origins", set())
+        )
+        suffix = "; Secure" if secure else ""
+        return [("Set-Cookie", f"lackrypt_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={0 if clear else SESSION_SECONDS}{suffix}")]
 
     def _account_get(self, path, query):
         self._check_origin()
@@ -667,14 +676,83 @@ class RelayHandler(BaseHTTPRequestHandler):
             )
 
 
+def lan_addresses():
+    addresses = {item[4][0] for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)}
+    return sorted(address for address in addresses if not ipaddress.ip_address(address).is_loopback)
+
+
+def lan_certificate(directory, addresses):
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+
+    directory.mkdir(parents=True, exist_ok=True)
+    cert, key = directory / "lan-cert.pem", directory / "lan-key.pem"
+    names = [x509.DNSName("localhost"), *(x509.IPAddress(ipaddress.ip_address(address))
+                                           for address in {"127.0.0.1", *addresses})]
+    now = datetime.now(timezone.utc)
+    if cert.exists() and key.exists():
+        previous = x509.load_pem_x509_certificate(cert.read_bytes())
+        existing = previous.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+        expiry = getattr(previous, "not_valid_after_utc", None) or previous.not_valid_after.replace(tzinfo=timezone.utc)
+        if all(name in existing for name in names) and expiry > now + timedelta(days=1):
+            return cert, key
+    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Lackrypt LAN demo")])
+    certificate = (x509.CertificateBuilder().subject_name(subject).issuer_name(subject)
+                   .public_key(private_key.public_key()).serial_number(x509.random_serial_number())
+                   .not_valid_before(now - timedelta(minutes=5)).not_valid_after(now + timedelta(days=30))
+                   .add_extension(x509.SubjectAlternativeName(names), critical=False)
+                   .sign(private_key, hashes.SHA256()))
+    key.write_bytes(private_key.private_bytes(serialization.Encoding.PEM,
+                    serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    cert.write_bytes(certificate.public_bytes(serialization.Encoding.PEM))
+    return cert, key
+
+
+def public_origin(value):
+    parsed = urlsplit(value)
+    if (parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username or parsed.password
+            or parsed.path not in {"", "/"} or parsed.query or parsed.fragment):
+        raise argparse.ArgumentTypeError("Use a complete HTTP(S) origin, such as https://demo.example.com.")
+    try:
+        parsed.port
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("Invalid server port.") from error
+    return parsed.scheme + "://" + parsed.netloc.lower()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--lan", action="store_true", help="Listen on the LAN using an automatically generated HTTPS certificate")
+    parser.add_argument("--public-url", action="append", type=public_origin, default=[], help="Additional exact origin for a reverse proxy or tunnel")
+    parser.add_argument("--tls-cert", type=Path)
+    parser.add_argument("--tls-key", type=Path)
     args = parser.parse_args()
+    if bool(args.tls_cert) != bool(args.tls_key):
+        parser.error("Supply both --tls-cert and --tls-key.")
     data_dir = Path(os.environ.get("LACKRYPT_DATA_DIR", str(INDEX.parent.parent / "data" / "local")))
     RelayHandler.accounts = AccountStore(data_dir / "lackrypt.sqlite3")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), RelayHandler) as server:
-        print(f"Steg Relay is available at http://127.0.0.1:{server.server_port}/", flush=True)
+    host = "0.0.0.0" if args.lan else args.host
+    addresses = lan_addresses() if host == "0.0.0.0" else [host]
+    if args.lan and not args.tls_cert:
+        args.tls_cert, args.tls_key = lan_certificate(data_dir / "tls", addresses)
+    scheme = "https" if args.tls_cert else "http"
+    with ThreadingHTTPServer((host, args.port), RelayHandler) as server:
+        server.allowed_origins = {f"{scheme}://{address}:{server.server_port}"
+                                  for address in {"127.0.0.1", "localhost", *addresses}}
+        server.allowed_origins.update(args.public_url)
+        if args.tls_cert:
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(args.tls_cert, args.tls_key)
+            server.socket = context.wrap_socket(server.socket, server_side=True)
+        for origin in sorted(server.allowed_origins):
+            print(f"Lackrypt is available at {origin}/", flush=True)
+        if args.lan:
+            print("LAN certificate is self-signed. Trust the certificate on each device for the demo.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

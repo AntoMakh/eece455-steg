@@ -3,7 +3,7 @@
 import argparse
 import base64
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import runpy
@@ -53,6 +53,39 @@ class ExportAdapter:
     footprint: Callable
 
 
+@dataclass
+class VerifiedExport:
+    png: bytes = field(repr=False)
+    recovery_key: str = field(repr=False)
+    timings: dict
+
+
+def _diffusion_lsb_export(sender, cover, encoded, message):
+    import time
+    from diffusion_channel import lsb_pipeline, noise_stego
+    from image_stego import generate_key
+
+    started = time.perf_counter()
+    rgb = _opaque_png_rgb(base64.b64decode(encoded), _load_cover(cover).shape)
+    seed = sha256_bytes(f"diffusion-lsb:{cover.source_group_id}:{len(message)}".encode())
+    key = generate_key()
+    generated = lsb_pipeline.hide_message(rgb, message.encode("utf-8"), key,
+                                         rng=np.random.default_rng(int(seed[:16], 16)))
+    generation_seconds = time.perf_counter() - started
+    png = noise_stego.encode_png(generated.image)
+    decoded = _opaque_png_rgb(png, rgb.shape)
+    if not np.array_equal(lsb_pipeline.extract_native(decoded), generated.native):
+        raise ReliabilityError("The diffusion native image changed during PNG export.")
+    recovery_started = time.perf_counter()
+    if lsb_pipeline.reveal_message(decoded, key) != message.encode("utf-8"):
+        raise ReliabilityError("The diffusion message failed exact PNG recovery.")
+    return VerifiedExport(png, key.hex(), {
+        "generation_seconds": generation_seconds, "recovery_seconds": time.perf_counter() - recovery_started,
+        "generation_attempts": generated.metadata["diffusion_layer"]["attempts"],
+        "native_sha256": sha256_bytes(generated.native.tobytes()), "inner_message_verified": True,
+    })
+
+
 def _lsb_export(sender, cover, encoded, message):
     page, browser_error, _ = sender
     return _browser_export(page, cover, browser_error, message)
@@ -81,6 +114,21 @@ ADAPTERS = {
     "fourier": ExportAdapter(
         FOURIER_SIZES, lambda rgb: fourier_capacity(rgb) - MIN_PACKET_SIZE, _fourier_export,
         lambda shape, size: (8 * (size + MIN_PACKET_SIZE + FRAME_HEADER_SIZE) * REPETITIONS, _fourier_slots(shape)),
+    ),
+}
+
+
+def _diffusion_lsb_capacity(rgb):
+    from diffusion_channel.lsb_pipeline import MAX_MESSAGE_BYTES, PAYLOAD_BYTES
+    from image_stego import lsb_capacity
+    return MAX_MESSAGE_BYTES if lsb_capacity(rgb) >= PAYLOAD_BYTES else 0
+
+
+# Opt in explicitly: historical LSB/Fourier runs keep their original conditions.
+OPTIONAL_ADAPTERS = {
+    "diffusion_lsb": ExportAdapter(
+        (1, 16, 23), _diffusion_lsb_capacity, _diffusion_lsb_export,
+        lambda shape, size: (8 * (FRAME_HEADER_SIZE + 4 + 32 * 32 * 3), int(np.prod(shape))),
     ),
 }
 
@@ -151,6 +199,8 @@ def _run_split(page, browser_error, server, covers, split, stage, sources, failu
                     message = benchmark_message(cover, size)
                     try:
                         stego = adapter.export(sender, cover, encoded, message)
+                        if isinstance(stego, VerifiedExport):
+                            stego = stego.png
                     except ReliabilityError:
                         failures[condition]["embedding"] += 1
                         continue

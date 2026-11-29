@@ -6,7 +6,7 @@
   const state = {
     user: null, csrf: "", peer: null, peerStatus: null, messages: new Map(), rendered: new Set(),
     directory: [], attachment: null, queuedFile: false, pendingKey: "", keyHintFor: null,
-    epoch: 0, sending: false, polling: false, hasEarlier: false, loading: false, lastSynced: 0,
+    epoch: 0, sending: false, polling: false, pollError: "", hasEarlier: false, loading: false, lastSynced: 0,
     lastRead: 0, typingSentAt: 0, typingActive: false, galleryFilter: "all", gallery: [],
   };
   const api = window.LackryptAccounts = {
@@ -32,18 +32,24 @@
     notice("workspace-status", error.message, true);
   }
   async function request(path, data) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), data === undefined ? 10000 : 60000);
     const options = data === undefined ? {} : {
       method: "POST", headers: {"Content-Type": "application/json", "X-Lackrypt-Client": "web"},
       body: JSON.stringify(data),
     };
-    let response;
-    try { response = await api.fetch(path, options); }
-    catch { throw new Error("Cannot reach Lackrypt. Check that the server is running."); }
-    let result;
-    try { result = await response.json(); }
-    catch { throw new Error("The server returned an unreadable response. Please try again."); }
-    if (!response.ok) throw new Error(result.error || "The request could not be completed.");
-    return result;
+    try {
+      let response;
+      try { response = await api.fetch(path, {...options, signal: controller.signal, cache: "no-store"}); }
+      catch { throw new Error(data === undefined
+        ? "Cannot reach Lackrypt. Check your connection. Chat updates will retry automatically."
+        : "The request did not complete. Check the conversation before sending again."); }
+      let result;
+      try { result = await response.json(); }
+      catch { throw new Error("The server returned an unreadable response. Please try again."); }
+      if (!response.ok) throw new Error(result.error || "The request could not be completed.");
+      return result;
+    } finally { clearTimeout(timeout); }
   }
   function create(tag, text, className) {
     const node = document.createElement(tag);
@@ -198,7 +204,11 @@
         state.peer = null;
       }
     } finally {
-      if (state.epoch === epoch) { state.loading = false; updateComposer(); if (state.peer) el("chat-text").focus(); }
+      if (state.epoch === epoch) {
+        state.loading = false;
+        updateComposer();
+        if (state.peer) { el("chat-text").focus(); pollMessages(); }
+      }
     }
   }
 
@@ -490,7 +500,9 @@
         if (changed) { state.peerStatus.typing = false; showTyping(); renderMessages(); }
         if (!result.has_more || !result.messages.length) break;
       }
-    } catch (error) { notice("chat-status", error.message, true); }
+      if (state.pollError && el("chat-status").textContent === state.pollError) notice("chat-status", "");
+      state.pollError = "";
+    } catch (error) { state.pollError = error.message; notice("chat-status", error.message, true); }
     finally { state.polling = false; }
   }
   function showTyping() {
@@ -514,8 +526,17 @@
   setInterval(pollMessages, 1800);
   setInterval(pollStatus, 1500);
   setInterval(() => { if (state.user && !document.hidden) refreshDirectory(); }, 5000);
+  function syncChat() {
+    if (!state.user || document.hidden) return;
+    refreshDirectory();
+    if (onChats()) { pollMessages(); pollStatus(); }
+  }
+  window.addEventListener("online", syncChat);
+  window.addEventListener("focus", syncChat);
+  window.addEventListener("pageshow", syncChat);
+  document.addEventListener("visibilitychange", syncChat);
   window.addEventListener("hashchange", () => {
-    if (onChats()) { refreshDirectory(); pollMessages(); pollStatus(); }
+    syncChat();
     if (location.hash === "#gallery") loadGallery();
   });
 

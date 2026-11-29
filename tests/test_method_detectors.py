@@ -42,7 +42,7 @@ def test_method_results_are_additive_and_unsupported_input_is_reported():
     result = analyze_image(image, source_format="JPEG")
     assert {"formats", "statistics", "learned", "detectors"} <= result.details.keys()
     assert set(result.details["detectors"]) == {
-        "lsb_chi2", "lsb_rs", "lsb_regional_frozen", "lsb_sender_rs", "fourier_grid", "fourier_logistic",
+        "lsb_chi2", "lsb_rs", "lsb_regional_frozen", "lsb_sender_rs", "lsb_residual", "fourier_grid", "fourier_logistic",
     }
     assert all(item["decision"] == "not_applicable" for item in result.details["detectors"].values())
     assert analyze_image(image, source_format="PNG").details["detectors"]["fourier_grid"]["decision"] == "not_applicable"
@@ -82,3 +82,26 @@ def test_blind_flag_is_advisory_without_recognized_framing(tmp_path, monkeypatch
     assert result.details["detectors"]["fourier_grid"]["decision"] == "suspicious"
     assert result.details["formats"] == []
     assert result.decision == "inconclusive"
+
+
+def test_residual_candidate_is_available_through_the_image_api_shape(tmp_path, monkeypatch):
+    image = np.random.default_rng(459).integers(10, 240, (160, 160, 3), dtype=np.uint8)
+    _, measured = registry._lsb(image, {})
+    names = list(measured["residual"])
+    assert len(names) == 183
+    model = tmp_path / "candidate.json"
+    model.write_text(json.dumps({
+        "schema": "image-analysis.linear.v1", "features": names, "mean": [0.] * 183,
+        "scale": [1.] * 183, "weights": [0.] * 183, "intercept": 2., "threshold": 1.,
+        "benchmark": "unit candidate", "held_out_metrics": {},
+    }))
+    settings = tmp_path / "settings.json"
+    settings.write_text(json.dumps({"lsb_residual": {
+        "model": str(model), "threshold": 1., "features": names, "status": "experimental",
+    }}))
+    monkeypatch.setattr(registry, "SETTINGS", settings)
+    result = analyze_image(image, source_format="PNG")
+    candidate = result.details["detectors"]["lsb_residual"]
+    assert candidate["score"] == 2. and candidate["threshold"] == 1.
+    assert candidate["decision"] == "suspicious" and result.decision == "inconclusive"
+    assert analyze_image(image, source_format="JPEG").details["detectors"]["lsb_residual"]["decision"] == "not_applicable"

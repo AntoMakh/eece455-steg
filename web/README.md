@@ -50,9 +50,10 @@ sender and a private/incognito window or another browser profile for the
 receiver, both opening the same server URL. Two ordinary tabs share one login.
 
 Accounts, messages, and attachments persist across restarts in the local
-SQLite database. Chat text itself is not end-to-end encrypted. This server
-binds to localhost; people on different computers need a separately hosted
-shared service before they can chat with one another. See
+SQLite database. Chat text itself is not end-to-end encrypted. The default
+server binds to localhost. Run `.\Start-Lackrypt.ps1 -Lan` for HTTPS on the
+same Wi-Fi, or configure an HTTPS tunnel with `-PublicUrl`. See the
+[network demo guide](../docs/network_demo.md) and
 [account design and local setup](../docs/accounts_chat.md).
 
 ## Choose or generate a carrier

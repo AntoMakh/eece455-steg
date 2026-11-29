@@ -12,6 +12,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler, Request
 
@@ -128,6 +129,7 @@ class AccountHttpTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("account_test_server", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        cls.module = module
         cls.directory = tempfile.TemporaryDirectory()
 
         class Handler(module.RelayHandler):
@@ -187,6 +189,60 @@ class AccountHttpTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("HttpOnly", headers["Set-Cookie"])
         self.assertIn("SameSite=Strict", headers["Set-Cookie"])
+
+    def test_residual_candidate_scores_pixels_through_authenticated_image_api(self):
+        from image_analysis import registry
+        from image_analysis.train_residual import model_score
+
+        rgb = np.random.default_rng(459).integers(10, 240, (160, 160, 3), dtype=np.uint8)
+        stream = io.BytesIO()
+        Image.fromarray(rgb).save(stream, format="PNG")
+        client, session = self.clients["sender"]
+        data = {"image": base64.b64encode(stream.getvalue()).decode("ascii")}
+        status, result, _ = self.call(client, "/api/image/analyze", data, session["csrf"])
+        self.assertEqual(status, 200)
+        self.assertTrue({"formats", "statistics", "learned", "detectors"} <= result["details"].keys())
+        candidate = result["details"]["detectors"]["lsb_residual"]
+        settings = json.loads(registry.SETTINGS.read_text())["lsb_residual"]
+        model = json.loads((registry.RESOURCES / settings["model"]).read_text())
+        _, features = registry._lsb(rgb, {})
+        self.assertAlmostEqual(candidate["score"], model_score(model, features["residual"]), places=12)
+        self.assertEqual(candidate["threshold"], model["threshold"])
+        self.assertEqual(len(candidate["details"]["features"]), 183)
+        self.assertEqual(candidate["details"]["status"], "experimental")
+        self.assertIn("benchmark", candidate["details"])
+        self.assertEqual(self.call(client, "/api/image/analyze", {**data, "key": "unneeded"}, session["csrf"])[0], 422)
+
+    def test_configured_network_origins_keep_host_and_csrf_checks(self):
+        client = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
+        public = "https://demo.example.com"
+        with patch.object(self.server, "allowed_origins", {self.base, public}, create=True):
+            status, _, headers = self.call(client, "/api/account/login", {
+                "username": "sender", "password": "example-password-123",
+            }, extra={"Host": "demo.example.com", "Origin": public})
+            self.assertEqual(status, 200)
+            self.assertIn("; Secure", headers["Set-Cookie"])
+            self.assertEqual(self.call(client, "/api/account/me", extra={
+                "Host": "unconfigured.example.com", "Origin": "https://unconfigured.example.com",
+            })[0], 403)
+            self.assertEqual(self.call(client, "/api/account/me", extra={
+                "Host": "demo.example.com", "Origin": self.base,
+            })[0], 403)
+
+    def test_lan_certificate_preserves_trust_until_addresses_change(self):
+        from cryptography import x509
+
+        with tempfile.TemporaryDirectory() as directory:
+            cert, key = self.module.lan_certificate(Path(directory), ["192.168.1.9"])
+            original_cert, original_key = cert.read_bytes(), key.read_bytes()
+            self.module.lan_certificate(Path(directory), ["192.168.1.9"])
+            self.assertEqual(cert.read_bytes(), original_cert)
+            self.assertEqual(key.read_bytes(), original_key)
+            self.module.lan_certificate(Path(directory), ["192.168.2.9"])
+            updated = x509.load_pem_x509_certificate(cert.read_bytes())
+            names = updated.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
+            self.assertIn("192.168.2.9", [str(value) for value in names.get_values_for_type(x509.IPAddress)])
+            self.assertNotEqual(cert.read_bytes(), original_cert)
 
     def test_png_delivery_preserves_bytes_and_recovers_secret(self):
         sender, sender_session = self.clients["sender"]
