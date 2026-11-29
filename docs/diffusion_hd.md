@@ -14,7 +14,7 @@ the [Diffusion + LSB pipeline](diffusion_lsb_pipeline.md) are unchanged.
 | Output | 32 x 32, zoomed to 512 as pixel art | 256 x 256, native, no resizing |
 | Message | up to 23 bytes | up to **222 bytes** |
 | Weights | 143 MB | 455 MB per subject |
-| Hide / reveal on 4 CPU cores | ~10 s / ~5 s | SPEED_HIDE / SPEED_REVEAL |
+| Hide / reveal on 4 CPU cores | ~10 s / ~5 s | ~70 s per draw / ~35 s |
 
 ## Subjects
 
@@ -74,7 +74,25 @@ label, not extra secret material. The 32 random bytes are the secret.
 real generations, fits the per-frequency weights on half of them, and
 simulates complete 256-byte frames on the other half.
 
-RESULTS_TABLE
+Ten images per subject, 25 steps, ONNX-equivalent PyTorch UNet; weights fitted
+on five images, 50 frames per size simulated on the other five.
+
+| Subject | Carrier signs right | 64-byte frames failed | 128-byte | 256-byte |
+|---|---|---|---|---|
+| Bedroom | 74.4 % | 0 / 50 | 0 / 50 | 0 / 50 |
+| Face | 72.1 % | 0 / 50 | 10 / 50 | 16 / 50 |
+| Church | 73.2 % | 0 / 50 | 0 / 50 | 0 / 50 |
+
+Low frequencies come back best (82 to 89 % at `u + v` of 1 to 16 for
+bedroom and church) and accuracy falls to about 70 % near the band edge.
+The face failures are whole images: about one face in five decodes poorly
+at every size above 64 bytes. The sender's retries replace those images, so a
+long face message may take two or three draws. Messages of up to 30 bytes
+never failed for any subject.
+
+End to end with ONNX Runtime and real PNG files, a 120-byte message in a
+bedroom photo and a 76-byte message in a face and a church photo were each
+verified on the first draw and revealed correctly by the CLI.
 
 The sender's self-check catches the rare draw that does not decode, so a
 returned image always opens with its key.
@@ -117,7 +135,18 @@ checkpoints.
 
 ## Hosting
 
-HOSTING_NOTE
+Measured on an idle CPU with ONNX Runtime: 1.4 s per UNet call with 4
+threads and 3.9 s with 1 thread, using about 1.5 GB of memory. A hide is 50
+calls per draw (generate and self-check) and a reveal is 25, so on one core a
+draw takes about 3 minutes and a reveal about 1.5 minutes.
+
+That is a poor fit for Vercel's free functions: each new instance must
+download a 455 MB checkpoint into roughly 500 MB of scratch space, one CPU
+makes a hide approach the 300-second limit, and a retry exceeds it. HD mode
+suits an always-on server instead (a laptop running `web/server.py`, a small
+VPS, or a free CPU Hugging Face Space). The server downloads each subject
+once, keeps it on disk and in memory, and every visitor only sends a message
+and receives a PNG. The 32 x 32 modes are unaffected.
 
 ## Limits
 
@@ -128,6 +157,10 @@ HOSTING_NOTE
   the same as for a clean image. This was argued from the construction and
   checked on the analytic test model. It is not a proof of undetectability.
 - The models know only their subject. A bedroom model makes bedrooms.
+- About one draw in ten is a poor picture (abstract texture or a smeared
+  room), and the bedroom and church models sometimes reproduce faint
+  stock-photo watermarks from their training data. Hiding again gives a new
+  picture.
 
 ## Tests
 
