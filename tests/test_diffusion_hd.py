@@ -28,9 +28,10 @@ class HDCodingTests(unittest.TestCase):
         self.key = bytes(range(32))
 
     def test_frame_round_trip_capacity_and_utf8(self):
-        for message in [b"", "café ☕".encode(), b"x" * hd.MAX_MESSAGE_BYTES]:
+        for message, size in [(b"", 64), ("café ☕".encode(), 64), (b"x" * 30, 64), (b"x" * 31, 128),
+                              (b"x" * 94, 128), (b"x" * 95, 256), (b"x" * hd.MAX_MESSAGE_BYTES, 256)]:
             frame = hd.seal(message, self.key, "face")
-            self.assertEqual(len(frame), hd.FRAME_BYTES)
+            self.assertEqual(len(frame), size)
             self.assertEqual(hd.open_frame(frame, self.key, "face"), message)
         with self.assertRaises(CapacityExceeded):
             hd.seal(b"x" * (hd.MAX_MESSAGE_BYTES + 1), self.key)
@@ -72,7 +73,7 @@ class HDCodingTests(unittest.TestCase):
         self.assertTrue(np.all((frequency >= 1) & (frequency < hd.BAND)))
         dc = {c * hd.SIZE * hd.SIZE for c in range(3)}
         self.assertFalse(dc & set(index.tolist()))
-        self.assertGreater(hd.SLOTS / hd.CODED_BITS, 5)
+        self.assertGreater(hd.SLOTS / hd.coded_bits(hd.FRAME_SIZES[-1]), 5)
 
     def test_reliability_weights_exist_for_every_subject(self):
         for subject in hd.SUBJECTS:
@@ -95,15 +96,18 @@ class HDCodingTests(unittest.TestCase):
 
     def test_noisy_estimate_still_decodes(self):
         rng = np.random.default_rng(3)
-        frame = hd.seal(b"noise tolerant", self.key, "bedroom")
+        message = b"noise tolerant and long enough for the largest frame: " + b"x" * 120
+        frame = hd.seal(message, self.key, "bedroom")
+        self.assertEqual(len(frame), 256)
         noise = hd.frame_to_noise(frame, self.key, rng)
         coefficients = hd.to_dct(noise)
         index, _ = hd.carrier_positions()
         flat = coefficients.reshape(-1)
         flip = rng.random(len(index)) < 0.2  # 20% of carrier signs wrong
         flat[index[flip]] *= -1
-        decoded, diagnostics = hd.noise_to_frame(hd.from_dct(coefficients), self.key, "bedroom")
-        self.assertEqual(hd.open_frame(decoded, self.key, "bedroom"), b"noise tolerant")
+        decoded, diagnostics = hd.open_noise(hd.from_dct(coefficients), self.key, "bedroom")
+        self.assertEqual(decoded, message)
+        self.assertEqual(diagnostics["frame_bytes"], 256)
         self.assertGreater(diagnostics["coded_bit_agreement"], 0.9)
 
 

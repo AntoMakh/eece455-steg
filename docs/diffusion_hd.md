@@ -33,14 +33,15 @@ is not offered.
 
 ## How a message travels
 
-1. **Seal.** The message is encrypted into a fixed 256-byte frame: a 16-byte
-   random salt, a 2-byte length, the AES-CTR ciphertext with zero padding, and
-   a 16-byte truncated HMAC-SHA256 tag. Keys come from the 32-byte recovery
-   key through HKDF. The subject name is covered by the tag, so a reveal with
-   the wrong model fails cleanly.
+1. **Seal.** The message is encrypted into a 64, 128 or 256-byte frame, the
+   smallest that fits: a 16-byte random salt, a 2-byte length, the AES-CTR
+   ciphertext with zero padding, and a 16-byte truncated HMAC-SHA256 tag. So
+   messages of up to 30, 94 or 222 bytes use the three sizes. Keys come from
+   the 32-byte recovery key through HKDF. The subject name and frame size are
+   covered by the tag, so a reveal with the wrong model fails cleanly.
 2. **Protect.** The same K=7, rate-1/2 convolutional code as the 32 x 32
-   channel turns the frame into 4,108 coded bits. Each is repeated about six
-   times.
+   channel protects the frame. Every frame fills all carriers, so a shorter
+   frame is repeated more: about 24, 12 or 6 times per coded bit.
 3. **Place.** The carriers are the noise's per-channel orthonormal DCT
    coefficients with `1 <= u + v < 128`: 24,765 low and middle frequencies.
    The model reproduces these signs best, and the DC term is left out. A
@@ -56,12 +57,12 @@ is not offered.
 5. **Generate.** 25 deterministic DDIM steps (eta = 0) turn the noise into a
    256 x 256 RGB image, saved as a PNG without text metadata.
 6. **Self-check.** The sender reveals every image before returning it. If the
-   check fails, it retries with fresh noise (up to 3 draws).
+   check fails, it retries with fresh noise (up to 4 draws).
 7. **Reveal.** The receiver runs DDIM backwards to estimate the noise, takes
    the carrier coefficients, standardizes them, weights each one by a
    per-frequency reliability fitted on that subject's model, sums the
-   repetitions and runs soft-decision Viterbi. The tag decides whether a
-   message is present.
+   repetitions and runs soft-decision Viterbi once per frame size. The tag
+   decides which size, if any, holds a message.
 
 The recovery key is shown as `hd-<subject>:<64 hex>`, for example
 `hd-face:9f2c…`. The prefix tells the receiver which model to load. It is a

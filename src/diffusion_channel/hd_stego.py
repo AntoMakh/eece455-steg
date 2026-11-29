@@ -61,12 +61,11 @@ DC_BALANCE = 0.3
 SALT_BYTES = 16
 TAG_BYTES = 16
 LENGTH_BYTES = 2
-FRAME_BYTES = 256
-BODY_BYTES = FRAME_BYTES - SALT_BYTES - TAG_BYTES
-MAX_MESSAGE_BYTES = BODY_BYTES - LENGTH_BYTES
+OVERHEAD_BYTES = SALT_BYTES + TAG_BYTES + LENGTH_BYTES
+FRAME_SIZES = (64, 128, 256)   # shorter messages use a shorter frame, so more repetition
+MAX_MESSAGE_BYTES = FRAME_SIZES[-1] - OVERHEAD_BYTES
 KEY_BYTES = 32
-MAX_ATTEMPTS = 3
-CODED_BITS = 2 * (8 * FRAME_BYTES + 6)
+MAX_ATTEMPTS = 4
 SUBJECTS = ("bedroom", "face", "church")
 DEFAULT_SUBJECT = "bedroom"
 
@@ -162,35 +161,46 @@ def _layout_cached(key: bytes) -> tuple[np.ndarray, np.ndarray]:
     return permutation, mask
 
 
-def layout(key: bytes) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def coded_bits(frame_bytes: int) -> int:
+    return 2 * (8 * frame_bytes + 6)
+
+
+def frame_size_for(message_bytes: int) -> int:
+    """The smallest frame that holds a message of this length."""
+    for size in FRAME_SIZES:
+        if message_bytes <= size - OVERHEAD_BYTES:
+            return size
+    raise CapacityExceeded(
+        f"The HD diffusion channel holds up to {MAX_MESSAGE_BYTES} message bytes; this message has {message_bytes}."
+    )
+
+
+def layout(key: bytes, frame_bytes: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Return (slot -> carrier permutation, sign mask, slot -> coded-bit owner)."""
     permutation, mask = _layout_cached(_check_key(key))
-    return permutation, mask, np.arange(SLOTS) % CODED_BITS
+    return permutation, mask, np.arange(SLOTS) % coded_bits(frame_bytes)
 
 
 # ---------------------------------------------------------------- framing
 
 def _mac(key: bytes, salt: bytes, subject: str, encrypted: bytes) -> bytes:
-    data = PROTOCOL.encode() + b"/" + subject.encode() + salt + encrypted
+    data = PROTOCOL.encode() + b"/" + subject.encode() + len(encrypted).to_bytes(2, "big") + salt + encrypted
     return hmac.new(_derive(key, "mac", salt), data, hashlib.sha256).digest()[:TAG_BYTES]
 
 
 def seal(message: bytes, key: bytes, subject: str = DEFAULT_SUBJECT, salt: bytes | None = None) -> bytes:
-    """Encrypt and authenticate ``message`` into a fixed ``FRAME_BYTES`` frame."""
+    """Encrypt and authenticate ``message`` into the smallest frame in ``FRAME_SIZES`` that fits."""
     _check_key(key)
     _check_subject(subject)
     if not isinstance(message, bytes):
         raise UnsupportedInput("The message must be bytes.")
-    if len(message) > MAX_MESSAGE_BYTES:
-        raise CapacityExceeded(
-            f"The HD diffusion channel holds up to {MAX_MESSAGE_BYTES} message bytes; this message has {len(message)}."
-        )
+    body_bytes = frame_size_for(len(message)) - SALT_BYTES - TAG_BYTES
     salt = os.urandom(SALT_BYTES) if salt is None else salt
     if len(salt) != SALT_BYTES:
         raise ValueError(f"salt must be {SALT_BYTES} bytes")
     body = len(message).to_bytes(LENGTH_BYTES, "big") + message
-    body += bytes(BODY_BYTES - len(body))
-    encrypted = _xor(body, _keystream(_derive(key, "encrypt", salt), BODY_BYTES))
+    body += bytes(body_bytes - len(body))
+    encrypted = _xor(body, _keystream(_derive(key, "encrypt", salt), body_bytes))
     return salt + encrypted + _mac(key, salt, subject, encrypted)
 
 
@@ -198,14 +208,14 @@ def open_frame(frame: bytes, key: bytes, subject: str = DEFAULT_SUBJECT) -> byte
     """Verify and decrypt a frame. Raises AuthenticationFailure on any mismatch."""
     _check_key(key)
     _check_subject(subject)
-    if not isinstance(frame, bytes) or len(frame) != FRAME_BYTES:
+    if not isinstance(frame, bytes) or len(frame) not in FRAME_SIZES:
         raise CorruptPacket("The HD diffusion frame has the wrong length.")
     salt, encrypted, tag = frame[:SALT_BYTES], frame[SALT_BYTES:-TAG_BYTES], frame[-TAG_BYTES:]
     if not hmac.compare_digest(tag, _mac(key, salt, subject, encrypted)):
         raise AuthenticationFailure(
             "No message for this key: wrong key, wrong subject, a different image, or changed pixels."
         )
-    body = _xor(encrypted, _keystream(_derive(key, "encrypt", salt), BODY_BYTES))
+    body = _xor(encrypted, _keystream(_derive(key, "encrypt", salt), len(encrypted)))
     size = int.from_bytes(body[:LENGTH_BYTES], "big")
     if size > MAX_MESSAGE_BYTES or any(body[LENGTH_BYTES + size:]):
         raise CorruptPacket("The authenticated HD frame has invalid padding.")
@@ -238,10 +248,10 @@ def starting_noise(rng: np.random.Generator | None = None, carriers: np.ndarray 
 
 def frame_to_noise(frame: bytes, key: bytes, rng: np.random.Generator | None = None) -> np.ndarray:
     """Starting noise whose carrier signs hold ``frame``; still standard Gaussian there."""
-    if len(frame) != FRAME_BYTES:
-        raise ValueError(f"frame must be {FRAME_BYTES} bytes")
+    if len(frame) not in FRAME_SIZES:
+        raise ValueError(f"frame must be one of {FRAME_SIZES} bytes")
     rng = _rng(rng)
-    permutation, mask, owner = layout(key)
+    permutation, mask, owner = layout(key, len(frame))
     coded = conv_encode(np.unpackbits(np.frombuffer(frame, dtype=np.uint8)))
     signs = np.where((coded[owner] ^ mask) == 1, 1.0, -1.0)
     carriers = np.empty(SLOTS)
@@ -249,18 +259,31 @@ def frame_to_noise(frame: bytes, key: bytes, rng: np.random.Generator | None = N
     return starting_noise(rng, carriers)
 
 
-def noise_to_frame(noise: np.ndarray, key: bytes, subject: str = DEFAULT_SUBJECT) -> tuple[bytes, dict]:
+def noise_to_frame(noise: np.ndarray, key: bytes, subject: str = DEFAULT_SUBJECT,
+                   frame_bytes: int = FRAME_SIZES[-1]) -> tuple[bytes, dict]:
     """Soft-decode an estimated starting noise into a candidate frame plus diagnostics."""
-    permutation, mask, owner = layout(key)
+    permutation, mask, owner = layout(key, frame_bytes)
     index, frequency = carrier_positions()
     carriers = to_dct(noise).reshape(-1)[index]
     # Weights were fitted on carriers standardized per image, so scale does not matter.
     observed = carriers[permutation] / (carriers.std() or 1.0)
     slot_llr = reliability_weights(subject)[frequency[permutation]] * observed * (1.0 - 2.0 * mask)
-    coded_llr = np.bincount(owner, weights=slot_llr, minlength=CODED_BITS)
+    coded_llr = np.bincount(owner, weights=slot_llr, minlength=coded_bits(frame_bytes))
     frame_bits = viterbi_decode(coded_llr)
     agreement = float(np.mean((coded_llr > 0) == (conv_encode(frame_bits) == 1)))
-    return np.packbits(frame_bits).tobytes(), {"coded_bit_agreement": round(agreement, 4)}
+    return np.packbits(frame_bits).tobytes(), {"frame_bytes": frame_bytes, "coded_bit_agreement": round(agreement, 4)}
+
+
+def open_noise(noise: np.ndarray, key: bytes, subject: str = DEFAULT_SUBJECT) -> tuple[bytes, dict]:
+    """Try every frame size on one noise estimate; the authentication tag picks the right one."""
+    failure = None
+    for frame_bytes in FRAME_SIZES:
+        frame, diagnostics = noise_to_frame(noise, key, subject, frame_bytes)
+        try:
+            return open_frame(frame, key, subject), diagnostics
+        except (AuthenticationFailure, CorruptPacket) as error:
+            failure = error
+    raise failure
 
 
 # ---------------------------------------------------------------- model access
@@ -300,8 +323,7 @@ def check_image(image: np.ndarray) -> np.ndarray:
 # ---------------------------------------------------------------- core operations
 
 def _decode(model, image: np.ndarray, key: bytes, subject: str) -> tuple[bytes, dict]:
-    frame, diagnostics = noise_to_frame(sampler.invert(model, image, STEPS), key, subject)
-    return open_frame(frame, key, subject), diagnostics
+    return open_noise(sampler.invert(model, image, STEPS), key, subject)
 
 
 def hide_message(message: bytes, key: bytes, subject: str = DEFAULT_SUBJECT, *, model=None,
@@ -324,6 +346,7 @@ def hide_message(message: bytes, key: bytes, subject: str = DEFAULT_SUBJECT, *, 
                     "steps": STEPS,
                     "attempts": attempt,
                     "message_bytes": len(message),
+                    "frame_bytes": len(frame),
                     "capacity_bytes": MAX_MESSAGE_BYTES,
                     "output_size": [SIZE, SIZE],
                     "self_check": diagnostics,
@@ -359,12 +382,10 @@ def detect(image: np.ndarray, key: bytes | None = None, subject: str = DEFAULT_S
         noise = sampler.invert(active, image, STEPS)
     keyed = None
     if key is not None:
-        frame, diagnostics = noise_to_frame(noise, key, subject)
         try:
-            open_frame(frame, key, subject)
-            keyed = {"message_found": True, **diagnostics}
+            keyed = {"message_found": True, **open_noise(noise, key, subject)[1]}
         except (AuthenticationFailure, CorruptPacket):
-            keyed = {"message_found": False, **diagnostics}
+            keyed = {"message_found": False}
     statistics = _hd_statistics(noise)
     return {
         "method": "diffusion-noise-hd",

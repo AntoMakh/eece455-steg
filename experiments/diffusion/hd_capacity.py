@@ -11,7 +11,8 @@ coefficients of the carrier corner. It runs on the configured backend.
 ``fit`` reports sign accuracy by frequency, fits one logistic LLR slope per
 frequency ``u + v`` (the weights in ``resources/hd_llr_weights.json``) on half
 the images, and simulates complete frames on the other half: for each image,
-random frames are spread over a random key layout and soft-Viterbi decoded.
+random frames of every size in ``FRAME_SIZES`` are spread over a random key
+layout and soft-Viterbi decoded.
 """
 
 import argparse
@@ -73,22 +74,24 @@ def fit(paths: list[Path], frames_per_image: int, write: bool):
         train, test = observed[: count // 2], observed[count // 2:]
         weights = _slopes(train, frequency)
         rng = np.random.default_rng(0)
-        failures, agreements = 0, []
-        for image in test * weights[frequency]:
-            for _ in range(frames_per_image):
-                bits = rng.integers(0, 2, 8 * hd.FRAME_BYTES)
-                coded = conv_encode(bits)
-                owner = np.arange(hd.SLOTS) % hd.CODED_BITS
-                slots = image[rng.permutation(hd.SLOTS)]
-                llr = np.bincount(owner, weights=(2.0 * coded[owner] - 1) * slots, minlength=hd.CODED_BITS)
-                failures += not np.array_equal(viterbi_decode(llr), bits)
-                agreements.append(float(np.mean((llr > 0) == (coded == 1))))
+        frames = {}
+        for frame_bytes in hd.FRAME_SIZES:
+            failures, agreements = 0, []
+            coded_length = hd.coded_bits(frame_bytes)
+            owner = np.arange(hd.SLOTS) % coded_length
+            for image in test * weights[frequency]:
+                for _ in range(frames_per_image):
+                    bits = rng.integers(0, 2, 8 * frame_bytes)
+                    coded = conv_encode(bits)
+                    slots = image[rng.permutation(hd.SLOTS)]
+                    llr = np.bincount(owner, weights=(2.0 * coded[owner] - 1) * slots, minlength=coded_length)
+                    failures += not np.array_equal(viterbi_decode(llr), bits)
+                    agreements.append(float(np.mean((llr > 0) == (coded == 1))))
+            frames[frame_bytes] = {"message_bytes": frame_bytes - hd.OVERHEAD_BYTES, "simulated": len(agreements),
+                                   "failures": failures, "coded_bit_agreement_min": round(float(np.min(agreements)), 4)}
         report = {
             "subject": subject, "images": count, "carrier_sign_accuracy": round(float(np.mean(observed > 0)), 4),
-            "accuracy_by_frequency": accuracy, "frame_bytes": hd.FRAME_BYTES,
-            "simulated_frames": len(agreements), "frame_failures": failures,
-            "coded_bit_agreement_mean": round(float(np.mean(agreements)), 4),
-            "coded_bit_agreement_min": round(float(np.min(agreements)), 4),
+            "accuracy_by_frequency": accuracy, "frames": frames,
         }
         print(json.dumps(report))
         all_weights = _slopes(observed, frequency)
