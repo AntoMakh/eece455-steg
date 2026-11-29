@@ -188,7 +188,8 @@
   /* ------------------------------------------------------------ hide wizard (drives the real Studio) */
   const METHODS = [
     ["lsb", "LSB", "your picture", "image"], ["fourier", "Fourier", "your picture", "image"], ["text", "Zero-width text", "a sentence", "text"],
-    ["diffusion", "Diffusion", "a new image · 23 bytes", "none"], ["layered", "Layered", "a new image · 129 bytes", "none"],
+    ["diffusion", "Diffusion", "a new image · 23 bytes", "none"], ["diffusion-hd", "Diffusion HD", "a real-looking photo · 222 bytes", "none"],
+    ["layered", "Layered", "a new image · 129 bytes", "none"],
   ];
   function hideStart() {
     wizard = true;
@@ -221,7 +222,7 @@
     bubble.querySelector(".caesar-back").addEventListener("click", hideStart);
   }
   function hideMessage(job) {
-    const limit = {diffusion: 23, layered: 129}[job.value];
+    const limit = {diffusion: 23, "diffusion-hd": 222, layered: 129}[job.value];
     panel(`<p class="caesar-q">What's the secret?</p>
       <textarea class="caesar-field" rows="3" maxlength="${limit || 2000}" placeholder="meet at noon, gate 4"></textarea>
       ${limit ? `<small class="caesar-note">Up to ${limit} bytes for ${job.label}.</small>` : ""}
@@ -261,7 +262,7 @@
     if (job.cover !== undefined) { $("cover-text").value = job.cover; $("cover-text").dispatchEvent(new Event("input", {bubbles: true})); }
     $("message").value = job.message;
     $("message").dispatchEvent(new Event("input", {bubbles: true}));
-    const outcome = waitForEvent(["lackrypt:hidden", "lackrypt:failed"], 180000);
+    const outcome = waitForEvent(["lackrypt:hidden", "lackrypt:failed"], job.value === "diffusion-hd" ? 900000 : 180000);
     $("hide-submit").click();
     const event = await outcome;
     if (event.type !== "lackrypt:hidden") return failure(event.detail.message, hideStart);
@@ -308,7 +309,7 @@
     setExpression("working");
     $("provided-key").value = key;
     $("provided-key").dispatchEvent(new Event("input", {bubbles: true}));
-    const outcome = waitForEvent(["lackrypt:revealed", "lackrypt:failed"], 180000);
+    const outcome = waitForEvent(["lackrypt:revealed", "lackrypt:failed"], key.startsWith("hd-") ? 600000 : 180000);
     $("recover-submit").click();
     const event = await outcome;
     if (event.type !== "lackrypt:revealed") return failure(event.detail.message, revealStart);

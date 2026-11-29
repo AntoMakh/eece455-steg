@@ -73,8 +73,18 @@
               <div class="card" id="diffusion-carrier" hidden>
                 <h2 class="label"><span class="mono" aria-hidden="true">01</span> No carrier needed</h2>
                 <p class="hint" id="layered-explainer" hidden>Layered mode hides a fresh session key in the diffusion noise, then uses Fourier embedding to write your message, encrypted under that session key, into the same picture. One recovery key opens both layers. Holds up to 129 UTF-8 bytes.</p>
-                <p class="hint">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 32 × 32 picture, zoomed to 512 × 512 as pixel art. The receiver runs the model backwards to read the noise again.</p>
-                <p class="hint"><span id="diffusion-capacity-note">Holds up to 23 UTF-8 bytes. </span>Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
+                <p class="hint" id="diffusion-32-explainer">The diffusion model starts from random noise. Lackrypt writes your encrypted message into the signs of that noise, then denoises it into a new 32 × 32 picture, zoomed to 512 × 512 as pixel art. The receiver runs the model backwards to read the noise again.</p>
+                <p class="hint" id="diffusion-32-capacity"><span id="diffusion-capacity-note">Holds up to 23 UTF-8 bytes. </span>Each image is checked by revealing it before export. Expect about 10 seconds per image, and longer for the first request while the model loads.</p>
+                <div id="diffusion-hd-options" hidden>
+                  <p class="hint">HD mode uses one of Google's 256 × 256 diffusion models, so the result looks like a real photo. Your encrypted message goes into the signs of the starting noise, and the picture is saved at its native 256 × 256 with no resizing. Holds up to 222 UTF-8 bytes.</p>
+                  <label class="label" for="hd-subject">Picture subject</label>
+                  <select id="hd-subject" aria-describedby="hd-subject-help">
+                    <option value="bedroom">Bedroom · interior photo</option>
+                    <option value="face">Face · portrait photo</option>
+                    <option value="church">Church · building photo</option>
+                  </select>
+                  <p class="hint" id="hd-subject-help">The subject is part of the recovery key, so the receiver uses the same model automatically. Each image is checked by revealing it before export. This takes a few minutes on a CPU, and the first request for a subject also downloads its 455 MB model.</p>
+                </div>
               </div>
               <div class="card" id="text-carrier" hidden>
                 <label class="label" for="cover-text"><span class="mono" aria-hidden="true">01</span> Cover text</label>
@@ -93,6 +103,7 @@
                     <option value="lsb">LSB baseline</option>
                     <option value="fourier">Fourier · frequency domain</option>
                     <option value="diffusion">Diffusion noise · message becomes the image</option>
+                    <option value="diffusion-hd">Diffusion HD · message becomes a 256 px photo</option>
                     <option value="diffusion-lsb">Diffusion + LSB · hide generated image in a carrier</option>
                     <option value="layered">Diffusion + Fourier · layered</option>
                     <option value="text">Text file · zero-width encoding</option>
@@ -523,7 +534,7 @@
               <p class="hint">Runs Lea's diffusion model backwards on the selected PNG to estimate its starting noise. Without a key, it reports statistics of that noise, which are not expected to reveal a message. With a key, it gives a definite answer.</p>
               <fieldset id="diffusion-check-fields" style="border: 0; padding: 0; margin: 0;">
                 <label class="label" for="diffusion-check-key">Recovery key (optional)</label>
-                <input class="key" id="diffusion-check-key" type="password" maxlength="64" spellcheck="false" autocomplete="off" placeholder="64 hexadecimal characters">
+                <input class="key" id="diffusion-check-key" type="password" maxlength="100" spellcheck="false" autocomplete="off" placeholder="64 hexadecimal characters, or an hd- key">
                 <div class="actions">
                   <button id="diffusion-check-submit" type="button" class="button">Run diffusion check</button>
                   <p id="diffusion-check-status" class="status" role="status">Uses the image chosen above. PNG only.</p>
@@ -1046,7 +1057,7 @@
       const bytes = RelayCodec.byteLength(message.value);
       get("message-size").textContent = bytes.toLocaleString() + (bytes === 1 ? " byte" : " bytes");
       if (hideMethod.value === "text" && coverText.value) status(hide, "Cover text ready.");
-      const diffusionLimit = {diffusion: 23, layered: 129, "diffusion-lsb": 23}[hideMethod.value];
+      const diffusionLimit = {diffusion: 23, "diffusion-hd": 222, layered: 129, "diffusion-lsb": 23}[hideMethod.value];
       if (diffusionLimit) status(hide, bytes > diffusionLimit ? "Shorten the message to " + diffusionLimit + " bytes for this mode." : "Message ready.", bytes > diffusionLimit);
       else if (hideMethod.value !== "text" && hide.canvas) status(hide, "Image ready.");
     });
@@ -1060,6 +1071,7 @@
       hideMethod.querySelector('option[value="fourier"]').disabled = true;
       hideMethod.querySelector('option[value="text"]').disabled = true;
       hideMethod.querySelector('option[value="diffusion"]').disabled = true;
+      hideMethod.querySelector('option[value="diffusion-hd"]').disabled = true;
       hideMethod.querySelector('option[value="diffusion-lsb"]').disabled = true;
       hideMethod.querySelector('option[value="layered"]').disabled = true;
       hideMethod.value = "lsb";
@@ -1068,8 +1080,12 @@
     function showHideMethod() {
       showCapacity();
       const textMode = hideMethod.value === "text";
-      const diffusionMode = hideMethod.value === "diffusion" || hideMethod.value === "layered";
+      const diffusionMode = ["diffusion", "diffusion-hd", "layered"].includes(hideMethod.value);
+      const hdMode = hideMethod.value === "diffusion-hd";
       get("layered-explainer").hidden = hideMethod.value !== "layered";
+      get("diffusion-hd-options").hidden = !hdMode;
+      get("diffusion-32-explainer").hidden = hdMode;
+      get("diffusion-32-capacity").hidden = hdMode;
       get("diffusion-capacity-note").hidden = hideMethod.value === "layered";
       get("carrier-preview").hidden = textMode || diffusionMode || !hide.canvas;
       get("carrier-preview-label").textContent = textMode ? "Text carrier" : "Carrier preview";
@@ -1087,6 +1103,7 @@
         lsb: "Least significant bit (LSB) embedding writes bits into the last bit of color values. For example, 120 can become 121, a change small enough to be hard to see.",
         text: "Your encrypted message is carried by zero-width characters. Use up to 222 message bytes.",
         diffusion: "The message is encrypted into the diffusion model's starting noise. Use up to 23 bytes.",
+        "diffusion-hd": "The message is encrypted into the starting noise of a 256 px photo model. Use up to 222 bytes.",
         "diffusion-lsb": "Choose a carrier image (at least 91 × 91 pixels) and enter up to 23 UTF-8 bytes. The unchanged diffusion model hides your message in a 32 × 32 image; LSB then hides that entire image inside your carrier. Keep the exported PNG and recovery key.",
         layered: "The diffusion noise carries a session key and Fourier carries the message. Use up to 129 bytes.",
       }[hideMethod.value];
@@ -1197,9 +1214,10 @@
       const preview = get("carrier-preview");
       preview.src = url;
       preview.alt = "Generated stego image";
-      preview.style.imageRendering = "pixelated";
+      const hd = metadata.method === "diffusion-noise-hd";
+      preview.style.imageRendering = hd ? "" : "pixelated";
       preview.hidden = false;
-      get("carrier-preview-help").textContent = (info.layered ? "Layered stego image · " : "Diffusion stego image · ") + info.message_bytes + " of " +
+      get("carrier-preview-help").textContent = (info.layered ? "Layered stego image · " : hd ? "HD diffusion photo · " + metadata.subject + " · " : "Diffusion stego image · ") + info.message_bytes + " of " +
         info.capacity_bytes + " bytes · verified after " + info.attempts +
         (info.attempts === 1 ? " draw" : " draws") + " in " + info.duration_seconds.toFixed(1) + " s";
     }
@@ -1210,7 +1228,7 @@
         clearResult(hide);
         const method = hideMethod.value;
         const textMode = method === "text";
-        const diffusionMode = method === "diffusion" || method === "layered";
+        const diffusionMode = ["diffusion", "diffusion-hd", "layered"].includes(method);
         const cover = hide.png;
         const coverUrl = hide.previewUrl;
         if (!textMode && !diffusionMode && !hide.canvas) throw new Error("Choose a carrier PNG or use the sample image first.");
@@ -1222,6 +1240,13 @@
           key = result.key;
           contents = result.text;
           showTextVisuals(contents);
+        } else if (method === "diffusion-hd") {
+          if (RelayCodec.byteLength(message.value) > 222) throw new Error("HD diffusion holds up to 222 UTF-8 bytes. Shorten the message.");
+          status(hide, "Generating and verifying the HD photo. This takes a few minutes on a CPU; the first request for a subject also downloads its model.");
+          const result = await transferRequest("diffusion-hd/hide", {message: message.value, subject: get("hd-subject").value});
+          key = result.key;
+          contents = Uint8Array.from(atob(result.image), byte => byte.charCodeAt(0));
+          diffusionMetadata = result.metadata;
         } else if (diffusionMode) {
           const layeredMode = method === "layered";
           const limit = layeredMode ? 129 : 23;
@@ -1294,6 +1319,11 @@
           const result = await transferRequest("text/recover", {text: recover.text, key});
           get("recovered").textContent = result.message;
           method = "Zero-width text";
+        } else if (/^hd-(bedroom|face|church):[0-9a-fA-F]{64}$/.test(key)) {
+          status(recover, "Running the HD model backwards to read the noise. This takes a minute or two.");
+          const result = await transferRequest("diffusion-hd/reveal", {image: await encodePng(recover.png), key});
+          get("recovered").textContent = result.message;
+          method = "Diffusion HD (" + result.subject + ")";
         } else if (/^[0-9a-fA-F]{64}$/.test(key)) {
           // Recognize our outer LSB frame before trying the existing image methods.
           const {width, height} = recover.canvas;
@@ -1327,7 +1357,7 @@
           get("recovered").textContent = await RelayCodec.recover(pixelsOf(recover.canvas).data, key);
           method = "LSB";
         } else {
-          throw new Error("Paste the full recovery key: 64 hexadecimal characters for Fourier or 43 characters for LSB.");
+          throw new Error("Paste the full recovery key: 64 hexadecimal characters for Fourier, hd-subject: plus 64 for HD diffusion, or 43 characters for LSB.");
         }
         get("recover-result").hidden = false;
         get("recover-heading").textContent = "Message recovered · " + method;
@@ -1752,15 +1782,22 @@
       const key = get("diffusion-check-key").value.trim();
       get("diffusion-check-result").hidden = true;
       if (!file || file.type !== "image/png") return checkStatus("Choose a PNG above first.");
-      if (key && !/^[0-9a-fA-F]{64}$/.test(key)) return checkStatus("The key must be 64 hexadecimal characters, or leave it empty.");
+      const hdKey = /^hd-(bedroom|face|church):[0-9a-fA-F]{64}$/.test(key);
+      if (key && !hdKey && !/^[0-9a-fA-F]{64}$/.test(key)) return checkStatus("The key must be 64 hexadecimal characters or an hd- key, or leave it empty.");
       fields.disabled = true;
-      checkStatus("Inverting the diffusion model…");
+      checkStatus(hdKey ? "Inverting the HD diffusion model. This takes a minute or two…" : "Inverting the diffusion model…");
       try {
-        const result = await transferRequest("diffusion/detect", key ? {image: await encodePng(file), key} : {image: await encodePng(file)});
+        const result = await transferRequest(hdKey ? "diffusion-hd/detect" : "diffusion/detect", key ? {image: await encodePng(file), key} : {image: await encodePng(file)});
         get("diffusion-check-summary").textContent = result.summary;
         const metrics = get("diffusion-check-metrics");
         metrics.replaceChildren();
-        const rows = [
+        const rows = hdKey ? [
+          ["Model", "HD · " + result.subject],
+          ["Recovered noise spread", result.keyless.noise_std.toFixed(3)],
+          ["Positive carrier coefficients", (result.keyless.carrier_positive_fraction * 100).toFixed(1) + "%"],
+          ["Carrier kurtosis (Gaussian = 3)", result.keyless.carrier_kurtosis.toFixed(2)],
+          ["Neighbor correlation", result.keyless.neighbor_correlation.toFixed(3)],
+        ] : [
           ["Regeneration PSNR", result.keyless.reconstruction_psnr.toFixed(1) + " dB"],
           ["Recovered noise spread", result.keyless.noise_std.toFixed(3)],
           ["Distance from Gaussian (KS)", result.keyless.ks_statistic.toFixed(3)],

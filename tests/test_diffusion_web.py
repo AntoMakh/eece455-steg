@@ -72,7 +72,8 @@ class DiffusionHttpTests(unittest.TestCase):
     def test_routes_require_a_session_and_csrf_token(self):
         anonymous = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
         for path in ("/api/diffusion/hide", "/api/layered/hide", "/api/diffusion/reveal", "/api/diffusion/detect",
-                     "/api/diffusion-lsb/hide", "/api/diffusion-lsb/reveal"):
+                     "/api/diffusion-lsb/hide", "/api/diffusion-lsb/reveal",
+                     "/api/diffusion-hd/hide", "/api/diffusion-hd/reveal", "/api/diffusion-hd/detect"):
             with self.subTest(path=path):
                 self.assertEqual(self.call(anonymous, path, {})[0], 401)
                 client, _ = self.clients["sender"]
@@ -108,6 +109,31 @@ class DiffusionHttpTests(unittest.TestCase):
             self.assertIsNone(report["keyed"])
             status, report = self.as_role("sender", "/api/diffusion/detect", {"image": hidden["image"], "key": hidden["key"]})
             self.assertTrue(report["keyed"]["message_found"])
+
+    def test_hd_hide_reveal_and_detect_with_subject_in_the_key(self):
+        from test_diffusion_noise_stego import analytic_model
+        from diffusion_channel import hd_stego
+
+        message = "HD mode: a photo-sized secret — " + "x" * 150
+        self.assertEqual(self.as_role("sender", "/api/diffusion-hd/hide", {"message": "x" * 223})[0], 422)
+        self.assertEqual(self.as_role("sender", "/api/diffusion-hd/hide", {"message": "hi", "subject": "cat"})[0], 422)
+        with patch.object(hd_stego, "_pretrained_model", return_value=analytic_model()):
+            status, hidden = self.as_role("sender", "/api/diffusion-hd/hide", {"message": message, "subject": "face"})
+            self.assertEqual(status, 200, hidden)
+            self.assertRegex(hidden["key"], r"^hd-face:[0-9a-f]{64}$")
+            self.assertEqual(hidden["metadata"]["output_size"], [256, 256])
+            status, revealed = self.as_role("receiver", "/api/diffusion-hd/reveal", {"image": hidden["image"], "key": hidden["key"]})
+            self.assertEqual((status, revealed), (200, {"message": message, "method": "diffusion-hd", "subject": "face"}))
+            wrong_subject = hidden["key"].replace("hd-face:", "hd-church:")
+            status, failed = self.as_role("receiver", "/api/diffusion-hd/reveal", {"image": hidden["image"], "key": wrong_subject})
+            self.assertEqual(status, 422)
+            self.assertIn("No message for this key", failed["error"])
+            self.assertEqual(self.as_role("receiver", "/api/diffusion-hd/reveal", {"image": hidden["image"], "key": "ab" * 32})[0], 422)
+            status, report = self.as_role("receiver", "/api/diffusion-hd/detect", {"image": hidden["image"], "key": hidden["key"]})
+            self.assertEqual(status, 200)
+            self.assertTrue(report["keyed"]["message_found"])
+            status, report = self.as_role("receiver", "/api/diffusion-hd/detect", {"image": hidden["image"], "subject": "face"})
+            self.assertIsNone(report["keyed"])
 
     def test_layered_hide_reveals_through_the_same_receiver_route(self):
         from test_diffusion_noise_stego import analytic_model

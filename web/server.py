@@ -295,6 +295,64 @@ def diffusion_detect(data):
     return detect(read_png(data.get("image")), key)
 
 
+def read_hd_key(data):
+    """HD keys name their model, e.g. ``hd-face:<64 hex>``; the subject is authenticated too."""
+    from diffusion_channel import hd_stego
+
+    key = data.get("key")
+    if not isinstance(key, str):
+        raise ValueError("Paste the full HD recovery key, for example hd-bedroom: followed by 64 hexadecimal characters.")
+    return hd_stego.parse_key(key)
+
+
+def diffusion_hd_hide(data):
+    from diffusion_channel import hd_stego
+
+    if set(data) - {"message", "subject"}:
+        raise ValueError("HD diffusion hiding accepts a message and a subject.")
+    message = data.get("message")
+    subject = data.get("subject", hd_stego.DEFAULT_SUBJECT)
+    if not isinstance(message, str) or not message:
+        raise ValueError("Enter a message to hide.")
+    if subject not in hd_stego.SUBJECTS:
+        raise ValueError("Choose bedroom, face or church.")
+    plaintext = message.encode("utf-8")
+    if len(plaintext) > hd_stego.MAX_MESSAGE_BYTES:
+        raise ValueError(f"HD diffusion holds up to {hd_stego.MAX_MESSAGE_BYTES} UTF-8 bytes. This message has {len(plaintext)}.")
+    key = generate_key()
+    result = hd_stego.hide_message(plaintext, key, subject)
+    return {
+        "image": base64.b64encode(hd_stego.encode_png(result.image)).decode("ascii"),
+        "key": hd_stego.format_key(subject, key),
+        "metadata": result.metadata,
+    }
+
+
+def diffusion_hd_reveal(data):
+    from diffusion_channel import hd_stego
+
+    subject, key = read_hd_key(data)
+    message = hd_stego.reveal_message(read_png(data.get("image")), key, subject)
+    try:
+        return {"message": message.decode("utf-8"), "method": "diffusion-hd", "subject": subject}
+    except UnicodeDecodeError as error:
+        raise ValueError("The recovered message is not valid UTF-8 text.") from error
+
+
+def diffusion_hd_detect(data):
+    from diffusion_channel import hd_stego
+
+    if set(data) - {"image", "key", "subject"}:
+        raise ValueError("HD detection accepts an image, an optional key and a subject.")
+    if data.get("key"):
+        subject, key = read_hd_key(data)
+    else:
+        subject, key = data.get("subject", hd_stego.DEFAULT_SUBJECT), None
+        if subject not in hd_stego.SUBJECTS:
+            raise ValueError("Choose bedroom, face or church.")
+    return hd_stego.detect(read_png(data.get("image")), key, subject)
+
+
 def inspect_image(data):
     if set(data) - {"image"}:
         raise ValueError("Image analysis accepts only an image.")
@@ -319,6 +377,9 @@ TRANSFER_ROUTES = {
     "/api/diffusion-lsb/reveal": (diffusion_lsb_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/diffusion/reveal": (diffusion_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/layered/hide": (layered_hide, 4096, "Use a shorter message."),
+    "/api/diffusion-hd/hide": (diffusion_hd_hide, 4096, "Use a shorter message."),
+    "/api/diffusion-hd/reveal": (diffusion_hd_reveal, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
+    "/api/diffusion-hd/detect": (diffusion_hd_detect, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/diffusion/detect": (diffusion_detect, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/hide": (hide_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
     "/api/fourier/recover": (recover_image, MAX_IMAGE_REQUEST, "Choose a smaller PNG."),
