@@ -1,0 +1,1852 @@
+{
+ "steps": 25,
+ "images_per_class": 10,
+ "summary": {
+  "bedroom": {
+   "clean": 10,
+   "stego": 10,
+   "right_key_found": 10,
+   "wrong_key_false_positives": 0,
+   "statistics": {
+    "noise_std": {
+     "clean_mean": 0.6084,
+     "clean_std": 0.0314,
+     "stego_mean": 0.6067,
+     "stego_std": 0.0285,
+     "auc": 0.49
+    },
+    "carrier_positive_fraction": {
+     "clean_mean": 0.5016,
+     "clean_std": 0.0036,
+     "stego_mean": 0.4983,
+     "stego_std": 0.0062,
+     "auc": 0.305
+    },
+    "carrier_kurtosis": {
+     "clean_mean": 3.8769,
+     "clean_std": 0.3315,
+     "stego_mean": 3.8854,
+     "stego_std": 0.3657,
+     "auc": 0.48
+    },
+    "neighbor_correlation": {
+     "clean_mean": 0.2594,
+     "clean_std": 0.0297,
+     "stego_mean": 0.2529,
+     "stego_std": 0.0557,
+     "auc": 0.5
+    }
+   },
+   "combined_logistic_auc_cv": 0.48,
+   "analyzers_flagging": {
+    "fourier_grid": {
+     "clean": 1,
+     "stego": 2
+    },
+    "fourier_logistic": {
+     "clean": 1,
+     "stego": 0
+    },
+    "learned": {
+     "clean": 10,
+     "stego": 10
+    },
+    "lsb_chi2": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_regional_frozen": {
+     "clean": 2,
+     "stego": 0
+    },
+    "lsb_residual": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_rs": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_sender_rs": {
+     "clean": 0,
+     "stego": 0
+    }
+   }
+  },
+  "church": {
+   "clean": 10,
+   "stego": 10,
+   "right_key_found": 9,
+   "wrong_key_false_positives": 0,
+   "statistics": {
+    "noise_std": {
+     "clean_mean": 0.6777,
+     "clean_std": 0.0232,
+     "stego_mean": 0.6678,
+     "stego_std": 0.0248,
+     "auc": 0.43
+    },
+    "carrier_positive_fraction": {
+     "clean_mean": 0.4992,
+     "clean_std": 0.0022,
+     "stego_mean": 0.4974,
+     "stego_std": 0.0023,
+     "auc": 0.27
+    },
+    "carrier_kurtosis": {
+     "clean_mean": 4.2247,
+     "clean_std": 0.4582,
+     "stego_mean": 5.0484,
+     "stego_std": 1.3713,
+     "auc": 0.71
+    },
+    "neighbor_correlation": {
+     "clean_mean": 0.163,
+     "clean_std": 0.0414,
+     "stego_mean": 0.1526,
+     "stego_std": 0.0485,
+     "auc": 0.4
+    }
+   },
+   "combined_logistic_auc_cv": 0.59,
+   "analyzers_flagging": {
+    "fourier_grid": {
+     "clean": 0,
+     "stego": 0
+    },
+    "fourier_logistic": {
+     "clean": 0,
+     "stego": 0
+    },
+    "learned": {
+     "clean": 10,
+     "stego": 10
+    },
+    "lsb_chi2": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_regional_frozen": {
+     "clean": 1,
+     "stego": 0
+    },
+    "lsb_residual": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_rs": {
+     "clean": 1,
+     "stego": 0
+    },
+    "lsb_sender_rs": {
+     "clean": 0,
+     "stego": 0
+    }
+   }
+  },
+  "face": {
+   "clean": 10,
+   "stego": 10,
+   "right_key_found": 8,
+   "wrong_key_false_positives": 0,
+   "statistics": {
+    "noise_std": {
+     "clean_mean": 0.8468,
+     "clean_std": 0.0204,
+     "stego_mean": 0.8498,
+     "stego_std": 0.0289,
+     "auc": 0.49
+    },
+    "carrier_positive_fraction": {
+     "clean_mean": 0.498,
+     "clean_std": 0.0034,
+     "stego_mean": 0.4958,
+     "stego_std": 0.0015,
+     "auc": 0.285
+    },
+    "carrier_kurtosis": {
+     "clean_mean": 5.3896,
+     "clean_std": 1.1551,
+     "stego_mean": 5.4889,
+     "stego_std": 1.5097,
+     "auc": 0.48
+    },
+    "neighbor_correlation": {
+     "clean_mean": 0.2339,
+     "clean_std": 0.051,
+     "stego_mean": 0.215,
+     "stego_std": 0.0523,
+     "auc": 0.41
+    }
+   },
+   "combined_logistic_auc_cv": 0.63,
+   "analyzers_flagging": {
+    "fourier_grid": {
+     "clean": 0,
+     "stego": 0
+    },
+    "fourier_logistic": {
+     "clean": 0,
+     "stego": 0
+    },
+    "learned": {
+     "clean": 10,
+     "stego": 10
+    },
+    "lsb_chi2": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_regional_frozen": {
+     "clean": 1,
+     "stego": 0
+    },
+    "lsb_residual": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_rs": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_sender_rs": {
+     "clean": 0,
+     "stego": 0
+    }
+   }
+  },
+  "all": {
+   "clean": 30,
+   "stego": 30,
+   "right_key_found": 27,
+   "wrong_key_false_positives": 0,
+   "statistics": {
+    "noise_std": {
+     "clean_mean": 0.711,
+     "clean_std": 0.1033,
+     "stego_mean": 0.7081,
+     "stego_std": 0.1069,
+     "auc": 0.486
+    },
+    "carrier_positive_fraction": {
+     "clean_mean": 0.4996,
+     "clean_std": 0.0035,
+     "stego_mean": 0.4972,
+     "stego_std": 0.004,
+     "auc": 0.273
+    },
+    "carrier_kurtosis": {
+     "clean_mean": 4.4971,
+     "clean_std": 0.9848,
+     "stego_mean": 4.8076,
+     "stego_std": 1.3743,
+     "auc": 0.536
+    },
+    "neighbor_correlation": {
+     "clean_mean": 0.2188,
+     "clean_std": 0.0583,
+     "stego_mean": 0.2068,
+     "stego_std": 0.0666,
+     "auc": 0.44
+    }
+   },
+   "combined_logistic_auc_cv": 0.594,
+   "analyzers_flagging": {
+    "fourier_grid": {
+     "clean": 1,
+     "stego": 2
+    },
+    "fourier_logistic": {
+     "clean": 1,
+     "stego": 0
+    },
+    "learned": {
+     "clean": 30,
+     "stego": 30
+    },
+    "lsb_chi2": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_regional_frozen": {
+     "clean": 4,
+     "stego": 0
+    },
+    "lsb_residual": {
+     "clean": 0,
+     "stego": 0
+    },
+    "lsb_rs": {
+     "clean": 1,
+     "stego": 0
+    },
+    "lsb_sender_rs": {
+     "clean": 0,
+     "stego": 0
+    }
+   }
+  }
+ },
+ "records": [
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 0,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.572,
+    "carrier_positive_fraction": 0.5043,
+    "carrier_kurtosis": 4.744,
+    "neighbor_correlation": 0.2515
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.6,
+   "file": "bedroom_clean_00.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 0,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.586,
+    "carrier_positive_fraction": 0.4957,
+    "carrier_kurtosis": 3.9018,
+    "neighbor_correlation": 0.269
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 68.3,
+   "file": "bedroom_stego_00.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 1,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6008,
+    "carrier_positive_fraction": 0.5037,
+    "carrier_kurtosis": 3.766,
+    "neighbor_correlation": 0.3001
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.4,
+   "file": "bedroom_clean_01.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 1,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.5939,
+    "carrier_positive_fraction": 0.4925,
+    "carrier_kurtosis": 3.7764,
+    "neighbor_correlation": 0.2877
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.8,
+   "file": "bedroom_stego_01.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 2,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.5917,
+    "carrier_positive_fraction": 0.498,
+    "carrier_kurtosis": 3.9928,
+    "neighbor_correlation": 0.2189
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.0,
+   "file": "bedroom_clean_02.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 2,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.5813,
+    "carrier_positive_fraction": 0.5043,
+    "carrier_kurtosis": 3.7085,
+    "neighbor_correlation": 0.2941
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.4,
+   "file": "bedroom_stego_02.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 3,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6336,
+    "carrier_positive_fraction": 0.4974,
+    "carrier_kurtosis": 3.4909,
+    "neighbor_correlation": 0.2184
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.1,
+   "file": "bedroom_clean_03.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 3,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.6034,
+    "carrier_positive_fraction": 0.5018,
+    "carrier_kurtosis": 4.6244,
+    "neighbor_correlation": 0.1316
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.1,
+   "file": "bedroom_stego_03.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 4,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.5911,
+    "carrier_positive_fraction": 0.4977,
+    "carrier_kurtosis": 3.7381,
+    "neighbor_correlation": 0.2463
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 62.8,
+   "file": "bedroom_clean_04.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 4,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.6182,
+    "carrier_positive_fraction": 0.4984,
+    "carrier_kurtosis": 3.6365,
+    "neighbor_correlation": 0.2187
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.7,
+   "file": "bedroom_stego_04.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 5,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.5867,
+    "carrier_positive_fraction": 0.4974,
+    "carrier_kurtosis": 4.0783,
+    "neighbor_correlation": 0.2498
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.1,
+   "file": "bedroom_clean_05.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 5,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.6453,
+    "carrier_positive_fraction": 0.4953,
+    "carrier_kurtosis": 3.517,
+    "neighbor_correlation": 0.2926
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "suspicious",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.6,
+   "file": "bedroom_stego_05.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 6,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6355,
+    "carrier_positive_fraction": 0.5046,
+    "carrier_kurtosis": 3.8056,
+    "neighbor_correlation": 0.2516
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "suspicious",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.8,
+   "file": "bedroom_clean_06.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 6,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.5888,
+    "carrier_positive_fraction": 0.4961,
+    "carrier_kurtosis": 3.8052,
+    "neighbor_correlation": 0.2992
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.9,
+   "file": "bedroom_stego_06.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 7,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6099,
+    "carrier_positive_fraction": 0.5007,
+    "carrier_kurtosis": 3.8558,
+    "neighbor_correlation": 0.2801
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "suspicious",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.5,
+   "file": "bedroom_clean_07.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 7,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.5796,
+    "carrier_positive_fraction": 0.4877,
+    "carrier_kurtosis": 4.5271,
+    "neighbor_correlation": 0.2097
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.5,
+   "file": "bedroom_stego_07.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 8,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6811,
+    "carrier_positive_fraction": 0.5039,
+    "carrier_kurtosis": 3.6102,
+    "neighbor_correlation": 0.2636
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "suspicious",
+    "fourier_logistic": "suspicious"
+   },
+   "seconds": 65.3,
+   "file": "bedroom_clean_08.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 8,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.5998,
+    "carrier_positive_fraction": 0.511,
+    "carrier_kurtosis": 3.5263,
+    "neighbor_correlation": 0.3188
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.6,
+   "file": "bedroom_stego_08.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "clean",
+   "index": 9,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.5812,
+    "carrier_positive_fraction": 0.5079,
+    "carrier_kurtosis": 3.6869,
+    "neighbor_correlation": 0.3141
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.9,
+   "file": "bedroom_clean_09.png"
+  },
+  {
+   "subject": "bedroom",
+   "label": "stego",
+   "index": 9,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.6709,
+    "carrier_positive_fraction": 0.5001,
+    "carrier_kurtosis": 3.831,
+    "neighbor_correlation": 0.2072
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "suspicious",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.2,
+   "file": "bedroom_stego_09.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 0,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.839,
+    "carrier_positive_fraction": 0.4967,
+    "carrier_kurtosis": 7.6933,
+    "neighbor_correlation": 0.2214
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.6,
+   "file": "face_clean_00.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 0,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.8324,
+    "carrier_positive_fraction": 0.4977,
+    "carrier_kurtosis": 5.2233,
+    "neighbor_correlation": 0.2499
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.6,
+   "file": "face_stego_00.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 1,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.834,
+    "carrier_positive_fraction": 0.4992,
+    "carrier_kurtosis": 5.2913,
+    "neighbor_correlation": 0.3102
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.3,
+   "file": "face_clean_01.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 1,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.8406,
+    "carrier_positive_fraction": 0.4953,
+    "carrier_kurtosis": 5.5671,
+    "neighbor_correlation": 0.2529
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.3,
+   "file": "face_stego_01.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 2,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.816,
+    "carrier_positive_fraction": 0.4993,
+    "carrier_kurtosis": 5.6407,
+    "neighbor_correlation": 0.2809
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.3,
+   "file": "face_clean_02.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 2,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.8338,
+    "carrier_positive_fraction": 0.4959,
+    "carrier_kurtosis": 7.8756,
+    "neighbor_correlation": 0.2169
+   },
+   "right_key_opens": false,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.6,
+   "file": "face_stego_02.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 3,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8725,
+    "carrier_positive_fraction": 0.4915,
+    "carrier_kurtosis": 4.7414,
+    "neighbor_correlation": 0.2244
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.3,
+   "file": "face_clean_03.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 3,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.8522,
+    "carrier_positive_fraction": 0.4941,
+    "carrier_kurtosis": 4.983,
+    "neighbor_correlation": 0.2112
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.1,
+   "file": "face_stego_03.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 4,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8253,
+    "carrier_positive_fraction": 0.4975,
+    "carrier_kurtosis": 6.2019,
+    "neighbor_correlation": 0.2435
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.1,
+   "file": "face_clean_04.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 4,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.9096,
+    "carrier_positive_fraction": 0.4937,
+    "carrier_kurtosis": 3.445,
+    "neighbor_correlation": 0.1115
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 64.8,
+   "file": "face_stego_04.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 5,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8505,
+    "carrier_positive_fraction": 0.494,
+    "carrier_kurtosis": 6.0511,
+    "neighbor_correlation": 0.2754
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.8,
+   "file": "face_clean_05.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 5,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.8508,
+    "carrier_positive_fraction": 0.4977,
+    "carrier_kurtosis": 3.9642,
+    "neighbor_correlation": 0.2875
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.4,
+   "file": "face_stego_05.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 6,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8833,
+    "carrier_positive_fraction": 0.5039,
+    "carrier_kurtosis": 3.82,
+    "neighbor_correlation": 0.1257
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.1,
+   "file": "face_clean_06.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 6,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.8283,
+    "carrier_positive_fraction": 0.495,
+    "carrier_kurtosis": 5.8237,
+    "neighbor_correlation": 0.223
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.1,
+   "file": "face_stego_06.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 7,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8513,
+    "carrier_positive_fraction": 0.4966,
+    "carrier_kurtosis": 4.1795,
+    "neighbor_correlation": 0.2656
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.5,
+   "file": "face_clean_07.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 7,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.8297,
+    "carrier_positive_fraction": 0.497,
+    "carrier_kurtosis": 7.6716,
+    "neighbor_correlation": 0.221
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.6,
+   "file": "face_stego_07.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 8,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8639,
+    "carrier_positive_fraction": 0.5015,
+    "carrier_kurtosis": 4.0449,
+    "neighbor_correlation": 0.1837
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.4,
+   "file": "face_clean_08.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 8,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.8217,
+    "carrier_positive_fraction": 0.4939,
+    "carrier_kurtosis": 6.777,
+    "neighbor_correlation": 0.2481
+   },
+   "right_key_opens": false,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.4,
+   "file": "face_stego_08.png"
+  },
+  {
+   "subject": "face",
+   "label": "clean",
+   "index": 9,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.8323,
+    "carrier_positive_fraction": 0.4993,
+    "carrier_kurtosis": 6.2319,
+    "neighbor_correlation": 0.208
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "suspicious",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 74.4,
+   "file": "face_clean_09.png"
+  },
+  {
+   "subject": "face",
+   "label": "stego",
+   "index": 9,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.8994,
+    "carrier_positive_fraction": 0.4975,
+    "carrier_kurtosis": 3.559,
+    "neighbor_correlation": 0.1283
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 71.9,
+   "file": "face_stego_09.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 0,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6688,
+    "carrier_positive_fraction": 0.4978,
+    "carrier_kurtosis": 4.0775,
+    "neighbor_correlation": 0.1535
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 70.1,
+   "file": "church_clean_00.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 0,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.6616,
+    "carrier_positive_fraction": 0.4988,
+    "carrier_kurtosis": 4.1348,
+    "neighbor_correlation": 0.2079
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 69.6,
+   "file": "church_stego_00.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 1,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6611,
+    "carrier_positive_fraction": 0.5002,
+    "carrier_kurtosis": 4.4923,
+    "neighbor_correlation": 0.1742
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.2,
+   "file": "church_clean_01.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 1,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.6829,
+    "carrier_positive_fraction": 0.497,
+    "carrier_kurtosis": 4.4267,
+    "neighbor_correlation": 0.1531
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.1,
+   "file": "church_stego_01.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 2,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6531,
+    "carrier_positive_fraction": 0.4969,
+    "carrier_kurtosis": 4.6784,
+    "neighbor_correlation": 0.0903
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 68.7,
+   "file": "church_clean_02.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 2,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.6393,
+    "carrier_positive_fraction": 0.4951,
+    "carrier_kurtosis": 8.14,
+    "neighbor_correlation": 0.0987
+   },
+   "right_key_opens": false,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 68.8,
+   "file": "church_stego_02.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 3,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.686,
+    "carrier_positive_fraction": 0.4991,
+    "carrier_kurtosis": 3.8688,
+    "neighbor_correlation": 0.147
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 68.3,
+   "file": "church_clean_03.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 3,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.6612,
+    "carrier_positive_fraction": 0.4961,
+    "carrier_kurtosis": 5.4928,
+    "neighbor_correlation": 0.1512
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.3,
+   "file": "church_stego_03.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 4,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6784,
+    "carrier_positive_fraction": 0.4959,
+    "carrier_kurtosis": 3.8483,
+    "neighbor_correlation": 0.1348
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "suspicious",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 65.9,
+   "file": "church_clean_04.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 4,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.7086,
+    "carrier_positive_fraction": 0.4982,
+    "carrier_kurtosis": 4.3203,
+    "neighbor_correlation": 0.0989
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 69.1,
+   "file": "church_stego_04.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 5,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6537,
+    "carrier_positive_fraction": 0.4978,
+    "carrier_kurtosis": 5.251,
+    "neighbor_correlation": 0.1668
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.2,
+   "file": "church_clean_05.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 5,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.6756,
+    "carrier_positive_fraction": 0.4965,
+    "carrier_kurtosis": 4.1235,
+    "neighbor_correlation": 0.1201
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.6,
+   "file": "church_stego_05.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 6,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6969,
+    "carrier_positive_fraction": 0.5033,
+    "carrier_kurtosis": 4.1117,
+    "neighbor_correlation": 0.1562
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 69.3,
+   "file": "church_clean_06.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 6,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.6738,
+    "carrier_positive_fraction": 0.495,
+    "carrier_kurtosis": 4.0295,
+    "neighbor_correlation": 0.2406
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 70.8,
+   "file": "church_stego_06.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 7,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.6774,
+    "carrier_positive_fraction": 0.498,
+    "carrier_kurtosis": 4.2316,
+    "neighbor_correlation": 0.148
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 70.1,
+   "file": "church_clean_07.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 7,
+   "message_bytes": 80,
+   "statistics": {
+    "noise_std": 0.6169,
+    "carrier_positive_fraction": 0.5034,
+    "carrier_kurtosis": 7.1436,
+    "neighbor_correlation": 0.1282
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 66.5,
+   "file": "church_stego_07.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 8,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.7351,
+    "carrier_positive_fraction": 0.5012,
+    "carrier_kurtosis": 3.5471,
+    "neighbor_correlation": 0.2562
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "suspicious",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 62.6,
+   "file": "church_clean_08.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 8,
+   "message_bytes": 200,
+   "statistics": {
+    "noise_std": 0.6649,
+    "carrier_positive_fraction": 0.4976,
+    "carrier_kurtosis": 4.3377,
+    "neighbor_correlation": 0.2138
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.4,
+   "file": "church_stego_08.png"
+  },
+  {
+   "subject": "church",
+   "label": "clean",
+   "index": 9,
+   "message_bytes": null,
+   "statistics": {
+    "noise_std": 0.667,
+    "carrier_positive_fraction": 0.5017,
+    "carrier_kurtosis": 4.1403,
+    "neighbor_correlation": 0.2028
+   },
+   "right_key_opens": null,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 63.0,
+   "file": "church_clean_09.png"
+  },
+  {
+   "subject": "church",
+   "label": "stego",
+   "index": 9,
+   "message_bytes": 20,
+   "statistics": {
+    "noise_std": 0.6934,
+    "carrier_positive_fraction": 0.4967,
+    "carrier_kurtosis": 4.3346,
+    "neighbor_correlation": 0.1136
+   },
+   "right_key_opens": true,
+   "wrong_key_opens": false,
+   "analyzers": {
+    "learned": "suspicious",
+    "lsb_chi2": "no_evidence",
+    "lsb_rs": "no_evidence",
+    "lsb_regional_frozen": "no_evidence",
+    "lsb_sender_rs": "no_evidence",
+    "lsb_residual": "no_evidence",
+    "fourier_grid": "no_evidence",
+    "fourier_logistic": "no_evidence"
+   },
+   "seconds": 67.4,
+   "file": "church_stego_09.png"
+  }
+ ]
+}

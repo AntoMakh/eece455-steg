@@ -153,14 +153,58 @@ calls per draw (generate and self-check) and a reveal is 25, so with 4 threads
 a draw takes about 70 s and a reveal about 35 s. A machine with 4 GB of RAM or
 more is comfortable.
 
+## Detection
+
+`hd_stego.detect` (the Analyze page's diffusion check) inverts the photo with
+the chosen model. With a key it gives a definite answer. Without a key it reports
+four statistics of the recovered noise: its spread, the share of positive
+carrier signs, the carrier kurtosis, and neighbour correlation.
+
+`experiments/diffusion/evaluate_hd_detection.py` measured this on the real
+models. It used 10 clean and 10 stego photos per subject, with stego messages of
+20, 80 and 200 bytes, and 60 photos in all. Results:
+
+| | Bedroom | Face | Church | All |
+|---|---|---|---|---|
+| Right key finds the message (single draw, no retry) | 10 / 10 | 8 / 10 | 9 / 10 | 27 / 30 |
+| Wrong key or clean photo reports a message | 0 / 20 | 0 / 20 | 0 / 20 | 0 / 60 |
+| AUC, noise spread | 0.49 | 0.49 | 0.43 | 0.49 |
+| AUC, positive carrier signs | 0.31 | 0.29 | 0.27 | 0.27 |
+| AUC, carrier kurtosis | 0.48 | 0.48 | 0.71 | 0.54 |
+| AUC, neighbour correlation | 0.50 | 0.41 | 0.40 | 0.44 |
+| All four combined (logistic regression, cross-validated AUC) | 0.48 | 0.63 | 0.59 | 0.59 |
+
+An AUC of 0.5 means chance, and 1.0 (or 0.0) means perfect separation.
+
+- **With the key, detection is definite.** Every stego photo that decoded was
+  confirmed, and no wrong key or clean photo was ever reported as holding a
+  message. The three photos that missed (in a single draw) are the cases the
+  sender's self-check rejects and replaces, so they never reach a receiver.
+- **Without the key, the statistics stay close to chance.** The positive-sign
+  share came out slightly lower for stego photos (49.72 % against 49.96 %).
+  The starting noises themselves are identically distributed: 300 draws each
+  gave 50.018 % and 50.009 % positive carriers. Every photo is a deterministic
+  function of its noise, so the gap is sampling variation from 30 photos per class, not a
+  leak. A larger run would narrow it further.
+- **Pixel-domain analyzers do not find it.** Antonio's experimental learned
+  detector called all 60 photos suspicious, clean and stego alike. These 256 px
+  model outputs lie outside its training data, so its verdict says nothing about
+  the message. The LSB detectors (chi-square, RS, sender RS, residual, regional)
+  and the Fourier checks flagged at most 4 of 30 clean photos and at most 2 of
+  30 stego photos. That is no better than chance.
+
+This is a small sample on three models. It shows that the obvious keyless
+checks fail. It does not prove that no detector could succeed.
+
 ## Limits
 
 - The PNG must arrive unchanged. Resizing, cropping, JPEG conversion or
   filters destroy the signs the decoder reads.
 - Anyone with the image and the key can read the message. Without the key,
   the recovered carriers are standard Gaussian with uniformly random signs,
-  the same as for a clean image. This was argued from the construction and
-  checked on the analytic test model. It is not a proof of undetectability.
+  the same as for a clean image. This follows from the construction, and the
+  keyless checks in [Detection](#detection) stayed near chance on 60 real
+  photos. It is not a proof of undetectability.
 - The models know only their subject. A bedroom model makes bedrooms.
 - About one draw in ten is a poor picture (abstract texture or a smeared
   room), and the bedroom and church models sometimes reproduce faint
