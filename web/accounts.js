@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const el = id => document.getElementById(id);
-  const KEY_PATTERN = /^\s*([0-9a-fA-F]{64}|[A-Za-z0-9_-]{43})\s*$/;
+  const KEY_PATTERN = /^\s*(hd-(?:bedroom|face|church):[0-9a-fA-F]{64}|[0-9a-fA-F]{64}|[A-Za-z0-9_-]{43})\s*$/;
   const state = {
     user: null, csrf: "", peer: null, peerStatus: null, messages: new Map(), rendered: new Set(),
     directory: [], attachment: null, queuedFile: false, pendingKey: "", keyHintFor: null,
