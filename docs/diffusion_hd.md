@@ -133,20 +133,20 @@ aliases back out. All three checkpoints share the same tensor layout, so one
 Runtime matched the PyTorch UNet to within 2e-5 on the face and church
 checkpoints.
 
-## Hosting
+## Running it on your own computer
+
+HD mode runs locally: each person starts `web/server.py` (or uses the CLI) on
+their own machine. The first time a subject is used, that computer downloads
+its 455 MB checkpoint from Hugging Face into `.cache/lackrypt-model/hd/<subject>/`
+and checks its SHA-256. Later runs reuse the file, and the model stays loaded
+while the server runs. Someone who only uses one subject downloads only that
+one.
 
 Measured on an idle CPU with ONNX Runtime: 1.4 s per UNet call with 4
 threads and 3.9 s with 1 thread, using about 1.5 GB of memory. A hide is 50
-calls per draw (generate and self-check) and a reveal is 25, so on one core a
-draw takes about 3 minutes and a reveal about 1.5 minutes.
-
-That is a poor fit for Vercel's free functions: each new instance must
-download a 455 MB checkpoint into roughly 500 MB of scratch space, one CPU
-makes a hide approach the 300-second limit, and a retry exceeds it. HD mode
-suits an always-on server instead (a laptop running `web/server.py`, a small
-VPS, or a free CPU Hugging Face Space). The server downloads each subject
-once, keeps it on disk and in memory, and every visitor only sends a message
-and receives a PNG. The 32 x 32 modes are unaffected.
+calls per draw (generate and self-check) and a reveal is 25, so with 4 threads
+a draw takes about 70 s and a reveal about 35 s. A machine with 4 GB of RAM or
+more is comfortable.
 
 ## Limits
 
