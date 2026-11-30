@@ -469,19 +469,24 @@
       stage.replaceChildren();
       if (q === QUIZ.length) return result();
       const [question, options, answer, why] = QUIZ[q];
+      const choices = options.map((text, i) => ({ text, correct: i === answer }));
+      for (let i = choices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [choices[i], choices[j]] = [choices[j], choices[i]];
+      }
       stage.append(html("div", `<span class="chip pink">Final quiz</span><span class="lesson-n">Question ${q + 1} of ${QUIZ.length} · score ${score}</span>`, "lesson-meta"),
         create("h2", question, "lesson-title"));
       const list = create("div", undefined, "quiz-options");
-      options.forEach((option, i) => {
+      choices.forEach(({ text, correct }, i) => {
         const button = create("button", undefined, "quiz-option");
         button.type = "button";
-        button.innerHTML = `<span class="letter">${"ABCD"[i]}</span><span>${option}</span>`;
+        button.innerHTML = `<span class="letter">${"ABCD"[i]}</span><span>${text}</span>`;
         button.addEventListener("click", () => {
           if (list.dataset.answered) return;
           list.dataset.answered = "1";
-          const right = i === answer;
+          const right = correct;
           if (right) score++;
-          [...list.children].forEach((b, j) => { b.disabled = true; b.classList.add(j === answer ? "right" : j === i ? "wrong" : "dim"); });
+          [...list.children].forEach((b, j) => { b.disabled = true; b.classList.add(choices[j].correct ? "right" : j === i ? "wrong" : "dim"); });
           const feedback = html("div", `<b>${right ? "Correct." : "Not quite."}</b> ${why}`, "quiz-feedback " + (right ? "right" : "wrong"));
           const next = create("button", q === QUIZ.length - 1 ? "See my result" : "Next question →", "primary"); next.type = "button";
           next.addEventListener("click", () => { q++; ask(); });
