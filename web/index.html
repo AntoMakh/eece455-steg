@@ -533,6 +533,15 @@
               <h2 id="diffusion-check-title">Diffusion noise check</h2>
               <p class="hint">Runs Lea's diffusion model backwards on the selected PNG to estimate its starting noise. Without a key, it reports statistics of that noise, which are not expected to reveal a message. With a key, it gives a definite answer.</p>
               <fieldset id="diffusion-check-fields" style="border: 0; padding: 0; margin: 0;">
+                <label class="label" for="diffusion-check-model">Source model (required without a key)</label>
+                <select id="diffusion-check-model" aria-describedby="diffusion-check-model-help">
+                  <option value="">Choose the model used to make the image</option>
+                  <option value="diffusion">32 × 32 diffusion</option>
+                  <option value="hd-bedroom">HD · Bedroom</option>
+                  <option value="hd-face">HD · Face</option>
+                  <option value="hd-church">HD · Church</option>
+                </select>
+                <p class="hint" id="diffusion-check-model-help">Ask the sender which model was used. A recovery key selects its model automatically. Statistics from a different model do not describe the image's starting noise.</p>
                 <label class="label" for="diffusion-check-key">Recovery key (optional)</label>
                 <input class="key" id="diffusion-check-key" type="password" maxlength="100" spellcheck="false" autocomplete="off" placeholder="64 hexadecimal characters, or an hd- key">
                 <div class="actions">
@@ -1784,14 +1793,20 @@
       if (!file || file.type !== "image/png") return checkStatus("Choose a PNG above first.");
       const hdKey = /^hd-(bedroom|face|church):[0-9a-fA-F]{64}$/.test(key);
       if (key && !hdKey && !/^[0-9a-fA-F]{64}$/.test(key)) return checkStatus("The key must be 64 hexadecimal characters or an hd- key, or leave it empty.");
+      const selectedModel = get("diffusion-check-model").value;
+      if (!key && !selectedModel) return checkStatus("Choose the source model or paste its recovery key before running the diffusion check.");
+      const hdMode = hdKey || (!key && selectedModel.startsWith("hd-"));
       fields.disabled = true;
-      checkStatus(hdKey ? "Inverting the HD diffusion model. This takes a minute or two…" : "Inverting the diffusion model…");
+      checkStatus(hdMode ? "Inverting the HD diffusion model. This takes a minute or two…" : "Inverting the diffusion model…");
       try {
-        const result = await transferRequest(hdKey ? "diffusion-hd/detect" : "diffusion/detect", key ? {image: await encodePng(file), key} : {image: await encodePng(file)});
+        const data = {image: await encodePng(file)};
+        if (key) data.key = key;
+        else if (hdMode) data.subject = selectedModel.slice(3);
+        const result = await transferRequest(hdMode ? "diffusion-hd/detect" : "diffusion/detect", data);
         get("diffusion-check-summary").textContent = result.summary;
         const metrics = get("diffusion-check-metrics");
         metrics.replaceChildren();
-        const rows = hdKey ? [
+        const rows = hdMode ? [
           ["Model", "HD · " + result.subject],
           ["Recovered noise spread", result.keyless.noise_std.toFixed(3)],
           ["Positive carrier coefficients", (result.keyless.carrier_positive_fraction * 100).toFixed(1) + "%"],

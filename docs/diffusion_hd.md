@@ -110,6 +110,11 @@ photo**, pick a subject, and click **Generate stego PNG**. Reveal recognises
 `hd-` keys automatically. The Analyze page's diffusion check accepts an `hd-`
 key for a definite answer.
 
+For a diffusion check without a recovery key, choose the source model and HD
+subject in Analyze first. The image's dimensions cannot identify the subject;
+using a different model would produce unrelated noise statistics. With a key,
+the model is selected automatically.
+
 The first request for a subject downloads its 455 MB checkpoint from the
 pinned Hugging Face revision. No account or API key is needed. Set
 `LACKRYPT_HD_MODEL_PATH` to a directory holding
