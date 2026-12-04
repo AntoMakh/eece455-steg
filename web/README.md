@@ -1,16 +1,10 @@
 # Lackrypt
 
-From the repository root, with Python 3.10 or later:
-
-```sh
-python -m pip install -e .
-python web/server.py
-```
+Follow the [installation steps in the project README](../README.md#install-and-start-lackrypt), then keep the server terminal open while using the site.
 
 On Windows, you can also run `powershell -NoProfile -ExecutionPolicy Bypass
 -File .\Start-Lackrypt.ps1` from the repository root. It uses the project's
-`.venv` when present, or accepts `-Python C:\path\to\python.exe`. Keep the
-server terminal open while using the site. The launcher checks whether
+`.venv` when present, or accepts `-Python C:\path\to\python.exe`. The launcher checks whether
 Lackrypt is already running before attempting another start.
 
 Open `http://127.0.0.1:8000/`. Signed-out visitors see the landing page;
@@ -56,32 +50,29 @@ same Wi-Fi, or configure an HTTPS tunnel with `-PublicUrl`. See the
 [network demo guide](../docs/network_demo.md) and
 [account design and local setup](../docs/accounts_chat.md).
 
-## Choose or generate a carrier
+## Choose a carrier
 
 The sender accepts PNG, JPEG, and WebP images up to 24 MB and 4 megapixels,
 with at most 4096 pixels per side. It converts the image to an opaque PNG,
 filling transparent areas with white. Always send the exported stego PNG.
 
-For Lea's diffusion baseline, install the optional dependencies with
-`python -m pip install -e ".[diffusion]"`, restart the server, and select
-**Generate image**. The CPU model generates at 32 pixels and exports at
-512 pixels before embedding. See [diffusion setup](../docs/diffusion_channel.md)
-for the pinned model, first-run download, runtime, and limitations.
+## Diffusion modes
 
-## Hide a message in the diffusion noise
+Use the full install in the [project README](../README.md#install-and-start-lackrypt). If you started with the base install, run `python -m pip install -e ".[diffusion]"` in the same virtual environment and restart the server.
 
-On the **Sender** page, choose **Diffusion noise · message becomes the image** and
-enter up to 23 UTF-8 bytes. No carrier is needed: the server encrypts the
-message into the diffusion model's starting noise and denoises it into a new
-32 × 32 picture, zoomed to 512 × 512 as pixel art. Each image is revealed once
-on the server before export, so a returned PNG is known to decode. Expect about
-10 seconds per image on CPU, plus the model load on the first request.
+| In Studio → Hide | What to try |
+| --- | --- |
+| **Generate image** with LSB or Fourier | Generate a 512 × 512 carrier first, then hide a message in it using your selected method. |
+| **Diffusion noise** | Enter up to 23 UTF-8 bytes. This generates a pixel-art PNG directly from the message. |
+| **Diffusion + LSB** | Choose **Use sample image** or supply a carrier of at least 91 × 91 pixels if square. Enter up to 23 UTF-8 bytes. |
+| **Diffusion + Fourier** | Enter up to 129 UTF-8 bytes. The generated carrier contains both the key in the diffusion noise and the encrypted message in Fourier coefficients. |
+| **Diffusion HD** | Choose Bedroom, Face, or Church. Enter up to 222 UTF-8 bytes. The resulting PNG is 256 × 256. |
 
-The **Receiver** page uses the same 64-character key format as Fourier. It
-tries Fourier first, then tries diffusion for compatible square PNGs. The
-**Image analysis** page has a separate **Diffusion noise check** that runs the
-model backwards on a PNG, with or without a key. See
-[noise-channel steganography](../docs/diffusion_channel.md#noise-channel-steganography).
+Download the original PNG and copy its matching key. Upload the PNG in **Reveal** and paste the full key, including its `hd-<subject>:` prefix for HD. Keep the download as a file when sharing it. Resizing or recompressing it can break recovery.
+
+For a **Diffusion noise check** in **Analyze → Image analysis**, upload the original standard or HD diffusion PNG. Paste the recovery key for authentication, or select the exact source model and subject to view noise statistics without a key.
+
+The standard model is shared across the first four rows and downloads about 143 MB. HD downloads about 455 MB per subject. Inference runs on CPU and HD can take several minutes, especially if the sender retries a draw. Only one diffusion request runs at a time, so let it finish before starting another. For an offline demo, warm the cache while online or supply local copies of the pinned weights using the [standard model setup](../docs/diffusion_channel.md#install-and-run) and [HD setup](../docs/diffusion_hd.md#running-it).
 
 ## Hide and recover in a PNG
 
